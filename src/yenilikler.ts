@@ -24,6 +24,17 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 80,
+    tarih: "2026-12-24",
+    baslik: "Yeni pratik: Tonal Armoni",
+    maddeler: [
+      "**Tonal Armoni** pratiği açıldı: Batı müziği nazariyatı dersi için roman rakamıyla analiz, melodi yazma, dört sesli yazımda ses aralıkları, yakın ve açık yapı, paralel 5'li ve 8'liler. Konular Kostka & Payne'in Tonal Harmony kitabının sırasını izliyor.",
+      "Sanal Lab'da porteye kendin nota yazdığın sekiz senaryo var: alto ve tenoru doldur, akor dizisine melodi yaz, koral analiz et, paralel avına çık. Yazdığın her nota kurallarla anında denetlenir ve yanlışın açıklanır.",
+      "Her pasajı tarayıcıda dinleyebilirsin; melodi senaryosunda yazdığın melodinin altına üç ses kendiliğinden yazılıp birlikte çalınır.",
+      "Soru havuzunda 65 soru var; yarısı porte üzerinde verilen bir pasajı okumayı istiyor. Kitabın nota örnekleri kopyalanmadı, bütün örnekler yeniden yazıldı.",
+    ],
+  },
+  {
     pr: 79,
     tarih: "2026-12-24",
     baslik: "Ekran turu, Kahve teması ve Git 2.53",

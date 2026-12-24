@@ -17,6 +17,7 @@ Ders, kitap ve beceriler için açık kaynaklı, ücretsiz çalışma siteleri: 
 | Programlama (C) | [/programlama](https://pratikler.selcukdinc.dev/programlama) | C dersinin çıkmış sınav soruları: kod okuma, boşluk doldurma ve kod yazma |
 | Elektrik Enerjisi Dağıtımı | [/enerjidagitimi](https://pratikler.selcukdinc.dev/enerjidagitimi) | Kompanzasyon, gerilim düşümü, kesit seçimi ve güç kaybı hesapları |
 | Aydınlatma ve İç Tesisat | [/aydinlatma](https://pratikler.selcukdinc.dev/aydinlatma) | Tesisat tarifleri, anahtar bağlantı şemaları, kaçak akım rölesi |
+| Tonal Armoni | [/armoni](https://pratikler.selcukdinc.dev/armoni) | Batı müziği nazariyatı (Kostka & Payne): roman rakamıyla analiz, dört sesli yazım; porteye nota yazılan, kurallarla denetlenen senaryolar |
 | İş İngilizcesi | [/isingilizcesi](https://pratikler.selcukdinc.dev/isingilizcesi) | Elektrik-elektronik için iş İngilizcesi quizleri |
 | İşletme | [/isletme](https://pratikler.selcukdinc.dev/isletme) | İşletme Bilimine Giriş |
 | Girişimcilik | [/girisimcilik](https://pratikler.selcukdinc.dev/girisimcilik) | KOSGEB Girişimcilik El Kitabı soruları ve çıkmış sorular |
@@ -27,7 +28,7 @@ Ders, kitap ve beceriler için açık kaynaklı, ücretsiz çalışma siteleri: 
 - **Konu anlatımları:** kısa bölümler, şekiller ve bölüm sonunda "Kendini dene" soruları; ilerlemen ve kaldığın yer hatırlanır.
 - **Soru havuzu ve karma test:** sorular kaynağına (kitap, çıkmış, türetilmiş...) göre etiketlidir; karma testte sorular ve şıklar karışık gelir.
 - **Aralıklı tekrar** ve **ilerleme** sayfaları; yanlışların birkaç gün arayla yeniden karşına çıkar.
-- **Tarayıcıda çalışan araçlar:** Git pratiğinde sanal Git terminali ve görevli sandbox, FPGA'da VHDL simülatörü, DSP'de MatStudio, Kimya'da Sanal Lab.
+- **Tarayıcıda çalışan araçlar:** Git pratiğinde sanal Git terminali ve görevli sandbox, FPGA'da VHDL simülatörü, DSP'de MatStudio, Kimya'da Sanal Lab, Tonal Armoni'de nota yazılan ve dinlenen porte.
 - **Görünüm:** metin boyutu, tema ve ekranı tam kullanan geniş görünüm; MatStudio, VHDL alanı ve Git sandbox'ta panelleri sürükleyip boyutlandırabilirsin.
 - **Formüller** KaTeX ile dizilir.
 - **Tek hesap:** bir kez giriş yap, bütün pratiklerde ilerlemen kaydedilsin; misafir olarak da çözebilirsin.

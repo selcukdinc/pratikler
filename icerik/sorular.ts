@@ -18,6 +18,7 @@ import * as backlog from "./backlog/sorular/index.ts";
 import * as aydinlatma from "./aydinlatma/sorular/index.ts";
 import * as enerjiDagitimi from "./enerji-dagitimi/sorular/index.ts";
 import * as programlama from "./programlama/sorular/index.ts";
+import * as armoni from "./armoni/sorular/index.ts";
 
 export const SORULAR: Record<string, PratikSorulari> = {
   "tip-elektronigi": tipElektronigi,
@@ -38,4 +39,5 @@ export const SORULAR: Record<string, PratikSorulari> = {
   programlama,
   "enerji-dagitimi": enerjiDagitimi,
   aydinlatma,
+  armoni,
 };
