@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A8562E"/>
+      <stop offset="1" stop-color="#5E2A14"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <!-- hat direği ve iletkenler -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M420 780 L512 250 L604 780"/>
+    <path d="M330 380 H694"/>
+    <path d="M280 520 H744"/>
+    <path d="M452 600 L588 700 M572 600 L436 700"/>
+  </g>
+  <g fill="#F2C46D">
+    <circle cx="330" cy="430" r="28"/><circle cx="694" cy="430" r="28"/>
+    <circle cx="280" cy="570" r="28"/><circle cx="744" cy="570" r="28"/>
+  </g>
+</svg>

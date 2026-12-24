@@ -9,6 +9,12 @@ const B = "1.4";
 export const unite4: Soru[] = [
   ...cikmis(U, K, [
     {
+      id: "u4-c37", no: 37, sinav: "2024-2025 finali", tip: "mcq", kavram: "u4-yuklem",
+      soru: "\"x-5<2x\" ifadesini P(x) ile gösterelim. P(0), P(5), P(10), P(15) önermelerinden hangileri doğrudur?",
+      secenekler: ["Dördü de", "Yalnız P(10) ve P(15)", "Yalnız P(0)", "P(5), P(10) ve P(15)"], dogru: 0,
+      aciklama: "x − 5 < 2x, x > −5 demektir. 0, 5, 10 ve 15'in hepsi −5'ten büyüktür. (Önceki yıllarda x + 5 < 2x sorulmuştu; orada yalnız x > 5 sağlar.)",
+    },
+    {
       id: "u4-c28", no: 28, tip: "mcq", kavram: "u4-yuklem", zorluk: 2,
       soru: "\"x+5<2x\" ifadesini P(x) ile gösterelim. Aşağıdakilerin kaç tanesinin doğruluk değeri \"doğru\"dur? P(0);P(5);P(10);P(15)",
       secenekler: ["1", "3", "2", "4"], dogru: 2,

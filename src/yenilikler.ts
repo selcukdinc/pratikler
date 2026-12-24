@@ -24,6 +24,19 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 78,
+    tarih: "2026-12-24",
+    baslik: "Üç yeni pratik ve final soruları",
+    maddeler: [
+      "**Programlama (C)** açıldı: 2024-2026 arasındaki altı sınavın soruları ve türetilmiş sorular. Kod yazma sorularının örnek çözümleri derlenip denendi.",
+      "**Elektrik Enerjisi Dağıtımı** açıldı: üç geçmiş sınavın kompanzasyon, gerilim düşümü, kesit seçimi ve güç kaybı soruları adım adım çözümleriyle.",
+      "**Aydınlatma ve İç Tesisat** açıldı: 2025 finalinde çıkan tarifler, anahtar bağlantı şemaları ve kaçak akım rölesi, ayrıca gerilim düşümü hesapları.",
+      "**İş İngilizcesi**'ne final konuları eklendi: güç elektroniğinden yapay zekâya 6-14. haftalar, quizdeki beş kalıpla.",
+      "**Ayrık**'a 2024-2025 finalinin soruları ve yeni bir ünite eklendi: diller, liste fonksiyonları ve tümevarımlı tanım.",
+      "**DSP**'ye iki geçmiş sınavın soruları **Çıkmış** etiketiyle eklendi.",
+    ],
+  },
+  {
     pr: 76,
     tarih: "2026-11-19",
     baslik: "Yeni pratik: Backlog: Epic, Feature, User Story",

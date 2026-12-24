@@ -15,6 +15,9 @@ import * as git from "./git/sorular/index.ts";
 import * as sifreleme from "./sifreleme/sorular/index.ts";
 import * as agile from "./agile/sorular/index.ts";
 import * as backlog from "./backlog/sorular/index.ts";
+import * as aydinlatma from "./aydinlatma/sorular/index.ts";
+import * as enerjiDagitimi from "./enerji-dagitimi/sorular/index.ts";
+import * as programlama from "./programlama/sorular/index.ts";
 
 export const SORULAR: Record<string, PratikSorulari> = {
   "tip-elektronigi": tipElektronigi,
@@ -32,4 +35,7 @@ export const SORULAR: Record<string, PratikSorulari> = {
   sifreleme,
   agile,
   backlog,
+  programlama,
+  "enerji-dagitimi": enerjiDagitimi,
+  aydinlatma,
 };

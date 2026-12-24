@@ -15,6 +15,7 @@ import { hafta7 } from "./hafta-7.ts";
 import { ekHafta7 } from "./ek-hafta-7.ts";
 import { hafta8 } from "./hafta-8.ts";
 import { ekHafta8 } from "./ek-hafta-8.ts";
+import { cikmisSorular } from "./cikmis.ts";
 
 // Konular haftalara bölünür; her hafta kendi konularını ve soru dosyalarını ekler.
 export const konular: Konu[] = [
@@ -47,4 +48,4 @@ export const konular: Konu[] = [
 ];
 
 // ek-* dosyaları türetilen sorulardır; yedek olanlar havuzda görünmez, tekrarda gelir
-export const sorular: Soru[] = [...hafta1, ...hafta2, ...hafta3, ...hafta4, ...hafta5, ...hafta6, ...hafta7, ...hafta8, ...ekHafta1, ...ekHafta2, ...ekHafta3, ...ekHafta4, ...ekHafta5, ...ekHafta6, ...ekHafta7, ...ekHafta8];
+export const sorular: Soru[] = [...hafta1, ...hafta2, ...hafta3, ...hafta4, ...hafta5, ...hafta6, ...hafta7, ...hafta8, ...ekHafta1, ...ekHafta2, ...ekHafta3, ...ekHafta4, ...ekHafta5, ...ekHafta6, ...ekHafta7, ...ekHafta8, ...cikmisSorular];

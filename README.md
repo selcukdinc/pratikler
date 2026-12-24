@@ -11,9 +11,12 @@ Ders, kitap ve beceriler için açık kaynaklı, ücretsiz çalışma siteleri: 
 | DSP | [/dsp](https://pratikler.selcukdinc.dev/dsp) | Sayısal sinyal işleme: etkileşimli şekilli dersler, MatStudio betik ortamı |
 | Kimya | [/kimya](https://pratikler.selcukdinc.dev/kimya) | Genel Kimya: ünite anlatımları, Sanal Lab deneyleri, çıkmış sorular |
 | Fizik | [/fizik](https://pratikler.selcukdinc.dev/fizik) | Fizik I çözümlü örnekler ve adım adım çözülen türetilmiş sorular |
-| Ayrık | [/ayrik](https://pratikler.selcukdinc.dev/ayrik) | Ayrık Matematik (Rosen): mantık, ispat, kümeler, fonksiyonlar |
+| Ayrık | [/ayrik](https://pratikler.selcukdinc.dev/ayrik) | Ayrık Matematik (Rosen): mantık, ispat, kümeler, fonksiyonlar ve final soruları |
 | Tıp Elektroniği | [/tipelektronigi](https://pratikler.selcukdinc.dev/tipelektronigi) | Fizyolojik sinyaller, ölçüm zinciri, EKG, EEG, EMG ve sensörler |
 | Biyomedikal | [/biyomedikal](https://pratikler.selcukdinc.dev/biyomedikal) | Biyomedikal veri işleme: sinyal ve görüntü işleme, Fourier ve dalgacık dönüşümü |
+| Programlama (C) | [/programlama](https://pratikler.selcukdinc.dev/programlama) | C dersinin çıkmış sınav soruları: kod okuma, boşluk doldurma ve kod yazma |
+| Elektrik Enerjisi Dağıtımı | [/enerjidagitimi](https://pratikler.selcukdinc.dev/enerjidagitimi) | Kompanzasyon, gerilim düşümü, kesit seçimi ve güç kaybı hesapları |
+| Aydınlatma ve İç Tesisat | [/aydinlatma](https://pratikler.selcukdinc.dev/aydinlatma) | Tesisat tarifleri, anahtar bağlantı şemaları, kaçak akım rölesi |
 | İş İngilizcesi | [/isingilizcesi](https://pratikler.selcukdinc.dev/isingilizcesi) | Elektrik-elektronik için iş İngilizcesi quizleri |
 | İşletme | [/isletme](https://pratikler.selcukdinc.dev/isletme) | İşletme Bilimine Giriş |
 | Girişimcilik | [/girisimcilik](https://pratikler.selcukdinc.dev/girisimcilik) | KOSGEB Girişimcilik El Kitabı soruları ve çıkmış sorular |

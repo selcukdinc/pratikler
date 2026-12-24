@@ -80,4 +80,9 @@ export const KAVRAMLAR: Record<string, Kavram> = {
   "u11-ters": { ad: "Ters fonksiyon" },
   "u11-bileske": { ad: "Fonksiyonların bileşkesi" },
   "u11-taban": { ad: "Taban ve tavan fonksiyonları" },
+
+  // 12. ünite: final konuları (Rosen'daki kesimlerin dışında)
+  "u12-dil": { ad: "Diller ve dillerin çarpımı" },
+  "u12-liste": { ad: "seq, dist, pairs ve map" },
+  "u12-tumevarim": { ad: "Tümevarımlı tanım" },
 };

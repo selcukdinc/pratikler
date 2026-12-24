@@ -5,11 +5,17 @@ import { aciklamaMetni } from "../../icerik/tipler";
 
 // Formüller yalnızca LaTeX'i açık pratiklerde çizilir
 const sorular = PRATIKLER.filter((p) => p.latex).flatMap((p) => SORULAR[p.id]!.sorular);
-import { MATEMATIK, matematikHatasi, ozetMetin, satirSonlari } from "./matematik";
+import { kodMetni, MATEMATIK, matematikHatasi, ozetMetin, satirSonlari } from "./matematik";
 
 describe("formüller", () => {
   it("satır sonlarını çevirir, formüldeki komutlara dokunmaz", () => {
     expect(satirSonlari("a\\nb $\\nu \\neq 0$")).toBe("a\nb $\\nu \\neq 0$");
+  });
+
+  it("kodda görünmesi gereken \\n satır sonuna dönmez", () => {
+    const s = satirSonlari('a\nb `printf("x\\\\n")`');
+    expect(s).toBe('a\nb `printf("x\\\\n")`');
+    expect(kodMetni(s)).toBe('a\nb `printf("x\\n")`');
   });
 
   it("özet bir formülün ortasından kesilmez", () => {

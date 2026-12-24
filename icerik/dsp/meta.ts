@@ -15,7 +15,8 @@ export const dsp: PratikMeta = {
     "Sayısal sinyal işleme için etkileşimli şekilli haftalık dersler, haftalara ayrılmış soru havuzu ve tarayıcıda çalışan MatStudio.",
   kaynakAdi: "Sayısal Sinyal İşleme ders sunumları",
   kaynakAciklamasi:
-    "İki tür soru var ve her soru etiketlidir:\n" +
+    "Üç tür soru var ve her soru etiketlidir:\n" +
+    "- **Çıkmış**: iki geçmiş sınav kâğıdının soruları. Kâğıtlarda cevap anahtarı yoktu; çözümler bize aittir ve sayısal olarak denetlendi.\n" +
     "- **Ders örneği**: ders sunumlarındaki örnek, alıştırma ya da ödevlerin kendi cümlelerimizle yeniden yazılmış hali.\n" +
     "- **Türetilmiş**: aynı konulardan esinlenen yeni sorular. Sayısal cevapların sonuçları MatStudio'da ya da bir betikle hesaplanarak denetlenir; virgüllü ya da üslü yazım kabul edilir.\n\n" +
     "Ders sunumları telifli olduğu için siteye eklenmez; şekiller kendi çizimlerimizdir.",
@@ -35,6 +36,7 @@ export const dsp: PratikMeta = {
   latex: true,
   logo: "/logolar/dsp.svg",
   etiketler: [
+    { id: "cikmis", ad: "Çıkmış", renk: "cikmis", gercek: true, aciklama: "Geçmiş bir sınavda sorulmuş soru" },
     { id: "ders", ad: "Ders örneği", renk: "ders", aciklama: "Ders sunumundaki bir örnek ya da alıştırmanın yeniden yazılmış hali" },
     { id: "turetilmis", ad: "Türetilmiş", renk: "turetilmis", aciklama: "Aynı konudan esinlenen yeni soru" },
   ],
