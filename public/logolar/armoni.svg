@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F7F7A"/>
+      <stop offset="1" stop-color="#174A47"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <!-- porte -->
+  <g stroke="#CFE8E5" stroke-width="16" stroke-linecap="round">
+    <path d="M220 380 H804"/><path d="M220 450 H804"/><path d="M220 520 H804"/><path d="M220 590 H804"/><path d="M220 660 H804"/>
+  </g>
+  <!-- dört sesli akor: iki dörtlük, saplar ters yönlerde -->
+  <g fill="#F2C46D">
+    <ellipse cx="400" cy="485" rx="52" ry="38" transform="rotate(-22 400 485)"/>
+    <ellipse cx="400" cy="625" rx="52" ry="38" transform="rotate(-22 400 625)"/>
+    <ellipse cx="640" cy="415" rx="52" ry="38" transform="rotate(-22 640 415)"/>
+    <ellipse cx="640" cy="555" rx="52" ry="38" transform="rotate(-22 640 555)"/>
+  </g>
+  <g stroke="#F2C46D" stroke-width="18" stroke-linecap="round">
+    <path d="M447 470 V250"/><path d="M353 640 V820"/><path d="M687 400 V230"/><path d="M593 570 V780"/>
+  </g>
+  <path d="M440 480 L600 410" stroke="#FFFFFF" stroke-width="14" stroke-dasharray="26 20" stroke-linecap="round"/>
+</svg>
