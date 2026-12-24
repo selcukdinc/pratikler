@@ -7,6 +7,9 @@ import { useEffect, useState } from "react";
 
 export type Tema = "sistem" | "acik" | "koyu" | "kahve";
 
+// index.html'deki betikte de aynı değer yazar
+export const VARSAYILAN_TEMA: Tema = "kahve";
+
 const ANAHTAR = "tema";
 const sistemKoyu = () => matchMedia("(prefers-color-scheme: dark)");
 
@@ -35,9 +38,9 @@ function oku(): Tema {
     const t = localStorage.getItem(ANAHTAR);
     if (gecerli(t)) return t;
   } catch {
-    // Gizli pencere ya da kapalı depolama: sistem ayarıyla devam
+    // Gizli pencere ya da kapalı depolama: varsayılanla devam
   }
-  return "sistem";
+  return VARSAYILAN_TEMA;
 }
 
 // html data-theme değeri; renkler src/styles.css'te bu değere göre tanımlıdır
@@ -79,8 +82,7 @@ export function useTema(): [Tema, (t: Tema) => void] {
   const sec = (t: Tema) => {
     cerezeYaz(t);
     try {
-      if (t === "sistem") localStorage.removeItem(ANAHTAR);
-      else localStorage.setItem(ANAHTAR, t);
+      localStorage.setItem(ANAHTAR, t);
     } catch {
       // Kaydedilemese de bu oturum için uygulanır
     }

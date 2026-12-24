@@ -24,6 +24,14 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 80,
+    tarih: "2026-12-24",
+    baslik: "Varsayılan tema artık Kahve",
+    maddeler: [
+      "Tema seçmediysen site artık **Kahve** temasıyla açılıyor. Daha önce seçtiğin tema aynı kalır; üst çubuktaki listeden istediğin zaman değiştirebilirsin.",
+    ],
+  },
+  {
     pr: 78,
     tarih: "2026-12-24",
     baslik: "Üç yeni pratik ve final soruları",
