@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { TEMA_ADI, TEMA_SIRASI, cerezAlani, cerezdenTema, temaDegeri } from "./tema";
+import { TEMA_ADI, TEMA_SIRASI, VARSAYILAN_TEMA, cerezAlani, cerezdenTema, temaDegeri } from "./tema";
 
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
@@ -39,6 +39,28 @@ describe("temalar", () => {
 
   it("index.html'deki ön betik kahveyi tanır (ilk çizimde parlama olmasın)", () => {
     expect(html).toContain('t === "kahve" ? "kahve"');
+  });
+
+  // Ön betiği sahte tarayıcıyla çalıştırır: çerez, kayıt ve sistem ayarına göre data-theme
+  const onBetik = (cookie: string, kayit: string | null, koyu: boolean) => {
+    const dataset: Record<string, string> = {};
+    const betik = html.match(/<script>([\s\S]*?)<\/script>/)![1]!;
+    new Function("document", "localStorage", "matchMedia", betik)(
+      { cookie, documentElement: { dataset, style: { setProperty() {} } } },
+      { getItem: (k: string) => (k === "tema" ? kayit : null) },
+      () => ({ matches: koyu }),
+    );
+    return dataset.theme;
+  };
+
+  it("tema seçmemiş kişi kahve görür; yapılmış seçim (Sistem dahil) korunur", () => {
+    expect(VARSAYILAN_TEMA).toBe("kahve");
+    expect(onBetik("", null, true)).toBe(VARSAYILAN_TEMA);
+    expect(onBetik("", null, false)).toBe(VARSAYILAN_TEMA);
+    expect(onBetik("tema=sistem", null, true)).toBe("dark");
+    expect(onBetik("", "sistem", false)).toBe("light");
+    expect(onBetik("", "koyu", false)).toBe("dark");
+    expect(onBetik("tema=acik", "koyu", true)).toBe("light");
   });
 
   for (const [ad, secici] of [["aydınlık", ":root"], ["karanlık", ':root[data-theme="dark"]'], ["kahve", ':root[data-theme="kahve"]']] as const) {
