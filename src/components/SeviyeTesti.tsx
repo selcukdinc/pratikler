@@ -59,7 +59,7 @@ export function SeviyeKarti({ tanim, seviye, ac }: { tanim: SeviyeTestiTanimi; s
   const gruplar = PRATIK.uniteGruplari ?? [];
   if (seviye === null)
     return (
-      <div className="seviye-kart">
+      <div className="seviye-kart" data-tur="seviye">
         <div>
           <strong>Nereden başlamalıyım?</strong>
           <span className="hint"> {tanim.sorular.length} soruluk seviye testi, yaklaşık 3 dakika.</span>

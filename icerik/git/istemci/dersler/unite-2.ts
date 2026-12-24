@@ -14,7 +14,7 @@ export const UNITE_2: Ders = {
 git --version
 ~~~
 
-~git version 2.43.0~ gibi bir satır görürsen hazırsın. "command not found" ya da "tanınmıyor" diyorsa kur:
+~git version 2.53.0~ gibi bir satır görürsen hazırsın. "command not found" ya da "tanınmıyor" diyorsa kur:
 
 - **Windows:** git-scm.com'dan **Git for Windows**'u indir. Yanında gelen **Git Bash**, Windows'ta Linux'takine benzer bir terminal sunar; bu sitedeki komutlar orada aynen çalışır. Kurulumdan sonra **yeni** bir terminal aç; açık olan eski pencere Git'i görmez.
 - **macOS:** Terminal'e ~git --version~ yazınca sistem Xcode komut satırı araçlarını kurmayı önerir; ya da Homebrew ile ~brew install git~.

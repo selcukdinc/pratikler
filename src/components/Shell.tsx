@@ -9,6 +9,8 @@ import { href, navigate, type Route, tabanaEkle } from "../lib/router";
 import { api } from "../lib/api";
 import { TEMA_ADI, TEMA_SIRASI, useTema, type Tema } from "../lib/tema";
 import { uye, useOturum } from "../lib/oturum";
+import { ILK_ZIYARET } from "../tur/kural";
+import { TurDugmesi } from "../tur/TurDugmesi";
 import { Avatar } from "./Avatar";
 import { inline } from "./Markdown";
 import { KutlamaBildirimi } from "./Kutlama";
@@ -140,12 +142,12 @@ function GorunumAyarlari({ route }: { route: Route }) {
   }, []);
   return (
     <>
-      <span className="gorunum-satir">
+      <span className="gorunum-satir" data-tur="gorunum">
         <TamEnDugmesi />
         <OlcekDugmeleri />
         <TemaDugmesi />
       </span>
-      <details className="gorunum-menu" ref={menu}>
+      <details className="gorunum-menu" data-tur="gorunum" ref={menu}>
         <summary aria-label="Görünüm: metin boyutu ve tema" title="Görünüm">
           <span aria-hidden="true">Aa</span>
         </summary>
@@ -197,7 +199,7 @@ export function HesapAlani({ route }: { route: Route }) {
   if (!uye(me)) {
     const sonra = route.page === "giris" || route.page === "kayit" ? undefined : location.pathname;
     return (
-      <span className="hesap-alani">
+      <span className="hesap-alani" data-tur="hesap">
         <a href={href({ page: "giris", sonra })}>Giriş</a>
         {epostaAcik && <a className="kayit-link" href={tabanaEkle("/kayit")}>Kayıt ol</a>}
       </span>
@@ -214,7 +216,7 @@ export function HesapAlani({ route }: { route: Route }) {
   const rozet = (n: number) => (n > 0 ? <span className="sayi-rozeti">{n}</span> : null);
 
   return (
-    <details className="hesap-alani hesap-menu" ref={menu}>
+    <details className="hesap-alani hesap-menu" data-tur="hesap" ref={menu}>
       <summary aria-label={toplam > 0 ? `${me.username}, ${toplam} okunmamış` : undefined}>
         <Avatar id={me.avatar} bg={me.avatarBg} size={22} />
         <span>{me.username}</span>
@@ -245,7 +247,8 @@ function TanitimSeridi({ route }: { route: Route }) {
       return true;
     }
   });
-  if (gizli || route.page === "tanitim") return null;
+  // İlk ziyarette ekran turu açılır; şerit onunla aynı anda görünmez
+  if (gizli || ILK_ZIYARET || route.page === "tanitim") return null;
   const kapat = () => {
     try {
       localStorage.setItem(TANITIM_GORULDU, "1");
@@ -323,7 +326,7 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
   return (
     <div className={`shell${dar ? " dar" : ""}${menuAcik ? " menu-acik" : ""}`}>
       <header className="topbar">
-        <button className="menu-dugmesi icon" onClick={() => setMenuAcik(!menuAcik)} aria-expanded={menuAcik} aria-controls="ana-menu" aria-label="Menü">
+        <button className="menu-dugmesi icon" data-tur="menu-dugmesi" onClick={() => setMenuAcik(!menuAcik)} aria-expanded={menuAcik} aria-controls="ana-menu" aria-label="Menü">
           <Ikon ad="menu" boyut={20} />
         </button>
         {PRATIK_YA_DA_KATALOG && (
@@ -345,10 +348,11 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
         <GorunumAyarlari route={route} />
         <RolCipi />
         <HesapAlani route={route} />
+        <TurDugmesi route={route} />
       </header>
 
       <div className="menu-perde" onClick={() => setMenuAcik(false)} aria-hidden="true" />
-      <aside className="flow-nav" id="ana-menu" aria-label="Ana menü">
+      <aside className="flow-nav" data-tur="menu" id="ana-menu" aria-label="Ana menü">
         <div className="panel-title">
           <span className="nav-ad">FLOW NAVIGATOR</span>
           <button className="icon menu-daralt" onClick={() => darDegistir(!dar)} aria-label={dar ? "Menüyü genişlet" : "Menüyü daralt"} title={dar ? "Menüyü genişlet" : "Menüyü daralt"}>
@@ -413,7 +417,7 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
           </div>
         )}
         <TanitimSeridi route={route} />
-        <div className="section-header">{title}</div>
+        <div className="section-header" data-tur="baslik">{title}</div>
         <div
           className="workspace-body"
           ref={govde}

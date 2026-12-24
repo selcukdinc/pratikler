@@ -35,7 +35,7 @@ function SinavListesi() {
             ) : (
               <ol className="ders-listesi">
                 {liste.map((s) => (
-                  <li key={s.id}>
+                  <li key={s.id} data-tur="cikmis-sinav">
                     <a href={href({ page: "cikmis", sinav: s.id })}>
                       <strong>{s.ad}</strong>
                       <span className="hint">{s.aciklama}</span>
@@ -170,7 +170,7 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
         <span className="ders-hafta">Çıkmış sorular · {DONEM_ADI[sinav.donem]}</span>
         <h2>{sinav.ad}</h2>
         <p className="hint">{sinav.aciklama}</p>
-        <div className="secici-satir" role="group" aria-label="Çözme düzeni">
+        <div className="secici-satir" role="group" aria-label="Çözme düzeni" data-tur="cikmis-duzen">
           <span className="secici-etiket">Düzen</span>
           <button className="cip" aria-pressed={duzen === "deneme"} onClick={() => setDuzen("deneme")}>Deneme sınavı</button>
           <button className="cip" aria-pressed={duzen === "tek"} onClick={() => setDuzen("tek")}>Soru soru</button>
@@ -192,7 +192,7 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
         : sorular.map((q, i) => <QuestionCard key={q.id} q={q} n={i + 1} durum={durumlar[q.id]} />)}
 
       {duzen === "deneme" && (
-        <div className="deneme-alt">
+        <div className="deneme-alt" data-tur="cikmis-bitir">
           {hata && <p className="bad">{hata}</p>}
           {sonuclar ? (
             <button onClick={yenidenBasla}>Yeniden çöz</button>

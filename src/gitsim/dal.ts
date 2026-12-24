@@ -22,6 +22,7 @@ import {
   headIlerlet,
   indexiAyarla,
   kisa,
+  ipucu,
   kisi,
   ortakAta,
   reflogYaz,
@@ -35,8 +36,12 @@ import { ayir, degisimOzeti, ilk, mesajTemizle, ozetSatiri, tarih, var_ } from "
 
 const GECERSIZ_DAL = /(^[-./])|(\.\.)|([\s~^:?*[\\])|(\/$)|(\.lock$)|(@\{)|(^@$)|(\.$)/;
 
-function dalAdiDenetle(ad: string) {
-  if (!ad || GECERSIZ_DAL.test(ad)) throw new GitHatasi(`fatal: '${ad}' is not a valid branch name`);
+// merge --ff-only ve pull.ff=only: dallar ayrışmış
+export const ileriSarilamaz = (o: Ortam) =>
+  new GitHatasi([...ipucu(o, "diverging", "Diverging branches can't be fast-forwarded, you need to either:\n\n\tgit merge --no-ff\n\nor:\n\n\tgit rebase\n"), "fatal: Not possible to fast-forward, aborting."].join("\n"));
+
+function dalAdiDenetle(o: Ortam, ad: string) {
+  if (!ad || GECERSIZ_DAL.test(ad)) throw new GitHatasi([`fatal: '${ad}' is not a valid branch name`, ...ipucu(o, "refSyntax", "See 'git help check-ref-format'")].join("\n"));
 }
 
 // Geçerli dalın izlediği uzak dal ("origin/main"); yoksa null
@@ -88,7 +93,7 @@ export function branch(o: Ortam, args: string[]): string {
       const head = headCommit(d);
       const upstream = d.config[`branch.${ad}.merge`] && d.config[`branch.${ad}.remote`] ? d.refs[`${UZAK}${d.config[`branch.${ad}.remote`]}/${dalAdi(d.config[`branch.${ad}.merge`]!)}`] : undefined;
       const birlesmis = (head && ataMi(d, h, head)) || (upstream && ataMi(d, h, upstream));
-      if (!silZorla && !birlesmis) throw new GitHatasi(`error: the branch '${ad}' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D ${ad}'`, 1);
+      if (!silZorla && !birlesmis) throw new GitHatasi([`error: the branch '${ad}' is not fully merged`, ...ipucu(o, "forceDeleteBranch", `If you are sure you want to delete it, run 'git branch -D ${ad}'`)].join("\n"), 1);
       delete d.refs[r];
       delete d.dalReflog[r];
       for (const k of Object.keys(d.config)) if (k.startsWith(`branch.${ad}.`)) delete d.config[k];
@@ -98,7 +103,7 @@ export function branch(o: Ortam, args: string[]): string {
   }
   if (var_(a, "-m", "-M", "--move")) {
     const [x, y] = a.kalan.length === 1 ? [dal ? dalAdi(dal) : "", a.kalan[0]!] : [a.kalan[0]!, a.kalan[1]!];
-    dalAdiDenetle(y);
+    dalAdiDenetle(o, y);
     const eski = DAL + x;
     if (d.refs[eski] === undefined && !(eski === dal && headCommit(d) === null)) throw new GitHatasi(`error: refname refs/heads/${x} not found\nfatal: Branch rename failed`);
     if (d.refs[DAL + y] !== undefined && !var_(a, "-M")) throw new GitHatasi(`fatal: a branch named '${y}' already exists`);
@@ -122,7 +127,7 @@ export function branch(o: Ortam, args: string[]): string {
   }
   if (a.kalan.length && !var_(a, "--list", "-a", "-r", "--all", "-v", "-vv")) {
     const [ad, baslangic] = a.kalan;
-    dalAdiDenetle(ad!);
+    dalAdiDenetle(o, ad!);
     if (d.refs[DAL + ad] !== undefined && !var_(a, "-f")) throw new GitHatasi(`fatal: a branch named '${ad}' already exists`);
     const h = baslangic ? cozYumusak(d, baslangic) : headCommit(d);
     if (!h || !commitMi(d, h)) throw new GitHatasi(`fatal: not a valid object name: '${baslangic ?? (dal ? dalAdi(dal) : "HEAD")}'`);
@@ -210,7 +215,7 @@ function oncekiDal(d: Depo): string {
 }
 
 function yeniDalAc(o: Ortam, d: Depo, ad: string, baslangic: string | undefined, zorla: boolean): string {
-  dalAdiDenetle(ad);
+  dalAdiDenetle(o, ad);
   if (d.refs[DAL + ad] !== undefined && !zorla) throw new GitHatasi(`fatal: a branch named '${ad}' already exists`);
   const h = baslangic ? coz(d, baslangic) : headCommit(d);
   const ref = DAL + ad;
@@ -423,7 +428,7 @@ export function merge(o: Ortam, args: string[]): string {
   if (ataMi(d, onlar, biz)) return "Already up to date.";
   const ff = ataMi(d, biz, onlar);
   const noFf = var_(a, "--no-ff");
-  if (var_(a, "--ff-only") && !ff) throw new GitHatasi("fatal: Not possible to fast-forward, aborting.");
+  if (var_(a, "--ff-only") && !ff) throw ileriSarilamaz(o);
   const squash = var_(a, "--squash");
   if (ff && !noFf && !squash) {
     const once = commitAgaci(d, biz);
@@ -602,12 +607,11 @@ function secVeUygula(o: Ortam, args: string[], tur: "cherry-pick" | "revert"): s
       const fiil = tur === "revert" ? "revert" : "apply";
       c.push(
         `error: could not ${fiil} ${kisa(h)}... ${ozetSatiri(commitOku(d, h).mesaj)}`,
-        `hint: After resolving the conflicts, mark them with`,
-        `hint: "git add/rm <pathspec>", then run`,
-        `hint: "git ${tur} --continue".`,
-        `hint: You can instead skip this commit with "git ${tur} --skip".`,
-        `hint: To abort and get back to the state before "git ${tur}",`,
-        `hint: run "git ${tur} --abort".`,
+        ...ipucu(
+          o,
+          "mergeConflict",
+          `After resolving the conflicts, mark them with\n"git add/rm <pathspec>", then run\n"git ${tur} --continue".\nYou can instead skip this commit with "git ${tur} --skip".\nTo abort and get back to the state before "git ${tur}",\nrun "git ${tur} --abort".`,
+        ),
       );
       throw new GitHatasi(c.join("\n"), 1);
     }
@@ -722,7 +726,7 @@ export function rebase(o: Ortam, args: string[]): string {
       d.islem = { tur: "rebase", dal, eskiUc: head, onto, kalan: [], etkilesimli: true, editor: "todo", editorMetni: "noop\n" + todoAciklamasi(d, upstream, head, onto, 0), saat: o.saat, baslangic: ontoAd ?? upstreamAd };
       return "";
     }
-    const satirlar = kalan.map((h) => `pick ${kisa(h)} ${ozetSatiri(commitOku(d, h).mesaj)}`);
+    const satirlar = kalan.map((h) => `pick ${kisa(h)} # ${ozetSatiri(commitOku(d, h).mesaj)}`);
     d.islem = { tur: "rebase", dal, eskiUc: head, onto, kalan: [], etkilesimli: true, editor: "todo", editorMetni: satirlar.join("\n") + "\n" + todoAciklamasi(d, upstream, head, onto, kalan.length), saat: o.saat, baslangic: ontoAd ?? upstreamAd };
     return "";
   }
@@ -797,7 +801,7 @@ function todoUygula(o: Ortam, d: Depo, metin: string): string {
     const h = kimlik ? cozYumusak(d, kimlik) : null;
     if (!islemAdi || !h || !commitMi(d, h)) {
       d.islem = null;
-      throw new GitHatasi(`error: invalid line ${i + 1}: ${satir}\nRebase iptal edildi: satırlar "pick <kimlik> <mesaj>" biçiminde olmalı. Yeniden dene.`, 1);
+      throw new GitHatasi(`error: invalid line ${i + 1}: ${satir}\nRebase iptal edildi: satırlar "pick <kimlik> # <mesaj>" biçiminde olmalı. Yeniden dene.`, 1);
     }
     if ((islemAdi === "squash" || islemAdi === "fixup") && !komutlar.some((k) => k.islem !== "drop")) {
       d.islem = null;
@@ -861,7 +865,7 @@ function rebaseIlerle(o: Ortam, d: Depo): string {
   // Etkileşimli rebase: pick, reword, edit, squash, fixup, drop
   while (islem.komutlar?.length) {
     const k = islem.komutlar.shift()!;
-    (islem.yapilan ??= []).push(`${k.islem} ${kisa(k.hash)} ${ozetSatiri(commitOku(d, k.hash).mesaj)}`);
+    (islem.yapilan ??= []).push(`${k.islem} ${kisa(k.hash)} # ${ozetSatiri(commitOku(d, k.hash).mesaj)}`);
     if (k.islem === "drop") continue;
     if (k.islem === "squash" || k.islem === "fixup") continue;
     const head = headCommit(d)!;
@@ -885,7 +889,7 @@ function rebaseIlerle(o: Ortam, d: Depo): string {
       if (r.catisma) {
         islem.duran = k.hash;
         islem.komutlar.unshift(...zincir.slice(1).map((z) => ({ islem: z.fixup ? ("fixup" as const) : ("squash" as const), hash: z.hash })));
-        throw new GitHatasi(rebaseCatismaMesaji(d, k.hash, c), 1);
+        throw new GitHatasi(rebaseCatismaMesaji(o, d, k.hash, c), 1);
       }
       yeni = r.commit;
       if (yeni) {
@@ -897,12 +901,12 @@ function rebaseIlerle(o: Ortam, d: Depo): string {
       // Zincirdeki değişiklikler sırayla uygulanır, sonunda tek commit'te birleşir
       const ilk_ = headCommit(d)!;
       for (const z of zincir.slice(1)) {
-        islem.yapilan.push(`${z.fixup ? "fixup" : "squash"} ${kisa(z.hash)} ${ozetSatiri(commitOku(d, z.hash).mesaj)}`);
+        islem.yapilan.push(`${z.fixup ? "fixup" : "squash"} ${kisa(z.hash)} # ${ozetSatiri(commitOku(d, z.hash).mesaj)}`);
         const r = uygula(o, d, z.hash, "rebase");
         c.push(...r.satirlar);
         if (r.catisma) {
           islem.duran = z.hash;
-          throw new GitHatasi(rebaseCatismaMesaji(d, z.hash, c), 1);
+          throw new GitHatasi(rebaseCatismaMesaji(o, d, z.hash, c), 1);
         }
         if (r.commit) d.head = { tur: "kopuk", hash: r.commit };
       }
@@ -941,7 +945,7 @@ function rebaseIlerle(o: Ortam, d: Depo): string {
     c.push(...r.satirlar);
     if (r.catisma) {
       islem.duran = h;
-      throw new GitHatasi(rebaseCatismaMesaji(d, h, c), 1);
+      throw new GitHatasi(rebaseCatismaMesaji(o, d, h, c), 1);
     }
     if (r.commit) {
       d.head = { tur: "kopuk", hash: r.commit };
@@ -960,14 +964,15 @@ function rebaseIlerle(o: Ortam, d: Depo): string {
   return c.join("\n");
 }
 
-function rebaseCatismaMesaji(d: Depo, h: string, c: string[]): string {
+function rebaseCatismaMesaji(o: Ortam, d: Depo, h: string, c: string[]): string {
   c.push(
     `error: could not apply ${kisa(h)}... ${ozetSatiri(commitOku(d, h).mesaj)}`,
-    "hint: Resolve all conflicts manually, mark them as resolved with",
-    'hint: "git add/rm <conflicted_files>", then run "git rebase --continue".',
-    'hint: You can instead skip this commit: run "git rebase --skip".',
-    'hint: To abort and get back to the state before "git rebase", run "git rebase --abort".',
-    `Could not apply ${kisa(h)}... ${ozetSatiri(commitOku(d, h).mesaj)}`,
+    ...ipucu(
+      o,
+      "mergeConflict",
+      'Resolve all conflicts manually, mark them as resolved with\n"git add/rm <conflicted_files>", then run "git rebase --continue".\nYou can instead skip this commit: run "git rebase --skip".\nTo abort and get back to the state before "git rebase", run "git rebase --abort".',
+    ),
+    `Could not apply ${kisa(h)}... # ${ozetSatiri(commitOku(d, h).mesaj)}`,
   );
   return c.join("\n");
 }

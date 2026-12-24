@@ -94,7 +94,7 @@ function Genel() {
       </section>
 
       <section className="ayar-bolum ayar-satirlari" aria-labelledby="ayarlar-baslik">
-        <h3 id="ayarlar-baslik">Pratik ayarları</h3>
+        <h3 id="ayarlar-baslik" data-tur="yonetim-ayarlar">Pratik ayarları</h3>
 
         <div className="ayar-satir">
           <div>
@@ -175,7 +175,7 @@ function Pratikler() {
   const yayinda = liste.filter((p) => p.yayinda).length;
   return (
     <div className="panel-genel panel-genis">
-      <section className="panel-durum" aria-label="Bütün pratikler">
+      <section className="panel-durum" aria-label="Bütün pratikler" data-tur="yonetim-ozet">
         <dl>
           <div><dt>Yayında pratik</dt><dd>{yayinda} / {liste.length}</dd></div>
           <div><dt>Açık soru</dt><dd>{toplam((p) => p.soru).toLocaleString("tr-TR")}</dd></div>
@@ -710,11 +710,11 @@ export function Yonetim({ bolum, soru, alt }: { bolum: YonetimBolumu; soru?: str
       {/* Pratik sitesinde başlığı kabuk gösterir; çatıda kabuk yok */}
       {cati && (
         <header className="yonetim-ust">
-          <h2>Yönetim paneli</h2>
+          <h2 data-tur="baslik">Yönetim paneli</h2>
           <p>Bütün pratikler, hesaplar ve Claude işleri. Bir pratiğin ayarları ve soruları kendi panelindedir.</p>
         </header>
       )}
-      <nav className="panel-sekmeler" aria-label="Yönetim bölümleri">
+      <nav className="panel-sekmeler" data-tur="yonetim-sekmeler" aria-label="Yönetim bölümleri">
         {(cati ? CATI_BOLUMLERI : PRATIK_BOLUMLERI).map(([b, ad]) => (
           <a key={b} href={href({ page: "yonetim", bolum: b })} aria-current={bolum === b ? "page" : undefined}>
             {ad}

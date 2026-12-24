@@ -15,7 +15,7 @@ export function Terimler() {
       <p className="hint">
         {PRATIK.kaynakAdi} içinde geçen temel kavramlar ve İngilizce karşılıkları. İngilizcesi kaynak ararken işine yarar.
       </p>
-      <input type="search" aria-label="Terimlerde ara" placeholder="Türkçe ya da İngilizce ara" value={ara} onChange={(e) => setAra(e.target.value)} />
+      <input data-tur="terim-ara" type="search" aria-label="Terimlerde ara" placeholder="Türkçe ya da İngilizce ara" value={ara} onChange={(e) => setAra(e.target.value)} />
       <table>
         <thead>
           <tr>

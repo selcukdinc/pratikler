@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { PRATIK_YA_DA_KATALOG, SITE_ADI, uniteYazi } from "./lib/pratik";
 import { HesapAlani, RolCipi, Shell, TemaDugmesi } from "./components/Shell";
 import { KademeSayfasi, Katalog } from "./pages/Katalog";
+import { TurDugmesi } from "./tur/TurDugmesi";
 import { OlcekliSayfa } from "./components/Olcek";
 import { useRoute, type Route, tabanaEkle } from "./lib/router";
 import { api } from "./lib/api";
@@ -104,7 +105,7 @@ function CatiApp() {
     <OturumSaglayici>
       <div className="cati">
         <header className="topbar katalog-ust">
-          <a className="brand" href={tabanaEkle("/")}>
+          <a className="brand" data-tur="marka" href={tabanaEkle("/")}>
             <img src="/logolar/pratikler.svg" alt="" width={18} height={18} />
             <span className="brand-ad">{SITE_ADI}</span>
           </a>
@@ -112,6 +113,7 @@ function CatiApp() {
           <TemaDugmesi />
           <RolCipi />
           <HesapAlani route={route} />
+          <TurDugmesi route={route} />
         </header>
         <main>{sayfa.type === Katalog || sayfa.type === KademeSayfasi ? sayfa : <div className="cati-sayfa">{sayfa}</div>}</main>
       </div>

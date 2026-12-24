@@ -1,0 +1,26 @@
+/* Tur balonu: driver.js'in görünümü sitenin temasına uyarlanır */
+.driver-popover.tur-balonu {
+  width: min(320px, calc(100vw - 24px)); max-width: none; min-width: 0; padding: 14px 16px;
+  background: var(--panel); color: var(--text); border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.35); font: inherit;
+}
+.tur-balonu .driver-popover-title { font: inherit; font-size: 16px; font-weight: 700; }
+.tur-balonu .driver-popover-description { font: inherit; font-size: 14px; line-height: 1.5; }
+.tur-balonu .driver-popover-footer { gap: 8px; }
+.tur-balonu .driver-popover-progress-text { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.tur-balonu .driver-popover-navigation-btns { gap: 8px; }
+.tur-balonu .driver-popover-footer button {
+  position: static; width: auto; height: auto; margin: 0; padding: 5px 12px; border: 1px solid var(--border); border-radius: 4px;
+  background: linear-gradient(var(--btn-top), var(--btn-bottom)); color: var(--text); font: inherit; font-size: 13px; line-height: 1.4; text-shadow: none;
+}
+.tur-balonu .driver-popover-footer .driver-popover-next-btn { border-color: var(--btn-primary-border); background: linear-gradient(var(--btn-primary-top), var(--btn-primary-bottom)); }
+.tur-balonu .driver-popover-footer .driver-popover-close-btn { padding-inline: 6px; border-color: transparent; background: none; color: var(--muted); }
+.tur-balonu .driver-popover-footer button:hover { text-decoration: underline; }
+.tur-balonu .driver-popover-footer button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+/* Karanlık temada balon karartılmış zeminden ayrılsın */
+:root[data-theme="dark"] .tur-balonu { --panel: var(--panel-header); --muted: #b4b4b4; }
+/* driver.js oku kenarlıkla çizer; balonun rengini alır, kayarken görünmez */
+.tur-balonu .driver-popover-arrow-side-left { border-left-color: var(--panel); }
+.tur-balonu .driver-popover-arrow-side-right { border-right-color: var(--panel); }
+.tur-balonu .driver-popover-arrow-side-top { border-top-color: var(--panel); }
+.tur-balonu .driver-popover-arrow-side-bottom { border-bottom-color: var(--panel); }
+.tur-balonu.tur-kayiyor .driver-popover-arrow { opacity: 0; }

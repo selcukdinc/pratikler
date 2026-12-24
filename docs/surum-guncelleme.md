@@ -24,7 +24,7 @@ dediğinde yöneticinin "siteyi güncelle" demesi yeterlidir; işi yapan şu ad�
    (`grep -rn "<komut>" icerik/git`); metni ve açıklamaları düzelt. Sorular değiştiyse
    `npm run sorular:sql -- git migrations/NNNN_ad.sql`.
 5. **Sürüm bilgisini yenile.** `icerik/git/meta.ts` `surumler`: `tarih` güncelleme ayı,
-   araçların yeni sürümleri ve notları. CLAUDE.md'deki "git 2.43" ibaresini de yenile.
+   araçların yeni sürümleri ve notları. CLAUDE.md'deki "git 2.53" ibaresini de yenile.
 6. **Kayıt ve denetim.** `src/yenilikler.ts`'e herkese açık bir kayıt ("Git X.Y'ye
    güncellendi" ve değişen davranışlar), sonra `npm run denetle`.
 

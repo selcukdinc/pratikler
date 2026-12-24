@@ -1081,7 +1081,7 @@ export function SinavKagidi({ id }: { id: string }) {
           title="Bütün gruplar ve cevap anahtarı tek Word dosyasında">
           {wordHazirlaniyor ? "Hazırlanıyor…" : "Word indir"}
         </button>
-        <button className="primary" onClick={() => yazdir(sayfalar.current, belge.ayar, belge.ad)}
+        <button className="primary" data-tur="sinav-indir" onClick={() => yazdir(sayfalar.current, belge.ayar, belge.ad)}
           title="Önizlemede görüneni basar. Yazdırma penceresinde hedef olarak 'PDF olarak kaydet'i seç; 'Üstbilgi ve altbilgi' kapalı kalsın">
           PDF indir / yazdır
         </button>
@@ -1089,7 +1089,7 @@ export function SinavKagidi({ id }: { id: string }) {
       {durum === "hata" && <FormHatasi hata={hata} />}
       <div className="sinav-govde">
         <aside className="sinav-yan">
-          <div className="tabs" role="tablist">
+          <div className="tabs" data-tur="sinav-sekmeler" role="tablist">
             <button role="tab" aria-selected={sekme === "sorular"} className={sekme === "sorular" ? "active" : ""} onClick={() => setSekme("sorular")}>Sorular</button>
             <button role="tab" aria-selected={sekme === "kagit"} className={sekme === "kagit" ? "active" : ""} onClick={() => setSekme("kagit")}>Kağıt ve başlık</button>
             <button role="tab" aria-selected={sekme === "gruplar"} className={sekme === "gruplar" ? "active" : ""} onClick={() => setSekme("gruplar")}>Gruplar ve havuz</button>
@@ -1109,7 +1109,7 @@ export function SinavKagidi({ id }: { id: string }) {
           )}
         </aside>
         <div className="sinav-onizleme-kap">
-          <div className="sinav-gorunum" role="tablist" aria-label="Önizleme">
+          <div className="sinav-gorunum" data-tur="sinav-onizleme" role="tablist" aria-label="Önizleme">
             {gruplar.map((_, g) => {
               const n = sayfaSayilari[g];
               const tasti = g > 0 && n != null && sayfaSayilari[0] != null && n > sayfaSayilari[0]!;

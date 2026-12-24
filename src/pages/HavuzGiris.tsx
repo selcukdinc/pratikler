@@ -47,7 +47,7 @@ export function HavuzGiris({ kod }: { kod: string }) {
         Havuza girince <strong>Soru havuzu</strong>, <strong>Karma test</strong> ve <strong>Tekrar</strong> yalnızca bu sorularla çalışır.
         Üst taraftaki şeritten istediğin an çıkıp bütün sorulara dönebilirsin.
       </p>
-      <div className="havuz-dugmeler">
+      <div className="havuz-dugmeler" data-tur="havuz-basla">
         <button className="primary" onClick={() => havuzaGir({ kod: h.kod, ad: h.ad }, href({ page: "sorular", topic: undefined }))}>
           {acik ? "Sorulara devam et" : "Çalışmaya başla"}
         </button>

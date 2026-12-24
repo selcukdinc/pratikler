@@ -175,7 +175,7 @@ export function GitSandbox({ gorevleriYukle, aktif }: { gorevleriYukle: () => Pr
   return (
     <div className={dar ? "gs" : "gs gs-duzenli"}>
       <div className="gs-ust">
-        <div className="gs-kip" role="tablist" aria-label="Sandbox kipi">
+        <div className="gs-kip" data-tur="sandbox-kip" role="tablist" aria-label="Sandbox kipi">
           <button role="tab" aria-selected={kayit.kip === SERBEST} className={kayit.kip === SERBEST ? "secili" : ""} onClick={() => kipSec(SERBEST)}>
             Serbest alan
           </button>
@@ -224,7 +224,7 @@ export function GitSandbox({ gorevleriYukle, aktif }: { gorevleriYukle: () => Pr
         <div className="gs-izgara">
           <Terminal oturum={oturum} onKomut={komutGir} aktif={aktif && !editor} />
           <div className="panel gs-grafik">
-            <div className="panel-title">Commit grafiği</div>
+            <div className="panel-title" data-tur="panel-grafik">Commit grafiği</div>
             <CommitGrafigi ortam={oturum.ortam} />
           </div>
           <UcAlan ortam={oturum.ortam} onAc={dosyaAc} onYeni={yeniDosya} />

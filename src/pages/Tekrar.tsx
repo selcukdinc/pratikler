@@ -67,7 +67,7 @@ function Takvim({ d }: { d: TekrarCevabi }) {
   const gununSorulari = secili === null ? [] : d.takvimSorular.filter((s) => s.gun === secili);
   return (
     <div className="tekrar-takvim">
-      <h3>Önümüzdeki {TAKVIM_GUN} gün</h3>
+      <h3 data-tur="tekrar-takvim">Önümüzdeki {TAKVIM_GUN} gün</h3>
       <div className="tekrar-izgara" role="group" aria-label="Tekrar takvimi">
         {["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"].map((g) => <span key={g} className="takvim-baslik">{g}</span>)}
         {Array.from({ length: bosluk }, (_, i) => <span key={`b${i}`} />)}
@@ -144,7 +144,7 @@ export function Tekrar() {
     <div className="tekrar">
       <section className="tekrar-ozet">
         <div className="tekrar-ayarlar">
-          <div className="secici-satir" role="group" aria-label="Günlük tekrar sayısı">
+          <div className="secici-satir" role="group" aria-label="Günlük tekrar sayısı" data-tur="tekrar-gunluk">
             <span className="secici-etiket">Günde</span>
             {GUNLUK_SECENEKLERI.map((n) => (
               <button key={n} type="button" className="cip" aria-pressed={gunluk === n} onClick={() => (setEk(0), gunlukSec(n))}>
@@ -197,7 +197,7 @@ export function Tekrar() {
           </p>
         )}
 
-        <ol className="tekrar-kutular" aria-label="Leitner kutuları">
+        <ol className="tekrar-kutular" data-tur="tekrar-kutular" aria-label="Leitner kutuları">
           {d.kutular.map((n, i) => (
             <li key={i} className={n ? "dolu" : undefined}>
               <strong>{n}</strong>

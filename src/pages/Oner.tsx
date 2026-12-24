@@ -99,7 +99,7 @@ export function Oner() {
         Aklına gelen bir soruyu öner. Yönetici inceler; uygun bulursa düzenleyip soru havuzuna ekler. Yazdıkça sorunun
         nasıl görüneceğini önizlemede görebilirsin.
       </p>
-      <div className="gorunum-secici" role="tablist" aria-label="Görünüm">
+      <div className="gorunum-secici" role="tablist" aria-label="Görünüm" data-tur="oner-gorunum">
         <button role="tab" aria-selected={gorunum === "yaz"} onClick={() => setGorunum("yaz")}>Yaz</button>
         <button role="tab" aria-selected={gorunum === "onizle"} onClick={() => setGorunum("onizle")}>Önizle</button>
       </div>
@@ -181,13 +181,13 @@ export function Oner() {
 
         <FormHatasi hata={hata ?? (g.prompt ? yerelHata : null)} />
         {tamam && <p className="ok" role="status">Önerin alındı, teşekkürler. Durumunu aşağıdan izleyebilirsin.</p>}
-        <div className="form-dugmeler">
+        <div className="form-dugmeler" data-tur="oner-gonder">
           <button className="primary" type="submit" disabled={!!yerelHata || mesgul || susturuldu}>Öneriyi gönder</button>
         </div>
       </form>
 
       <aside className="onizleme" aria-label="Önizleme">
-        <div className="panel-title">ÖNİZLEME</div>
+        <div className="panel-title" data-tur="oner-onizleme">ÖNİZLEME</div>
         <SoruOnizleme
           type={g.type}
           prompt={g.prompt}
@@ -202,7 +202,7 @@ export function Oner() {
       </div>
 
       <section className="onerilerim">
-        <h3>Önerilerim</h3>
+        <h3 data-tur="onerilerim">Önerilerim</h3>
         {oneriler === null ? (
           <p className="empty">Yükleniyor…</p>
         ) : oneriler.length === 0 ? (

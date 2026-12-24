@@ -24,6 +24,17 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 79,
+    tarih: "2026-12-24",
+    baslik: "Ekran turu, Kahve teması ve Git 2.53",
+    maddeler: [
+      "Üst çubuktaki **?** düğmesi bulunduğun ekranı adım adım tanıtır: anlatılan yer aydınlanır, yanında kısa bir açıklama çıkar. Siteye ilk kez gelen kişiye kısa bir tanıtım turu kendiliğinden açılır.",
+      "Tema seçmediysen site artık **Kahve** temasıyla açılıyor. Daha önce seçtiğin tema aynı kalır; üst çubuktaki listeden istediğin zaman değiştirebilirsin.",
+      "**Git ve GitHub**'daki sanal terminal artık Git 2.53 gibi davranıyor; çıktılar gerçek Git 2.53 ile karşılaştırılarak sınandı. İpuçları `git config set advice...` ile kapatılabiliyor, `git fetch` `origin/HEAD`'i de kuruyor.",
+      "**FPGA**'da cevabı verilen değerlerden bulunan sorular **Hesap** etiketi aldı; soru havuzunda bu etikete göre süzebilirsin.",
+    ],
+  },
+  {
     pr: 78,
     tarih: "2026-12-24",
     baslik: "Üç yeni pratik ve final soruları",
