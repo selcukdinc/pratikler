@@ -4,7 +4,7 @@ import { SITE_ADI } from "../lib/pratik";
 export function Gizlilik() {
   return (
     <div className="about">
-      <h2>Gizlilik ve kişisel veriler</h2>
+      <h2 data-tur="baslik">Gizlilik ve kişisel veriler</h2>
       <p className="hint">Son güncelleme: Kasım 2026</p>
       <p>
         {SITE_ADI}, Pratikler çatısı (*.selcukdinc.dev) altında sınavlara hazırlanmak için yapılmış, kâr amacı gütmeyen ve açık kaynaklı bir pratik
@@ -47,8 +47,8 @@ export function Gizlilik() {
       <p>
         Sitede reklam, analitik ya da üçüncü taraf takip çerezi yoktur. Oturum çerezi
         sitenin çalışması için zorunludur. Tema tercihin, bütün pratiklerde aynı görünsün diye "tema" adlı bir
-        tercih çerezinde de durur (yalnızca seçtiğin temanın adı); karma test ayarların yalnızca senin
-        tarayıcında (localStorage) durur. Günlük tekrar sayın misafirken tarayıcında,
+        tercih çerezinde de durur (yalnızca seçtiğin temanın adı); karma test ayarların ve site turunu
+        görüp görmediğin yalnızca senin tarayıcında (localStorage) durur. Günlük tekrar sayın misafirken tarayıcında,
         giriş yapmışken hesabında tutulur.
       </p>
 

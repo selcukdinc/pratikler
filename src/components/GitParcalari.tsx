@@ -192,7 +192,7 @@ export function Terminal({ oturum, onKomut, aktif, hizliKomutlar = HIZLI, cercev
 
   return (
     <div className={cercevesiz ? "gs-terminal-govde" : "panel gs-terminal"}>
-      {!cercevesiz && <div className="panel-title">Terminal</div>}
+      {!cercevesiz && <div className="panel-title" data-tur="panel-terminal">Terminal</div>}
       <div className="gs-ekran" ref={kaydirRef} onClick={() => window.getSelection()?.isCollapsed && girdiRef.current?.focus({ preventScroll: true })}>
         {oturum.satirlar.map((s, i) => (
           <div key={i} className={`gs-satir gs-${s.tur}`} {...(s.tur === "olay" ? { role: "status" } : {})}>

@@ -136,6 +136,7 @@ export function DuzenAlani({ duzen, degistir, paneller, menuAc }: Props) {
             >
               <div
                 className="panel-title panel-tutamak"
+                data-tur={`panel-${p.id}`}
                 draggable
                 onDragStart={(e) => {
                   e.dataTransfer.setData(VERI, p.id);

@@ -34,12 +34,12 @@ export function Giris({ sonra }: { sonra?: string }) {
 
   return (
     <form className="hesap-sayfa" onSubmit={gonder} noValidate>
-      <h2>Giriş</h2>
+      <h2 data-tur="baslik">Giriş</h2>
       <p className="hint">Giriş yapmadan da soruları çözebilirsin. Hesap, ilerlemeni cihazlar arasında taşımak için.</p>
       <Alan etiket="Kullanıcı adı ya da e-posta" value={kimlik} onDeger={setKimlik} autoComplete="username" autoFocus />
       <Alan etiket="Parola" type="password" value={parola} onDeger={setParola} autoComplete="current-password" />
       <FormHatasi hata={hata} />
-      <div className="form-dugmeler">
+      <div className="form-dugmeler" data-tur="form-gonder">
         <button className="primary" type="submit" disabled={!kimlik || !parola || gonderiliyor}>
           {gonderiliyor ? "Giriş yapılıyor…" : "Giriş yap"}
         </button>

@@ -98,7 +98,7 @@ function AjanKarti({ onTest }: { onTest: () => void }) {
 
   return (
     <section className={`ajan-serit ajan-${durum}`} aria-label="Yerel ajan">
-      <div className="ajan-serit-ust">
+      <div className="ajan-serit-ust" data-tur="ajan-durumu">
         <span className="ajan-isik" aria-hidden="true" />
         <div className="ajan-serit-metin">
           <strong>
@@ -183,7 +183,7 @@ function YeniPratikFormu({ eklendi }: { eklendi: () => void }) {
   );
   return (
     <section className="claude-yazici" aria-labelledby="yeni-pratik-baslik">
-      <h3 id="yeni-pratik-baslik">Claude ile yeni pratik aç</h3>
+      <h3 id="yeni-pratik-baslik" data-tur="claude-istek">Claude ile yeni pratik aç</h3>
       <p className="hint">
         Kaynakları (.md'ye çevrilmiş ders notları, kitap bölümleri) bilgisayarında bir klasöre koy ve yolunu yaz. Ajan
         Claude'a o klasörü okutur; meta bilgisini, üniteleri, soruları ve migration'ları hazırlatıp
@@ -252,7 +252,7 @@ function PratikIsFormu({ eklendi }: { eklendi: () => void }) {
   };
   return (
     <section className="claude-yazici" aria-labelledby="claude-yazici-baslik">
-      <h3 id="claude-yazici-baslik">{PRATIK_YA_DA_KATALOG!.ad} için Claude'a ne yaptırmak istiyorsun?</h3>
+      <h3 id="claude-yazici-baslik" data-tur="claude-istek">{PRATIK_YA_DA_KATALOG!.ad} için Claude'a ne yaptırmak istiyorsun?</h3>
       <form onSubmit={gonder}>
         <div className="claude-kutu">
           <textarea ref={kutu} rows={4} maxLength={CLAUDE_ISTEK_EN_UZUN} value={istek} onChange={(e) => setIstek(e.target.value)}
@@ -463,7 +463,7 @@ export function ClaudeIsleri({ secili }: { secili?: string }) {
       {PRATIK_YA_DA_KATALOG ? <PratikIsFormu eklendi={yukle} /> : <YeniPratikFormu eklendi={yukle} />}
       <FormHatasi hata={hata} />
       <section className="claude-isler" aria-labelledby="isler-baslik">
-        <h3 id="isler-baslik">İşler{liste && liste.length > 0 ? <span className="soluk"> ({liste.length})</span> : null}</h3>
+        <h3 id="isler-baslik" data-tur="claude-isler">İşler{liste && liste.length > 0 ? <span className="soluk"> ({liste.length})</span> : null}</h3>
         {!liste ? <p className="empty">Yükleniyor…</p> : liste.length === 0 ? <p className="empty">Henüz iş yok. Yukarıya ilk isteğini yaz; ajan alınca adımları burada canlı izlersin.</p> : (
           <div className="claude-calisma">
             <ul className="claude-isleri">

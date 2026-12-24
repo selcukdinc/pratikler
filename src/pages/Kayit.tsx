@@ -37,13 +37,13 @@ function KodAdimi({ id, eposta, tekrar }: { id: string; eposta: string; tekrar: 
 
   return (
     <form className="hesap-sayfa" onSubmit={dogrula} noValidate>
-      <h2>E-postanı doğrula</h2>
+      <h2 data-tur="baslik">E-postanı doğrula</h2>
       <p>
         <strong>{eposta}</strong> adresine 4 haneli bir kod gönderdik. Kod 15 dakika geçerli.
       </p>
       <KodAlani kod={kod} setKod={setKod} hata={hata} />
       {bilgi && <p className="hint" role="status">{bilgi}</p>}
-      <div className="form-dugmeler">
+      <div className="form-dugmeler" data-tur="form-gonder">
         <button className="primary" type="submit" disabled={kod.length !== 4 || gonderiliyor}>
           {gonderiliyor ? "Kontrol ediliyor…" : "Hesabı aç"}
         </button>
@@ -97,7 +97,7 @@ export function Kayit() {
   if (!epostaAcik) {
     return (
       <div className="hesap-sayfa">
-        <h2>Kayıt ol</h2>
+        <h2 data-tur="baslik">Kayıt ol</h2>
         <p className="uyari">
           Kayıt şu an kapalı, çünkü doğrulama e-postası gönderimi henüz kurulmadı. Soruları ve karma testi giriş
           yapmadan kullanabilirsin, ilerlemen bu tarayıcıda saklanır.
@@ -133,7 +133,7 @@ export function Kayit() {
 
   return (
     <form className="hesap-sayfa" onSubmit={gonder} noValidate>
-      <h2>Kayıt ol</h2>
+      <h2 data-tur="baslik">Kayıt ol</h2>
       <p className="hint">Misafirken çözdüğün sorular yeni hesabına taşınır.</p>
       <Alan
         etiket="Kullanıcı adı"
@@ -176,7 +176,7 @@ export function Kayit() {
         not="Sadece doğrulama ve parolanı unutursan kullanılır."
       />
       <FormHatasi hata={hata} />
-      <div className="form-dugmeler">
+      <div className="form-dugmeler" data-tur="form-gonder">
         <button className="primary" type="submit" disabled={!hazir || gonderiliyor}>
           {gonderiliyor ? "Gönderiliyor…" : "Kayıt ol"}
         </button>

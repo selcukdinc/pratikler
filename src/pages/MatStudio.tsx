@@ -430,7 +430,7 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
 
   return (
     <div className="sandbox">
-      <div className="toolbar">
+      <div className="toolbar" data-tur="matstudio-araclar">
         <button className="primary" onClick={calistir} title="Ctrl+Enter ya da F5">▶ Çalıştır</button>
         <button
           aria-haspopup="menu"

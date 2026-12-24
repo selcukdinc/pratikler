@@ -153,7 +153,7 @@ export function Mesajlasma() {
 
   const tasarimPaneli = (
     <section className="ms-panel" aria-label="Tasarım">
-      <h3>Tasarım</h3>
+      <h3 data-tur="ms-tasarim">Tasarım</h3>
       <Alan baslik="Hazır ayarlar: gerçek uygulamalar">
         <div className="ms-cipler" role="group" aria-label="Hazır ayarlar">
           {VAKALAR.map((v) => (
@@ -240,7 +240,7 @@ export function Mesajlasma() {
 
   const sohbetPaneli = (
     <section className="ms-panel" aria-label="Sohbet">
-      <h3>Sohbet</h3>
+      <h3 data-tur="ms-sohbet">Sohbet</h3>
       <ol className="ms-sohbet" ref={sohbetRef}>
         {mesajlar.map((m, i) => (
           <li key={m.no} className={`ms-balon ms-${m.gonderen} ${i === secili ? "ms-secili" : ""} ${tasarim.kaybolan !== null && m.gun > tasarim.kaybolan ? "ms-silinmis" : ""}`}>
@@ -269,7 +269,7 @@ export function Mesajlasma() {
 
   const saldirganPaneli = (
     <section className="ms-panel" aria-label="Saldırgan gözü">
-      <h3>Saldırgan gözü</h3>
+      <h3 data-tur="ms-saldirgan">Saldırgan gözü</h3>
       <select value={rol} onChange={(e) => setRol(e.target.value as Rol)} aria-label="Saldırgan rolü" className="ms-rol">
         {ROLLER.map((r) => (
           <option key={r.id} value={r.id}>
@@ -314,7 +314,7 @@ export function Mesajlasma() {
         </p>
         <Rozet tur="webcrypto" />
       </div>
-      <div className="ms-sekmeler">
+      <div className="ms-sekmeler" data-tur="ms-sekmeler">
         <Cipler ad="Bölüm" secenekler={[["tasarim", "Tasarım"], ["sohbet", "Sohbet"], ["saldirgan", "Saldırgan gözü"]]} deger={sekme} degis={setSekme} />
       </div>
       <div className="ms-izgara" data-sekme={sekme}>

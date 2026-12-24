@@ -200,7 +200,7 @@ export function Katalog() {
       <section className="acilis" aria-labelledby="acilis-baslik">
         <h1 id="acilis-baslik">Bugün hangi dersi çalışacaksın?</h1>
         <form
-          className="ara" role="search"
+          className="ara" role="search" data-tur="ders-ara"
           onSubmit={(e) => {
             e.preventDefault();
             // Enter ilk sonucu açar
@@ -259,7 +259,7 @@ export function Katalog() {
         <div className="raf-ust">
           <h2 id="raf-baslik">{araniyor ? "Arama sonuçları" : "Dersler"}</h2>
           {!araniyor && suzgecler.length > 2 && (
-            <div className="raf-suzgec" role="group" aria-label="Alana göre göster">
+            <div className="raf-suzgec" data-tur="ders-suzgec" role="group" aria-label="Alana göre göster">
               {suzgecler.map((s) => (
                 <button key={s} type="button" aria-pressed={s === suzgec} onClick={() => setSuzgec(s)}>{s}</button>
               ))}
@@ -338,7 +338,7 @@ export function KademeSayfasi({ id }: { id: string }) {
     <div className="katalog">
       <section className="raf" aria-labelledby="kademe-baslik">
         <div className="raf-ust">
-          <h2 id="kademe-baslik">{k.ad}</h2>
+          <h2 id="kademe-baslik" data-tur="baslik">{k.ad}</h2>
           <p>{k.aciklama}</p>
         </div>
         {liste === null ? (
@@ -348,7 +348,7 @@ export function KademeSayfasi({ id }: { id: string }) {
         ) : (
           <ul className="raf-liste">
             {liste.map((d) => (
-              <li key={d.id}>
+              <li key={d.id} data-tur="kademe-ders">
                 <a href={pratikBaglantisi(meta(d.id))}>
                   <KartLogosu id={d.id} />
                   <span className="raf-govde">

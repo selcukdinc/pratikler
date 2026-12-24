@@ -48,7 +48,7 @@ function UniteSatiri({ no, ilerleme }: { no: number; ilerleme: DersIlerleme }) {
   const baslik = d?.baslik ?? uniteBul(no)?.baslik ?? uniteYazi(no);
   if (!d || d.bolumler.length === 0) {
     return (
-      <li>
+      <li data-tur="ders-satiri">
         <a href={d ? href({ page: "ders", hafta: no }) : href({ page: "sorular", hafta: no })}>
           <span className="ders-hafta">{uniteYazi(no)}</span>
           <strong>{baslik}</strong>
@@ -64,7 +64,7 @@ function UniteSatiri({ no, ilerleme }: { no: number; ilerleme: DersIlerleme }) {
   const lab = d.bolumler.filter((b) => b.lab).length;
   const biten = bitenSayisi(ilerleme, d);
   return (
-    <li>
+    <li data-tur="ders-satiri">
       <a href={href({ page: "ders", hafta: no })}>
         <span className="ders-hafta">{uniteYazi(no)}</span>
         <strong>{baslik}</strong>
@@ -129,7 +129,7 @@ function DersListesi() {
         )}
       </p>
       {son && sonDers && sonBolum && (
-        <a className="ders-devam" href={`${href({ page: "ders", hafta: son.hafta })}#${bolumId(son.bolum)}`}>
+        <a className="ders-devam" data-tur="ders-devam" href={`${href({ page: "ders", hafta: son.hafta })}#${bolumId(son.bolum)}`}>
           <span className="ders-hafta">Kaldığın yer</span>
           <strong>{uniteYazi(son.hafta)}: {sonBolum.baslik}</strong>
           <span className="ders-devam-ok">Devam et →</span>
@@ -247,7 +247,7 @@ function DersSayfasi({ ders }: { ders: DersVerisi }) {
           <p className="empty">Bu ünitenin anlatımı hazırlanıyor. Bu arada <a href={href({ page: "sorular", hafta: ders.hafta })}>sorularına</a> bakabilirsin.</p>
         )}
       </header>
-      {(ders.bolumler.length > 0 || testVar) && <nav className="ders-icindekiler" aria-label="Bu ünitede">
+      {(ders.bolumler.length > 0 || testVar) && <nav className="ders-icindekiler" data-tur="ders-icindekiler" aria-label="Bu ünitede">
         <ol>
           {ders.bolumler.map((b, i) => {
             const bitti = bolumBittiMi(ilerleme, ders.hafta, i);
@@ -298,7 +298,7 @@ function DersSayfasi({ ders }: { ders: DersVerisi }) {
         </section>
       )}
 
-      <nav className="ders-gezinti" aria-label="Üniteler arasında">
+      <nav className="ders-gezinti" data-tur="ders-gezinti" aria-label="Üniteler arasında">
         {onceki ? <a href={href({ page: "ders", hafta: onceki.hafta })}>← {uniteYazi(onceki.hafta)}: {onceki.baslik}</a> : <span />}
         {sonraki && <a href={href({ page: "ders", hafta: sonraki.hafta })}>{uniteYazi(sonraki.hafta)}: {sonraki.baslik} →</a>}
       </nav>
@@ -320,7 +320,7 @@ function LabBagi({ id }: { id: string }) {
 // Bölümün sonundaki "Bu bölümü bitirdim" düğmesi; bitirilince sonraki bölüme bağlantı da verir
 function BolumSonu({ bitti, degistir, sonraki }: { bitti: boolean; degistir: (bitti: boolean) => void; sonraki: { id: string; baslik: string } | null }) {
   return (
-    <div className={`bolum-sonu${bitti ? " bitti" : ""}`}>
+    <div className={`bolum-sonu${bitti ? " bitti" : ""}`} data-tur="bolum-sonu">
       {bitti ? (
         <>
           <span className="bolum-sonu-durum">✓ Bu bölümü bitirdin.</span>

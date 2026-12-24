@@ -120,7 +120,7 @@ function Atolye({ senaryo, gorevler }: { senaryo: Senaryo; gorevler: AtolyeGorev
   return (
     <div className="sp ba">
       <section className="sp-ust" aria-label="Görevler">
-        <div className="sp-cipler" role="group" aria-label="Görev seç">
+        <div className="sp-cipler" role="group" aria-label="Görev seç" data-tur="atolye-gorevler">
           {gorevler.map((g, i) => (
             <button key={g.id} type="button" className="cip" aria-pressed={gorev?.id === g.id} onClick={() => basla(g)}>
               {tamam.has(g.id) ? "✓ " : ""}
@@ -203,7 +203,7 @@ function Agac({ b, secili, sec }: { b: Backlog; secili: string | null; sec: (id:
   const kokler = b.ogeler.filter((o) => !o.ust || !ogeBul(b, o.ust));
   return (
     <>
-      <h3>Backlog</h3>
+      <h3 data-tur="atolye-backlog">Backlog</h3>
       {kokler.length ? <ul className="ba-agac">{kokler.map((o) => satir(o, 0))}</ul> : <p className="sp-not">Backlog boş.</p>}
     </>
   );
@@ -510,7 +510,7 @@ function Poker({ o, b, s, uygula, acik, ac }: { o: Oge | null; b: Backlog; s: Se
   if (!o || o.tur !== "story" || o.spike) {
     return (
       <div>
-        <h3>Planning Poker</h3>
+        <h3 data-tur="atolye-takim">Planning Poker</h3>
         <p className="sp-not">Tahmin için bir story seç.</p>
       </div>
     );

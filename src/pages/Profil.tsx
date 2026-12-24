@@ -28,7 +28,7 @@ export function Profil({ ad }: { ad: string }) {
   if (p.gizli) {
     return (
       <div className="profil">
-        <header className="profil-ust">
+        <header className="profil-ust" data-tur="profil-ust">
           <Avatar id={null} size={64} title="Gizli profil" />
           <div>
             <h2>{p.username}</h2>
@@ -44,7 +44,7 @@ export function Profil({ ad }: { ad: string }) {
 
   return (
     <div className="profil">
-      <header className="profil-ust">
+      <header className="profil-ust" data-tur="profil-ust">
         {p.kendisi && uye(me) ? (
           <button type="button" className="avatar-dugme" onClick={() => setSecici(true)} title="Avatarını değiştir">
             <Avatar id={me.avatar} bg={me.avatarBg} size={72} />
@@ -69,7 +69,7 @@ export function Profil({ ad }: { ad: string }) {
         </div>
       </header>
 
-      <h3>Konular</h3>
+      <h3 data-tur="profil-konular">Konular</h3>
       <ul className="konu-cubuklari">
         {p.konular.map((k) => {
           const pct = k.total ? Math.round((k.correct / k.total) * 100) : 0;

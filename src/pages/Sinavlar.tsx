@@ -87,7 +87,7 @@ export function Sinavlar() {
           <h2>Sınavlarım · {PRATIK.ad}</h2>
           <p className="soluk">Sorulardan seç, kağıdın üzerinde düzenle, PDF olarak indir. Değişiklikler kendiliğinden kaydedilir.</p>
         </div>
-        <button className="primary" onClick={() => yeni()} disabled={mesgul}>Yeni sınav</button>
+        <button className="primary" data-tur="sinav-yeni" onClick={() => yeni()} disabled={mesgul}>Yeni sınav</button>
       </div>
       <FormHatasi hata={hata} />
       {!liste ? <Iskelet satir={4} /> : liste.length === 0 ? (
@@ -95,7 +95,7 @@ export function Sinavlar() {
       ) : (
         <ul className="sinav-listesi">
           {liste.map((s) => (
-            <li key={s.id}>
+            <li key={s.id} data-tur="sinav-satiri">
               <a href={href({ page: "sinavlar", id: s.id })}>
                 <strong>{s.ad || "Adsız sınav"}</strong>
                 <span className="soluk">{s.soruSayisi} soru · son değişiklik {tarih(s.guncellendi)}</span>

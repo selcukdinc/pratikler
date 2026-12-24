@@ -100,7 +100,7 @@ function Oyun({ ana, gorevler }: { ana: Senaryo; gorevler: SprintGorevi[] }) {
   return (
     <div className="sp">
       <section className="sp-ust" aria-label="Görevler">
-        <div className="sp-cipler" role="group" aria-label="Görev seç">
+        <div className="sp-cipler" role="group" aria-label="Görev seç" data-tur="sprint-gorevler">
           <button type="button" className="cip" aria-pressed={!gorev && !oyun.aktarim} onClick={() => basla(null)}>
             Serbest oyun
           </button>
@@ -150,7 +150,7 @@ function Oyun({ ana, gorevler }: { ana: Senaryo; gorevler: SprintGorevi[] }) {
             </span>
           </div>
         )}
-        <div className="sp-satir">
+        <div className="sp-satir" data-tur="sprint-asama">
           <span className="sp-asama">
             Sprint {d.sprint}/{d.sprintSayisi} · {ASAMA_ADI[d.asama]}
             {d.asama === "gun" ? ` · ${d.gun}. gün` : ""}

@@ -29,7 +29,7 @@ function Katalog() {
               </span>
             </>
           );
-          return <li key={d.id}>{d.bilesen ? <a href={href({ page: "lab", deney: d.id })}>{icerik}</a> : <div className="ders-kart-pasif">{icerik}</div>}</li>;
+          return <li key={d.id} data-tur="lab-deney">{d.bilesen ? <a href={href({ page: "lab", deney: d.id })}>{icerik}</a> : <div className="ders-kart-pasif">{icerik}</div>}</li>;
         })}
       </ol>
     </div>
@@ -55,7 +55,7 @@ export function Lab({ deney }: { deney?: string }) {
       ) : (
         <p className="empty">Bu deney hazırlanıyor.</p>
       )}
-      <nav className="ders-gezinti" aria-label="Deneyler">
+      <nav className="ders-gezinti" data-tur="lab-gezinti" aria-label="Deneyler">
         <a href={tabanaEkle("/lab")}>← Tüm deneyler</a>
         <a href={href({ page: "ders", hafta: d.unite })}>Üniteyi oku →</a>
       </nav>

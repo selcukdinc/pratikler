@@ -33,7 +33,7 @@ export function Yenilikler() {
       </p>
       <ol className="yenilik-listesi">
         {gorunurYenilikler(rol).map((y) => (
-          <li key={y.pr} className={y.pr > acilistaGorulen ? "yenilik yeni" : "yenilik"}>
+          <li key={y.pr} data-tur="yenilik" className={y.pr > acilistaGorulen ? "yenilik yeni" : "yenilik"}>
             <header>
               <time dateTime={y.tarih}>{tarihYaz(y.tarih)}</time>
               {y.pr > acilistaGorulen && <span className="tag yeni-etiket">Yeni</span>}

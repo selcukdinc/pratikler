@@ -48,7 +48,7 @@ type IcOzellikler = Required<Omit<KartOzellikleri, "durum" | "onSonuc">> & Pick<
 
 function Baslik({ q, n, dersBagi, durum }: IcOzellikler) {
   return (
-    <header>
+    <header data-tur="soru-ust">
       <span className="q-num">Soru {n}</span>
       <EtiketRozetleri q={q} />
       <span className="tag" title={`${q.week}. ünite`}>Ü{q.week}</span>
@@ -373,7 +373,7 @@ function KonuSecici({ topics, topic, hafta }: { topics: Topic[]; topic?: string;
   const konular = seciliHafta ? topics.filter((t) => t.week === seciliHafta) : [];
   if (!haftalar.length) return null;
   return (
-    <nav className="konu-secici" aria-label="Hafta ve konu">
+    <nav className="konu-secici" data-tur="konu-secici" aria-label="Hafta ve konu">
       {/* Ünitelerin sınav dönemi varsa (kimya: vize/final) her dönem ayrı satırda */}
       {(donemliMi() ? DONEMLER : [null]).map((donem, i) => {
         const liste = donem ? haftalar.filter((h) => doneminiBul(h) === donem) : haftalar;
@@ -532,7 +532,7 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
       <KonuSecici topics={topics} topic={topic} hafta={hafta} />
       {questions && questions.length > 0 && (
         <div className="soru-suzgec" role="search">
-          <div className="secici-satir" role="group" aria-label="Durum">
+          <div className="secici-satir" role="group" aria-label="Durum" data-tur="soru-durum">
             {DURUMLAR.map(([d, ad]) => (
               <button key={d} className="cip" aria-pressed={suzgec.durum === d} onClick={() => degistir({ durum: d })}>
                 {ad}
@@ -553,7 +553,7 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
             <button className="cip" aria-pressed={suzgec.sira === "kitap"} onClick={() => degistir({ sira: "kitap" })}>Kitap sırası</button>
             {suzgec.sira === "karisik" && <button className="cip" onClick={() => questions && yenidenKaristir(questions)}>Yeniden karıştır</button>}
           </div>
-          <div className="suzgec-alanlar">
+          <div className="suzgec-alanlar" data-tur="soru-suzgec">
             <select aria-label="Soru türü" value={suzgec.tur} onChange={(e) => degistir({ tur: e.target.value })}>
               {TURLER.map(([t, ad]) => <option key={t} value={t}>{ad}</option>)}
             </select>

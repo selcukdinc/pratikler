@@ -348,7 +348,7 @@ export function Ayarlar({ sekme = "profil" }: { sekme?: AyarSekmesi }) {
   if (!uye(me)) {
     return (
       <div className="hesap-sayfa">
-        <p>
+        <p data-tur="baslik">
           Ayarlar için <a href={href({ page: "giris", sonra: "/ayarlar" })}>giriş yapmalısın</a>.
         </p>
       </div>
@@ -356,7 +356,7 @@ export function Ayarlar({ sekme = "profil" }: { sekme?: AyarSekmesi }) {
   }
   return (
     <div className="ayarlar">
-      <nav className="sekmeler ayar-sekmeleri" aria-label="Ayarlar">
+      <nav className="sekmeler ayar-sekmeleri" data-tur="ayar-sekmeleri" aria-label="Ayarlar">
         {SEKMELER.map((s) => (
           <a key={s.id} href={href({ page: "ayarlar", sekme: s.id })} aria-current={s.id === sekme ? "page" : undefined}
             className={s.id === "sil" ? "tehlikeli" : undefined}>

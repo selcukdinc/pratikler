@@ -112,7 +112,7 @@ function Bugun({ dogru, hedef, seri, yanlis, hicYok, uyeMi }: { dogru: number; h
         ? "Bugünkü hedef tamam"
         : `Bugünkü hedefe ${hedef - dogru} doğru kaldı`;
   return (
-    <section className={`il-bugun${tamam ? " tamam" : ""}`} aria-labelledby="il-bugun-baslik">
+    <section data-tur="il-bugun" className={`il-bugun${tamam ? " tamam" : ""}`} aria-labelledby="il-bugun-baslik">
       <div className="il-bugun-metin">
         <h2 id="il-bugun-baslik">{baslik}</h2>
         {hedef > 0 ? (
@@ -196,7 +196,7 @@ export function Progress() {
         </p>
       )}
 
-      <dl className="il-ozet">
+      <dl className="il-ozet" data-tur="il-ozet">
         <div><dt>Çözülen soru</dt><dd>{dogru}<span> / {toplam}</span></dd></div>
         <div><dt>İsabet (12 hafta)</dt><dd>{deneme ? yuzde(dogruDeneme / deneme) : "–"}</dd></div>
         <div><dt>Aktif gün (12 hafta)</dt><dd>{aktifGun}</dd></div>
@@ -248,7 +248,7 @@ export function Progress() {
       )}
 
       <section className="il-bolum" aria-labelledby="il-unite">
-        <h3 id="il-unite">{UNITE}{EK} göre ilerleme</h3>
+        <h3 id="il-unite" data-tur="il-unite">{UNITE}{EK} göre ilerleme</h3>
         <p className="hint">Her konuda en az bir kez doğru çözdüğün soruların oranı.</p>
         <ul className="il-liste">
           {uniteler.map((u) => {

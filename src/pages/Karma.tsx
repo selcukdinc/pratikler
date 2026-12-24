@@ -117,7 +117,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
           kitabın bölüm sonu sorularını ve çıkmış soruları ezberlemeden, soru kalıplarını tanıyarak çözmek.
         </p>
         <section className="karma-ayar" aria-label="Test ayarları">
-          <div className="secici-satir" role="group" aria-label="Üniteler">
+          <div className="secici-satir" role="group" aria-label="Üniteler" data-tur="karma-unite">
             <span className="secici-etiket">Ünite</span>
             <button className="cip" aria-pressed={ayar.uniteler.length === 0} onClick={() => degistir({ uniteler: [] })}>Hepsi</button>
             {acikUniteler.map((u) => (
@@ -127,7 +127,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
               </button>
             ))}
           </div>
-          <div className="secici-satir" role="group" aria-label="Kaynak">
+          <div className="secici-satir" role="group" aria-label="Kaynak" data-tur="karma-kaynak">
             <span className="secici-etiket">Kaynak</span>
             {KAYNAKLAR.map(([k, ad]) => (
               <button key={k} className="cip" aria-pressed={ayar.kaynak === k} onClick={() => degistir({ kaynak: k })}>{ad}</button>
@@ -143,7 +143,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
             <input type="checkbox" checked={ayar.oncelik} onChange={(e) => degistir({ oncelik: e.target.checked })} />
             Önce hiç çözmediğim ve yanlış yaptığım sorular gelsin
           </label>
-          <div className="form-dugmeler">
+          <div className="form-dugmeler" data-tur="karma-basla">
             <button className="primary" onClick={baslat} disabled={uygunSayi === 0}>
               Testi başlat ({ayar.sayi ? Math.min(ayar.sayi, uygunSayi) : uygunSayi} soru)
             </button>
@@ -174,7 +174,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
     return (
       <div className="karma">
         <section className="karma-sonuc" aria-live="polite">
-          <h2>Test bitti</h2>
+          <h2 data-tur="karma-sonuc">Test bitti</h2>
           <p className="karma-puan">
             <strong>{dogru}</strong> / {test.length} doğru <span className="hint">(%{oran})</span>
           </p>
@@ -205,7 +205,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
   const q = test[sira]!;
   return (
     <div className="karma">
-      <div className="karma-ust">
+      <div className="karma-ust" data-tur="karma-durum">
         <span>
           Soru <strong>{sira + 1}</strong> / {test.length}
         </span>
@@ -222,7 +222,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
         durum={durumlar[q.id]}
         onSonuc={(d) => setSonuclar((m) => (m.has(q.id) ? m : new Map(m).set(q.id, d)))}
       />
-      <div className="karma-gezinti">
+      <div className="karma-gezinti" data-tur="karma-gezinti">
         <button onClick={() => setSira(sira - 1)} disabled={sira === 0}>← Önceki</button>
         <button className={sonuclar.has(q.id) ? "primary" : undefined} onClick={() => setSira(sira + 1)}>
           {sira + 1 === test.length ? "Sonucu gör" : sonuclar.has(q.id) ? "Sonraki soru →" : "Boş geç →"}

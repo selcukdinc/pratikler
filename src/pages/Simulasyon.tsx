@@ -576,7 +576,7 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
 
   return (
     <div className="sandbox">
-      <div className="toolbar">
+      <div className="toolbar" data-tur="sim-araclar">
         <button className="primary" onClick={runCheck} disabled={busy !== null}>
           {busy === "check" ? "Kontrol ediliyor…" : "✓ Sözdizimi kontrolü"}
         </button>

@@ -129,7 +129,7 @@ export function Sss() {
         <section key={b.baslik}>
           <h3>{b.baslik}</h3>
           {b.sorular.map((s) => (
-            <details key={s.soru} className="sss-soru">
+            <details key={s.soru} className="sss-soru" data-tur="sss-soru">
               <summary>{s.soru}</summary>
               <Markdown text={s.cevap} />
             </details>
