@@ -1,5 +1,5 @@
 // Ayrık Pratik (ayrik.selcukdinc.dev): Rosen, Ayrık Matematik ve Uygulamaları
-// kitabına dayanan soru sitesi (vize kapsamı: Bölüm 1 ve Kesim 2.1-2.3).
+// kitabına dayanan soru sitesi (Bölüm 1, Kesim 2.1-2.3 ve 2024-2025 finalinin soruları).
 // İçerik selcukdinc/ayrik-pratik deposundan taşındı (Faz 3); soru dosyaları
 // olduğu gibi alındı (sorular/kaynak), kimlikler sorular/index.ts'de "ay-" önekini alır.
 import type { PratikMeta } from "../tipler.ts";
@@ -12,12 +12,12 @@ export const ayrik: PratikMeta = {
   ad: "Ayrık",
   alan: "Mühendislik",
   aciklama:
-    "Rosen'ın Ayrık Matematik kitabından bölüm sonu alıştırmaları, çıkmış sorular ve türetilmiş sorular: mantık, ispat, kümeler ve fonksiyonlar.",
+    "Rosen'ın Ayrık Matematik kitabından bölüm sonu alıştırmaları, çıkmış sorular ve türetilmiş sorular: mantık, ispat, kümeler, fonksiyonlar ve finaldeki dil, liste fonksiyonu ve tümevarımlı tanım soruları.",
   kaynakAdi: "Rosen, Ayrık Matematik ve Uygulamaları",
   kaynakAciklamasi:
     "Üç tür soru var ve her soru etiketlidir:\n" +
     "- **Rosen**: K. H. Rosen, *Ayrık Matematik ve Uygulamaları* kitabının bölüm sonu alıştırmaları.\n" +
-    "- **Çıkmış**: daha önce sınavda çıkmış sorular.\n" +
+    "- **Çıkmış**: daha önce sınavda çıkmış sorular. 2024-2025 finalinin soruları elle yazılmış notlardan alındı; cevapları yeniden çözülerek belirlendi.\n" +
     "- **Türetilmiş**: aynı konulardan kendi cümlelerimizle yazılan yeni sorular.\n\n" +
     "Yazma (klasik) sorularında cevabını yazar, örnek çözümle karşılaştırıp kendini değerlendirirsin.",
   tanitim: {
@@ -53,6 +53,7 @@ export const ayrik: PratikMeta = {
     { no: 9, baslik: "2.1 Kümeler" },
     { no: 10, baslik: "2.2 Küme İşlemleri" },
     { no: 11, baslik: "2.3 Fonksiyonlar" },
+    { no: 12, baslik: "Diller, Liste Fonksiyonları ve Tümevarımlı Tanım" },
   ],
   kavramlar: {
     // 1. ünite
@@ -117,6 +118,10 @@ export const ayrik: PratikMeta = {
     "u11-ters": { ad: "Ters fonksiyon" },
     "u11-bileske": { ad: "Fonksiyonların bileşkesi" },
     "u11-taban": { ad: "Taban ve tavan fonksiyonları" },
+    // 12. ünite: final konuları (Rosen'daki kesimlerin dışında)
+    "u12-dil": { ad: "Diller ve dillerin çarpımı" },
+    "u12-liste": { ad: "seq, dist, pairs ve map" },
+    "u12-tumevarim": { ad: "Tümevarımlı tanım" },
   },
   terimler: [
     {tr: "önerme", en: "proposition", aciklama: "Ya doğru ya da yanlış olan, ikisi birden olmayan bildirim cümlesi"},
@@ -190,6 +195,10 @@ export const ayrik: PratikMeta = {
     {tr: "bileşke", en: "composition", aciklama: "(f ∘ g)(a) = f(g(a))"},
     {tr: "taban fonksiyonu", en: "floor function", aciklama: "⌊x⌋: x'ten küçük ya da eşit en büyük tam sayı"},
     {tr: "tavan fonksiyonu", en: "ceiling function", aciklama: "⌈x⌉: x'ten büyük ya da eşit en küçük tam sayı"},
+    {tr: "dil", en: "language", aciklama: "Bir alfabeden yazılan dizgilerin kümesi"},
+    {tr: "boş dizgi", en: "empty string", aciklama: "Λ; hiç harfi olmayan dizgi, birleştirmenin etkisiz elemanı"},
+    {tr: "dillerin çarpımı", en: "product of languages", aciklama: "LM = {xy | x ∈ L, y ∈ M}; sırası önemlidir"},
+    {tr: "tümevarımlı tanım", en: "inductive definition", aciklama: "Kümeyi başlangıç elemanı ve yeni eleman üretme kuralıyla tanımlama"},
   ],
   benzerler: [
     ["ay-u1-t-zit-denk", "ay-u1-t-karsit-ters"],

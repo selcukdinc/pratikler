@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { terimleriAyir } from "../lib/terimler";
 import { SEKIL_DESENI } from "../gorseller";
 import { Sekil } from "./Sekil";
-import { matematikHtml, satirSonlari } from "../lib/matematik";
+import { kodMetni, matematikHtml, satirSonlari } from "../lib/matematik";
 import { PRATIK } from "../lib/pratik";
 import "katex/dist/katex.min.css";
 
@@ -59,7 +59,7 @@ export function inline(text: string, terim = false, latex = PRATIK.latex): React
       const { html, blok } = matematikHtml(part);
       return <span key={i} className={blok ? "mat-blok" : "mat"} dangerouslySetInnerHTML={{ __html: html }} />;
     }
-    if (part.startsWith("`") && part.endsWith("`")) return <code key={i}>{part.slice(1, -1)}</code>;
+    if (part.startsWith("`") && part.endsWith("`")) return <code key={i}>{kodMetni(part.slice(1, -1))}</code>;
     const bag = BAGLANTI.exec(part);
     if (bag && !bag[2]!.startsWith("//")) return <a key={i} href={bag[2]}>{duz(bag[1]!)}</a>;
     if (part.startsWith("**") && part.endsWith("**")) {
@@ -165,7 +165,7 @@ export function Markdown({ text, terim = false }: { text: string; terim?: boolea
   return (
     <div className="md">
       {blocks.map((b, i) =>
-        i % 2 === 1 ? <pre key={i} className="code">{b.trimEnd()}</pre> : bloklar(b, String(i), terim),
+        i % 2 === 1 ? <pre key={i} className="code">{kodMetni(b.trimEnd())}</pre> : bloklar(b, String(i), terim),
       )}
     </div>
   );

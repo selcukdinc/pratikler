@@ -81,14 +81,15 @@ export function kitap(hafta: number, konu: string, bolum: string, liste: KitapGo
   });
 }
 
-export type CikmisGovde = Govde & { no: number };
+// sinav: hangi sınav olduğu biliniyorsa adı
+export type CikmisGovde = Govde & { no: number; sinav?: string };
 
 // Çıkmış sınav sorusu: metin ve şıklar sınavdaki gibi. Sınav görüntülerinde
 // cevap anahtarı olmadığı için cevaplar çözülerek belirlendi.
 export function cikmis(hafta: number, konu: string, liste: CikmisGovde[]): Soru[] {
-  return liste.map(({ no, zorluk, ...s }) => {
+  return liste.map(({ no, sinav, zorluk, ...s }) => {
     kavramVar(s.kavram);
-    return { ...s, zorluk: zorluk ?? 1, hafta, konu, kaynak: "original", etiketler: ["cikmis"], ref: `Çıkmış soru ${no}` } as Soru;
+    return { ...s, zorluk: zorluk ?? 1, hafta, konu, kaynak: "original", etiketler: ["cikmis"], ref: `Çıkmış soru ${no}` + (sinav ? ` (${sinav})` : "") } as Soru;
   });
 }
 

@@ -178,6 +178,7 @@ export interface KitapGovde {
 
 export type CikmisGovde = Omit<KitapGovde, "cikmis">;
 export type TuretilmisGovde = Cikar<Soru, "konu" | "hafta" | "kaynak" | "etiketler" | "ref" | "kavram">;
+export type SinavGovde = TuretilmisGovde & { kavram: string; sinav: string };
 
 // Bir pratiğin soru dosyalarında kullanılan yardımcılar. kitapEtiketi, kaynağın
 // kendi sorularının etiketidir (girişimcilikte "ges").
@@ -220,7 +221,16 @@ export function yardimcilar(kavramlar: Record<string, Kavram>, kitapEtiketi = "k
     return liste.map((s) => ({ ...s, hafta, konu, kavram, kaynak: "derived", etiketler: ["turetilmis"], ref: ref ?? `${hafta}. ünite, ${ad}` }) as Soru);
   }
 
-  return { kitap, cikmis, turet };
+  // Metni elde olan sınavın sorusu, her soru türünde. sinav: sınavın adı ve soru numarası
+  // ("Final, 10.01.2025, soru 3"); cevap anahtarı yoksa cevap bizim çözümümüzdür.
+  function sinavdan(hafta: number, konu: string, liste: SinavGovde[]): Soru[] {
+    return liste.map(({ sinav, ...s }) => {
+      kavramAdi(s.kavram);
+      return { ...s, hafta, konu, kaynak: "original", etiketler: ["cikmis"], ref: sinav } as Soru;
+    });
+  }
+
+  return { kitap, cikmis, turet, sinavdan };
 }
 
 // Açıklama metni (testlerde formül denetimi için)

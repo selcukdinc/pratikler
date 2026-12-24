@@ -1,12 +1,44 @@
 // 11. ünite: Kesim 2.3 Fonksiyonlar (vize kapsamı ters fonksiyon ve bileşke ile biter)
 
-import { kitap, turet, type Soru } from "./tipler.ts";
+import { cikmis, kitap, turet, type Soru } from "./tipler.ts";
 
 const U = 11;
 const K = "u11";
 const B = "2.3";
 
 export const unite11: Soru[] = [
+  ...cikmis(U, K, [
+    {
+      id: "u11-c38", no: 38, sinav: "2024-2025 finali", tip: "fill", kavram: "u11-taban",
+      soru: "Aşağıdaki değerleri bulunuz.\n\nBoşluk 1: floor(log₄(25)), Boşluk 2: ceiling(log₄(25))",
+      bosluklar: [["2"], ["3"]],
+      aciklama: "4² = 16 ve 4³ = 64 olduğundan log₄ 25, 2 ile 3 arasındadır (yaklaşık 2,32). Taban 2, tavan 3'tür.",
+    },
+    {
+      id: "u11-c39", no: 39, sinav: "2024-2025 finali", tip: "fill", kavram: "u11-bileske",
+      soru: "f(x) = 3x ve g(x) = floor(x/2) ise f(g(5)) = ____",
+      bosluklar: [["6"]],
+      aciklama: "g(5) = ⌊2,5⌋ = 2, f(2) = 6. Önce içteki fonksiyon hesaplanır.",
+    },
+    {
+      id: "u11-c40", no: 40, sinav: "2024-2025 finali", tip: "yaz", kavram: "u11-bileske", zorluk: 2,
+      soru: "f(x) = x³ ve g(x, y) = xy olsun. a) x³y³, b) x³y, c) y³x fonksiyonlarını f ve g'nin bileşkesi olarak yazınız.",
+      aciklama: "a) x³y³ = f(g(x, y)); çünkü (xy)³ = x³y³. g(f(x), f(y)) de aynı sonucu verir.\n\nb) x³y = g(f(x), y).\n\nc) y³x = g(x, f(y)); çarpma değişmeli olduğundan g(f(y), x) de doğrudur.",
+    },
+    {
+      id: "u11-c41", no: 41, sinav: "2024-2025 finali", tip: "mcq", kavram: "u11-birebir", zorluk: 2,
+      soru: "f: Z → Z, f(x) = |5 + x| fonksiyonu için hangisi doğrudur?",
+      secenekler: ["Ne bire-bir ne örtendir", "Bire-birdir, örten değildir", "Örtendir, bire-bir değildir", "Hem bire-bir hem örtendir"], dogru: 0,
+      aciklama: "f(5) = f(−15) = 10 olduğundan bire-bir değildir. Mutlak değer negatif olmaz; −1'in ters görüntüsü yoktur, örten değildir.",
+    },
+    {
+      id: "u11-c42", no: 42, sinav: "2024-2025 finali", tip: "mcq", kavram: "u11-orten", zorluk: 2,
+      soru: "f: Z⁺ → Z, f(x) = |5 + x| fonksiyonu için hangisi doğrudur?",
+      secenekler: ["Bire-birdir, örten değildir", "Ne bire-bir ne örtendir", "Örtendir, bire-bir değildir", "Hem bire-bir hem örtendir"], dogru: 0,
+      aciklama: "x pozitifken 5 + x de pozitiftir, f(x) = x + 5 olur ve farklı x'ler farklı değer alır: bire-bir. En küçük değer f(1) = 6'dır; 5 ve daha küçük tam sayılara ulaşılamaz: örten değil.",
+    },
+  ]),
+
   ...kitap(U, K, B, [
     {
       id: "u11-k1", no: "1", tip: "yaz", kavram: "u11-tanim", zorluk: 2,

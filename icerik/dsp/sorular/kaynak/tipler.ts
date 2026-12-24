@@ -30,6 +30,8 @@ interface Ortak {
   kavram: string;
   // Yedek havuz: soru havuzunda görünmez, yalnızca aralıklı tekrarda "görülmemiş soru" olarak gelir
   yedek?: true;
+  // Geçmiş sınavda sorulmuş (cikmis.ts); "Çıkmış" etiketi alır
+  cikmis?: true;
 }
 
 // num sorularında her boşluğun kabul ettiği sayı belirtimleri (shared/grade.ts):

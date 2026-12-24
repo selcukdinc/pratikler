@@ -8,16 +8,19 @@ import katex from "katex";
 export const MATEMATIK = /\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g;
 
 // Veritabanından "\n" (ters bölü + n) olarak gelen satır sonlarını gerçek satır sonuna
-// çevirir; formüllerin içindeki \nu, \neq gibi komutlara dokunmaz.
+// çevirir; formüllerin içindeki \nu, \neq gibi komutlara dokunmaz. Kodda görünmesi
+// gereken \n (C'de printf("\n")) metinde iki ters bölüyle durur; çizilirken kodMetni açar.
+export const SATIR_SONU = /(?<!\\)\\n/g;
+export const kodMetni = (kod: string) => kod.replace(/\\\\n/g, "\\n");
 export function satirSonlari(metin: string): string {
   if (!metin.includes("\\n")) return metin;
   let out = "";
   let son = 0;
   for (const m of metin.matchAll(MATEMATIK)) {
-    out += metin.slice(son, m.index).replace(/\\n/g, "\n") + m[0];
+    out += metin.slice(son, m.index).replace(SATIR_SONU, "\n") + m[0];
     son = m.index! + m[0].length;
   }
-  return out + metin.slice(son).replace(/\\n/g, "\n");
+  return out + metin.slice(son).replace(SATIR_SONU, "\n");
 }
 
 const onbellek = new Map<string, string>();

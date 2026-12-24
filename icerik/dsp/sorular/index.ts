@@ -7,12 +7,12 @@ import { konular as eskiKonular, sorular as eskiSorular } from "./kaynak/index.t
 export const konular: Konu[] = eskiKonular.map((k) => ({ ...k, id: konuKimligi(k.id) }));
 
 export const sorular: Soru[] = eskiSorular.map(
-  (s) =>
+  ({ cikmis, ...s }) =>
     ({
       ...s,
       id: soruKimligi(s.id),
       konu: konuKimligi(s.konu),
       kavram: kavramKimligi(s.hafta, s.kavram),
-      etiketler: [s.kaynak === "original" ? "ders" : "turetilmis"],
+      etiketler: [cikmis ? "cikmis" : s.kaynak === "original" ? "ders" : "turetilmis"],
     }) as Soru,
 );

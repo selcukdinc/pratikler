@@ -1,5 +1,6 @@
 // Rosen, Ayrık Matematik ve Uygulamaları (Palme, 2015). Her ünite kitabın bir
-// kesimidir; site vize kapsamını (Bölüm 1 ve Kesim 2.1–2.3) içerir.
+// kesimidir (Bölüm 1 ve Kesim 2.1–2.3). 12. ünite kitapta yok: finalde sorulan
+// diller, liste fonksiyonları ve tümevarımlı tanım (Hein'ın gösterimiyle).
 export interface Unite {
   no: number;
   // Kitaptaki kesim numarası
@@ -19,6 +20,7 @@ export const UNITELER: Unite[] = [
   { no: 9, kesim: "2.1", baslik: "Kümeler" },
   { no: 10, kesim: "2.2", baslik: "Küme İşlemleri" },
   { no: 11, kesim: "2.3", baslik: "Fonksiyonlar" },
+  { no: 12, kesim: "", baslik: "Diller, Liste Fonksiyonları ve Tümevarımlı Tanım" },
 ];
 
 export const uniteBul = (no: number) => UNITELER.find((u) => u.no === no);

@@ -4,6 +4,7 @@
 // yazılır (üst ve alt simgeler korunur); şekiller yerine "[Şekil]" yazılır, şekilli
 // kağıtlar için PDF önerilir.
 
+import { kodMetni } from "./matematik";
 import {
   AlignmentType, BorderStyle, Document, Footer, PageNumber, Packer, Paragraph, SectionType, Table, TableCell, TableRow, TabStopType,
   TextRun, WidthType, type ISectionOptions, type ParagraphChild,
@@ -138,7 +139,7 @@ export function metinParcalari(satir: string): Parca[] {
 
 const kosu = (p: Parca, boy: number, ek: { kalin?: boolean; egik?: boolean } = {}) =>
   new TextRun({
-    text: p.t, font: YAZI, size: boy, bold: p.kalin || ek.kalin, italics: p.egik || ek.egik,
+    text: kodMetni(p.t), font: YAZI, size: boy, bold: p.kalin || ek.kalin, italics: p.egik || ek.egik,
     superScript: p.ust, subScript: p.alt,
   });
 
