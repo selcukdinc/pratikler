@@ -84,15 +84,15 @@ export const git: PratikMeta = {
     ],
     artilar: [
       { baslik: "Kurulum yok:", metin: "terminal ve sanal Git tarayıcında çalışır; bilgisayarına hiçbir şey kurmadan dener, bozsan da Baştan'a basarsın." },
-      { baslik: "Gerçek çıktılar:", metin: "komut çıktıları Git 2.43'ün çıktılarıyla birebir karşılaştırıldı; kendi bilgisayarında aynısını görürsün." },
+      { baslik: "Gerçek çıktılar:", metin: "komut çıktıları Git 2.53'ün çıktılarıyla birebir karşılaştırıldı; kendi bilgisayarında aynısını görürsün." },
       { baslik: "Senaryolarla:", metin: "sorular ve görevler ekiplerin gerçekten yaşadığı durumlara dayanır: çakışan dallar, korumalı main, sızan anahtar, kaybolan commit." },
       { baslik: "Gizlilik:", metin: "reklam ve takip çerezi yok; seviye testinin sonucu yalnızca tarayıcında saklanır." },
     ],
   },
   surumler: {
-    tarih: "Kasım 2026",
+    tarih: "Aralık 2026",
     araclar: [
-      { ad: "Git", surum: "2.43", not: "sanal terminalin çıktıları bu sürümle birebir karşılaştırıldı" },
+      { ad: "Git", surum: "2.53", not: "sanal terminalin çıktıları bu sürümle birebir karşılaştırıldı" },
       { ad: "GitHub CLI (gh)", surum: "2.89", not: "gh pr komutları sadeleştirilmiş çıktıyla" },
       { ad: "GitHub", surum: "Kasım 2026", not: "dal korumaları, PR onayları, Actions (actions/checkout@v4, actions/setup-node@v4)" },
       { ad: "GitLab", surum: "Kasım 2026", not: "merge request, korumalı dallar, onay kuralları, .gitlab-ci.yml; glab çıktıları sadeleştirilmiş" },

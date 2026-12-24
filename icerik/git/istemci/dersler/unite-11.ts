@@ -107,7 +107,7 @@ PR açmadan önce dalına bak: "yazım hatası", "bir yazım hatası daha", "den
 git rebase -i main
 ~~~
 
-(Belirli sayıda commit için ~git rebase -i HEAD¬3~ de yazılabilir.) Açılan listede en **eski** commit en üsttedir. Her satırın başındaki kelimeyi değiştirirsin:
+(Belirli sayıda commit için ~git rebase -i HEAD¬3~ de yazılabilir.) Açılan listede en **eski** commit en üsttedir. Satırlar ~pick a1b2c3d # mesaj~ biçimindedir; ~#~'ten sonrası yalnızca hatırlatmadır. Her satırın başındaki kelimeyi değiştirirsin:
 
 | Komut | Kısa | Ne yapar? |
 |---|---|---|
@@ -138,7 +138,7 @@ Terminalde ~git rebase -i main~ yazınca düzenleyici açılır. ~pick~ kelimele
         ],
         gorev: "PR açmadan önce ~giris~ dalını toparla: ~git rebase -i main~ ile \"yazım hatası\" commit'ini fixup yapıp Giriş formuna kat, \"deneme console.log\" commit'ini drop ile çıkar.",
         oneriler: ["git log --oneline", "git rebase -i main", "git log --oneline"],
-        editorCozum: [(m) => m.replace(/^pick (\w+) yazım hatası/m, "fixup $1 yazım hatası").replace(/^pick (\w+) deneme/m, "drop $1 deneme")],
+        editorCozum: [(m) => m.replace(/^pick (\w+) # yazım hatası/m, "fixup $1 # yazım hatası").replace(/^pick (\w+) # deneme/m, "drop $1 # deneme")],
         hedefler: [
           { aciklama: "Dalda yalnızca iki commit kaldı", denetle: (o) => dalMesajlari(o, "giris").length === 2 && !o.depo?.islem },
           { aciklama: "\"yazım hatası\" commit'i Giriş formuna katıldı", denetle: (o) => !dalMesajlari(o, "giris").includes("yazım hatası") && (headDosyalari(o)["giris.html"] ?? "").includes("giriş") },

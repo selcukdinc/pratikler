@@ -38,6 +38,7 @@ export const fpga: PratikMeta = {
   etiketler: [
     { id: "orijinal", ad: "Orijinal", renk: "ders", gercek: true, aciklama: "Bir sunumdaki soru ya da alıştırmaya dayanan soru" },
     { id: "turetilmis", ad: "Türetilmiş", renk: "turetilmis", aciklama: "Aynı konudan yeni türetilen soru" },
+    { id: "hesap", ad: "Hesap", renk: "ders", aciklama: "Cevabı verilen değerlerden bulunan soru: çıkış, bit dizisi, dönüşüm, süre" },
   ],
   uniteler: [
     { no: 1, baslik: "FPGA nedir? FPGA, ASIC ve işlemci" },

@@ -32,6 +32,16 @@ export function depoGerekli(o: Ortam): Depo {
 // Ayar: önce depo, sonra kullanıcı düzeyi
 export const ayar = (o: Ortam, ad: string): string | undefined => o.depo?.config[ad] ?? o.globalConfig[ad];
 
+// "hint: " satırları. Git'teki gibi `advice.<ad>` false ise hiç yazılmaz, ayar hiç
+// verilmemişse nasıl kapatılacağı da eklenir
+export function ipucu(o: Ortam, ad: string, metin: string): string[] {
+  const secim = ayar(o, `advice.${ad.toLowerCase()}`);
+  if (secim === "false") return [];
+  // Sondaki boş satır yalnızca kapatma notundan önce yazılır
+  const satirlar = (secim === undefined ? metin : metin.trimEnd()).split("\n").map((x) => (x ? `hint: ${x}` : "hint:"));
+  return secim === undefined ? [...satirlar, `hint: Disable this message with "git config set advice.${ad} false"`] : satirlar;
+}
+
 export function kisi(o: Ortam): Kisi {
   const ad = ayar(o, "user.name");
   const eposta = ayar(o, "user.email");

@@ -372,7 +372,7 @@ function gitCalistir(o: Ortam, args: string[]): IcSonuc {
   }
   const [alt, ...kalan] = args;
   if (!alt || alt === "--help" || alt === "help") return tamam(`usage: git <command> [<args>]\n\nBu sandbox'taki komutlar:\n   ${GIT_KOMUTLARI.join(", ")}`);
-  if (alt === "--version" || alt === "version") return tamam("git version 2.43.0 (sandbox)");
+  if (alt === "--version" || alt === "version") return tamam("git version 2.53.0 (sandbox)");
   const f = KOMUTLAR[alt];
   if (!f) {
     const benzer = GIT_KOMUTLARI.filter((k) => yakin(k, alt));

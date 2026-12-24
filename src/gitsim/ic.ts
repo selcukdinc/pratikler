@@ -1,7 +1,7 @@
 // Git'in içi ve kurtarma: plumbing komutları (ls-tree, update-ref, symbolic-ref),
 // erişilemeyen nesneler (fsck), çöp toplama (gc, prune), reflog'u kısaltma
 // (reflog expire) ve git filter-repo'nun sade bir karşılığı. ls-tree, update-ref,
-// symbolic-ref, fsck, gc ve reflog expire git 2.43 ile karşılaştırılır
+// symbolic-ref, fsck, gc ve reflog expire git 2.53 ile karşılaştırılır
 // (gitsim.test.ts); filter-repo ayrı bir araçtır, çıktısı sadeleştirilmiştir.
 import { agacaGec, commitAgaci, commitOku, coz, cozRef, DAL, depoGerekli, gecerliDal, gecmis, headCommit, reflogYaz, UZAK } from "./depo";
 import { agacYaz, GitHatasi, yaz } from "./nesne";

@@ -743,7 +743,7 @@ const tekCommit: Gorev = {
     "İlk satır pick kalsın; diğer üçünün başındaki pick'i `fixup` (ya da `f`) yap ve Kaydet.",
   ],
   cozum: ["git rebase -i main"],
-  editorCozum: [(m) => m.replace(/^pick (\w+) (wip|wip 2|asdf)$/gm, "fixup $1 $2")],
+  editorCozum: [(m) => m.replace(/^pick (\w+) # (wip|wip 2|asdf)$/gm, "fixup $1 # $2")],
   sonNot: "`squash` seçseydin Git mesajları birleştirmen için düzenleyiciyi bir kez daha açardı. Yeni commit'in kimliği değişti: dal push edilmişse güncellemek için `--force-with-lease` gerekir.",
 };
 
@@ -772,7 +772,7 @@ const mesajDegistir: Gorev = {
   ],
   cozum: ["git rebase -i HEAD~2"],
   editorCozum: [
-    (m) => m.replace(/^pick (\w+) Sepet tutari yanlis/m, "reword $1 Sepet tutari yanlis"),
+    (m) => m.replace(/^pick (\w+) # Sepet tutari yanlis/m, "reword $1 # Sepet tutari yanlis"),
     (m) => m.replace(/^Sepet tutari yanlis$/m, "Vergi hesabı eklendi"),
   ],
   sonNot: "reword, commit'in içeriğine dokunmaz; ama mesaj da hash'in parçası olduğu için o commit ve ondan sonraki her commit yeni kimlik alır.",
@@ -804,7 +804,7 @@ const sirDrop: Gorev = {
     "`git rebase -i main` aç; \"Ayarlar\" satırının başını `drop` yap.",
   ],
   cozum: ["git rebase -i main"],
-  editorCozum: [(m) => m.replace(/^pick (\w+) Ayarlar$/m, "drop $1 Ayarlar")],
+  editorCozum: [(m) => m.replace(/^pick (\w+) # Ayarlar$/m, "drop $1 # Ayarlar")],
   sonNot: "Sonraki adım: `.env`'i `.gitignore`'a ekle. Anahtar push edilmiş olsaydı geçmişi temizlemek yetmezdi; anahtarı hemen iptal edip yenilemek gerekirdi (14. ünite).",
 };
 
@@ -1161,7 +1161,7 @@ const sizintiGorevi: Gorev = {
     "kafepay keys create > .env",
     "git push --force",
   ],
-  editorCozum: [(m) => m.replace(/^pick (\w+) Ödeme ayarları$/m, "edit $1 Ödeme ayarları")],
+  editorCozum: [(m) => m.replace(/^pick (\w+) # Ödeme ayarları$/m, "edit $1 # Ödeme ayarları")],
   sonNot: "Sıra doğruysa zarar birkaç dakikayla sınırlı kaldı. Push etmeden önce `git status` ve `git show --stat` ile neyi gönderdiğine bakmak bu tatbikatın hiç yaşanmamasını sağlardı.",
 };
 
