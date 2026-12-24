@@ -1,5 +1,5 @@
 // İleri araçlar: git bisect (ikili arama) ve git blame (satırın kaynağı). Çıktılar
-// git 2.43 ile karşılaştırılır (gitsim.test.ts). Bisect'in seçimi Git'in algoritmasını
+// git 2.53 ile karşılaştırılır (gitsim.test.ts). Bisect'in seçimi Git'in algoritmasını
 // izler: adaylar yeniden eskiye dizilir, ağırlık (adayın kendisi dahil aday atası sayısı)
 // tur tur yayılır ve ilk "yarı yolda" olan seçilir; bulunamazsa en dengeli aday.
 import { agacaGec, coz, commitAgaci, commitOku, DAL, dalAdi, depoGerekli, gecerliDal, gecmis, headCommit, icerik, kisa, reflogYaz } from "./depo";

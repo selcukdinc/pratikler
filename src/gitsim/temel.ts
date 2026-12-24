@@ -2,6 +2,7 @@
 // diff, show, ls-files, cat-file, hash-object, rev-parse, show-ref.
 import {
   ayar,
+  ipucu,
   coz,
   commitAgaci,
   commitOku,
@@ -34,13 +35,17 @@ export function init(o: Ortam, args: string[]): string {
   if (o.depo) return `Reinitialized existing Git repository in ${KOK}/.git/`;
   const dal = ilk(a, "-b", "--initial-branch") ?? ayar(o, "init.defaultbranch") ?? "master";
   o.depo = yeniDepo(dal);
-  const ipucu = ayar(o, "init.defaultbranch") || ilk(a, "-b", "--initial-branch")
-    ? ""
-    : "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\n";
-  return `${ipucu}Initialized empty Git repository in ${KOK}/.git/`;
+  const uyari = ayar(o, "init.defaultbranch") || ilk(a, "-b", "--initial-branch")
+    ? []
+    : ipucu(o, "defaultBranchName", "Using 'master' as the name for the initial branch. This default branch name\nwill change to \"main\" in Git 3.0. To configure the initial branch name\nto use in all of your new repositories, which will suppress this warning,\ncall:\n\n\tgit config --global init.defaultBranch <name>\n\nNames commonly chosen instead of 'master' are 'main', 'trunk' and\n'development'. The just-created branch can be renamed via this command:\n\n\tgit branch -m <name>\n");
+  return [...uyari, `Initialized empty Git repository in ${KOK}/.git/`].join("\n");
 }
 
 export function config(o: Ortam, args: string[]): string {
+  // git config set/get/list/unset (Git 2.46+): eski yazımlarla aynı işi yapar
+  const [alt = "", ...kalan] = args;
+  if (alt === "set" || alt === "get") return config(o, kalan);
+  if (alt === "list" || alt === "unset") return config(o, [`--${alt}`, ...kalan]);
   const a = ayir(args);
   const global = var_(a, "--global");
   const hedef = (): Record<string, string> => (global ? o.globalConfig : depoGerekli(o).config);
@@ -108,7 +113,7 @@ export function status(o: Ortam, args: string[]): string {
       const kalan = islem.komutlar ?? [];
       if (kalan.length) {
         const m = kalan.length;
-        c.push(`Next command${m === 1 ? "" : "s"} to do (${m} remaining command${m === 1 ? "" : "s"}):`, ...kalan.slice(0, 2).map((k) => `   ${k.islem} ${kisa(k.hash)} ${ozetSatiri(commitOku(d, k.hash).mesaj)}`), '  (use "git rebase --edit-todo" to view and edit)');
+        c.push(`Next command${m === 1 ? "" : "s"} to do (${m} remaining command${m === 1 ? "" : "s"}):`, ...kalan.slice(0, 2).map((k) => `   ${k.islem} ${kisa(k.hash)} # ${ozetSatiri(commitOku(d, k.hash).mesaj)}`), '  (use "git rebase --edit-todo" to view and edit)');
       } else c.push("No commands remaining.");
     }
     c.push(`You are currently rebasing branch '${islem.dal ? dalAdi(islem.dal) : "HEAD"}' on '${kisa(islem.onto)}'.`);
@@ -208,7 +213,7 @@ export function add(o: Ortam, args: string[]): string {
   let specler = yolListesi(o, a);
   if (!specler.length) {
     if (tumu || yalnizIzlenen) specler = [""];
-    else return "Nothing specified, nothing added.\nhint: Maybe you wanted to say 'git add .'?";
+    else return ["Nothing specified, nothing added.", ...ipucu(o, "addEmptyPathspec", "Maybe you wanted to say 'git add .'?")].join("\n");
   }
   const kurallar = yokSaymaKurallari(o);
   const yoksayilanlar: string[] = [];
@@ -229,7 +234,7 @@ export function add(o: Ortam, args: string[]): string {
     }
   }
   if (yoksayilanlar.length)
-    throw new GitHatasi(`The following paths are ignored by one of your .gitignore files:\n${yoksayilanlar.join("\n")}\nhint: Use -f if you really want to add them.\nhint: Turn this message off by running\nhint: "git config advice.addIgnoredFile false"`, 1);
+    throw new GitHatasi(["The following paths are ignored by one of your .gitignore files:", ...yoksayilanlar, ...ipucu(o, "addIgnoredFile", "Use -f if you really want to add them.")].join("\n"), 1);
   return "";
 }
 

@@ -3,7 +3,7 @@
 // GitLab'daki deponun yerini tutar. Ekip arkadaşları aynı uzak depoya kendi
 // ortamlarından push eder (ekipCalistir).
 import { agacaGec, ataMi, ayar, cozYumusak, DAL, dalAdi, depoGerekli, ETIKET, gecerliDal, headCommit, kisa, reflogYaz, UZAK, yeniDepo } from "./depo";
-import { merge, rebase } from "./dal";
+import { ileriSarilamaz, merge, rebase } from "./dal";
 import { pushKorumasi } from "./platform";
 import { botTaramasi, commitlerdekiGizliler, pushKorumasiSatirlari } from "./gizli";
 import { GitHatasi } from "./nesne";
@@ -257,6 +257,9 @@ function getir(o: Ortam, d: Depo, uzakAd: string, budama: boolean, yalniz?: stri
     d.refs[r] = uzak.refs[r]!;
     satirlar.push({ kod: "*", ozet: "[new tag]", uzak: dalAdi(r), yerel: dalAdi(r) });
   }
+  // Git 2.48+: dal adı verilmeyen fetch, origin/HEAD yoksa uzağın varsayılan dalına kurar
+  const varsayilan = uzakHeadDali(uzak);
+  if (!yalniz && varsayilan && uzak.refs[varsayilan] !== undefined) (d.semboller ??= {})[`${onek}HEAD`] ??= onek + dalAdi(varsayilan);
   sembolleriGuncelle(d);
   return fetchCiktisi(url, satirlar, silinen);
 }
@@ -285,11 +288,11 @@ export function fetch(o: Ortam, args: string[]): string {
 const AYRISMIS = `hint: You have divergent branches and need to specify how to reconcile them.
 hint: You can do so by running one of the following commands sometime before
 hint: your next pull:
-hint: 
+hint:
 hint:   git config pull.rebase false  # merge
 hint:   git config pull.rebase true   # rebase
 hint:   git config pull.ff only       # fast-forward only
-hint: 
+hint:
 hint: You can replace "git config" with "git config --global" to set a default
 hint: preference for all repositories. You can also pass --rebase, --no-rebase,
 hint: or --ff-only on the command line to override the configured default per
@@ -305,8 +308,10 @@ export function pull(o: Ortam, args: string[]): string {
   const dalAd = a.kalan[1] ?? (a.kalan[0] ? (u?.uzak === a.kalan[0] ? u.dal : null) : u?.dal);
   if (!uzakAd || !dalAd) {
     if (!uzakAd && !uzakAdlari(d).length) throw new GitHatasi("fatal: No remote repository specified.  Please, specify either a URL or a\nremote name from which new revisions should be fetched.");
+    // Git önce varsayılan uzak depoyu getirir, birleştirilecek dalı ondan sonra arar
+    const getirilen = getir(o, d, uzakAd ?? (d.config["remote.origin.url"] ? "origin" : uzakAdlari(d)[0]!), false);
     throw new GitHatasi(
-      `There is no tracking information for the current branch.\nPlease specify which branch you want to merge with.\nSee git-pull(1) for details.\n\n    git pull <remote> <branch>\n\nIf you wish to set tracking information for this branch you can do so with:\n\n    git branch --set-upstream-to=${uzakAd ?? "origin"}/<branch> ${r ? dalAdi(r) : "HEAD"}\n`,
+      `${getirilen && getirilen + "\n"}There is no tracking information for the current branch.\nPlease specify which branch you want to merge with.\nSee git-pull(1) for details.\n\n    git pull <remote> <branch>\n\nIf you wish to set tracking information for this branch you can do so with:\n\n    git branch --set-upstream-to=${uzakAd ?? "origin"}/<branch> ${r ? dalAdi(r) : "HEAD"}\n`,
       1,
     );
   }
@@ -333,7 +338,7 @@ export function pull(o: Ortam, args: string[]): string {
     }
   }
   if (ataMi(d, hedef, head)) return sonuc("Already up to date.");
-  if (yalnizFf) throw new GitHatasi(sonuc("hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config advice.diverging false\"\nfatal: Not possible to fast-forward, aborting."), 128);
+  if (yalnizFf) throw hata(ileriSarilamaz(o));
   if (rebaseKipi === null) throw new GitHatasi(sonuc(AYRISMIS), 128);
   try {
     if (rebaseKipi) return sonuc(rebase(o, [hedef]));

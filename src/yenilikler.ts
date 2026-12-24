@@ -24,6 +24,17 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 79,
+    tarih: "2026-12-24",
+    baslik: "Git 2.53'e güncellendi",
+    maddeler: [
+      "**Git ve GitHub**'daki sanal terminal artık Git 2.53 gibi davranıyor; çıktılar gerçek Git 2.53 ile karşılaştırılarak sınandı.",
+      "İpuçlarının sonunda nasıl kapatılacakları yazıyor (`git config set advice...`); sandbox'ta da bu ayarla kapanıyorlar. `git config set`, `get`, `list` ve `unset` yazımları eklendi.",
+      "`git fetch` artık `origin/HEAD`'i de kuruyor, `git rebase -i` listesinde mesajlar `#` işaretinden sonra geliyor.",
+      "**FPGA**'da cevabı verilen değerlerden bulunan sorular **Hesap** etiketi aldı; soru havuzunda bu etikete göre süzebilirsin.",
+    ],
+  },
+  {
     pr: 78,
     tarih: "2026-12-24",
     baslik: "Üç yeni pratik ve final soruları",
