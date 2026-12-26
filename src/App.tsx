@@ -32,6 +32,7 @@ const BacklogAtolyesi = lazy(() => import("./pages/BacklogAtolyesi").then((m) =>
 const SprintSimulatoru = lazy(() => import("./pages/SprintSimulatoru").then((m) => ({ default: m.SprintSimulatoru })));
 const GitSandbox = lazy(() => import("./pages/GitSandbox").then((m) => ({ default: m.GitSandbox })));
 // Sınav hazırlama yalnızca akademisyen ve yöneticiye açılır; ayrı parça olarak yüklenir
+const BilgiNotu = lazy(() => import("./pages/BilgiNotu").then((m) => ({ default: m.BilgiNotu })));
 const Sinavlar = lazy(() => import("./pages/Sinavlar").then((m) => ({ default: m.Sinavlar })));
 const HavuzGiris = lazy(() => import("./pages/HavuzGiris").then((m) => ({ default: m.HavuzGiris })));
 const SinavKagidi = lazy(() => import("./pages/SinavKagidi").then((m) => ({ default: m.SinavKagidi })));
@@ -61,6 +62,7 @@ function baslik(route: Route, topicTitle?: string): string {
     case "lab": return route.deney ? `SANAL LAB - ${deneyBul(route.deney)?.ad ?? "Deney"}` : "SANAL LAB";
     case "cikmis": return route.sinav ? `ÇIKMIŞ SORULAR - ${sinavBul(route.sinav)?.ad ?? "Sınav"}` : "ÇIKMIŞ SORULAR";
     case "sorular": return `SORU HAVUZU - ${topicTitle ?? (route.hafta ? uniteYazi(route.hafta) : "Tüm sorular")}`;
+    case "bilgi-notu": return "BİLGİ NOTU - Bir A4'te bütün ders";
     case "ders": return route.hafta ? `KONU ANLATIMI - ${dersBul(route.hafta)?.proje ? "Proje" : uniteYazi(route.hafta)}` : "KONU ANLATIMLARI";
     case "ilerleme": return "İLERLEME - Konu bazlı durum";
     case "tekrar": return "TEKRAR - Aralıklı tekrar";
@@ -221,6 +223,11 @@ function PratikApp() {
             </div>
           )}
           {route.page === "ders" && <Ders hafta={route.hafta} />}
+          {route.page === "bilgi-notu" && (
+            <Suspense fallback={<p className="empty">Yükleniyor…</p>}>
+              <BilgiNotu />
+            </Suspense>
+          )}
           {route.page === "lab" && <Lab deney={route.deney} />}
           {route.page === "cikmis" && <Cikmis sinav={route.sinav} />}
           {route.page === "ilerleme" && <Progress />}

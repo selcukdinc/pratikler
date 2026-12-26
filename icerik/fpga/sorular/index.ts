@@ -12,7 +12,7 @@ const ATIFLI_SIK = /^(hepsi|hepsine|hiçbiri|yukarıdakilerin hepsi|[a-e] ve [a-
 // değerlerden bulunur ve "hesap" etiketi alır (src/lib/icerik.test.ts dersin metninde aramaz)
 const DERSTEN = new Set([
   "h2-vivado-parca", "h3-architecture-of", "h4-std-ulogic-deger", "h4-cozumleme", "h4-to-integer", "h4-bellek-tipi",
-  "t3-buyuk-esit", "t4-dokuz-deger", "t4-coz-01", "t4-coz-z1", "t4-coz-lh", "t4-coz-0l",
+  "t3-buyuk-esit", "t4-dokuz-deger", "t4-coz-01", "t4-coz-z1", "t4-coz-lh", "t4-coz-0l", "h11-durum-sayisi",
 ]);
 
 export const konular: Konu[] = eskiKonular.map((k) => ({ ...k, id: konuKimligi(k.id) }));

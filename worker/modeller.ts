@@ -144,6 +144,49 @@ export const MODELLER: Record<string, Model> = {
     cikis: (s: { v: number }) => ({ q: s.v }),
     uret: (_r, adet) => ikiReset(adet),
   },
+  "k-saat-bolucu": {
+    tur: "sirali",
+    bas: () => ({ say: 0, c: 0 }),
+    adim: (s: { say: number; c: number }, { rst }) => (rst ? { say: 0, c: 0 } : s.say === 2 ? { say: 0, c: 1 - s.c } : { say: s.say + 1, c: s.c }),
+    cikis: (s: { c: number }) => ({ clk_out: s.c }),
+    uret: (_r, adet) => ikiReset(adet),
+  },
+  "k-toplayici4": {
+    tur: "komb",
+    f: ({ a, b, cin }) => ({ s: (a + b + cin) & 15, cout: (a + b + cin) >> 4 }),
+  },
+  "k-parite": {
+    tur: "komb",
+    f: ({ d }) => ({ hata: [...bitler(d, 8)].filter((c) => c === "1").length % 2 }),
+  },
+  "k-dizi1101": {
+    tur: "sirali",
+    bas: () => ({ kay: 0, say: 0 }),
+    adim: (s: { kay: number; say: number }, { rst, x }) =>
+      rst ? { kay: 0, say: 0 } : { kay: ((s.kay << 1) | x) & 15, say: Math.min(s.say + 1, 4) },
+    cikis: (s: { kay: number; say: number }) => ({ z: +(s.say === 4 && s.kay === 0b1101) }),
+    uret: (r, adet) => {
+      const v = resetli(adet, r, (r) => ({ x: r() < 0.6 ? 1 : 0 }));
+      // Örtüşen iki dizi (1101101) ve öncesinde fazladan bir 1 her denemede bulunur
+      [1, 1, 1, 0, 1, 1, 0, 1].forEach((x, i) => (v[i + 5] = { x, rst: 0 }));
+      return v;
+    },
+  },
+  "k-camasir": {
+    tur: "sirali",
+    bas: () => 0,
+    // 0 BSL, 1 YK, 2 DRL, 3 SKM, 4 SON
+    adim: (d: number, { rst, a }) =>
+      rst || d === 4 ? 0 : d === 0 ? (a < 3 ? a + 1 : 0) : a === d ? d + 1 : d,
+    cikis: (d: number) => ({ f: +(d === 4) }),
+    uret: (r, adet) => {
+      const v = resetli(adet, r, (r) => ({ a: sec(r, 4) }));
+      // Tam program (00, 01, 10, 11) her denemede en az bir kez biter
+      v[1] = { a: 3, rst: 0 };
+      [0, 1, 2, 3, 0].forEach((a, i) => (v[i + 2] = { a, rst: 0 }));
+      return v;
+    },
+  },
 };
 
 function karistir<T>(dizi: T[], r: Rastgele): T[] {

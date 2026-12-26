@@ -24,4 +24,8 @@ export const KAVRAM_BOLUMU: Record<number, Record<string, number>> = {
     "saat-periyot": 0, "kenar-tetikleme": 1, "sayac-yapisi": 2, "mod-n-sayac": 3, "saat-bolme": 3, "ucgen-dalga": 4,
     "tek-cift": 5, "isaretli-karsilastirma": 5, "odul-kodu": 5,
   },
+  7: { component: 0, "port-map": 0, "saat-bolucu": 1, "sinus-ureteci": 2, "ip-rom": 3 },
+  8: { xdc: 0, "testbench-yapi": 1, "after-zaman": 2, "wait-turleri": 3, "otomatik-sinama": 4 },
+  10: { "for-generate": 0, "loop-generate": 1, "generic-tasarim": 2, function: 3, "record-donus": 4 },
+  11: { "moore-mealy": 0, "fsm-yazim": 1, "kenar-tespiti": 2, "dizi-yakalama": 3, "camasir-makinesi": 4 },
 };

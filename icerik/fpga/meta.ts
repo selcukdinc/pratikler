@@ -47,6 +47,11 @@ export const fpga: PratikMeta = {
     { no: 4, baslik: "Veri nesneleri ve veri tipleri" },
     { no: 5, baslik: "Eşzamanlı ve sıralı kod" },
     { no: 6, baslik: "Saat sinyali ile çalışmak" },
+    { no: 7, baslik: "Component, saat bölücü ve IP core ile ROM" },
+    { no: 8, baslik: "Nexys 4 kartı ve testbench" },
+    // 9. haftanın ders sunumu yok
+    { no: 10, baslik: "for generate, generic ve function" },
+    { no: 11, baslik: "Sonlu durum makineleri" },
   ],
   // Kimlik biçimi: u<hafta>-<eski sitedeki kavram>
   kavramlar: {
@@ -114,6 +119,30 @@ export const fpga: PratikMeta = {
     "u6-tek-cift": { ad: "Tek ve çift sayı" },
     "u6-isaretli-karsilastirma": { ad: "İşaretli karşılaştırma" },
     "u6-odul-kodu": { ad: "if ve case ile kod üretme" },
+    // 7. hafta
+    "u7-component": { ad: "Component: alt devre tanımlama" },
+    "u7-port-map": { ad: "Port map ile bağlama" },
+    "u7-saat-bolucu": { ad: "Ayarlanabilir saat bölücü" },
+    "u7-sinus-ureteci": { ad: "Sinüs üreteci ve adres sayacı" },
+    "u7-ip-rom": { ad: "IP core ile ROM (BRAM)" },
+    // 8. hafta
+    "u8-xdc": { ad: "Kart ve kısıt dosyası (XDC)" },
+    "u8-testbench-yapi": { ad: "Testbench'in yapısı" },
+    "u8-after-zaman": { ad: "after ve zaman birimleri" },
+    "u8-wait-turleri": { ad: "wait türleri" },
+    "u8-otomatik-sinama": { ad: "Bütün girişleri tarama ve assert" },
+    // 10. hafta
+    "u10-for-generate": { ad: "for generate" },
+    "u10-loop-generate": { ad: "for loop ile for generate farkı" },
+    "u10-generic-tasarim": { ad: "generic ile n bitlik tasarım" },
+    "u10-function": { ad: "function" },
+    "u10-record-donus": { ad: "record ile birden çok sonuç" },
+    // 11. hafta
+    "u11-moore-mealy": { ad: "Moore ve Mealy farkı" },
+    "u11-fsm-yazim": { ad: "Durum makinesinin yazımı" },
+    "u11-kenar-tespiti": { ad: "Kenar tespiti" },
+    "u11-dizi-yakalama": { ad: "Dizi yakalama (1101)" },
+    "u11-camasir-makinesi": { ad: "Çamaşır makinesi" },
   },
   terimler: [
     {tr: "VE",en: "AND",buyuk: true,aciklama: "Bütün girişler 1 iken 1 veren mantık işlemi"},
@@ -159,6 +188,15 @@ export const fpga: PratikMeta = {
     {tr: "düşen kenar",en: "falling edge"},
     {tr: "saat",en: "clock"},
     {tr: "bit akışı",en: "bitstream"},
+    {tr: "alt devre",en: "component",aciklama: "Başka bir tasarımın içinde kullanılan devre"},
+    {tr: "örnekleme",en: "instantiation",aciklama: "Bir bileşenden port map ile bir kopya kurmak"},
+    {tr: "saat bölücü",en: "clock divider"},
+    {tr: "kısıt dosyası",en: "constraint file, XDC",aciklama: "Portları pinlere bağlayan ve saatin periyodunu söyleyen dosya"},
+    {tr: "uyaran",en: "stimulus",aciklama: "Testbench'in tasarıma verdiği girişler"},
+    {tr: "sınanan tasarım",en: "design under test, DUT"},
+    {tr: "eşlik biti",en: "parity bit",aciklama: "1'lerin sayısını çift ya da tek yapan ek bit"},
+    {tr: "sonlu durum makinesi",en: "finite state machine, FSM"},
+    {tr: "durum yazmacı",en: "state register"},
   ],
   benzerler: [
     ["fp-h2-lut-bit","fp-t2-lut-4"],

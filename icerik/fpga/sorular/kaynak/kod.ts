@@ -41,6 +41,12 @@ const tekCift = kod("odd_even", [giris("x", 4), cikis("tek"), cikis("cift")]);
 const isaretliMin = kod("signed_min", [giris("a", 4), giris("b", 4), cikis("y", 4)]);
 const ucgen = kod("tri_gen", [giris("clk"), giris("rst"), cikis("q", 4)], "clk");
 
+const saatBolucu = kod("clk_div", [giris("clk"), giris("rst"), cikis("clk_out")], "clk");
+const toplayici4 = kod("add4", [giris("a", 4), giris("b", 4), giris("cin"), cikis("s", 4), cikis("cout")]);
+const parite = kod("parity8", [giris("d", 8), cikis("hata")]);
+const dizi1101 = kod("det1101", [giris("clk"), giris("rst"), giris("x"), cikis("z")], "clk");
+const camasir = kod("washer", [giris("clk"), giris("rst"), giris("a", 2), cikis("f")], "clk");
+
 const KOD_NOTU =
   "\n\nŞablondaki entity'yi değiştirme; yalnızca mimariyi yaz. **Sına** dediğinde tasarımın tarayıcında, her seferinde rastgele seçilen girişlerle gizli bir testbench'e karşı çalıştırılır.";
 
@@ -283,6 +289,131 @@ begin
     end if;
   end process;
   q <= std_logic_vector(sayi);
+end rtl;`),
+  },
+  {
+    id: "k-saat-bolucu", konu: "saat-bolucu", hafta: 7, kaynak: "derived", zorluk: 2, kavram: "saat-bolucu",
+    ref: "Hafta 7, Saat bölücü", tip: "code", kod: saatBolucu,
+    soru: "Giriş saatini **6'ya bölen** bir saat bölücü yaz: ~clk_out~ her 3 yükselen kenarda bir terslensin. ~rst = '1'~ iken (eşzamanlı) sayaç ve ~clk_out~ sıfırlanır; reset kalktıktan sonraki 3. kenarda ~clk_out~ 1 olur." + KOD_NOTU,
+    aciklama: "Sayaç 0, 1, 2 diye sayar; 2'deyken gelen kenarda sıfırlanır ve çıkış terslenir. Yarım periyot 3, tam periyot 6 giriş saatidir. ~clk_out~ bir out port olduğu için terslenen değer iç bir sinyalde tutulur.",
+    cozum: cozum(saatBolucu, `
+architecture rtl of clk_div is
+  signal sayi : unsigned(1 downto 0) := "00";
+  signal c    : std_logic := '0';
+begin
+  process (clk)
+  begin
+    if rising_edge(clk) then
+      if rst = '1' then
+        sayi <= "00";
+        c <= '0';
+      elsif sayi = 2 then
+        sayi <= "00";
+        c <= not c;
+      else
+        sayi <= sayi + 1;
+      end if;
+    end if;
+  end process;
+  clk_out <= c;
+end rtl;`),
+  },
+  {
+    id: "k-toplayici4", konu: "generate", hafta: 10, kaynak: "original", zorluk: 2, kavram: "for-generate",
+    ref: "Hafta 10, For - generate yapısı", tip: "code", kod: toplayici4,
+    soru: "4 bitlik **dalgalı elde toplayıcısını** ~for ... generate~ ile yaz: ~s~ toplamın alt dört biti, ~cout~ çıkış eldesidir; ~cin~ giriş eldesidir. Tam toplayıcı denklemlerini doğrudan ~generate~ içine yazabilir ya da aynı dosyada ayrı bir bileşen tanımlayabilirsin." + KOD_NOTU,
+    aciklama: "Beş bitlik bir elde sinyali örnekleri birbirine bağlar: ~e(0)~ girişten gelir, i. adım ~e(i)~'yi okuyup ~e(i+1)~'i üretir, ~e(4)~ çıkışa gider. ~generate~ etiketsiz yazılamaz.",
+    cozum: cozum(toplayici4, `
+architecture rtl of add4 is
+  signal e : std_logic_vector(4 downto 0);
+begin
+  e(0) <= cin;
+  bitler : for i in 0 to 3 generate
+    s(i)     <= a(i) xor b(i) xor e(i);
+    e(i + 1) <= (a(i) and b(i)) or ((a(i) xor b(i)) and e(i));
+  end generate;
+  cout <= e(4);
+end rtl;`),
+  },
+  {
+    id: "k-parite", konu: "function", hafta: 10, kaynak: "original", zorluk: 2, kavram: "function",
+    ref: "Hafta 10, Parity_check", tip: "code", kod: parite,
+    soru: "Bir **eşlik denetleyicisi** yaz: ~d(7 downto 1)~ veri, ~d(0)~ çift eşlik bitidir. Sekiz bitteki 1'lerin sayısı tekse ~hata = '1'~, çiftse ~'0'~ olsun. Hesabı mimaride tanımladığın bir ~function~ ile yap." + KOD_NOTU,
+    aciklama: "Fonksiyon bir değişkeni ~'0'~ ile başlatıp bütün bitlerle XOR'lar ve sonucu döndürür. XOR, 1'lerin sayısı tekse 1 verir; ~d(0)~ doğruysa toplam çifttir ve hata 0 olur.",
+    cozum: cozum(parite, `
+architecture rtl of parity8 is
+  function tek_mi(v : std_logic_vector) return std_logic is
+    variable p : std_logic := '0';
+  begin
+    for i in v'range loop
+      p := p xor v(i);
+    end loop;
+    return p;
+  end function;
+begin
+  hata <= tek_mi(d);
+end rtl;`),
+  },
+  {
+    id: "k-dizi1101", konu: "fsm-uygulama", hafta: 11, kaynak: "original", zorluk: 3, kavram: "dizi-yakalama",
+    ref: "Hafta 11, Dizi yakalama (1101)", tip: "code", kod: dizi1101,
+    soru: "~x~ girişinden her yükselen kenarda bir bit okuyan ve **1101** dizisini yakalayan bir **Moore** makinesi yaz. Dizinin son biti okununca ~z~ bir saat boyunca 1 olur. Örtüşen diziler de sayılır (~1101101~ içinde iki tane vardır). ~rst = '1'~ makineyi başa döndürür." + KOD_NOTU,
+    aciklama: "Beş durum yeter: hiç, \"1\", \"11\", \"110\", \"1101\". \"11\" durumunda 1 gelirse yerinde kalınır. \"1101\" durumundan 1 ile \"11\"e, 0 ile başa gidilir. Çıkış yalnızca son durumda 1'dir.",
+    cozum: cozum(dizi1101, `
+architecture rtl of det1101 is
+  type durum_t is (Zero, One, OneOne, OneOneZero, OneOneZeroOne);
+  signal d : durum_t := Zero;
+begin
+  process (clk)
+  begin
+    if rising_edge(clk) then
+      if rst = '1' then
+        d <= Zero;
+      else
+        case d is
+          when Zero          => if x = '1' then d <= One; end if;
+          when One           => if x = '1' then d <= OneOne; else d <= Zero; end if;
+          when OneOne        => if x = '0' then d <= OneOneZero; end if;
+          when OneOneZero    => if x = '1' then d <= OneOneZeroOne; else d <= Zero; end if;
+          when OneOneZeroOne => if x = '1' then d <= OneOne; else d <= Zero; end if;
+        end case;
+      end if;
+    end if;
+  end process;
+  z <= '1' when d = OneOneZeroOne else '0';
+end rtl;`),
+  },
+  {
+    id: "k-camasir", konu: "fsm-uygulama", hafta: 11, kaynak: "derived", zorluk: 3, kavram: "camasir-makinesi",
+    ref: "Hafta 11, Çamaşır makinesi", tip: "code", kod: camasir,
+    soru: "Çamaşır makinesini **Moore** makinesi olarak yaz. Durumlar ve ~a~ girişine göre geçişler:\n\n- ~BSL~: ~\"00\"~ ile ~YK~, ~\"01\"~ ile ~DRL~, ~\"10\"~ ile ~SKM~\n- ~YK~: ~\"01\"~ ile ~DRL~\n- ~DRL~: ~\"10\"~ ile ~SKM~\n- ~SKM~: ~\"11\"~ ile ~SON~\n- ~SON~: her durumda ~BSL~\n\nYazılmayan girişlerde durum korunur. ~f~ yalnızca ~SON~ durumunda 1'dir. ~rst = '1'~ makineyi ~BSL~'ye döndürür." + KOD_NOTU,
+    aciklama: "Tek saatli process yeter: atama yapılmayan dallarda durum yazmacı değerini kendisi korur, latch oluşmaz. ~f <= '1' when d = SON else '0';~ çıkışı yalnızca duruma bağlar.",
+    cozum: cozum(camasir, `
+architecture rtl of washer is
+  type durum_t is (BSL, YK, DRL, SKM, SON);
+  signal d : durum_t := BSL;
+begin
+  process (clk)
+  begin
+    if rising_edge(clk) then
+      if rst = '1' then
+        d <= BSL;
+      else
+        case d is
+          when BSL =>
+            if a = "00" then d <= YK;
+            elsif a = "01" then d <= DRL;
+            elsif a = "10" then d <= SKM;
+            end if;
+          when YK  => if a = "01" then d <= DRL; end if;
+          when DRL => if a = "10" then d <= SKM; end if;
+          when SKM => if a = "11" then d <= SON; end if;
+          when SON => d <= BSL;
+        end case;
+      end if;
+    end if;
+  end process;
+  f <= '1' when d = SON else '0';
 end rtl;`),
   },
 ];

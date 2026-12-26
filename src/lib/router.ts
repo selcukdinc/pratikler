@@ -18,6 +18,7 @@ export type Route =
   | { page: "cikmis"; sinav?: string }
   | { page: "sorular"; topic?: string; hafta?: number }
   | { page: "ders"; hafta?: number }
+  | { page: "bilgi-notu" }
   | { page: "ilerleme" }
   | { page: "tekrar" }
   | { page: "hakkinda" }
@@ -91,6 +92,7 @@ export function parsePath(path: string, search = ""): Route {
       const hafta = Number(arg);
       return Number.isInteger(hafta) && hafta > 0 ? { page: "ders", hafta } : { page: "ders" };
     }
+    case "bilgi-notu":
     case "ilerleme":
     case "tekrar":
     case "hakkinda":

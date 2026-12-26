@@ -1,0 +1,21 @@
+/* Bilgi notu: kağıdın içi her temada açık renktir; ölçüler puntoya (--punto) bağlıdır */
+.bilgi-notu { padding: 12px 16px; }
+.not-arac { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 10px; }
+.not-arac label { display: inline-flex; align-items: center; gap: 6px; }
+.not-kaydir { overflow: auto; max-height: 80vh; border: 1px solid var(--border-soft); background: var(--pre-bg); }
+.not-sayfa { padding: 4mm; font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: var(--punto, 5pt); line-height: 1.16; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.not-sayfa header { display: flex; justify-content: space-between; border-bottom: 0.3mm solid #1f4e8c; margin-bottom: 1mm; padding-bottom: 0.4mm; color: #1f4e8c; }
+.not-sutunlar { flex: 1; min-height: 0; column-count: 4; column-gap: 2.4mm; column-rule: 0.15mm solid #bbb; column-fill: auto; }
+.not-sutunlar h2 { margin: 0.5em 0 0.25em; padding: 0.1em 0.4em; font-size: 1.08em; line-height: 1.2; color: #fff; background: #1f4e8c; border: 0; break-after: avoid; }
+.not-sutunlar article:first-child h2 { margin-top: 0; }
+.not-sayfa .md p, .not-sayfa .md ul { margin: 0 0 0.25em; line-height: inherit; }
+.not-sayfa .md ul { padding-left: 0.7em; list-style: "• " outside; }
+.not-sayfa .md li { margin: 0; line-height: inherit; }
+.not-sayfa code, .not-sayfa .md pre.code { font-family: "Courier New", "Liberation Mono", monospace; font-weight: 700; font-size: 0.82em; color: #111; }
+.not-sayfa .md code { font-size: 0.92em; padding: 0; border: 0; background: none; color: #7a1f1f; overflow-wrap: break-word; }
+.not-sayfa .md pre.code { margin: 0.15em 0 0.35em; padding: 0.25em 0.4em; border: 0; border-left: 0.4mm solid #1f4e8c; background: #f1f4f8; line-height: 1.08; white-space: pre-wrap; overflow: visible; }
+.not-sayfa .md-tablo { margin: 0.15em 0 0.35em; overflow: visible; break-inside: avoid; }
+.not-sayfa .md-tablo table { font-size: 1em; background: #fff; }
+.not-sayfa .md-tablo th, .not-sayfa .md-tablo td { padding: 0.05em 0.35em; border: 0.1mm solid #999; }
+.not-sayfa .md-tablo th { background: #e4eaf2; }
+.not-ipucu { color: var(--muted); font-size: 0.9em; }
