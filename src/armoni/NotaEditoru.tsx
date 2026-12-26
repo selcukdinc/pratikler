@@ -7,7 +7,7 @@ import { Porte } from "./Porte";
 import { dizek, dizektenNota, notaGoster, type Nota } from "./nota";
 import { donanim, donanimDegisimi, ton as tonOku } from "./ton";
 import { SES_ADI, type PasajAkoru, type Ses } from "./denetim";
-import type { PorteSecenekleri } from "./porte";
+import type { PorteSecenekleri } from "./porteCizim";
 import { cal, durdur } from "./ses";
 
 export interface Secim {
