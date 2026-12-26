@@ -159,7 +159,7 @@ yonetim.get("/pratikler", async (c) => {
   return c.json<PanelPratik[]>(
     PRATIKLER.map((p) => ({
       id: p.id, ad: p.ad, alt: p.alt, yayinda: p.yayinda,
-      acikUnite: hafta_.get(p.id) ?? 1, uniteSayisi: p.uniteler.length,
+      acikUnite: hafta_.get(p.id) ?? 1, uniteSayisi: p.uniteler.at(-1)?.no ?? 0,
       soru: s.get(p.id)?.soru ?? 0, taslak: s.get(p.id)?.taslak ?? 0,
       deneme7: d.get(p.id)?.deneme7 ?? 0, kisi7: d.get(p.id)?.kisi7 ?? 0,
       kisi: k.get(p.id)?.kisi ?? 0, bekleyenOneri: o.get(p.id)?.oneri ?? 0,

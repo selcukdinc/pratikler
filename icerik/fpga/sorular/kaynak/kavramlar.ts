@@ -94,6 +94,27 @@ export const KAVRAMLAR: Record<string, Kavram> = {
   "tek-cift": { ad: "Tek ve çift sayı", sorular: [] },
   "isaretli-karsilastirma": { ad: "İşaretli karşılaştırma", sorular: [] },
   "odul-kodu": { ad: "if ve case ile kod üretme", sorular: [] },
+  // 7-11. hafta: sorular kavramlarını kendi kavram alanlarında verir
+  component: { ad: "Component: alt devre tanımlama", sorular: [] },
+  "port-map": { ad: "Port map ile bağlama", sorular: [] },
+  "saat-bolucu": { ad: "Ayarlanabilir saat bölücü", sorular: [] },
+  "sinus-ureteci": { ad: "Sinüs üreteci ve adres sayacı", sorular: [] },
+  "ip-rom": { ad: "IP core ile ROM (BRAM)", sorular: [] },
+  xdc: { ad: "Kart ve kısıt dosyası (XDC)", sorular: [] },
+  "testbench-yapi": { ad: "Testbench'in yapısı", sorular: [] },
+  "after-zaman": { ad: "after ve zaman birimleri", sorular: [] },
+  "wait-turleri": { ad: "wait türleri", sorular: [] },
+  "otomatik-sinama": { ad: "Bütün girişleri tarama ve assert", sorular: [] },
+  "for-generate": { ad: "for generate", sorular: [] },
+  "loop-generate": { ad: "for loop ile for generate farkı", sorular: [] },
+  "generic-tasarim": { ad: "generic ile n bitlik tasarım", sorular: [] },
+  function: { ad: "function", sorular: [] },
+  "record-donus": { ad: "record ile birden çok sonuç", sorular: [] },
+  "moore-mealy": { ad: "Moore ve Mealy farkı", sorular: [] },
+  "fsm-yazim": { ad: "Durum makinesinin yazımı", sorular: [] },
+  "kenar-tespiti": { ad: "Kenar tespiti", sorular: [] },
+  "dizi-yakalama": { ad: "Dizi yakalama (1101)", sorular: [] },
+  "camasir-makinesi": { ad: "Çamaşır makinesi", sorular: [] },
 };
 
 // Soru kimliğinden kavrama

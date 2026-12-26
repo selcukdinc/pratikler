@@ -41,6 +41,7 @@ const IKONLAR = {
   sprint: "M20 12a8 8 0 11-2.3-5.7M20 4v4h-4M8 12l3 3 5-6",
   atolye: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6M17 14v6",
   cikmis: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5",
+  "bilgi-notu": "M6 3h12v18H6zM9 7h6M9 10h6M9 13h2M13 13h2M9 16h2M13 16h2",
   ders: "M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7M8 11h7",
   sorular: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
   ilerleme: "M4 20V11M10 20V5M16 20v-6M2 20h20",
@@ -385,6 +386,7 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
           ek={currentWeek !== null && <span className="nav-rozet" title={`Sorular ${currentWeek}. ${PRATIK.uniteAdi} dahil açık`}>{PRATIK.uniteKisa}{currentWeek}</span>}>
           Soru havuzu
         </NavLink>
+        {OZELLIKLER.bilgiNotu && <NavLink to={{ page: "bilgi-notu" }} current={route} ikon="bilgi-notu">Bilgi notu</NavLink>}
         {SINAVLAR.length > 0 && <NavLink to={{ page: "cikmis" }} current={route} ikon="cikmis">Çıkmış sorular</NavLink>}
         <NavLink to={{ page: "tekrar" }} current={route} ikon="tekrar"
           ek={tekrarSayisi > 0 && <span className="nav-rozet tekrar-rozet" title={`Bugün tekrar edilecek ${tekrarSayisi} soru`}>{tekrarSayisi}</span>}>

@@ -24,6 +24,16 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 82,
+    tarih: "2026-12-26",
+    baslik: "FPGA: 7, 8, 10 ve 11. haftalar ve tek sayfalık bilgi notu",
+    maddeler: [
+      "FPGA'ya dört hafta eklendi: **component, saat bölücü ve IP core ile ROM** (7), **Nexys 4 kartı ve testbench** (8), **for generate, generic ve function** (10), **durum makineleri** (11). Derslerdeki örnekler tarayıcıda çalışır.",
+      "Bu haftalar için 75 yeni soru var. Beşinde kodu sen yazarsın: saat bölücü, 4 bitlik toplayıcı, eşlik denetimi, 1101 yakalayıcı ve çamaşır makinesi.",
+      "Menüdeki yeni **Bilgi notu** sayfası bütün dersin en önemli ayrıntılarını bir A4'ün önüne ve arkasına sığdırır. Yazdırabilir ya da PDF olarak indirebilirsin.",
+    ],
+  },
+  {
     pr: 80,
     tarih: "2026-12-24",
     baslik: "Yeni pratik: Tonal Armoni",

@@ -74,6 +74,11 @@ const EKRANLAR: Record<Route["page"], Ekran> = {
       a("ders-gezinti", "Öbür üniteler", "Önceki ya da sonraki üniteye geç."),
     ],
   },
+  "bilgi-notu": {
+    ad: "Bilgi notu",
+    ozet: "Dersin en önemli ayrıntıları tek bir A4'ün önünde ve arkasında.",
+    adimlar: [a("not-yazdir", "Yazdır ya da indir", "Çift taraflı yazdır. PDF istersen yazdırma penceresinde hedefi PDF seç.")],
+  },
   lab: {
     ad: "Sanal Lab",
     ozet: "Konuları değerleri değiştirip sonucu izleyerek denersin.",

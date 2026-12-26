@@ -19,6 +19,16 @@ import type { AtolyeIcerigi } from "../backlog/gorev";
 import type { SeviyeTestiTanimi } from "../components/SeviyeTesti";
 import { ETKILESIMLER } from "../components/etkilesim";
 
+// Bilgi notu (cheat sheet): bir A4'ün ön ve arka yüzündeki bölümler
+export interface BilgiNotuIcerigi {
+  baslik: string;
+  yuzler: [NotBolumu[], NotBolumu[]];
+}
+export interface NotBolumu {
+  baslik: string;
+  metin: string;
+}
+
 export interface PratikIstemciIcerigi {
   dersler?: Ders[];
   // Ünite -> kavram -> soru kartındaki "Derste oku" bağlantısının bölümü (0'dan)
@@ -40,18 +50,21 @@ export interface PratikIstemciIcerigi {
   sprintSimulatoru?: () => Promise<SprintIcerigi>;
   // Backlog Atölyesi (Backlog): menüde sayfası; senaryo ve görevler sayfa açılınca yüklenir
   backlogAtolyesi?: () => Promise<AtolyeIcerigi>;
+  // Yazdırılabilir bilgi notu: menüde sayfası; içeriği sayfa açılınca yüklenir
+  bilgiNotu?: () => Promise<BilgiNotuIcerigi>;
   // "Nereden başlamalıyım?" seviye testi (ders listesinin başında; uniteGruplari gerekir)
   seviyeTesti?: SeviyeTestiTanimi;
 }
 
 // Açık pratiğin özellikleri; menü ve sayfalar buna bakar
-export const OZELLIKLER: { matstudio: boolean; vhdl: boolean; gitSandbox: (() => Promise<Gorev[]>) | null; mesajlasma: boolean; sprint: (() => Promise<SprintIcerigi>) | null; atolye: (() => Promise<AtolyeIcerigi>) | null; seviyeTesti: SeviyeTestiTanimi | null } = {
+export const OZELLIKLER: { matstudio: boolean; vhdl: boolean; gitSandbox: (() => Promise<Gorev[]>) | null; mesajlasma: boolean; sprint: (() => Promise<SprintIcerigi>) | null; atolye: (() => Promise<AtolyeIcerigi>) | null; bilgiNotu: (() => Promise<BilgiNotuIcerigi>) | null; seviyeTesti: SeviyeTestiTanimi | null } = {
   matstudio: false,
   mesajlasma: false,
   sprint: null,
   atolye: null,
   vhdl: false,
   gitSandbox: null,
+  bilgiNotu: null,
   seviyeTesti: null,
 };
 
@@ -73,6 +86,7 @@ export function icerigiKur(i: PratikIstemciIcerigi) {
   OZELLIKLER.mesajlasma = i.mesajlasma ?? false;
   OZELLIKLER.sprint = i.sprintSimulatoru ?? null;
   OZELLIKLER.atolye = i.backlogAtolyesi ?? null;
+  OZELLIKLER.bilgiNotu = i.bilgiNotu ?? null;
   OZELLIKLER.seviyeTesti = i.seviyeTesti ?? null;
 }
 
