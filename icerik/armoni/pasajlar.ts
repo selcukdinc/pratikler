@@ -1,6 +1,6 @@
 // Tonal Armoni'nin ders ve soru şekilleri: her biri kısa yazımla (src/armoni/denetim.ts
 // pasajOku) yazılmış kendi pasajımızdır; kitabın nota örnekleri kopyalanmadı. Şekiller
-// istemcide porte.ts ile çizilir. `beklenen` alanı şeklin ne gösterdiğini söyler ve
+// istemcide porteCizim.ts ile çizilir. `beklenen` alanı şeklin ne gösterdiğini söyler ve
 // armoni.test.ts bunu kural denetimiyle sınar: soru "burada paralel 5'li var" diyorsa
 // denetim de aynısını bulmalıdır.
 //

@@ -1,8 +1,8 @@
-// Porte çiziminin React sarmalayıcısı: çizim porte.ts'ten gelir, üstüne tıklama
+// Porte çiziminin React sarmalayıcısı: çizim porteCizim.ts'ten gelir, üstüne tıklama
 // alanları, seçili nota halkası ve fareyle gezerken hayalet nota konur.
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { porteCiz, type PorteSecenekleri } from "./porte";
+import { porteCiz, type PorteSecenekleri } from "./porteCizim";
 import type { PasajAkoru, Ses } from "./denetim";
 import "./armoni.css";
 

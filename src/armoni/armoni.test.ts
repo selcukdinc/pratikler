@@ -4,7 +4,7 @@ import { aralik, aralikAdi, nota, perdeUstu, perdeYazi } from "./nota";
 import { akorPerdeleri, akorTani, donanim, romaOku, romaYazi, ton } from "./ton";
 import { denetle, hareket, melodiDenetle, pasajOku, yapi, type KuralId } from "./denetim";
 import { akorBoz, akorUret, diziSesle, dizilisler, hareketUret, melodiOner, tohumlu } from "./uretec";
-import { porteCiz } from "./porte";
+import { porteCiz } from "./porteCizim";
 
 const kurallar = (p: string, t?: string, roma?: string[]) => [...new Set(denetle(pasajOku(p), { ton: t ? ton(t) : undefined, roma }).map((s) => s.kural))].sort();
 

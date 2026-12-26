@@ -7,7 +7,7 @@ import { denetle, hareket, hatalar, melodiDenetle, pasajOku, SESLER, yapi, type 
 import { akorTani, romaOku, romaYazi, ton } from "../../src/armoni/ton";
 import { nota, type Nota } from "../../src/armoni/nota";
 import { dizilisler, melodiOner } from "../../src/armoni/uretec";
-import { porteSekli } from "../../src/armoni/porte";
+import { porteSekli } from "../../src/armoni/porteCizim";
 import { sorular } from "./sorular/index";
 
 const tani = (t: string, a: PasajAkoru) => {

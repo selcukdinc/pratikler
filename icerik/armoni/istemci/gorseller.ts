@@ -1,8 +1,8 @@
-// Tonal Armoni'nin şekilleri: pasajlar.ts'teki kendi yazdığımız pasajlar porte.ts ile
+// Tonal Armoni'nin şekilleri: pasajlar.ts'teki kendi yazdığımız pasajlar porteCizim.ts ile
 // çizilir. Ders şekilleri (G-H) dinlenebilir (./etkilesim DinlenirPorte); soru şekilleri
 // (G-S) düz çizimdir.
 import type { Gorsel } from "../../../src/gorseller/tip";
-import { porteSekli } from "../../../src/armoni/porte";
+import { porteSekli } from "../../../src/armoni/porteCizim";
 import { PASAJLAR } from "../pasajlar";
 
 export const GORSELLER: Gorsel[] = PASAJLAR.map((p) => {
