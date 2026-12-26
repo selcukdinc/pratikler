@@ -12,8 +12,9 @@ html, body { margin: 0; padding: 0; background: #fff; height: auto; overflow: vi
 .kagit-sayfa + .kagit-sayfa { break-before: page }
 .kagit-bos { display: none }`;
 
-// Kağıdı ayrı bir çerçevede yazdırır: yalnızca sayfalar ve sitenin stilleri
-export function kagitYazdir(kok: HTMLElement | null, mm: { en: number; boy: number }, ad: string) {
+// Kağıdı ayrı bir çerçevede yazdırır: yalnızca sayfalar ve sitenin stilleri. hazirla, basılacak
+// kopyayı yazdırmadan önce değiştirir.
+export function kagitYazdir(kok: HTMLElement | null, mm: { en: number; boy: number }, ad: string, hazirla?: (kopya: HTMLElement) => void) {
   if (!kok) return;
   const cerceve = document.createElement("iframe");
   cerceve.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
@@ -24,6 +25,7 @@ export function kagitYazdir(kok: HTMLElement | null, mm: { en: number; boy: numb
   kopya.className = "kagit-sayfalar";
   kok.querySelectorAll(".kagit-sayfalar .kagit-sayfa").forEach((e) => kopya.append(e.cloneNode(true)));
   kopya.querySelectorAll(".kagit-arac, .kagit-ipucu").forEach((e) => e.remove());
+  hazirla?.(kopya);
   d.open();
   d.write(`<!doctype html><html lang="tr" data-theme="light"><head><meta charset="utf-8"><title>${ad.replace(/</g, "")}</title>${stiller}
 <style>${YAZDIRMA_STILI(mm)}</style>

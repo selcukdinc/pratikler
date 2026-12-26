@@ -24,6 +24,15 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 83,
+    tarih: "2026-12-26",
+    baslik: "Bilgi notu Safari'de de doğru yazdırılıyor",
+    maddeler: [
+      "FPGA **Bilgi notu** Safari'den yazdırılınca ya da PDF olarak kaydedilince dört sütun tek sütuna dönüşüyor, metnin bir kısmı kağıdın dışında kalıyordu. Artık ekranda gördüğün gibi iki sayfa çıkar.",
+      "Yazı baskıda ekrandakinden küçük çıkıyordu; artık ekranda ölçülen puntoyla basılıyor.",
+    ],
+  },
+  {
     pr: 82,
     tarih: "2026-12-26",
     baslik: "FPGA: 7, 8, 10 ve 11. haftalar ve tek sayfalık bilgi notu",
