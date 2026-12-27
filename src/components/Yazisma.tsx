@@ -1,8 +1,8 @@
 // Yazışma listesi ve tek yazışma görünümü: üyenin /mesajlar sayfası ile yönetim panelinde ortak.
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { FormHatasi } from "./Form";
-import { MESAJ_SINIRI, type Yazisma, type YazismaOzeti } from "../../shared/sosyal";
+import { MESAJ_SINIRI, mesajHatasi, type Yazisma, type YazismaOzeti } from "../../shared/sosyal";
 import type { Sonuc } from "../lib/api";
 
 export const zaman = (ms: number) =>
@@ -46,6 +46,7 @@ export function YazismaGorunumu({ yukle, gonder, panel, durumDegistir, geri }: G
   const [hata, setHata] = useState<string | null>(null);
   const [mesgul, setMesgul] = useState(false);
   const id = useId();
+  const kutuRef = useRef<HTMLTextAreaElement>(null);
 
   const tazele = () => yukle().then(setY, () => setYok(true));
   useEffect(() => {
@@ -58,6 +59,12 @@ export function YazismaGorunumu({ yukle, gonder, panel, durumDegistir, geri }: G
 
   const yolla = async (e: FormEvent) => {
     e.preventDefault();
+    const mh = mesajHatasi(metin);
+    if (mh) {
+      setHata(mh);
+      kutuRef.current?.focus();
+      return;
+    }
     setMesgul(true);
     setHata(null);
     const r = await gonder(metin);
@@ -94,14 +101,23 @@ export function YazismaGorunumu({ yukle, gonder, panel, durumDegistir, geri }: G
         ))}
       </ol>
       {yazilabilir ? (
-        <form className="mesaj-form" onSubmit={yolla}>
+        <form className="mesaj-form" onSubmit={yolla} noValidate>
           <label htmlFor={id}>{panel ? "Cevap yaz" : "Mesaj yaz"}</label>
-          <textarea id={id} rows={4} maxLength={MESAJ_SINIRI} value={metin} onChange={(e) => setMetin(e.target.value)} />
+          <textarea
+            id={id}
+            ref={kutuRef}
+            rows={4}
+            maxLength={MESAJ_SINIRI}
+            value={metin}
+            onChange={(e) => { setMetin(e.target.value); if (hata) setHata(null); }}
+          />
           <FormHatasi hata={hata} />
           <div className="form-dugmeler">
-            <button className="primary" type="submit" disabled={!metin.trim() || mesgul}>Gönder</button>
+            <button className="il-dugme birincil" type="submit" disabled={mesgul}>
+              {mesgul ? "Gönderiliyor…" : "Gönder"}
+            </button>
             {durumDegistir && (
-              <button type="button" onClick={() => durum(y.status === "open" ? "closed" : "open")}>
+              <button type="button" className="il-dugme" onClick={() => durum(y.status === "open" ? "closed" : "open")}>
                 {y.status === "open" ? "Yazışmayı kapat" : "Yeniden aç"}
               </button>
             )}

@@ -48,7 +48,7 @@ export function AvatarSecici({ me, kapat }: Props) {
       <div className="pencere-ic">
         <h3 id="avatar-baslik">Avatarını seç</h3>
         <div className="avatar-onizleme">
-          <Avatar id={avatar} bg={zemin} size={72} />
+          <Avatar id={avatar} bg={zemin} size={72} harf={me.username} />
           <div>
             <strong>{secili?.ad}</strong>
             <fieldset className="zeminler">

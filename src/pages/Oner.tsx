@@ -109,7 +109,7 @@ export function Oner() {
       <div className={`oner-duzen gorunum-${gorunum}`}>
       <form className="soru-form" onSubmit={gonder}>
         {susturuldu && <p className="bad">Hesabın şu an öneri gönderemiyor. Bir yanlışlık olduğunu düşünüyorsan <a href={tabanaEkle("/mesajlar")}>yöneticiye yaz</a>.</p>}
-        <div className="form-izgara">
+        <div className="oner-konu">
           <Alan etiket="Konu">
             {(id) => (
               <select id={id} value={g.topicId} onChange={(e) => ayarla({ topicId: e.target.value })}>
@@ -117,6 +117,8 @@ export function Oner() {
               </select>
             )}
           </Alan>
+        </div>
+        <div className="form-izgara">
           <Alan etiket="Soru türü">
             {(id) => (
               <select id={id} value={g.type} onChange={(e) => (setTamam(false), setG(turDegistir(g, e.target.value as OneriTipi)))}>
@@ -185,7 +187,7 @@ export function Oner() {
         <FormHatasi hata={hata ?? (g.prompt ? yerelHata : null)} />
         {tamam && <p className="ok" role="status">Önerin alındı, teşekkürler. Durumunu aşağıdan izleyebilirsin.</p>}
         <div className="form-dugmeler" data-tur="oner-gonder">
-          <button className="primary" type="submit" disabled={!!yerelHata || mesgul || susturuldu}>Öneriyi gönder</button>
+          <button className="il-dugme birincil" type="submit" disabled={!!yerelHata || mesgul || susturuldu}>Öneriyi gönder</button>
         </div>
       </form>
 
