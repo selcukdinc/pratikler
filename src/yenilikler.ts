@@ -24,6 +24,16 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 87,
+    tarih: "2026-12-27",
+    baslik: "VLSI'ya yeni yazılı sorular ve dersler arası bağlantılar",
+    maddeler: [
+      "**VLSI** final hazırlığına dört yeni kod yazma sorusu eklendi: 15 TL içecek otomatı (Mealy), 1010 örtüşmeyen dizi yakalayıcı (Moore), kendini sınayan FSM testbench'i ve fazladan işaretçi bitli FIFO.",
+      "**Agile ve Scrum** ile **Backlog** arasındaki ortak konular tek yerde toplandı; diğer pratikte kısa özet ve doğrudan ünite bağlantısı kaldı.",
+      "**DSP** ile **Biyomedikal** arasındaki genel Fourier, DFT/FFT, filtre ve dalgacık anlatımları sadeleştirilip karşılıklı bağlandı; Biyomedikal'in sınav formülleri ve tıbbi örnekleri korundu.",
+    ],
+  },
+  {
     pr: 86,
     tarih: "2026-12-27",
     baslik: "İki yeni pratik ve Final çalışma sayfası",

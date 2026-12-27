@@ -14,7 +14,7 @@ export const UNITE_11: Ders = {
 
 Üç şeye dikkat:
 
-1. Refinement beş Scrum etkinliğinden biri **değildir**; büyüklüğü **işi yapacak Developers** belirler, PO ödünleşimleri anlamalarına yardım eder. Takımlar onu haftalık bir toplantıya bağlayabilir; Rehber bunu şart koşmaz.
+1. Refinement beş Scrum etkinliğinden biri **değildir** ve time-box'ı yoktur; büyüklüğü **işi yapacak Developers** belirler, PO ödünleşimleri anlamalarına yardım eder. Takımlar onu haftalık bir toplantıya bağlayabilir; Rehber bunu şart koşmaz.
 2. Rehber'in "hazır" tanımı tek cümledir: bir Sprint içinde Done yapılabilecek öğe. **Definition of Ready** ve **onay akışları** Rehber'de yoktur.
 3. Eski Rehber sürümleri (2013-2017) refinement'ın "genellikle kapasitenin %10'undan fazlasını almadığını" söylüyordu. 2020'de bu sayı kalktı; sahada hâlâ iyi bir başlangıç ölçüsüdür.
 `),

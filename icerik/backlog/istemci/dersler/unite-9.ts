@@ -111,7 +111,7 @@ Tahminin en büyük düşmanı yanlış sayılar değil, sayıların **yanlış 
 - **Puanı saate çevirmek:** göreli tahminin faydası kaybolur, puan bir iş taahhüdüne dönüşür.
 - **Tahmini söz saymak:** tahmin bir olasılık beyanıdır; söz gibi kullanılırsa takım kendini korumak için tampon ekler ve tahmin bilgi taşımaz olur.
 
-Takımları puanla karşılaştırmak (her takımın ölçeği kendine özgüdür) ve hız hedefi koyarak **puan enflasyonuna** yol açmak da aynı ölçü tuzağının parçasıdır; velocity tuzakları ve Goodhart yasası [Agile ve Scrum, 9. ünite](/agile/ders/9)'de ayrıntılı işlenir.
+Takımları puanla karşılaştırmak (her takımın ölçeği kendine özgüdür) ve hız hedefi koyarak **puan enflasyonuna** (aynı işe zamanla daha büyük puan verilmesi) yol açmak da aynı ölçü tuzağının parçasıdır; velocity tuzakları ve Goodhart yasası [Agile ve Scrum, 9. ünite](/agile/ders/9)'de ayrıntılı işlenir.
 `),
       dene: [p("kiyas"), p("enflasyon")],
     },
