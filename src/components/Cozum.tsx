@@ -19,7 +19,7 @@ export function Cozum({ text, tumu = false }: { text: string; tumu?: boolean }) 
       {fikir && <Markdown text={fikir} terim />}
       {adimlar.length > 0 && (
         <section className="cozum-adimlar" aria-label="Adım adım çözüm">
-          <h4>Adım adım çözüm</h4>
+          <h3>Adım adım çözüm</h3>
           <ol>
             {adimlar.slice(0, acik).map((a, i) => (
               <li key={i} className="cozum-adim">
@@ -30,10 +30,10 @@ export function Cozum({ text, tumu = false }: { text: string; tumu?: boolean }) 
           </ol>
           {acik < adimlar.length && (
             <div className="cozum-dugmeler">
-              <button className="primary" onClick={() => setAcik(acik + 1)}>
+              <button className="il-dugme" onClick={() => setAcik(acik + 1)}>
                 Sonraki adım ({acik + 1}/{adimlar.length})
               </button>
-              <button onClick={() => setAcik(adimlar.length)}>Tüm adımlar</button>
+              <button className="bagli-dugme" onClick={() => setAcik(adimlar.length)}>Tüm adımlar</button>
               <span className="hint">Sonraki adımı açmadan önce kendin bulmayı dene.</span>
             </div>
           )}

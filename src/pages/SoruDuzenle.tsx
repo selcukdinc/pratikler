@@ -3,6 +3,7 @@
 import { Cozum } from "../components/Cozum";
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { api } from "../lib/api";
+import { PRATIK } from "../lib/pratik";
 import { href, navigate } from "../lib/router";
 import { FormHatasi } from "../components/Form";
 import { Markdown } from "../components/Markdown";
@@ -114,7 +115,7 @@ export function SoruDuzenle({ id }: { id: string }) {
             {(id) => (
             <select id={id} value={g.topicId} onChange={(e) => ayarla({ topicId: e.target.value })}>
               {konular.map((k) => (
-                <option key={k.id} value={k.id}>H{k.week} · {k.title}</option>
+                <option key={k.id} value={k.id}>{PRATIK.uniteKisa}{k.week} · {k.title}</option>
               ))}
             </select>
             )}

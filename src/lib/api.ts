@@ -74,6 +74,7 @@ let basAn = 0;
 const BASLANGIC_OMRU_MS = 10_000;
 let tekrar: { gunluk: number; n: number; kirli: boolean } | null = null;
 let okunmamis: { deger: Okunmamis; an: number } | null = null;
+let ayrinti: Promise<IlerlemeAyrintisi> | null = null;
 const OKUNMAMIS_OMRU_MS = 5 * 60_000;
 
 function baslangic(): Promise<Baslangic> {
@@ -97,6 +98,7 @@ function oturumDegisti() {
   bas = null;
   tekrar = null;
   okunmamis = null;
+  ayrinti = null;
 }
 
 // Soru listesi: pratiğin bütün görünen soruları bir kez alınır, konu süzgeci burada uygulanır
@@ -186,6 +188,7 @@ export const api = {
       gunlukEsitle(r.data.gunluk);
       kutlamaBildir(r.data.gunluk);
       if (tekrar) tekrar.kirli = true;
+      ayrinti = null;
     }
     return r;
   },
@@ -194,7 +197,13 @@ export const api = {
     return topic ? liste.filter((q) => q.topicId === topic) : liste;
   },
   progress: () => guncelGet<TopicProgress[]>("/progress"),
-  ilerlemeAyrintisi: () => guncelGet<IlerlemeAyrintisi>("/progress/ayrinti"),
+  ilerlemeAyrintisi(): Promise<IlerlemeAyrintisi> {
+    if (!ayrinti) {
+      ayrinti = guncelGet<IlerlemeAyrintisi>("/progress/ayrinti");
+      ayrinti.catch(() => (ayrinti = null));
+    }
+    return ayrinti;
+  },
   tekrar: (s: { gunluk: number; ek: number; hafta: number | null; yanlis: boolean }) =>
     guncelGet<TekrarCevabi>(`/tekrar?gunluk=${s.gunluk}&ek=${s.ek}${s.hafta ? `&hafta=${s.hafta}` : ""}${s.yanlis ? "&yanlis=1" : ""}`),
   // Menüdeki sayı her sayfa değişiminde sorulur: bekleyen cevap varsa onların gönderimi
@@ -227,6 +236,7 @@ export const api = {
   // soru cevap anahtarı taşımıyorsa sunucuya sorulur
   async answer(q: Question, answer: Answer): Promise<AnswerResult> {
     await baslangic().catch(() => null);
+    ayrinti = null;
     const yerel = yerelCevapla(q, answer);
     if (yerel) {
       kutlamaBildir(yerel.gunluk);
@@ -282,7 +292,13 @@ export const api = {
   },
   ayarlar: {
     profil: (b: { publicProfile?: boolean; avatar?: string; avatarBg?: string | null; notifyEmail?: boolean; gunlukHedef?: number }) =>
-      post<Me>("/hesap/ayarlar/profil", b).then((r) => (r.ok && hedefDegisti(r.data.gunlukHedef), r)),
+      post<Me>("/hesap/ayarlar/profil", b).then((r) => {
+        if (r.ok) {
+          hedefDegisti(r.data.gunlukHedef);
+          if (b.gunlukHedef !== undefined) ayrinti = null;
+        }
+        return r;
+      }),
     parola: (mevcut: string, yeni: string) => post<{ ok: true }>("/hesap/ayarlar/parola", { mevcut, yeni }),
     kullaniciAdi: (yeni: string) => post<Me>("/hesap/ayarlar/kullanici-adi", { yeni }),
     eposta: (yeni: string, parola: string) => post<Kod>("/hesap/ayarlar/eposta", { yeni, parola }),

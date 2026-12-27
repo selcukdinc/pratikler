@@ -4,6 +4,7 @@ import { MessagesPanel } from "../components/MessagesPanel";
 import { WaveformView } from "../components/WaveformView";
 import { DuzenAlani, type PanelTanimi } from "../components/DuzenAlani";
 import { DuzenMenusu, useDuzen } from "../components/DuzenMenusu";
+import { MobilAracSekme } from "../components/MobilAracSekme";
 import type { PanelId } from "../../shared/duzen";
 import { checkSyntax, simulate, type SimFile, type VhdlStd } from "../sim/simulator";
 import { ORNEKLER, type Ornek } from "../sim/ornekler";
@@ -159,6 +160,7 @@ function BaglamMenusu({ x, y, ogeler, kapat }: { x: number; y: number; ogeler: M
 }
 
 type Tab = "messages" | "log";
+type MobilSekme = "kod" | "dalga" | "mesaj";
 type Diyalog =
   | { tur: "kaynak" }
   | { tur: "ornek" }
@@ -181,6 +183,7 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
   // Başarılı çalıştırma sayısı: dalga panelindeki parlamayı yeniden başlatır
   const [parla, setParla] = useState(0);
   const [tab, setTab] = useState<Tab>("messages");
+  const [mobilSekme, setMobilSekme] = useState<MobilSekme>("kod");
   const [gotoLine, setGotoLine] = useState<{ line: number; nonce: number }>();
   const [menu, setMenu] = useState<{ x: number; y: number; ogeler: MenuOgesi[] } | null>(null);
   const [duzen, setDuzen] = useDuzen("vhdl");
@@ -374,6 +377,7 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
     const r = await checkSyntax(ws.files, ws.std);
     yaz(r);
     setBusy(null);
+    if (!r.ok) setMobilSekme("mesaj");
     onStatus(r.ok ? `Sözdizimi temiz: ${ws.files.length} dosya analiz edildi (${Math.round(r.ms)} ms)` : ozet(r.messages));
   };
 
@@ -406,6 +410,8 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
     yaz(r, on);
     if (r.vcd) setVcd(r.vcd);
     setBusy(null);
+    if (r.vcd) setMobilSekme("dalga");
+    else setMobilSekme("mesaj");
     if (r.vcd && r.ok) setParla((n) => n + 1);
     if (r.vcd && r.ok) onStatus(`✓ Simülasyon tamamlandı: ${top}, ${ws.stopTime} (${Math.round(r.ms)} ms)`);
     else if (r.timedOut) onStatus("Simülasyon zaman sınırını aştı; sonsuz bir döngü olabilir");
@@ -451,11 +457,11 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
 
   const paneller: Partial<Record<PanelId, PanelTanimi>> = {
     sources: {
-      ad: "Sources",
+      ad: "Kaynaklar",
       sinif: "sources",
       baslik: (
         <>
-          <span className="panel-ad">Sources</span>
+          <span className="panel-ad">Kaynaklar</span>
           <button className="icon" onClick={() => setDiyalog({ tur: "kaynak" })} title="Yeni kaynak">＋</button>
         </>
       ),
@@ -557,9 +563,9 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
       baslik: (
         <div className="tabs" role="tablist">
           <button role="tab" aria-selected={tab === "messages"} onClick={() => setTab("messages")}>
-            Messages{messages.length > 0 && ` (${messages.length})`}
+            Mesajlar{messages.length > 0 && ` (${messages.length})`}
           </button>
-          <button role="tab" aria-selected={tab === "log"} onClick={() => setTab("log")}>Log</button>
+          <button role="tab" aria-selected={tab === "log"} onClick={() => setTab("log")}>Günlük</button>
         </div>
       ),
       govde: (
@@ -575,7 +581,7 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
   };
 
   return (
-    <div className="sandbox">
+    <div className="sandbox sandbox-vhdl" data-mobil-sekme={mobilSekme}>
       <div className="toolbar" data-tur="sim-araclar">
         <button className="primary" onClick={runCheck} disabled={busy !== null}>
           {busy === "check" ? "Kontrol ediliyor…" : "✓ Sözdizimi kontrolü"}
@@ -584,7 +590,7 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
           {busy === "sim" ? "Çalışıyor…" : "▶ Simülasyonu çalıştır"}
         </button>
         <label>
-          Top
+          Üst modül
           <select value={top} onChange={(e) => topYap(e.target.value)} disabled={!birimler.length}>
             {!top && <option value="">{birimler.length ? "seç…" : "entity yok"}</option>}
             {birimler.map((v) => (
@@ -627,6 +633,17 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
           onChange={(e) => (klasorGirdisindenAc(e.target.files), (e.target.value = ""))}
         />
       </div>
+
+      <MobilAracSekme
+        ad="Simülasyon panelleri"
+        aktif={mobilSekme}
+        sec={setMobilSekme}
+        sekmeler={[
+          { id: "kod", etiket: "Kod" },
+          { id: "dalga", etiket: "Dalga" },
+          { id: "mesaj", etiket: "Mesaj", sayac: messages.length },
+        ]}
+      />
 
       <DuzenAlani duzen={duzen} degistir={setDuzen} paneller={paneller} menuAc={(x, y, ogeler) => setMenu({ x, y, ogeler })} />
 

@@ -45,7 +45,7 @@ function YeniParola({ id, kimlik, tekrarSn }: { id: string; kimlik: string; tekr
 
   return (
     <form className="hesap-sayfa" onSubmit={gonder} noValidate>
-      <h2 data-tur="baslik">Yeni parola</h2>
+      <h1 className="sayfa-h1">Yeni parola</h1>
       <p>
         Bu bilgilerle kayıtlı bir hesap varsa, doğrulanmış e-posta adresine 4 haneli bir kod gönderdik. Kod 15 dakika
         geçerli.
@@ -86,7 +86,7 @@ export function SifreSifirla() {
   if (!epostaAcik) {
     return (
       <div className="hesap-sayfa">
-        <h2 data-tur="baslik">Parolamı unuttum</h2>
+        <h1 className="sayfa-h1">Parolamı unuttum</h1>
         <p className="uyari">Parola sıfırlama şu an kapalı, çünkü e-posta gönderimi henüz kurulmadı.</p>
       </div>
     );
@@ -105,7 +105,7 @@ export function SifreSifirla() {
 
   return (
     <form className="hesap-sayfa" onSubmit={gonder} noValidate>
-      <h2 data-tur="baslik">Parolamı unuttum</h2>
+      <h1 className="sayfa-h1">Parolamı unuttum</h1>
       <Alan etiket="Kullanıcı adı ya da e-posta" value={kimlik} onDeger={setKimlik} autoComplete="username" autoFocus />
       <FormHatasi hata={hata} />
       <div className="form-dugmeler" data-tur="form-gonder">

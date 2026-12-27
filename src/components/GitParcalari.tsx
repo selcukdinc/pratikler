@@ -54,6 +54,12 @@ const YARDIM = [
 ].join("\n");
 
 
+// Hata olmayan bilgilendirici git çıktıları (ör. "nothing to commit") kırmızı yazılmaz
+const BILGI_CIKTISI = /(?:nothing to commit|nothing added to commit|no changes added to commit|Nothing specified, nothing added|Already on |Already up to date|Everything up-to-date)/i;
+const HATA_ONEKI = /^(?:fatal|error):/mi;
+const ciktiTuru = (kod: number, cikti: string): SatirTuru =>
+  kod === 0 ? "cikti" : !HATA_ONEKI.test(cikti) && BILGI_CIKTISI.test(cikti) ? "bilgi" : "hata";
+
 // Bir komut satırını oturumda çalıştırır; yeni oturumu ve açılacak dosyayı döner
 export function oturumdaCalistir(oturum: Oturum, satir: string, aciklamalar: boolean): { oturum: Oturum; editor?: string; degisti: boolean } {
   const temiz = satir.trim();
@@ -71,7 +77,7 @@ export function oturumdaCalistir(oturum: Oturum, satir: string, aciklamalar: boo
     return { oturum: { ...oturum, satirlar: [...satirlar, { tur: "hata", metin: `Sandbox bu komutu çalıştıramadı: ${(e as Error).message}` }], komutlar }, degisti: false };
   }
   const yeni: Satir[] = r.sonuc.temizle ? [] : satirlar;
-  if (r.sonuc.cikti) yeni.push({ tur: r.sonuc.kod === 0 ? "cikti" : "hata", metin: r.sonuc.cikti });
+  if (r.sonuc.cikti) yeni.push({ tur: ciktiTuru(r.sonuc.kod, r.sonuc.cikti), metin: r.sonuc.cikti });
   if (aciklamalar) {
     const not = aciklama(satir, r.sonuc, oturum.ortam, r.ortam);
     if (not) yeni.push({ tur: "not", metin: not });
@@ -86,7 +92,7 @@ export function oturumdaKaydet(oturum: Oturum, yol: string, metin: string): { ot
   const ozel = gitDosyasi(yol);
   const satirlar: Satir[] = [...oturum.satirlar];
   if (ozel) {
-    if (r.sonuc.cikti) satirlar.push({ tur: r.sonuc.kod === 0 ? "cikti" : "hata", metin: r.sonuc.cikti });
+    if (r.sonuc.cikti) satirlar.push({ tur: ciktiTuru(r.sonuc.kod, r.sonuc.cikti), metin: r.sonuc.cikti });
   } else satirlar.push({ tur: "bilgi", metin: `${yol} kaydedildi.` });
   const editor = r.sonuc.editor ? { yol: r.sonuc.editor, metin: editorIcerigi(r.ortam, r.sonuc.editor) } : undefined;
   return { oturum: { ...oturum, ortam: r.ortam, satirlar }, editor };

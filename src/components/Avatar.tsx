@@ -125,11 +125,21 @@ interface Props {
   bg?: string | null;
   size?: number;
   title?: string;
+  // Avatarı olmayan üyede adının baş harfi görünür
+  harf?: string | null;
 }
 
-export function Avatar({ id, bg, size = 32, title }: Props) {
+export function Avatar({ id, bg, size = 32, title, harf }: Props) {
   const cizim = id ? CIZIMLER[id] : undefined;
-  const ad = title ?? (id ? AVATARLAR.find((a) => a.id === id)?.ad : undefined) ?? "Avatar";
+  const ilk = harf?.trim().charAt(0).toLocaleUpperCase("tr");
+  const ad = title ?? (id ? AVATARLAR.find((a) => a.id === id)?.ad : undefined) ?? (ilk ? `${harf} avatarı` : "Avatar");
+  const stil = !cizim && ilk
+    ? bg
+      ? { background: bg, color: "#1f1f1f" }
+      : { background: "var(--text)", color: "var(--panel)" }
+    : bg
+      ? { background: bg, color: "#1f1f1f" }
+      : undefined;
   return (
     <svg
       className="avatar"
@@ -138,11 +148,11 @@ export function Avatar({ id, bg, size = 32, title }: Props) {
       height={size}
       role="img"
       aria-label={ad}
-      style={bg ? { background: bg, color: "#1f1f1f" } : undefined}
+      style={stil}
     >
       <title>{ad}</title>
       <g fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
-        {cizim ?? <T x={24} y={25} s={22}>?</T>}
+        {cizim ?? <T x={24} y={25} s={22}>{ilk || "?"}</T>}
       </g>
     </svg>
   );

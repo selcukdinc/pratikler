@@ -9,8 +9,22 @@ import { PRATIK } from "../lib/pratik";
 import "./BilgiNotu.css";
 
 const A4 = KAGIT_MM.A4;
+const PX_MM = 96 / 25.4;
 // En büyük punto, 45 karakterlik kod satırının sütuna sığdığı değerdir
 const PUNTO = { en: 5.9, az: 4 };
+
+const DAR_MEDYA = "(max-width: 640px)";
+function useDar(): boolean {
+  const [dar, setDar] = useState(() => typeof matchMedia === "function" && matchMedia(DAR_MEDYA).matches);
+  useEffect(() => {
+    if (typeof matchMedia !== "function") return;
+    const m = matchMedia(DAR_MEDYA);
+    const f = () => setDar(m.matches);
+    m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  return dar;
+}
 
 const SUTUN = 4; // BilgiNotu.css column-count ile aynı
 
@@ -63,17 +77,34 @@ function sutunlaraBol(s: HTMLElement): HTMLElement[] {
 export function BilgiNotu() {
   const [not, setNot] = useState<BilgiNotuIcerigi | null>(null);
   const [hata, setHata] = useState(false);
-  const [olcek, setOlcek] = useState(1.3);
+  const [olcek, setOlcek] = useState(1);
+  const dar = useDar();
+  const [kagitGor, setKagitGor] = useState(false);
   const kok = useRef<HTMLDivElement>(null);
+  const olcekAyarlandi = useRef(false);
+  const kagitAcik = !dar || kagitGor;
 
   useEffect(() => {
     OZELLIKLER.bilgiNotu?.().then(setNot, () => setHata(true));
   }, []);
 
+  // Açılışta sayfaya sığdır (masaüstü / kağıt görünümü)
+  useLayoutEffect(() => {
+    const el = kok.current;
+    if (!el || !not || !kagitAcik || olcekAyarlandi.current) return;
+    const en = el.clientWidth - 28;
+    if (en > 0) {
+      const sigan = en / (A4.en * PX_MM);
+      const yuvarlak = Math.min(2, Math.max(0.5, Math.round(sigan * 20) / 20));
+      setOlcek(yuvarlak);
+      olcekAyarlandi.current = true;
+    }
+  }, [not, kagitAcik]);
+
   // İki yüze de sığan en büyük punto; yazı tipi bilgisayara göre değiştiği için ölçülür
   useLayoutEffect(() => {
     const el = kok.current;
-    if (!el || !not) return;
+    if (!el || !not || !kagitAcik) return;
     const sutunlar = [...el.querySelectorAll<HTMLElement>(".not-sutunlar")];
     const sigdir = () => {
       for (let p = PUNTO.en; p >= PUNTO.az; p = Math.round((p - 0.1) * 10) / 10) {
@@ -83,7 +114,7 @@ export function BilgiNotu() {
     };
     sigdir();
     void document.fonts?.ready.then(sigdir);
-  }, [not]);
+  }, [not, kagitAcik]);
 
   const yazdir = (ad: string) =>
     kagitYazdir(kok.current, A4, ad, (kopya) => {
@@ -101,11 +132,37 @@ export function BilgiNotu() {
   if (!OZELLIKLER.bilgiNotu) return <p className="empty">Bu pratiğin bilgi notu henüz yok.</p>;
   if (hata) return <p className="empty" role="alert">Bilgi notu yüklenemedi. Sayfayı yenile.</p>;
   if (!not) return <p className="empty" role="status">Yükleniyor…</p>;
+
+  if (!kagitAcik) {
+    const bolumler = not.yuzler.flat();
+    return (
+      <div className="bilgi-notu not-okuma-kap">
+        <div className="not-arac">
+          <h2 className="sayfa-h1">{not.baslik}</h2>
+          <button type="button" onClick={() => setKagitGor(true)}>Kağıdı gör / yazdır</button>
+        </div>
+        <div className="not-okuma">
+          {bolumler.map((b) => (
+            <section key={b.baslik} className="not-okuma-bolum">
+              <h2>{b.baslik}</h2>
+              <Markdown text={b.metin} />
+            </section>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bilgi-notu">
       <div className="not-arac">
+        {dar && <button type="button" onClick={() => setKagitGor(false)}>← Okuma görünümü</button>}
         <button className="primary" data-tur="not-yazdir" onClick={() => yazdir(not.baslik)}>Yazdır / PDF indir</button>
-        <label>Yakınlık <input type="range" min={0.5} max={2} step={0.1} value={olcek} onChange={(e) => setOlcek(Number(e.target.value))} /></label>
+        <label>
+          Yakınlık
+          <input type="range" min={0.5} max={2} step={0.05} value={olcek} onChange={(e) => setOlcek(Number(e.target.value))} />
+          <span className="not-yuzde">%{Math.round(olcek * 100)}</span>
+        </label>
         <span className="not-ipucu">Bir A4, ön ve arka. Yazdırırken çift taraflıyı aç, ölçeği %100 bırak, üstbilgi ve altbilgiyi kapat.</span>
       </div>
       <div className="not-kaydir" ref={kok} tabIndex={0} role="region" aria-label={`${not.baslik} önizlemesi`} style={{ ["--kagit-olcek" as string]: olcek }}>

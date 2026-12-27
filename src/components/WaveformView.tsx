@@ -70,7 +70,27 @@ export function WaveformView({ vcd }: Props) {
   }, [vcd]);
 
   const endNs = Math.max(vcd.endTime / FS_PER_NS, 1);
-  const [view, setView] = useState({ start: 0, span: endNs });
+  // Başlangıçta okunur bir pencere (yaklaşık ilk 20 saat kenarı) gösterilir
+  const baslangicAraligi = useMemo(() => {
+    const tekBit = signals.filter((s) => s.width === 1 && s.changes.length > 22);
+    const saat =
+      tekBit.find((s) => /clk|clock|saat/i.test(s.name)) ??
+      tekBit.sort((a, b) => b.changes.length - a.changes.length)[0];
+    if (saat) {
+      const kenar = saat.changes[20]![0] / FS_PER_NS;
+      if (kenar > 0 && kenar < endNs) return Math.min(endNs, Math.max(1, kenar));
+    }
+    const t = new Set<number>();
+    for (const sig of signals) for (const [fs] of sig.changes) t.add(fs / FS_PER_NS);
+    const sirali = [...t].sort((a, b) => a - b);
+    if (sirali.length > 22) {
+      const kenar = sirali[20]!;
+      if (kenar > 0 && kenar < endNs) return Math.min(endNs, Math.max(1, kenar));
+    }
+    return endNs;
+  }, [signals, endNs]);
+
+  const [view, setView] = useState({ start: 0, span: baslangicAraligi });
   const [cursorNs, setCursorNs] = useState(0);
   const [radix, setRadix] = useState<Record<string, Radix>>({});
   const [analog, setAnalog] = useState<Record<string, boolean>>({});
@@ -78,7 +98,7 @@ export function WaveformView({ vcd }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(600);
 
-  useEffect(() => setView({ start: 0, span: endNs }), [endNs]);
+  useEffect(() => setView({ start: 0, span: baslangicAraligi }), [baslangicAraligi]);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -259,7 +279,7 @@ export function WaveformView({ vcd }: Props) {
       <div className="wave-toolbar">
         <button onClick={() => zoom(0.5)} title="Yakınlaştır">＋</button>
         <button onClick={() => zoom(2)} title="Uzaklaştır">－</button>
-        <button onClick={() => setView({ start: 0, span: endNs })} title="Tümünü sığdır">⤢</button>
+        <button onClick={() => setView({ start: 0, span: endNs })} title="Tümünü göster">Tümünü göster</button>
         <span className="wave-time">İmleç: {nsLabel(cursorNs)}</span>
         <span className="wave-time">Sim süresi: {nsLabel(endNs)}</span>
       </div>

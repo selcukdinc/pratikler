@@ -21,7 +21,7 @@ export function HavuzGiris({ kod }: { kod: string }) {
   if (yok) {
     return (
       <div className="havuz-giris">
-        <h2>Bu havuz bulunamadı</h2>
+        <h1 className="sayfa-h1">Bu havuz bulunamadı</h1>
         <p>Bağlantı yanlış yazılmış ya da hoca havuzu kaldırmış olabilir. <a href={href({ page: "sorular", topic: undefined })}>Bütün sorulara git</a></p>
       </div>
     );
@@ -32,7 +32,7 @@ export function HavuzGiris({ kod }: { kod: string }) {
   return (
     <div className="havuz-giris">
       <p className="soluk">{PRATIK.ad} · soru havuzu</p>
-      <h2>{h.ad}</h2>
+      <h1 className="sayfa-h1">{h.ad}</h1>
       <p>
         {h.hoca ? <><strong>{h.hoca}</strong> bu {h.soruSayisi} soruyu seçti.</> : <>Bu havuzda {h.soruSayisi} soru var.</>}
         {h.sonTarih && <> Sınav tarihi: <strong>{tarihYazi(h.sonTarih)}</strong>.</>}

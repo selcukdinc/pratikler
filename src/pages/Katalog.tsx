@@ -2,17 +2,18 @@
 // hemen altında giriş yapmış kişinin kaldığı dersler ve alanlara göre süzülen ders rafı;
 // sitenin kime ne kazandırdığı en altta sekmeli olarak anlatılır. Hesap bütün pratiklerde ortaktır.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { KatalogPratik, PratikIlerlemesi } from "../../shared/api";
 import { KADEMELER, PRATIKLER, kademeBul, kademeninPratikleri, pratiginKademesi } from "../../icerik/index";
 import { api } from "../lib/api";
 import { pratikBaglantisi } from "../lib/pratik";
 import { href, tabanaEkle } from "../lib/router";
 import { useOturum } from "../lib/oturum";
+import { Daktilo, hareketAzaltilmis, useDaktilo } from "../components/Daktilo";
 import { KartIskeleti } from "../components/Iskelet";
+import { Sayac } from "../components/Sayilar";
 import { KITLELER, Vitrin } from "../components/Vitrin";
 import { dersAra, vurguParcalari } from "../lib/ders-arama";
-import "@fontsource-variable/literata";
 import "../cati.css";
 import { BAGIMSIZLIK_BASLIK, BAGIMSIZLIK_KISA, BAGIMSIZLIK_METNI } from "../lib/bagimsizlik";
 
@@ -114,14 +115,74 @@ function NasilCalisir() {
 
 const TUMU = "Tümü";
 const OKUL = "Okul";
+const ARAMA_ORNEKLERI = ["Fourier", "başabaş noktası", "rebase"] as const;
+
+type AcilisIsaret =
+  | { tur: "logo"; id: string; x: number; y: number; boy: number; uzak: -30 | -70 | -120 }
+  | { tur: "sik"; harf: string; dolu?: boolean; x: number; y: number; boy: number; uzak: -30 | -70 | -120 };
+
+// Açılışın sağ boşluğunda üç derinlikte 9 durağan daire (>=1100 px, yalnızca görsel)
+const ACILIS_ISARETLER: readonly AcilisIsaret[] = [
+  { tur: "logo", id: "fpga", x: 18, y: 14, boy: 56, uzak: -70 },
+  { tur: "sik", harf: "A", dolu: true, x: 64, y: 8, boy: 42, uzak: -30 },
+  { tur: "logo", id: "kimya", x: 78, y: 30, boy: 60, uzak: -120 },
+  { tur: "sik", harf: "B", x: 42, y: 36, boy: 44, uzak: -30 },
+  { tur: "logo", id: "dsp", x: 10, y: 54, boy: 58, uzak: -120 },
+  { tur: "sik", harf: "C", dolu: true, x: 56, y: 60, boy: 46, uzak: -70 },
+  { tur: "logo", id: "git", x: 82, y: 68, boy: 52, uzak: -70 },
+  { tur: "sik", harf: "D", x: 30, y: 80, boy: 40, uzak: -30 },
+  { tur: "logo", id: "fizik", x: 62, y: 86, boy: 54, uzak: -120 },
+];
+
+// Katalog arama kutusunda 1,2 sn bekleyip 3 gerçek örneği daktilo ile gösterir, sonra durur (<5 sn, WCAG 2.2.2)
+function useAramaOrnekleri(aktif: boolean): { metin: string; gorunur: boolean } {
+  const [faz, setFaz] = useState<"bekle" | "yaz" | "sil" | "bitti">(() =>
+    hareketAzaltilmis() ? "bitti" : "bekle",
+  );
+  const [indeks, setIndeks] = useState(0);
+
+  useEffect(() => {
+    if (!aktif && faz !== "bitti") setFaz("bitti");
+  }, [aktif, faz]);
+
+  useEffect(() => {
+    if (faz === "bitti") return;
+    const basla = setTimeout(() => setFaz((f) => (f === "bekle" ? "yaz" : f)), 1200);
+    const sinir = setTimeout(() => setFaz("bitti"), 4800);
+    return () => {
+      clearTimeout(basla);
+      clearTimeout(sinir);
+    };
+  }, []);
+
+  const hedef = faz === "yaz" ? ARAMA_ORNEKLERI[indeks]! : "";
+  const { metin, bitti } = useDaktilo(hedef, { hiz: 30, silmeHizi: 14 });
+
+  useEffect(() => {
+    if (faz === "yaz" && bitti && metin === ARAMA_ORNEKLERI[indeks]) {
+      const t = setTimeout(() => {
+        if (indeks + 1 < ARAMA_ORNEKLERI.length) setIndeks((i) => i + 1);
+        else setFaz("sil");
+      }, 420);
+      return () => clearTimeout(t);
+    }
+    if (faz === "sil" && bitti && metin === "") {
+      setFaz("bitti");
+    }
+  }, [faz, bitti, metin, indeks]);
+
+  return { metin, gorunur: aktif && (faz === "yaz" || faz === "sil") };
+}
 
 export function Katalog() {
   const { me } = useOturum();
   const [liste, setListe] = useState<KatalogPratik[] | null>(null);
   const [ilerleme, setIlerleme] = useState<PratikIlerlemesi[]>([]);
   const [sorgu, setSorgu] = useState("");
+  const [odakli, setOdakli] = useState(false);
   const [suzgec, setSuzgec] = useState(TUMU);
   const kutu = useRef<HTMLInputElement>(null);
+  const ornek = useAramaOrnekleri(!odakli && sorgu === "");
 
   useEffect(() => {
     api.katalog().then(setListe, () =>
@@ -195,65 +256,124 @@ export function Katalog() {
     </p>
   );
 
+  const tekrarBekleyen = ilerleme.find((r) => r.bekleyen > 0) ?? null;
+  const digerIlerleme = tekrarBekleyen ? ilerleme.filter((r) => r.id !== tekrarBekleyen.id) : ilerleme;
+
   return (
     <div className="katalog">
       <section className="acilis" aria-labelledby="acilis-baslik">
-        <h1 id="acilis-baslik">Bugün hangi dersi çalışacaksın?</h1>
-        <form
-          className="ara" role="search" data-tur="ders-ara"
-          onSubmit={(e) => {
-            e.preventDefault();
-            // Enter ilk sonucu açar
-            const ilk = bulunan[0];
-            if (ilk) location.href = pratikBaglantisi(meta(ilk.ders.id));
-          }}
-        >
-          <label className="sr-only" htmlFor="ders-ara">Ders ara</label>
-          <svg className="ara-simge" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
-            <path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          <input
-            id="ders-ara" ref={kutu} type="search" value={sorgu} autoComplete="off" spellCheck={false} enterKeyHint="search"
-            placeholder="Dersin ya da konunun adını yaz"
-            onChange={(e) => { setSorgu(e.target.value); setSuzgec(TUMU); }}
-            onKeyDown={(e) => { if (e.key === "Escape" && sorgu) { e.preventDefault(); setSorgu(""); } }}
-          />
-          {sorgu && (
-            <button type="button" className="ara-sil" onClick={() => { setSorgu(""); kutu.current?.focus(); }}>
-              Temizle
-            </button>
-          )}
-        </form>
-        <p className="acilis-giris">
-          {liste && toplamSoru > 0 && <>{liste.length} derste {sayi(toplamSoru)} soru. </>}
-          Ücretsiz ve reklamsız; hesap açmadan hemen çözmeye başlayabilirsin.
-        </p>
-      </section>
-
-      {ilerleme.length > 0 && !araniyor && (
-        <section className="devam" aria-labelledby="devam">
-          <h2 id="devam">Kaldığın yerden devam et</h2>
-          <ul className="devam-liste">
-            {ilerleme.map((r) => {
-              const p = meta(r.id);
-              const oran = r.denenen ? Math.round((100 * r.dogru) / r.denenen) : 0;
+        <div className="acilis-isaretler" aria-hidden="true">
+          {ACILIS_ISARETLER.map((isaret, i) => {
+            const stil = {
+              left: `${isaret.x}%`,
+              top: `${isaret.y}%`,
+              width: `${isaret.boy}px`,
+              height: `${isaret.boy}px`,
+              marginLeft: `${-isaret.boy / 2}px`,
+              marginTop: `${-isaret.boy / 2}px`,
+              "--uzak": `${isaret.uzak}px`,
+            } as CSSProperties;
+            if (isaret.tur === "logo") {
+              const p = meta(isaret.id);
               return (
-                <li key={r.id}>
-                  <a href={pratikBaglantisi(p)}>
-                    <KartLogosu id={r.id} />
-                    <span className="raf-govde">
-                      <strong>{p.ad}</strong>
-                      <span className="raf-sayilar">{r.denenen} soru denedin, %{oran} doğru. Son çalışma {tarih(r.son)}.</span>
-                      {r.bekleyen > 0 && <span className="devam-tekrar">Bugün {r.bekleyen} soru tekrarını bekliyor</span>}
-                    </span>
-                  </a>
-                </li>
+                <span key={i} className="acilis-isaret acilis-isaret-logo" style={stil}>
+                  {p.logo ? <img src={p.logo} alt="" width={34} height={34} loading="lazy" /> : p.ad.charAt(0)}
+                </span>
               );
-            })}
-          </ul>
-        </section>
-      )}
+            }
+            return (
+              <span key={i} className={`acilis-isaret acilis-isaret-sik${isaret.dolu ? " dolu" : ""}`} style={stil}>
+                {isaret.harf}
+              </span>
+            );
+          })}
+        </div>
+
+        <div className="acilis-icerik">
+          <h1 id="acilis-baslik">Bugün hangi dersi çalışacaksın?</h1>
+
+          {ilerleme.length > 0 && (
+            <section className="devam" aria-labelledby="devam">
+              <h2 id="devam">Kaldığın yerden devam et</h2>
+              {tekrarBekleyen && (() => {
+                const p = meta(tekrarBekleyen.id);
+                const oran = tekrarBekleyen.denenen ? Math.round((100 * tekrarBekleyen.dogru) / tekrarBekleyen.denenen) : 0;
+                return (
+                  <div className="devam-birincil">
+                    <a className="devam-birincil-bilgi" href={pratikBaglantisi(p)}>
+                      <KartLogosu id={tekrarBekleyen.id} />
+                      <span className="raf-govde">
+                        <strong>{p.ad}</strong>
+                        <span className="raf-sayilar">{tekrarBekleyen.denenen} soru denedin, %{oran} doğru. Son çalışma {tarih(tekrarBekleyen.son)}.</span>
+                        <span className="devam-tekrar">Bugün {tekrarBekleyen.bekleyen} soru tekrarını bekliyor</span>
+                      </span>
+                    </a>
+                    <a className="il-dugme birincil" href={pratikBaglantisi(p, "/tekrar")}>Tekrara başla</a>
+                  </div>
+                );
+              })()}
+              {digerIlerleme.length > 0 && (
+                <ul className="devam-liste">
+                  {digerIlerleme.map((r) => {
+                    const p = meta(r.id);
+                    const oran = r.denenen ? Math.round((100 * r.dogru) / r.denenen) : 0;
+                    return (
+                      <li key={r.id}>
+                        <a href={pratikBaglantisi(p)}>
+                          <KartLogosu id={r.id} />
+                          <span className="raf-govde">
+                            <strong>{p.ad}</strong>
+                            <span className="raf-sayilar">{r.denenen} soru denedin, %{oran} doğru. Son çalışma {tarih(r.son)}.</span>
+                            {r.bekleyen > 0 && <span className="devam-tekrar">Bugün {r.bekleyen} soru tekrarını bekliyor</span>}
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          )}
+
+          <form
+            className={`ara${ornek.gorunur ? " ornek-acik" : ""}`} role="search" data-tur="ders-ara"
+            onSubmit={(e) => {
+              e.preventDefault();
+              // Enter ilk sonucu açar
+              const ilk = bulunan[0];
+              if (ilk) location.href = pratikBaglantisi(meta(ilk.ders.id));
+            }}
+          >
+            <label className="sr-only" htmlFor="ders-ara">Ders ara</label>
+            <svg className="ara-simge" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <span className="ara-alan">
+              <input
+                id="ders-ara" ref={kutu} type="search" value={sorgu} autoComplete="off" spellCheck={false} enterKeyHint="search"
+                placeholder="Dersin ya da konunun adını yaz"
+                onFocus={() => setOdakli(true)}
+                onBlur={() => setOdakli(false)}
+                onChange={(e) => { setSorgu(e.target.value); setSuzgec(TUMU); }}
+                onKeyDown={(e) => { if (e.key === "Escape" && sorgu) { e.preventDefault(); setSorgu(""); } }}
+              />
+              {ornek.gorunur && <Daktilo className="ara-ornek" metin={ornek.metin} />}
+            </span>
+            {sorgu && (
+              <button type="button" className="ara-sil" onClick={() => { setSorgu(""); kutu.current?.focus(); }}>
+                Temizle
+              </button>
+            )}
+          </form>
+          <p className="acilis-giris">
+            {liste && toplamSoru > 0 && (
+              <>{liste.length} derste <Sayac deger={toplamSoru} sonek=" soru" anahtar="katalog-soru" bicimle={sayi} />. </>
+            )}
+            Ücretsiz ve reklamsız; hesap açmadan hemen çözmeye başlayabilirsin.
+          </p>
+        </div>
+      </section>
 
       <section id="pratikler" className="raf" aria-labelledby="raf-baslik">
         <div className="raf-ust">
@@ -338,14 +458,29 @@ export function KademeSayfasi({ id }: { id: string }) {
     <div className="katalog">
       <section className="raf" aria-labelledby="kademe-baslik">
         <div className="raf-ust">
-          <h2 id="kademe-baslik" data-tur="baslik">{k.ad}</h2>
-          <p>{k.aciklama}</p>
+          <h1 id="kademe-baslik">{k.ad}</h1>
         </div>
         {liste === null ? (
           <KartIskeleti />
         ) : liste.length === 0 ? (
           <p className="empty">Bu sınıfın dersleri hazırlanıyor.</p>
-        ) : (
+        ) : liste.length === 1 ? (() => {
+          const d = liste[0]!;
+          const p = meta(d.id);
+          return (
+            <div className="kademe-tek" data-tur="kademe-ders">
+              <KartLogosu id={d.id} />
+              <div className="raf-govde">
+                <strong>{d.ad}</strong>
+                <span className="raf-aciklama">{d.aciklama}</span>
+                <span className="raf-sayilar">
+                  {d.unite} {p.uniteAdi}{d.soru ? `, ${sayi(d.soru)} soru` : ""}
+                </span>
+              </div>
+              <a className="il-dugme birincil" href={pratikBaglantisi(p)}>Çöz</a>
+            </div>
+          );
+        })() : (
           <ul className="raf-liste">
             {liste.map((d) => (
               <li key={d.id} data-tur="kademe-ders">

@@ -1,10 +1,12 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { PRATIK_YA_DA_KATALOG, SITE_ADI, uniteYazi } from "./lib/pratik";
-import { HesapAlani, RolCipi, Shell, TemaDugmesi } from "./components/Shell";
+import { PRATIK_YA_DA_KATALOG } from "./lib/pratik";
+import { AtlamaBagi, GorunumMenusu, HesapAlani, RolCipi, Shell } from "./components/Shell";
+import { KonumYolu, sekmeBasligi, yol } from "./components/KonumYolu";
 import { KademeSayfasi, Katalog } from "./pages/Katalog";
 import { TurDugmesi } from "./tur/TurDugmesi";
 import { OlcekliSayfa } from "./components/Olcek";
-import { useRoute, type Route, tabanaEkle } from "./lib/router";
+import { useRoute, type Route } from "./lib/router";
+import { Bulunamadi } from "./components/Bulunamadi";
 import { api } from "./lib/api";
 import { OturumSaglayici } from "./lib/oturum";
 import { Final } from "./pages/Final";
@@ -12,14 +14,11 @@ import { Karma } from "./pages/Karma";
 import { Ders } from "./pages/Ders";
 import { Lab } from "./pages/Lab";
 import { Cikmis } from "./pages/Cikmis";
-import { deneyBul } from "./lab/deneyler";
-import { sinavBul } from "./cikmis/sinavlar";
 import { Terimler } from "./pages/Terimler";
 import { Yenilikler } from "./pages/Yenilikler";
 import { Sss, Tanitim } from "./pages/Tanitim";
 import { Questions } from "./pages/Questions";
 import { OZELLIKLER } from "./lib/icerik";
-import { dersBul } from "./dersler";
 
 import { GitIskeleti } from "./components/Iskelet";
 
@@ -51,43 +50,8 @@ import { Oner } from "./pages/Oner";
 import { Mesajlar } from "./pages/Mesajlar";
 import type { Topic } from "../shared/api";
 
-function baslik(route: Route, topicTitle?: string): string {
-  switch (route.page) {
-    case "pratik": return "KARMA TEST - Karışık sorular, karışık şıklar";
-    case "matstudio": return "MatStudio";
-    case "simulasyon": return "SİMÜLASYON ALANI - VHDL yaz, benzetimini çalıştır";
-    case "sandbox": return "GIT SANDBOX - Gerçek komutlar, sanal depo";
-    case "mesajlasma": return "MESAJLAŞMA SİMÜLATÖRÜ - Kendi uygulamanı tasarla";
-    case "sprint": return "SPRINT SİMÜLATÖRÜ - Bir Scrum takımını yönet";
-    case "atolye": return "BACKLOG ATÖLYESİ - Sprint'ten önceki işi yap";
-    case "lab": return route.deney ? `SANAL LAB - ${deneyBul(route.deney)?.ad ?? "Deney"}` : "SANAL LAB";
-    case "cikmis": return route.sinav ? `ÇIKMIŞ SORULAR - ${sinavBul(route.sinav)?.ad ?? "Sınav"}` : "ÇIKMIŞ SORULAR";
-    case "sorular": return `SORU HAVUZU - ${topicTitle ?? (route.hafta ? uniteYazi(route.hafta) : "Tüm sorular")}`;
-    case "bilgi-notu": return "BİLGİ NOTU - Bir A4'te bütün ders";
-    case "final": return "FİNAL ÇALIŞMA - Önce neye bakmalı?";
-    case "ders": return route.hafta ? `KONU ANLATIMI - ${dersBul(route.hafta)?.proje ? "Proje" : uniteYazi(route.hafta)}` : "KONU ANLATIMLARI";
-    case "ilerleme": return "İLERLEME - Konu bazlı durum";
-    case "tekrar": return "TEKRAR - Aralıklı tekrar";
-    case "hakkinda": return "HAKKINDA";
-    case "tanitim": return "NASIL KULLANILIR";
-    case "sss": return "SIK SORULAN SORULAR";
-    case "yenilikler": return "YENİLİKLER";
-    case "terimler": return "TERİMLER - Kavramlar sözlüğü";
-    case "gizlilik": return "GİZLİLİK";
-    case "giris": return "HESAP - Giriş";
-    case "kayit": return "HESAP - Kayıt";
-    case "sifre-sifirla": return "HESAP - Parola sıfırlama";
-    case "profil": return `PROFİL - ${route.ad}`;
-    case "ayarlar": return "HESAP - Ayarlar";
-    case "oner": return "SORU ÖNER";
-    case "mesajlar": return "MESAJLAR - Yöneticiyle yazışmalar";
-    case "yonetim": return "YÖNETİM";
-    case "sinavlar": return route.id ? "SINAV HAZIRLA - Kağıt" : "SINAV HAZIRLA - Sınavlarım";
-    case "havuz": return "SORU HAVUZU - Hocanın seçtiği sorular";
-    case "kademe": return "SINIF";
-    case "bulunamadi": return "SAYFA BULUNAMADI";
-  }
-}
+// Sayfa ölçeğinin dışında, ekranı kaplayan çalışma alanları (bilgi notu ölçeklenir ama kağıttır)
+const ARACLAR: Route["page"][] = ["matstudio", "simulasyon", "sandbox", "mesajlasma", "sprint", "atolye", "bilgi-notu"];
 
 // Çatı sitesi: katalog, giriş/kayıt ve gizlilik; pratik sayfaları pratiklerin kendi adreslerinde
 function CatiApp() {
@@ -101,25 +65,25 @@ function CatiApp() {
     route.page === "mesajlar" ? <Mesajlar id={route.id} /> :
     route.page === "yonetim" ? <Yonetim bolum={route.bolum} soru={route.soru} alt={route.alt} /> :
     route.page === "kademe" ? <KademeSayfasi id={route.id} /> :
+    route.page === "bulunamadi" ? <Bulunamadi katalog /> :
     <Katalog />;
+  const konum = yol(route);
+  const baslik = sekmeBasligi(konum);
   useEffect(() => {
-    document.title = SITE_ADI;
-  }, []);
+    document.title = baslik;
+  }, [baslik]);
   return (
     <OturumSaglayici>
       <div className="cati">
-        <header className="topbar katalog-ust">
-          <a className="brand" data-tur="marka" href={tabanaEkle("/")}>
-            <img src="/logolar/pratikler.svg" alt="" width={18} height={18} />
-            <span className="brand-ad">{SITE_ADI}</span>
-          </a>
-          <span className="bosluk" />
-          <TemaDugmesi />
+        <AtlamaBagi />
+        <header className="topbar">
+          <KonumYolu basamaklar={konum} route={route} />
+          <GorunumMenusu route={route} />
           <RolCipi />
           <HesapAlani route={route} />
           <TurDugmesi route={route} />
         </header>
-        <main>{sayfa.type === Katalog || sayfa.type === KademeSayfasi ? sayfa : <div className="cati-sayfa">{sayfa}</div>}</main>
+        <main id="icerik" tabIndex={-1}>{sayfa.type === Katalog || sayfa.type === KademeSayfasi ? sayfa : <div className="cati-sayfa">{sayfa}</div>}</main>
       </div>
     </OturumSaglayici>
   );
@@ -172,15 +136,19 @@ function PratikApp() {
   const sorularProps = route.page === "sorular" ? { topic: route.topic, hafta: route.hafta } : sonSorular;
 
   const topicTitle = route.page === "sorular" && route.topic ? topics.find((t) => t.id === route.topic)?.title : undefined;
-  const title = baslik(route, topicTitle);
+  const konum = yol(route, topicTitle);
+  const baslik = sekmeBasligi(konum);
+  // Araç ekranlarında görünen bir sayfa başlığı yoktur; ekran okuyucuya adı söylenir
+  const arac = ARACLAR.includes(route.page) || route.page === "yonetim" || (route.page === "sinavlar" && !!route.id);
 
   useEffect(() => {
-    document.title = `${title} · ${SITE_ADI}`;
-  }, [title]);
+    document.title = baslik;
+  }, [baslik]);
 
   return (
     <OturumSaglayici>
-      <Shell route={route} currentWeek={currentWeek} title={title} status={status} duyuru={duyuru}>
+      <Shell route={route} currentWeek={currentWeek} konum={konum} status={status} duyuru={duyuru}>
+        {arac && <h1 className="sr-only">{konum.at(-1)!.ad}</h1>}
         {matstudioVar && matstudioAcildi && (
           <div className="sayfa-tut" hidden={route.page !== "matstudio"}>
             <Suspense fallback={<p className="empty">MatStudio yükleniyor…</p>}>
@@ -217,7 +185,7 @@ function PratikApp() {
             <BacklogAtolyesi yukle={OZELLIKLER.atolye} />
           </Suspense>
         ) : <p className="empty">Bu pratikte Backlog Atölyesi yok.</p>)}
-        <OlcekliSayfa gizli={route.page === "matstudio" || route.page === "simulasyon" || route.page === "sandbox" || route.page === "mesajlasma" || route.page === "sprint" || route.page === "atolye"}>
+        <OlcekliSayfa gizli={ARACLAR.includes(route.page) && route.page !== "bilgi-notu"}>
           {route.page === "pratik" && <Karma topics={topics} />}
           {sorularProps && (
             <div className="sayfa-tut" hidden={route.page !== "sorular"}>
@@ -259,11 +227,7 @@ function PratikApp() {
               <HavuzGiris kod={route.kod} />
             </Suspense>
           )}
-          {route.page === "bulunamadi" && (
-            <p className="empty">
-              Bu adreste bir sayfa yok. <a href={tabanaEkle("/sorular")}>Sorulara git</a>
-            </p>
-          )}
+          {route.page === "bulunamadi" && <Bulunamadi />}
         </OlcekliSayfa>
       </Shell>
     </OturumSaglayici>

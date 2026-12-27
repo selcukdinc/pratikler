@@ -9,10 +9,12 @@ import { Markdown, inline } from "../components/Markdown";
 import { PRATIK, uniteBul, uniteYazi as uniteNo } from "../lib/pratik";
 import { QuestionCard } from "./Questions";
 import { GitIskeleti, SoruIskeleti } from "../components/Iskelet";
+import { DersSelami } from "../components/DersSelami";
+import { Serit } from "../components/Serit";
 import { bolumId } from "../dersler/bolumBul";
 import { DERSLER, dersBul, doneminiBul, donemliMi } from "../dersler";
 import { DONEM_ADI, DONEMLER } from "../dersler/tipler";
-import { DENEYLER, deneyBul } from "../lab/deneyler";
+import { deneyBul } from "../lab/deneyler";
 import type { Ders as DersVerisi } from "../dersler/tipler";
 import type { Question, SoruDurumlari } from "../../shared/api";
 
@@ -30,7 +32,6 @@ import { OZELLIKLER } from "../lib/icerik";
 import { kayitliSeviye, SEVIYE_PARCASI, SeviyeKarti, SeviyeTestiEkrani } from "../components/SeviyeTesti";
 import { bolumBittiMi, type DersIlerleme } from "../../shared/dersIlerleme";
 
-
 const bitenSayisi = (i: DersIlerleme, d: DersVerisi) => d.bolumler.filter((_, k) => bolumBittiMi(i, d.hafta, k)).length;
 
 function IlerlemeCubugu({ biten, toplam }: { biten: number; toplam: number }) {
@@ -42,42 +43,47 @@ function IlerlemeCubugu({ biten, toplam }: { biten: number; toplam: number }) {
   );
 }
 
-// Listede bir ünite: anlatımı varsa ders sayfasına, yoksa ünitenin sorularına gider
+// Listede bir ünite: temiz satır — numara, ad, tek cümle, sağda ilerleme şeridi
 function UniteSatiri({ no, ilerleme }: { no: number; ilerleme: DersIlerleme }) {
   const d = dersBul(no);
   const baslik = d?.baslik ?? uniteBul(no)?.baslik ?? uniteYazi(no);
   if (!d || d.bolumler.length === 0) {
     return (
-      <li data-tur="ders-satiri">
+      <li className="ders-satir yakinda" data-tur="ders-satiri">
         <a href={d ? href({ page: "ders", hafta: no }) : href({ page: "sorular", hafta: no })}>
-          <span className="ders-hafta">{uniteYazi(no)}</span>
-          <strong>{baslik}</strong>
-          {d && <span className="hint">{d.ozet}</span>}
-          <span className="ders-etiketler">
-            <span className="tag yakinda">{d ? "Hazırlanıyor" : "Yakında"}</span>
-            {!d && <span className="hint">Konu anlatımı hazırlanıyor; şimdilik ünitenin sorularına git →</span>}
+          <span className="ders-no">{d?.proje ? "P" : `${no}.`}</span>
+          <span className="ders-satir-metin">
+            <span className="ders-satir-baslik">
+              <strong>{baslik}</strong>
+              <span className="tag yakinda">{d ? "Hazırlanıyor" : "Yakında"}</span>
+            </span>
+            <span className="hint">{d ? d.ozet : "Konu anlatımı hazırlanıyor; şimdilik ünitenin sorularına geç."}</span>
           </span>
         </a>
       </li>
     );
   }
-  const lab = d.bolumler.filter((b) => b.lab).length;
   const biten = bitenSayisi(ilerleme, d);
+  const tamam = biten === d.bolumler.length;
+  const etkilesimli = d.bolumler.some((b) => b.lab || b.matlab || b.sim || b.git);
+  const cizgiler = d.bolumler.map((_, k) => (bolumBittiMi(ilerleme, d.hafta, k) ? true : undefined));
+
   return (
-    <li data-tur="ders-satiri">
+    <li className={`ders-satir${tamam ? " tamam" : ""}`} data-tur="ders-satiri">
       <a href={href({ page: "ders", hafta: no })}>
-        <span className="ders-hafta">{uniteYazi(no)}</span>
-        <strong>{baslik}</strong>
-        <span className="hint">{d.ozet}</span>
-        <span className="ders-etiketler">
-          <span className="tag">{d.bolumler.length} bölüm</span>
-          {lab > 0 && <span className="tag">{lab} lab deneyi</span>}
-          {d.bolumler.some((b) => b.matlab) && <span className="tag">{d.bolumler.filter((b) => b.matlab).length} MatStudio örneği</span>}
-          {d.bolumler.some((b) => b.sim) && <span className="tag">{d.bolumler.filter((b) => b.sim).length} benzetim</span>}
-          {d.bolumler.some((b) => b.git) && <span className="tag">{d.bolumler.filter((b) => b.git).length} terminal alıştırması</span>}
-          {d.test.length > 0 && <span className="tag">{d.test.length} soruluk test</span>}
+        <span className="ders-no" aria-hidden="true">{tamam ? "✓" : d.proje ? "P" : `${no}.`}</span>
+        <span className="ders-satir-metin">
+          <span className="ders-satir-baslik">
+            <strong>{baslik}</strong>
+            {etkilesimli && <span className="tag">etkileşimli</span>}
+            {tamam && <span className="sr-only"> (bitirdin)</span>}
+          </span>
+          <span className="hint">{d.ozet}</span>
         </span>
-        {biten > 0 && <IlerlemeCubugu biten={biten} toplam={d.bolumler.length} />}
+        <span className="ders-satir-sag">
+          <Serit sonuclar={cizgiler} />
+          <span className="il-sayi">{tamam ? "Bitti" : `${biten}/${d.bolumler.length}`}</span>
+        </span>
       </a>
     </li>
   );
@@ -107,33 +113,41 @@ function DersListesi() {
   const sonBolum = son && sonDers?.bolumler[son.bolum];
   // Pratiğin üniteleri ve (ünite listesinde olmasa da) dersi yazılmış üniteler
   const uniteler = [...new Set([...PRATIK.uniteler.map((u) => u.no), ...DERSLER.map((d) => d.hafta)])].sort((a, b) => a - b);
-  const hazir = DERSLER.some((d) => d.bolumler.length > 0);
+  const ilkHazir = uniteler.map((no) => dersBul(no)).find((d): d is DersVerisi => !!d && d.bolumler.length > 0);
   const [testAcik, testiKapat] = useSeviyeEkrani();
   const seviyeTesti = PRATIK.uniteGruplari ? OZELLIKLER.seviyeTesti : undefined;
   if (seviyeTesti && testAcik)
     return <SeviyeTestiEkrani tanim={seviyeTesti} onSonuc={setOnerilen} kapat={testiKapat} />;
+
   return (
     <div className="ders-sayfa">
-      <p className="ders-giris">
-        {hazir ? (
-          <>
-            Her ünite konuyu kısaca anlatır{DENEYLER.length > 0 && ", Sanal Lab'daki deneylerle pekiştirir"} ve sonunda soru
-            havuzundan seçilmiş kısa bir testle biter. Bir bölümü bitirince sonundaki <strong>Bu bölümü bitirdim</strong>{" "}
-            düğmesine bas; ilerlemen burada görünür.
-          </>
-        ) : (
-          <>
-            Her ünitenin konu anlatımı hazırlanıyor. Anlatım gelene kadar her ünitenin sorularına aşağıdan geçebilir ya da{" "}
-            <a href={href({ page: "pratik" })}>karma test</a> çözebilirsin.
-          </>
-        )}
-      </p>
-      {son && sonDers && sonBolum && (
-        <a className="ders-devam" data-tur="ders-devam" href={`${href({ page: "ders", hafta: son.hafta })}#${bolumId(son.bolum)}`}>
-          <span className="ders-hafta">Kaldığın yer</span>
-          <strong>{uniteYazi(son.hafta)}: {sonBolum.baslik}</strong>
-          <span className="ders-devam-ok">Devam et →</span>
-        </a>
+      <DersSelami />
+      <h1 className="sayfa-h1">Konu anlatımları</h1>
+      {!ilkHazir ? (
+        <p className="hint">
+          Konu anlatımları hazırlanıyor. Şimdilik <a href={href({ page: "pratik" })}>karma test</a> çözebilir ya da ünite sorularına bakabilirsin.
+        </p>
+      ) : son && sonDers && sonBolum ? (
+        <section className="il-bugun ders-oneri" data-tur="ders-devam" aria-label="Kaldığın yer">
+          <div className="il-bugun-metin">
+            <span className="ders-hafta">Kaldığın yer</span>
+            <h2>{uniteYazi(son.hafta)}: {sonBolum.baslik}</h2>
+          </div>
+          <div className="il-bugun-dugmeler">
+            <a className="il-dugme birincil" href={`${href({ page: "ders", hafta: son.hafta })}#${bolumId(son.bolum)}`}>Devam et</a>
+          </div>
+        </section>
+      ) : (
+        <section className="il-bugun ders-oneri" data-tur="ders-devam" aria-label="Başlangıç ünitesi">
+          <div className="il-bugun-metin">
+            <span className="ders-hafta">{uniteYazi(ilkHazir.hafta)}</span>
+            <h2>{ilkHazir.baslik}</h2>
+            <p className="hint">{ilkHazir.ozet}</p>
+          </div>
+          <div className="il-bugun-dugmeler">
+            <a className="il-dugme birincil" href={href({ page: "ders", hafta: ilkHazir.hafta })}>Buradan başla</a>
+          </div>
+        </section>
       )}
       {seviyeTesti && <SeviyeKarti tanim={seviyeTesti} seviye={onerilen} ac={() => (location.hash = SEVIYE_PARCASI)} />}
       {PRATIK.uniteGruplari ? (
@@ -142,10 +156,10 @@ function DersListesi() {
           if (!liste.length) return null;
           return (
             <section key={g.ad} aria-labelledby={`grup-${i}`}>
-              <h3 className="donem-baslik" id={`grup-${i}`}>
+              <h2 className="donem-baslik" id={`grup-${i}`}>
                 {i + 1}. {g.ad}
                 {onerilen === i && <span className="tag seviye-rozet">Önerilen başlangıç</span>}
-              </h3>
+              </h2>
               {g.aciklama && <p className="hint grup-aciklama">{g.aciklama}</p>}
               <ol className="ders-listesi">
                 {liste.map((no) => <UniteSatiri key={no} no={no} ilerleme={ilerleme} />)}
@@ -159,7 +173,7 @@ function DersListesi() {
           if (!liste.length) return null;
           return (
             <section key={donem} aria-labelledby={`donem-${donem}`}>
-              <h3 className="donem-baslik" id={`donem-${donem}`}>{DONEM_ADI[donem]} konuları</h3>
+              <h2 className="donem-baslik" id={`donem-${donem}`}>{DONEM_ADI[donem]} konuları</h2>
               <ol className="ders-listesi">
                 {liste.map((no) => <UniteSatiri key={no} no={no} ilerleme={ilerleme} />)}
               </ol>
@@ -197,7 +211,7 @@ function KendiniDene({ ids, sorular, durumlar }: { ids: string[]; sorular: SoruD
   if (!liste.length) return null;
   return (
     <div className="kendini-dene">
-      <h4>Kendini dene</h4>
+      <h3>Kendini dene</h3>
       {liste.map((q, i) => (
         <QuestionCard key={q.id} q={q} n={i + 1} dersBagi={false} durum={durumlar[q.id]} />
       ))}
@@ -223,6 +237,41 @@ function KonuSonuTesti({ ders, sorular: hepsi, durumlar }: { ders: DersVerisi; s
   );
 }
 
+function IcindekilerListe({
+  ders,
+  ilerleme,
+  etkinId,
+  testVar,
+  onSec,
+}: {
+  ders: DersVerisi;
+  ilerleme: DersIlerleme;
+  etkinId: string;
+  testVar: boolean;
+  onSec?: () => void;
+}) {
+  return (
+    <ol>
+      {ders.bolumler.map((b, i) => {
+        const id = bolumId(i);
+        const bitti = bolumBittiMi(ilerleme, ders.hafta, i);
+        const etkin = etkinId === id;
+        return (
+          <li key={b.baslik} className={`${bitti ? "bitti" : ""}${etkin ? " etkin" : ""}`.trim() || undefined}>
+            <a href={`#${id}`} aria-current={etkin ? "location" : undefined} onClick={onSec}>{b.baslik}</a>
+            {bitti && <span className="bitti-isareti" aria-label="bitirdin"> ✓</span>}
+          </li>
+        );
+      })}
+      {testVar && (
+        <li className={etkinId === "test" ? "etkin" : undefined}>
+          <a href="#test" aria-current={etkinId === "test" ? "location" : undefined} onClick={onSec}>Konu sonu testi</a>
+        </li>
+      )}
+    </ol>
+  );
+}
+
 function DersSayfasi({ ders }: { ders: DersVerisi }) {
   const [sorular, durumlar] = useSorular(ders);
   // /ders/3#bolum-2 gibi bir adresle gelindiyse o bölüme kaydırılır; bölüm içi sorular gelince
@@ -232,78 +281,115 @@ function DersSayfasi({ ders }: { ders: DersVerisi }) {
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   }, [sorularGeldi]);
   const { ilerleme, isaretle, sonYer } = useDersIlerleme();
-  useSonBolum(ders.hafta, sonYer);
+  const testVar = ders.test.length > 0;
+  const ilkId = ders.bolumler.length > 0 ? bolumId(0) : testVar ? "test" : "";
+  const etkinId = useEtkinBolum(ders.hafta, ilkId, sonYer);
+  const mobilDetay = useRef<HTMLDetailsElement>(null);
+
   const biten = bitenSayisi(ilerleme, ders);
   const onceki = dersBul(ders.hafta - 1);
   const sonraki = dersBul(ders.hafta + 1);
-  const testVar = ders.test.length > 0;
+  const toplamOge = ders.bolumler.length + (testVar ? 1 : 0);
+  const etkinSira = etkinId === "test"
+    ? ders.bolumler.length + 1
+    : Math.max(1, Number(etkinId.replace("bolum-", "")) || 1);
+  const etkinBaslik = etkinId === "test"
+    ? "Konu sonu testi"
+    : ders.bolumler[etkinSira - 1]?.baslik ?? ders.baslik;
+  const icindekilerVar = ders.bolumler.length > 0 || testVar;
+
   return (
-    <div className="ders-sayfa">
-      <header className="ders-ust">
-        <span className="ders-hafta">{uniteYazi(ders.hafta)}{ders.donem && ` · ${DONEM_ADI[ders.donem]}`}</span>
-        <h2>{ders.baslik}</h2>
-        <p className="hint">{ders.ozet}</p>
-        {ders.bolumler.length > 0 ? (
-          <IlerlemeCubugu biten={biten} toplam={ders.bolumler.length} />
-        ) : (
-          <p className="empty">Bu ünitenin anlatımı hazırlanıyor. Bu arada <a href={href({ page: "sorular", hafta: ders.hafta })}>sorularına</a> bakabilirsin.</p>
-        )}
-      </header>
-      {(ders.bolumler.length > 0 || testVar) && <nav className="ders-icindekiler" data-tur="ders-icindekiler" aria-label="Bu ünitede">
-        <ol>
-          {ders.bolumler.map((b, i) => {
-            const bitti = bolumBittiMi(ilerleme, ders.hafta, i);
-            return (
-              <li key={b.baslik} className={bitti ? "bitti" : undefined}>
-                <a href={`#${bolumId(i)}`}>{b.baslik}</a>
-                {bitti && <span className="bitti-isareti" aria-label="bitirdin"> ✓</span>}
-              </li>
-            );
-          })}
-          {testVar && <li><a href="#test">Konu sonu testi</a></li>}
-        </ol>
-      </nav>}
-
-      {ders.bolumler.map((b, i) => (
-        <section key={b.baslik} id={bolumId(i)} className="ders-bolum">
-          <h3>{inline(b.baslik, true)}</h3>
-          <Markdown text={b.metin} terim />
-          {b.matlab && (
-            <Suspense fallback={<p className="hint">MatStudio örneği yükleniyor…</p>}>
-              <MiniMatlab key={`${ders.hafta}-${i}`} veri={b.matlab} />
-            </Suspense>
-          )}
-          {b.sim && (
-            <Suspense fallback={<p className="hint">Simülasyon yükleniyor…</p>}>
-              <MiniSim key={`${ders.hafta}-${i}`} sim={b.sim} />
-            </Suspense>
-          )}
-          {b.git && (
-            <Suspense fallback={<GitIskeleti />}>
-              <MiniGit key={`${ders.hafta}-${i}`} veri={b.git} />
-            </Suspense>
-          )}
-          {b.lab && <LabBagi id={b.lab} />}
-          {b.dene && <KendiniDene ids={b.dene} sorular={sorular} durumlar={durumlar} />}
-          <BolumSonu
-            bitti={bolumBittiMi(ilerleme, ders.hafta, i)}
-            degistir={(bitti) => isaretle(ders.hafta, i, bitti)}
-            sonraki={i + 1 < ders.bolumler.length ? { id: bolumId(i + 1), baslik: ders.bolumler[i + 1]!.baslik } : testVar ? { id: "test", baslik: "Konu sonu testi" } : null}
-          />
-        </section>
-      ))}
-
-      {testVar && (
-        <section id="test" className="ders-bolum ders-test">
-          <h3>Konu sonu testi</h3>
-          <KonuSonuTesti ders={ders} sorular={sorular} durumlar={durumlar} />
-        </section>
+    <div className={`ders-sayfa ders-okuma${icindekilerVar ? " icindekiler-var" : ""}`}>
+      {icindekilerVar && (
+        <details ref={mobilDetay} className="ders-mobil-icindekiler">
+          <summary>
+            <span className="ders-mobil-sayac">{etkinSira} / {toplamOge} bölüm</span>
+            <span className="ders-mobil-baslik">{etkinBaslik}</span>
+          </summary>
+          <nav className="ders-icindekiler" aria-label="Bu ünitede">
+            <IcindekilerListe
+              ders={ders}
+              ilerleme={ilerleme}
+              etkinId={etkinId}
+              testVar={testVar}
+              onSec={() => { if (mobilDetay.current) mobilDetay.current.open = false; }}
+            />
+          </nav>
+        </details>
       )}
 
-      <nav className="ders-gezinti" data-tur="ders-gezinti" aria-label="Üniteler arasında">
-        {onceki ? <a href={href({ page: "ders", hafta: onceki.hafta })}>← {uniteYazi(onceki.hafta)}: {onceki.baslik}</a> : <span />}
-        {sonraki && <a href={href({ page: "ders", hafta: sonraki.hafta })}>{uniteYazi(sonraki.hafta)}: {sonraki.baslik} →</a>}
-      </nav>
+      <div className="ders-govde">
+        <header className="ders-ust">
+          <span className="ders-hafta">{uniteYazi(ders.hafta)}{ders.donem && ` · ${DONEM_ADI[ders.donem]}`}</span>
+          <h1 className="sayfa-h1">{ders.baslik}</h1>
+          <p className="hint">{ders.ozet}</p>
+          {ders.bolumler.length > 0 ? (
+            <IlerlemeCubugu biten={biten} toplam={ders.bolumler.length} />
+          ) : (
+            <p className="empty">Bu ünitenin anlatımı hazırlanıyor. Bu arada <a href={href({ page: "sorular", hafta: ders.hafta })}>sorularına</a> bakabilirsin.</p>
+          )}
+        </header>
+
+        {ders.bolumler.map((b, i) => (
+          <section key={b.baslik} id={bolumId(i)} className="ders-bolum">
+            <h2>{inline(b.baslik, true)}</h2>
+            <Markdown text={b.metin} terim />
+            {b.matlab && (
+              <Suspense fallback={<p className="hint">MatStudio örneği yükleniyor…</p>}>
+                <MiniMatlab key={`${ders.hafta}-${i}`} veri={b.matlab} />
+              </Suspense>
+            )}
+            {b.sim && (
+              <Suspense fallback={<p className="hint">Simülasyon yükleniyor…</p>}>
+                <MiniSim key={`${ders.hafta}-${i}`} sim={b.sim} />
+              </Suspense>
+            )}
+            {b.git && (
+              <Suspense fallback={<GitIskeleti />}>
+                <MiniGit key={`${ders.hafta}-${i}`} veri={b.git} />
+              </Suspense>
+            )}
+            {b.lab && <LabBagi id={b.lab} />}
+            {b.dene && <KendiniDene ids={b.dene} sorular={sorular} durumlar={durumlar} />}
+            <BolumSonu
+              bitti={bolumBittiMi(ilerleme, ders.hafta, i)}
+              degistir={(bitti) => isaretle(ders.hafta, i, bitti)}
+              sonraki={i + 1 < ders.bolumler.length ? { id: bolumId(i + 1), baslik: ders.bolumler[i + 1]!.baslik } : testVar ? { id: "test", baslik: "Konu sonu testi" } : null}
+            />
+          </section>
+        ))}
+
+        {testVar && (
+          <section id="test" className="ders-bolum ders-test">
+            <h2>Konu sonu testi</h2>
+            <KonuSonuTesti ders={ders} sorular={sorular} durumlar={durumlar} />
+          </section>
+        )}
+
+        <nav className="ders-gezinti" data-tur="ders-gezinti" aria-label="Üniteler arasında">
+          {sonraki && (
+            <a className="ders-sonraki-kart" href={href({ page: "ders", hafta: sonraki.hafta })}>
+              <span className="ders-hafta">Sıradaki · {uniteYazi(sonraki.hafta)}</span>
+              <strong>{sonraki.baslik}</strong>
+              <span className="hint">{sonraki.ozet}</span>
+            </a>
+          )}
+          {onceki && (
+            <a className="ders-onceki-bag" href={href({ page: "ders", hafta: onceki.hafta })}>
+              ← {uniteYazi(onceki.hafta)}: {onceki.baslik}
+            </a>
+          )}
+        </nav>
+      </div>
+
+      {icindekilerVar && (
+        <aside className="ders-yan" aria-label="İçindekiler">
+          <nav className="ders-icindekiler" data-tur="ders-icindekiler" aria-label="Bu ünitede">
+            <span className="ders-icindekiler-baslik">Bu ünitede</span>
+            <IcindekilerListe ders={ders} ilerleme={ilerleme} etkinId={etkinId} testVar={testVar} />
+          </nav>
+        </aside>
+      )}
     </div>
   );
 }
@@ -327,28 +413,34 @@ function BolumSonu({ bitti, degistir, sonraki }: { bitti: boolean; degistir: (bi
         <>
           <span className="bolum-sonu-durum">✓ Bu bölümü bitirdin.</span>
           {sonraki && <a href={`#${sonraki.id}`}>Sıradaki: {sonraki.baslik} →</a>}
-          <button className="bagli-dugme" onClick={() => degistir(false)}>Geri al</button>
+          <button type="button" className="bagli-dugme" onClick={() => degistir(false)}>Geri al</button>
         </>
       ) : (
-        <button className="primary" onClick={() => degistir(true)}>Bu bölümü bitirdim</button>
+        <button type="button" className="il-dugme birincil" onClick={() => degistir(true)}>Bu bölümü bitirdim</button>
       )}
     </div>
   );
 }
 
-// Ekranın üst kısmındaki bölüm "kaldığın yer" olarak kaydedilir
-function useSonBolum(hafta: number, sonYer: (hafta: number, bolum: number) => void) {
+// Ekranın üst kısmındaki bölümü izler: içindekilerde vurgular ve "kaldığın yer" olarak kaydeder
+function useEtkinBolum(hafta: number, baslangic: string, sonYer: (hafta: number, bolum: number) => void): string {
+  const [etkin, setEtkin] = useState(baslangic);
   const kaydet = useRef(sonYer);
   kaydet.current = sonYer;
   useEffect(() => {
+    setEtkin(baslangic);
     if (typeof IntersectionObserver === "undefined") return;
-    const bolumler = [...document.querySelectorAll<HTMLElement>(".ders-bolum[id^='bolum-']")];
+    const bolumler = [...document.querySelectorAll<HTMLElement>(".ders-bolum[id]")];
     const g = new IntersectionObserver(
       (girdiler) => {
         for (const e of girdiler) {
           if (!e.isIntersecting) continue;
-          const sira = Number((e.target as HTMLElement).id.slice("bolum-".length)) - 1;
-          if (sira >= 0) kaydet.current(hafta, sira);
+          const id = (e.target as HTMLElement).id;
+          setEtkin(id);
+          if (id.startsWith("bolum-")) {
+            const sira = Number(id.slice("bolum-".length)) - 1;
+            if (sira >= 0) kaydet.current(hafta, sira);
+          }
         }
       },
       // Bölüm ekranın üstten %20-40'lık şeridine girince okunuyor sayılır
@@ -356,7 +448,8 @@ function useSonBolum(hafta: number, sonYer: (hafta: number, bolum: number) => vo
     );
     bolumler.forEach((b) => g.observe(b));
     return () => g.disconnect();
-  }, [hafta]);
+  }, [hafta, baslangic]);
+  return etkin;
 }
 
 export function Ders({ hafta }: { hafta?: number }) {

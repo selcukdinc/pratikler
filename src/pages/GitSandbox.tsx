@@ -28,6 +28,7 @@ const ANAHTAR = "git-pratik:sandbox";
 const SERBEST = "serbest";
 const EN_COK_SATIR = 300;
 const GERI_ALMA = 40;
+const KADEME_ADI: Record<number, string> = { 1: "1. Acemi", 2: "2. Çırak", 3: "3. Kalfa", 4: "4. Usta", 5: "5. Profesyonel" };
 
 interface Kayit {
   kip: string;
@@ -191,11 +192,21 @@ export function GitSandbox({ gorevleriYukle, aktif }: { gorevleriYukle: () => Pr
         </div>
         {kayit.kip !== SERBEST && (
           <select value={kayit.kip} onChange={(e) => kipSec(e.target.value)} aria-label="Görev seç" className="gs-gorev-sec">
-            {gorevler.map((g, i) => (
-              <option key={g.id} value={g.id}>
-                {i + 1}. {g.baslik} {kayit.biten[g.id] ? "★".repeat(kayit.biten[g.id]!) : ""}
-              </option>
-            ))}
+            {(() => {
+              const kademeler = [...new Set(gorevler.map((g) => g.kademe))].sort((a, b) => a - b);
+              return kademeler.map((k) => (
+                <optgroup key={k} label={KADEME_ADI[k] ?? `Seviye ${k}`}>
+                  {gorevler
+                    .map((g, i) => ({ g, i }))
+                    .filter(({ g }) => g.kademe === k)
+                    .map(({ g, i }) => (
+                      <option key={g.id} value={g.id}>
+                        {i + 1}. {g.baslik} {kayit.biten[g.id] ? "★".repeat(kayit.biten[g.id]!) : ""}
+                      </option>
+                    ))}
+                </optgroup>
+              ));
+            })()}
           </select>
         )}
         <span className="gs-bosluk" />
