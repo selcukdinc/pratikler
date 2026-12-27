@@ -37,7 +37,7 @@ export const ILK_TUR: Adim[] = [
 ];
 
 const MENU = a(["menu", "menu-dugmesi"], "Öbür ekranlar", "Dersler, sorular, tekrar ve ilerleme sayfalarına buradan geçersin.");
-const MARKA = a("marka", "Derslere dön", "Site adına basınca bütün derslerin listesi açılır.");
+const MARKA = a("marka", "Derslere dön", "Pratikler'e basınca bütün derslerin listesi açılır.");
 
 const EKRANLAR: Record<Route["page"], Ekran> = {
   pratik: {

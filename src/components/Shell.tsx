@@ -1,6 +1,6 @@
 import { aktifHavuz, havuzdanCik } from "../lib/havuz";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { LOGO, PRATIK, PRATIK_YA_DA_KATALOG, SITE_ADI, catiBaglantisi } from "../lib/pratik";
+import { PRATIK, PRATIK_YA_DA_KATALOG, catiBaglantisi } from "../lib/pratik";
 import { DERSLER } from "../dersler";
 import { DENEYLER } from "../lab/deneyler";
 import { SINAVLAR } from "../cikmis/sinavlar";
@@ -12,9 +12,12 @@ import { uye, useOturum } from "../lib/oturum";
 import { ILK_ZIYARET } from "../tur/kural";
 import { TurDugmesi } from "../tur/TurDugmesi";
 import { Avatar } from "./Avatar";
-import { inline } from "./Markdown";
+import { Duyuru } from "./Duyuru";
+import { KonumYolu, type Basamak } from "./KonumYolu";
+import { Odometre } from "./Sayilar";
 import { KutlamaBildirimi } from "./Kutlama";
 import { OlcekDugmeleri } from "./Olcek";
+import { useAcilirMenu } from "../lib/acilirMenu";
 import { useTamEn } from "../lib/tamEn";
 import { gorulmemisSayisi, hesapla, useSonGorulen, uyeRolu } from "../lib/yenilik";
 import { bugunSay, useBugun } from "../lib/bugun";
@@ -25,7 +28,7 @@ import { BAGIMSIZLIK_BASLIK, BAGIMSIZLIK_KISA, BAGIMSIZLIK_METNI } from "../lib/
 interface Props {
   route: Route;
   currentWeek: number | null;
-  title: string;
+  konum: Basamak[];
   status?: string;
   duyuru?: string | null;
   children: ReactNode;
@@ -121,7 +124,7 @@ export function AtlamaBagi() {
 const TEMA_ISARETI = { sistem: "◐", acik: "☀", koyu: "☾", kahve: "☕" } as const;
 
 // Dört seçenekte döngü düğmesi yorucu olduğu için tema bir açılır listeden seçilir
-export function TemaDugmesi() {
+function TemaDugmesi() {
   const [tema, sec] = useTema();
   return (
     <select className="tema-secici" value={tema} onChange={(e) => sec(e.target.value as Tema)} aria-label="Tema" title="Tema">
@@ -143,39 +146,25 @@ function TamEnDugmesi() {
   );
 }
 
-// Dar ekranda metin boyutu ve tema başlıkta yer kaplamasın diye tek bir
-// "Görünüm" menüsüne toplanır; geniş ekranda ikisi başlıkta açık durur.
-function GorunumAyarlari({ route }: { route: Route }) {
-  const menu = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    if (menu.current) menu.current.open = false;
-  }, [route]);
-  useEffect(() => {
-    const kapat = (e: PointerEvent) => {
-      if (menu.current?.open && !menu.current.contains(e.target as Node)) menu.current.open = false;
-    };
-    document.addEventListener("pointerdown", kapat);
-    return () => document.removeEventListener("pointerdown", kapat);
-  }, []);
+// Metin boyutu, tema ve geniş görünüm her genişlikte tek "Aa" menüsündedir. Çatıda
+// sayfalar ölçeklenmediği için yalnızca tema seçilir.
+export function GorunumMenusu({ route }: { route: Route }) {
+  const menu = useAcilirMenu(route);
   return (
-    <>
-      <span className="gorunum-satir" data-tur="gorunum">
-        <TamEnDugmesi />
-        <OlcekDugmeleri />
+    <details className="gorunum-menu" data-tur="gorunum" ref={menu}>
+      <summary aria-label="Görünüm: metin boyutu ve tema" title="Görünüm"><span aria-hidden="true">Aa</span></summary>
+      <div className="gorunum-menu-liste">
+        {PRATIK_YA_DA_KATALOG && (
+          <>
+            <span className="gorunum-etiket">Metin boyutu</span>
+            <OlcekDugmeleri />
+          </>
+        )}
+        <span className="gorunum-etiket">Tema</span>
         <TemaDugmesi />
-      </span>
-      <details className="gorunum-menu" data-tur="gorunum" ref={menu}>
-        <summary aria-label="Görünüm: metin boyutu ve tema" title="Görünüm">
-          <span aria-hidden="true">Aa</span>
-        </summary>
-        <div className="gorunum-menu-liste">
-          <span className="gorunum-etiket">Metin boyutu</span>
-          <OlcekDugmeleri />
-          <span className="gorunum-etiket">Tema</span>
-          <TemaDugmesi />
-        </div>
-      </details>
-    </>
+        {PRATIK_YA_DA_KATALOG && <TamEnDugmesi />}
+      </div>
+    </details>
   );
 }
 
@@ -202,13 +191,12 @@ export function RolCipi() {
 
 export function HesapAlani({ route }: { route: Route }) {
   const { me, yuklendi, setMe, epostaAcik } = useOturum();
-  const menu = useRef<HTMLDetailsElement>(null);
+  const menu = useAcilirMenu(route);
   const [okunmamis, setOkunmamis] = useState({ mesaj: 0, oneri: 0 });
   const giris = uye(me);
 
-  // Sayfa değişince menü kapanır, okunmamış sayısı tazelenir
+  // Sayfa değişince okunmamış sayısı tazelenir
   useEffect(() => {
-    if (menu.current) menu.current.open = false;
     if (giris) api.uye.okunmamis().then(setOkunmamis, () => {});
   }, [route, giris]);
 
@@ -284,14 +272,15 @@ function TanitimSeridi({ route }: { route: Route }) {
   );
 }
 
-// Üst çubuktaki durum yazısı: araç sayfaları kendi durumunu yazar, boştayken bugünün özeti görünür
+// Üst çubuktaki durum: araç sayfaları kendi durumunu yazar, boştayken bugünün sayısı görünür
 function Durum({ status = "Hazır" }: { status?: string }) {
   const { dogru, yanlis, toplam } = bugunSay(useBugun());
-  if (status !== "Hazır" || !toplam) return <span className={`topbar-status${status === "Hazır" ? " bos" : ""}`}>{status}</span>;
+  if (status !== "Hazır") return <span className="topbar-status arac">{status}</span>;
+  if (!toplam) return null;
   return (
     <a className="topbar-status" href={tabanaEkle(`/sorular?durum=${yanlis ? "bugun-yanlis" : "bugun-dogru"}`)}
-      title={yanlis ? "Bugün çözemediklerini aç" : "Bugün çözdüklerini aç"}>
-      Bugün {toplam} soru: <span className="ok">{dogru} doğru</span>, <span className={yanlis ? "bad" : undefined}>{yanlis} yanlış</span>
+      title={`Bugün ${dogru} doğru, ${yanlis} yanlış. ${yanlis ? "Çözemediklerini aç" : "Çözdüklerini aç"}`}>
+      Bugün <Odometre n={toplam} /> soru
     </a>
   );
 }
@@ -308,7 +297,7 @@ function HavuzSeridi() {
   );
 }
 
-export function Shell({ route, currentWeek, title, status, duyuru, children }: Props) {
+export function Shell({ route, currentWeek, konum, status, duyuru, children }: Props) {
   const [dar, setDar] = useState(darOku);
   const [menuAcik, setMenuAcik] = useState(false);
   const { me } = useOturum();
@@ -375,23 +364,9 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
         <button ref={menuDugmesi} className="menu-dugmesi icon" data-tur="menu-dugmesi" onClick={() => setMenuAcik(true)} aria-expanded={cekmece} aria-controls="ana-menu" aria-label="Menü">
           <Ikon ad="menu" boyut={20} />
         </button>
-        {PRATIK_YA_DA_KATALOG && (
-          <a className="cati-dugmesi" href={catiBaglantisi()} title="Bütün pratikler (pratikler.selcukdinc.dev)" aria-label="Bütün pratikler">
-            <img src="/logolar/pratikler.svg" alt="" width={18} height={18} />
-            <span>Pratikler</span>
-          </a>
-        )}
-        <a className="brand" href={tabanaEkle("/pratik")}>
-          <img src={LOGO} alt="" width={18} height={18} />
-          <span className="brand-ad">{SITE_ADI}</span>
-        </a>
+        <KonumYolu basamaklar={konum} route={route} />
         <Durum status={status} />
-        {yeniSayisi > 0 && route.page !== "yenilikler" && (
-          <a className="yeni-isareti" href={tabanaEkle("/yenilikler")} title="Son ziyaretinden sonra eklenenler">
-            Yeni <span className="sayi-rozeti">{yeniSayisi}</span>
-          </a>
-        )}
-        <GorunumAyarlari route={route} />
+        <GorunumMenusu route={route} />
         <RolCipi />
         <HesapAlani route={route} />
         <TurDugmesi route={route} />
@@ -400,7 +375,6 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
       <div className="menu-perde" onClick={() => setMenuAcik(false)} aria-hidden="true" />
       <aside className="flow-nav" data-tur="menu" id="ana-menu" aria-label="Ana menü" ref={menu} inert={darEkran && !menuAcik}>
         <div className="panel-title">
-          <span className="nav-ad">FLOW NAVIGATOR</span>
           <button className="icon menu-daralt" onClick={() => darDegistir(!dar)} aria-label={dar ? "Menüyü genişlet" : "Menüyü daralt"} title={dar ? "Menüyü genişlet" : "Menüyü daralt"}>
             <Ikon ad={dar ? "genislet" : "daralt"} />
           </button>
@@ -408,12 +382,12 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
         </div>
 
         {PRATIK_YA_DA_KATALOG && (
-          <a className="nav-link" href={catiBaglantisi()} title="Bütün pratikler">
+          <a className="nav-link nav-cati" href={catiBaglantisi()}>
             <img className="nav-cati-logo" src="/logolar/pratikler.svg" alt="" width={16} height={16} />
             <span className="nav-ad">Bütün pratikler</span>
           </a>
         )}
-        <div className="nav-section">PRATİK</div>
+        <div className="nav-section">Çöz</div>
         {DENEYLER.length > 0 && <NavLink to={{ page: "lab" }} current={route} ikon="lab">Sanal Lab</NavLink>}
         {OZELLIKLER.matstudio && <NavLink to={{ page: "matstudio" }} current={route} ikon="matstudio">MatStudio</NavLink>}
         {OZELLIKLER.vhdl && <NavLink to={{ page: "simulasyon" }} current={route} ikon="simulasyon">Simülasyon alanı</NavLink>}
@@ -423,7 +397,7 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
         {OZELLIKLER.atolye && <NavLink to={{ page: "atolye" }} current={route} ikon="atolye">Backlog Atölyesi</NavLink>}
         <NavLink to={{ page: "pratik" }} current={route} ikon="pratik">Karma test</NavLink>
 
-        <div className="nav-section">ÇALIŞ</div>
+        <div className="nav-section">Çalış</div>
         <NavLink to={{ page: "ders" }} current={route} ikon="ders"
           ek={DERSLER.length === 0 && <span className="nav-rozet yakinda-rozet" title="Konu anlatımları hazırlanıyor">Yakında</span>}>
           Konu anlatımları
@@ -442,7 +416,7 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
         <NavLink to={{ page: "ilerleme" }} current={route} ikon="ilerleme">İlerlemem</NavLink>
         <NavLink to={{ page: "terimler" }} current={route} ikon="terimler">Terimler</NavLink>
 
-        <div className="nav-section">PROJE</div>
+        <div className="nav-section">Site</div>
         <NavLink to={{ page: "tanitim" }} current={route} ikon="tanitim">Nasıl kullanılır</NavLink>
         <NavLink to={{ page: "sss" }} current={route} ikon="sss">S.S.S.</NavLink>
         <NavLink to={{ page: "yenilikler" }} current={route} ikon="yenilikler"
@@ -460,13 +434,8 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
 
       <main className="workspace" inert={cekmece}>
         <HavuzSeridi />
-        {duyuru && (
-          <div className="duyuru" role="status">
-            {inline(duyuru)}
-          </div>
-        )}
+        {duyuru && <Duyuru metin={duyuru} />}
         <TanitimSeridi route={route} />
-        <div className="section-header" data-tur="baslik">{title}</div>
         <div
           className="workspace-body"
           id="icerik"

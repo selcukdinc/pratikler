@@ -18,8 +18,6 @@
   --c-serif: var(--serif);
 }
 
-/* Üst çubuk: çatıda sayfanın zeminiyle birleşir */
-.cati .katalog-ust .brand-ad { font-family: var(--c-serif); font-size: 15px; font-weight: 600; color: var(--c-murekkep); }
 .cati > main { scroll-behavior: smooth; }
 .cati > main:has(> .katalog) { background: var(--c-zemin); }
 
