@@ -1437,8 +1437,9 @@ body.boyutlaniyor-dikey { cursor: ns-resize; user-select: none; }
 }
 @media (max-width: 600px) {
   .hesap-alani { flex-shrink: 0; gap: 10px; }
-  /* Uzun kullanıcı adı konum yolunun yerini almaz */
-  .hesap-menu summary > span:not(.sayi-rozeti) { max-width: 5.5em; overflow: hidden; text-overflow: ellipsis; }
+  /* Kullanıcı adı konum yolunun yerini almaz; ekran okuyucu yine okur */
+  .hesap-menu summary > span:not(.sayi-rozeti) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  button.tur-dugmesi { border-color: transparent; }
   a.topbar-status { display: none; }
 }
 
@@ -2278,6 +2279,11 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
   .konum .konum-ara { display: none; }
   .konum .konum-uc { display: flex; }
   .konum ol > li + li::before { margin: 0 var(--b1); }
+}
+/* Telefonda bulunulan sayfanın adı okunur kalsın: çatı bağlantısı çekmecede, ad hesap menüsünde de var */
+@container (max-width: 260px) {
+  .konum ol > .konum-logolu:has(~ .konum-logolu) { display: none; }
+  .konum ol > .konum-logolu:has(~ .konum-logolu) + li::before { content: none; }
 }
 @media (max-width: 900px) { .konum :is(a, span[aria-current]), .konum-uc summary { min-height: 44px; } }
 
