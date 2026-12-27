@@ -68,6 +68,12 @@ export const unite7: Soru[] = [
       dogru: 0,
       aciklama: "Sinüs ve kosinüsler **Euler formülü** ile karmaşık üstellerle yazılır ($e^{j\\omega t} = \\cos \\omega t + j \\sin \\omega t$).",
     },
+    {
+      id: "bm-u7-harmonik-genlik", tip: "num", zorluk: 2,
+      soru: "Bir Fourier serisinde 3. harmoniğin katsayıları $a_3 = 6$ ve $b_3 = 8$'dir. Bu harmoniğin genliği $c_3$ kaçtır?",
+      bosluklar: [["10"]],
+      aciklama: "$c_n = \\sqrt{a_n^2 + b_n^2} = \\sqrt{36 + 64} = 10$.",
+    },
   ]),
 
   ...sunum(U, "u7-donusum", [
@@ -171,7 +177,13 @@ export const unite7: Soru[] = [
       id: "bm-u7-dft-sonlu", tip: "tf", zorluk: 2,
       soru: "Ayrık zaman Fourier dönüşümü sürekli bir $\\omega$ değişkeninin fonksiyonu olduğu için bilgisayarda doğrudan hesaplanamaz; DFT bu sorunu sınırlı sayıda frekans noktası kullanarak giderir.",
       dogru: true,
-      aciklama: "Doğru. MATLAB gibi ortamlarda diziler sınırlandırılır ve sınırlı sayıda noktada değerlendirilir.",
+      aciklama: "Doğru. Bilgisayarda diziler sınırlandırılır ve sınırlı sayıda noktada değerlendirilir.",
+    },
+    {
+      id: "bm-u7-dft-hesap", tip: "num", zorluk: 3,
+      soru: "x = [1, 2, 3, 4] dizisinin 4 noktalı DFT'sinde X(2) kaçtır?",
+      bosluklar: [["-2"]],
+      aciklama: "k = 2 ve N = 4 için $e^{-j2\\pi \\cdot 2n/4} = e^{-j\\pi n} = (-1)^n$ olur.\n---\n$X(2) = 1 - 2 + 3 - 4 = -2$. (X(0) ise bütün örneklerin toplamı, yani 10'dur.)",
     },
   ]),
 
@@ -207,6 +219,25 @@ export const unite7: Soru[] = [
       dogru: true,
       aciklama: "Doğru. Eşit aralıklı kanatlar tek bir saf ton üretir; aralıklar düzensizleşince enerji geniş bir frekans aralığına dağılır.",
     },
+    {
+      id: "bm-u7-bin-frekans", tip: "num", zorluk: 2,
+      soru: "256 Hz ile örneklenmiş 512 örneklik bir EEG'nin FFT'sinde k = 20'de tepe var. Bu tepe kaç Hz'dir?",
+      bosluklar: [["10"]],
+      aciklama: "Frekans adımı $F_s/L = 256/512 = 0{,}5$ Hz'dir; $20 \\times 0{,}5 = 10$ Hz, yani **alfa** bandı.",
+    },
+    {
+      id: "bm-u7-iki-taraf-hesap", tip: "num", zorluk: 2,
+      soru: "Genliği 3 olan bir sinüsün iki taraflı genlik spektrumunda pozitif frekanstaki tepenin yüksekliği kaçtır?",
+      bosluklar: [["1.5"]],
+      aciklama: "Genlik pozitif ve negatif frekans arasında ikiye bölünür: $3/2 = 1{,}5$. Tek taraflı spektrumda aynı tepe 3 olur.",
+    },
+    {
+      id: "bm-u7-ofset", tip: "mcq", zorluk: 2,
+      soru: "Bir sinyale sabit bir gerilim (DC ofset) eklenirse genlik spektrumunda ne değişir?",
+      secenekler: ["0 Hz'de bir çizgi belirir", "50 Hz'de bir tepe belirir", "Bütün tepeler sağa kayar", "Bütün frekanslar eşit artar"],
+      dogru: 0,
+      aciklama: "Sabit bir değer hiç salınmaz, frekansı **0 Hz**'dir. Bütün frekanslarda eşit artış, sabit gerilimin değil kısa bir darbenin izidir.",
+    },
   ]),
 
   ...sunum(U, "u7-goruntu", [
@@ -239,7 +270,7 @@ export const unite7: Soru[] = [
     },
     {
       id: "bm-u7-simetri", tip: "tf", zorluk: 3,
-      soru: "Gerçel değerli bütün görüntülerde Fourier dönüşümü orijine göre simetriktir; birinci ile üçüncü çeyrek, ikinci ile dördüncü çeyrek aynıdır.",
+      soru: "Gerçel değerli bütün görüntülerde genlik spektrumu orijine göre simetriktir; birinci ile üçüncü çeyrek, ikinci ile dördüncü çeyrek aynıdır.",
       dogru: true,
       aciklama: "Doğru. Görüntü x eksenine göre de simetrikse (kosinüs görüntüleri gibi) dört katlı simetri oluşur.",
     },

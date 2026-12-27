@@ -103,6 +103,7 @@ Daha ayrıntılı görüntü için X ışınını bilgisayarla birleştiren yön
 | Metal implant | güvenle kullanılır | uygun olmayan implant ve kalp pilinde uygulanmaz |
 | Maliyet | daha ucuz | daha pahalı |
 | Kontrast | iyot bazlı | gadolinyum bazlı |
+| Kimde sakıncalı? | gebelerde zorunlu değilse seçilmez | kapalı alan korkusu (klostrofobi) olanlar zorlanır |
 
 > **Sık hata:** MR'ın X ışınının daha güçlüsü olduğunu düşünmek. MR'da hiç X ışını yoktur; sinyal protonlardan gelen radyo dalgalarıdır.
 `),
@@ -139,7 +140,9 @@ Daha ayrıntılı görüntü için X ışınını bilgisayarla birleştiren yön
 - **SPECT** (tek foton emisyon BT): organın etrafında **180° ya da 360°** dönülerek görüntü alınır, organ **3 boyutlu** incelenir.
 - **PET** (pozitron emisyon tomografisi): yayılan **pozitronların elektronlarla karşılaşmasıyla** oluşan **gama ışınları** algılanır; 3 boyutlu görüntü elde edilir.
 
-Tarihçe: izleme ilkesi 1920'lerde **Hevesy**, yapay radyoaktivite 1934'te keşfedildi; 1940'larda radyoaktif iyotun guatr tedavisinde kullanılması nükleer tıbbın gerçek başlangıcı sayılır.
+**Nerelerde kullanılır?** Tiroid, kemik, kalp ve böbrek sintigrafisi; akciğerde pıhtı (pulmoner emboli) araştırması; tiroid hastalıklarında olduğu gibi radyonüklidle **tedavi**.
+
+Tarihçe: izleme ilkesi 1920'lerde **Hevesy**, yapay radyoaktivite 1934'te Irène ve Frédéric Joliot-Curie tarafından keşfedildi (sunumda Marie Curie yazıyor); 1940'larda radyoaktif iyotun guatr tedavisinde kullanılması nükleer tıbbın gerçek başlangıcı sayılır.
 
 **PET-CT**, PET'in **metabolik (işlevsel)** bilgisini CT'nin **anatomik** bilgisiyle birleştirir.
 

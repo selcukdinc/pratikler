@@ -116,6 +116,13 @@ export const unite4: Soru[] = [
       bosluklar: [["gadolinyum", "gadolinium"]],
       aciklama: "MR kontrast maddesi **gadolinyum** bazlıdır; BT'de iyot bazlı kontrast kullanılır.",
     },
+    {
+      id: "bm-u4-klostrofobi", tip: "mcq", zorluk: 1,
+      soru: "Kapalı alan korkusu (klostrofobi) olan bir hasta en çok hangi incelemede zorlanır?",
+      secenekler: ["MR", "BT", "Ultrasonografi", "Röntgen"],
+      dogru: 0,
+      aciklama: "**MR** cihazı kapalı, dar ve gürültülüdür; çekim de uzun sürer. BT'nin tüneli geniş ve açıktır, çekim kısa sürer.",
+    },
   ]),
 
   ...sunum(U, "u4-usg", [

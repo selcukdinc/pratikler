@@ -63,7 +63,7 @@ Aynı piksel üç yöntemde farklı gri değer verir; ağırlıklı yöntem yeş
 **Gürültü azaltma**, fotoğraf, video ya da mikroskop görüntülerindeki istenmeyen kumlanmayı, paraziti ve renk bozulmasını temizlemektir. Filtreler çoğunlukla bir pikselin **3×3** gibi küçük bir komşuluğuna bakar:
 
 - **Ortalama filtre**: her pikseli komşularının ortalamasıyla değiştirir. Gürültüyü azaltır ama **ince ayrıntıları ve kenarları da bulanıklaştırır**.
-- **Medyan filtre**: komşuları sıralar, **ortadakini** seçer. Ani ve rastgele beyaz-siyah noktalardan oluşan **tuz-biber** gürültüsünü ayrıntıyı daha iyi koruyarak temizler.
+- **Medyan filtre**: [5. ünitedeki](/biyomedikal/ders/5) kayan pencerenin iki boyutlusu; rastgele beyaz-siyah noktalardan oluşan **tuz-biber** gürültüsünü kenarları koruyarak temizler.
 - **Gauss filtresi**: Gauss biçimli ağırlık matrisiyle genel bir yumuşatma yapar, yüksek frekanslı paraziti bastırır.
 
 [[G-H6-02]]
@@ -77,7 +77,7 @@ Aynı piksel üç yöntemde farklı gri değer verir; ağırlıklı yöntem yeş
 
 Bunlara ek olarak gürültüyü dokudan ayırt edip keskinliği koruyan yapay zeka destekli araçlar da kullanılır.
 
-> **Sık hata:** Tuz-biber gürültüsüne ortalama filtre uygulamak. Tek bir 255'lik piksel bütün komşuluğu aydınlatır; medyan ise onu doğrudan atar.
+> **Sık hata:** Medyanı bulurken merkez pikseli dışarıda bırakmak. 3×3 pencerede merkez de sayılır: 9 değer sıralanır, 5. değer alınır.
 `),
       dene: ["bm-u6-tuz-biber"],
     },
@@ -103,6 +103,17 @@ Histogramı solda yığılmış görüntü **karanlık**, sağda yığılmış g
 $$s_k = 255 \\cdot \\frac{\\text{değeri} \\le r_k \\text{ olan piksel sayısı}}{\\text{toplam piksel sayısı}}$$
 
 [[G-H6-03]]
+
+Küçük bir örnek: 16 piksellik görüntüde 0, 50, 100 ve 200 tonlarında sırayla 8, 4, 2, 2 piksel var. Birikimli sayılar 8, 12, 14, 16 olur:
+
+| Eski ton | Birikimli oran | Yeni ton |
+|---|---|---|
+| 0 | 8/16 = 0,5 | 127,5 → 128 |
+| 50 | 12/16 = 0,75 | 191,25 → 191 |
+| 100 | 14/16 = 0,875 | 223,1 → 223 |
+| 200 | 16/16 = 1 | 255 |
+
+Renkli görüntüde her kanalın (R, G, B) ayrı histogramı vardır.
 
 Sonuçta gizli ayrıntılar belirginleşir; özellikle **röntgen ve MR** görüntülerinde ve gece çekimlerinde nesneyi arka plandan ayırmada çok etkilidir.
 

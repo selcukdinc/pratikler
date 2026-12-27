@@ -160,6 +160,8 @@ Kas hastalıkları, doğrudan kas liflerini ya da kasları çalıştıran sinir-
 - **Nöropati**: periferik sinirlerdeki hasar.
 - **Miyopati**: kas dokusunu etkileyen hastalık; zayıflık, iltihap, spazm ya da felçle sonuçlanabilir, çevresel ve kalıtsal nedenleri vardır.
 
+EMG genliği ikisini ayırmaya yardım eder. Sunumdaki kayıtlarda sağlıklı kas yaklaşık ±1000 µV, nöropati **±2500 µV** (büyük), miyopati **±400 µV** (küçük) düzeyindedir. Nedeni şudur: nöropatide sağlam kalan sinirler sahipsiz lifleri de üstlenir ve motor ünite büyür; miyopatide ünitenin lifleri azalır. Bu değerler birer örnektir, tanı sınırı değildir.
+
 > **Sık hata:** Miyastenia gravisi kas lifinin hastalığı sanmak. Kas sağlamdır; bozulan, sinirin kasa sinyal ilettiği kavşaktır.
 `),
       dene: ["bm-u3-miyastenia"],

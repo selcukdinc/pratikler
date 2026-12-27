@@ -126,6 +126,12 @@ export const unite1: Soru[] = [
       dogru: 0,
       aciklama: "DIII sol kol (negatif) ile **sol bacak (pozitif)** arasındadır. Sol bacak DII'de de pozitif elektrottur.",
     },
+    {
+      id: "bm-u1-dii-hesap", tip: "num", zorluk: 2,
+      soru: "Aynı anda DI = 0,4 mV ve DIII = 0,9 mV ölçülüyor. Einthoven kanununa göre DII kaç mV'tur?",
+      bosluklar: [["1.3"]],
+      aciklama: "$\\mathrm{DII} = \\mathrm{DI} + \\mathrm{DIII} = 0{,}4 + 0{,}9 = 1{,}3$ mV. Üç derivasyondan ikisi bilinince üçüncüsü hesaplanır.",
+    },
   ]),
 
   ...sunum(U, "u1-unipolar", [
@@ -256,6 +262,12 @@ export const unite1: Soru[] = [
       dogru: false,
       aciklama: "Yanlış. **Yatay eksen zaman**, **dikey eksen gerilim**dir.",
     },
+    {
+      id: "bm-u1-r-genlik", tip: "num", zorluk: 1,
+      soru: "Standart kalibrasyonla (10 mm = 1 mV) çekilmiş bir EKG'de R dalgası 8 mm yüksekliğindedir. Genliği kaç mV'tur?",
+      bosluklar: [["0.8"]],
+      aciklama: "Dikeyde 1 mm = 0,1 mV'tur: $8 \\times 0{,}1 = 0{,}8$ mV.",
+    },
   ]),
 
   ...sunum(U, "u1-ritim", [
@@ -285,6 +297,13 @@ export const unite1: Soru[] = [
       dogru: true,
       aciklama: "Doğru. Transkütanöz pacemaker da denen bu cihaz geçici olarak kullanılır.",
     },
+    {
+      id: "bm-u1-fibrilasyon", tip: "mcq", zorluk: 2,
+      soru: "Sunumdaki hız tablosunda dakikada 300–600 aralığı hangi ritme karşılık gelir?",
+      secenekler: ["Fibrilasyon", "Flatter", "Taşikardi", "Bradikardi"],
+      dogru: 0,
+      aciklama: "**Fibrilasyon** 300–600, flatter 200'ün üstü, taşikardi 100'ün üstü, bradikardi 60'ın altıdır.",
+    },
   ]),
 
   ...sunum(U, "u1-olcum", [
@@ -304,9 +323,9 @@ export const unite1: Soru[] = [
     },
     {
       id: "bm-u1-bant-sondur", tip: "tf", zorluk: 2,
-      soru: "EKG ölçüm blok şemasında ön kuvvetlendirici ve izolasyondan sonra bant söndüren filtre, kuvvetlendirici ve bant geçiren filtre gelir.",
+      soru: "EKG ölçüm blok şemasında ön kuvvetlendirici ve izolasyondan sonra bant geçiren filtre, kuvvetlendirici ve bant söndüren filtre gelir.",
       dogru: true,
-      aciklama: "Doğru. Sıra: elektrotlar → uç seçim devresi → ön kuvvetlendirici → izolasyon → bant söndüren filtre → kuvvetlendirici → bant geçiren filtre → EKG.",
+      aciklama: "Doğru. Sıra: elektrotlar → uç seçim devresi → ön kuvvetlendirici → izolasyon → bant geçiren filtre → kuvvetlendirici → bant söndüren filtre → EKG.",
     },
   ]),
 ];

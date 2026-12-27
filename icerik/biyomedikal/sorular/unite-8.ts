@@ -158,6 +158,19 @@ export const unite8: Soru[] = [
       dogru: 0,
       aciklama: "Her ikinci örnek alınır: **eleman sayısı ve örnekleme frekansı yarıya** iner.",
     },
+    {
+      id: "bm-u8-bant-hesap", tip: "mcq", zorluk: 3,
+      soru: "256 Hz ile örneklenmiş bir EEG'ye ayrık dalgacık dönüşümü uygulanıyor. D4 katsayıları yaklaşık hangi banda karşılık gelir?",
+      secenekler: ["8–16 Hz", "4–8 Hz", "16–32 Hz", "32–64 Hz"],
+      dogru: 0,
+      aciklama: "Sinyal 0–128 Hz taşır. D1 64–128, D2 32–64, D3 16–32, **D4 8–16 Hz**: her seviyede kalan bant ikiye bölünür. Bu aralık alfa bandını içerir.",
+    },
+    {
+      id: "bm-u8-a3-hesap", tip: "num", zorluk: 2,
+      soru: "N = 512 örneklik bir sinyalin üç seviyeli ayrık dalgacık dönüşümünde yaklaşım katsayısı (A3) sayısı kaçtır?",
+      bosluklar: [["64"]],
+      aciklama: "Her seviyede sayı yarıya iner: 256, 128, **64**. D3 de 64'tür; toplam $256 + 128 + 64 + 64 = 512$.",
+    },
   ]),
 
   ...sunum(U, "u8-2d", [
@@ -193,6 +206,13 @@ export const unite8: Soru[] = [
       soru: "Görüntüler için ayrılabilir dalgacık dönüşümünde önce satırlara 1B filtre bankası uygulanır, sonra aynı dönüşüm sonucun sütunlarına uygulanır.",
       dogru: true,
       aciklama: "Doğru. Satır ve sütun filtrelemesi birlikte LL, LH, HL ve HH alt bantlarını verir.",
+    },
+    {
+      id: "bm-u8-lh", tip: "mcq", zorluk: 3,
+      soru: "Satırlara alçak, sütunlara yüksek geçiren filtre uygulanınca elde edilen LH alt bandı neyi öne çıkarır?",
+      secenekler: ["Yatay kenarları", "Dikey kenarları", "Köşegen ayrıntıları", "Kaba yaklaşımı"],
+      dogru: 0,
+      aciklama: "Sütun boyunca yüksek geçiren filtre dikey yöndeki hızlı değişimi yakalar; parlaklığın dikey yönde değiştiği yer **yatay bir kenardır**. HL tersine dikey kenarları gösterir.",
     },
   ]),
 ];
