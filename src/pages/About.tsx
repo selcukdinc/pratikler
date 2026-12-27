@@ -3,7 +3,6 @@ import { catiAdresi } from "../../icerik/index";
 import { Markdown } from "../components/Markdown";
 import { REPO_URL } from "../lib/api";
 import { tabanaEkle } from "../lib/router";
-import { BAGIMSIZLIK_BASLIK, BAGIMSIZLIK_METNI } from "../lib/bagimsizlik";
 
 const GELISTIRICI_URL = "https://github.com/selcukdinc";
 
@@ -28,20 +27,11 @@ export function About() {
           {PRATIK.surumler.not && <p>{PRATIK.surumler.not}</p>}
         </>
       )}
-      <h2>Bağımsızlık</h2>
+      <h2>Bağımsızlık ve gizlilik</h2>
       <p>
-        <strong>{BAGIMSIZLIK_BASLIK}</strong> {BAGIMSIZLIK_METNI}
+        Bağımsız bir öğrenci projesidir; dersin hocası ya da kurumuyla ilişkisi, reklamı ve takip çerezi yoktur — yalnızca ilerlemeni tutmak için zorunlu oturum çerezi kullanılır (<a href={tabanaEkle("/gizlilik")}>gizlilik metni</a>).
       </p>
       {PRATIK.bagimsizlikNotu && <p>{PRATIK.bagimsizlikNotu}</p>}
-      <h2>Gizlilik</h2>
-      <ul>
-        <li>Reklam yok, analitik ya da takip çerezi yok.</li>
-        <li>İlk cevabını gönderdiğinde ilerlemeni tutmak için tek bir oturum çerezi yazılır.</li>
-        <li>Tema ve karma test ayarların yalnızca bu tarayıcıda saklanır.</li>
-      </ul>
-      <p>
-        Ayrıntılar <a href={tabanaEkle("/gizlilik")}>gizlilik metninde</a>.
-      </p>
       <h2>Geliştirici</h2>
       <div className="kunye">
         {/* Fotoğraf sitenin kendisinden gelir; GitHub'a istek gitmez */}

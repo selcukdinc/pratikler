@@ -5,7 +5,8 @@ import { KonumYolu, sekmeBasligi, yol } from "./components/KonumYolu";
 import { KademeSayfasi, Katalog } from "./pages/Katalog";
 import { TurDugmesi } from "./tur/TurDugmesi";
 import { OlcekliSayfa } from "./components/Olcek";
-import { useRoute, type Route, tabanaEkle } from "./lib/router";
+import { useRoute, type Route } from "./lib/router";
+import { Bulunamadi } from "./components/Bulunamadi";
 import { api } from "./lib/api";
 import { OturumSaglayici } from "./lib/oturum";
 import { Final } from "./pages/Final";
@@ -64,6 +65,7 @@ function CatiApp() {
     route.page === "mesajlar" ? <Mesajlar id={route.id} /> :
     route.page === "yonetim" ? <Yonetim bolum={route.bolum} soru={route.soru} alt={route.alt} /> :
     route.page === "kademe" ? <KademeSayfasi id={route.id} /> :
+    route.page === "bulunamadi" ? <Bulunamadi katalog /> :
     <Katalog />;
   const konum = yol(route);
   const baslik = sekmeBasligi(konum);
@@ -225,12 +227,7 @@ function PratikApp() {
               <HavuzGiris kod={route.kod} />
             </Suspense>
           )}
-          {route.page === "bulunamadi" && (
-            <div className="hesap-sayfa">
-              <h1 className="sayfa-h1">Bu adreste bir sayfa yok</h1>
-              <p><a href={tabanaEkle("/pratik")}>Karma teste</a> ya da <a href={tabanaEkle("/sorular")}>soru havuzuna</a> git.</p>
-            </div>
-          )}
+          {route.page === "bulunamadi" && <Bulunamadi />}
         </OlcekliSayfa>
       </Shell>
     </OturumSaglayici>

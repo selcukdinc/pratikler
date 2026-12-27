@@ -6,6 +6,11 @@ export function Gizlilik() {
     <div className="about">
       <h1 className="sayfa-h1">Gizlilik ve kişisel veriler</h1>
       <p className="hint">Son güncelleme: Kasım 2026</p>
+      <div className="gizlilik-ozet">
+        <p>
+          Reklam yok, takip ya da analitik çerezi yok. İlerlemeni tutmak için yalnızca ilk cevabında tek bir zorunlu oturum çerezi yazılır; verilerin kimseyle paylaşılmaz ve satılmaz. Hesabını Ayarlar'dan sildiğinde tüm verilerin hemen ve kalıcı olarak kaldırılır.
+        </p>
+      </div>
       <p>
         {SITE_ADI}, Pratikler çatısı (*.selcukdinc.dev) altında sınavlara hazırlanmak için yapılmış, kâr amacı gütmeyen ve açık kaynaklı bir pratik
         sitesidir. Pratikler sitelerinin hepsi aynı hesap ve aynı veritabanını kullanır; bu metin hepsi için geçerlidir. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında hangi verileri neden
