@@ -9,6 +9,7 @@ import { Markdown, inline } from "../components/Markdown";
 import { PRATIK, uniteBul, uniteYazi as uniteNo } from "../lib/pratik";
 import { QuestionCard } from "./Questions";
 import { GitIskeleti, SoruIskeleti } from "../components/Iskelet";
+import { DersSelami } from "../components/DersSelami";
 import { bolumId } from "../dersler/bolumBul";
 import { DERSLER, dersBul, doneminiBul, donemliMi } from "../dersler";
 import { DONEM_ADI, DONEMLER } from "../dersler/tipler";
@@ -114,6 +115,7 @@ function DersListesi() {
     return <SeviyeTestiEkrani tanim={seviyeTesti} onSonuc={setOnerilen} kapat={testiKapat} />;
   return (
     <div className="ders-sayfa">
+      <DersSelami />
       <h1 className="sayfa-h1">Konu anlatımları</h1>
       <p className="ders-giris">
         {hazir ? (

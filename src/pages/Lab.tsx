@@ -6,10 +6,12 @@ import { DENEYLER, deneyBul } from "../lab/deneyler";
 import { dersBul } from "../dersler";
 import { DONEM_ADI } from "../dersler/tipler";
 import { uniteYazi } from "../lib/pratik";
+import { DersSelami } from "../components/DersSelami";
 
 function Katalog() {
   return (
     <div className="ders-sayfa">
+      <DersSelami />
       <h1 className="sayfa-h1">Sanal Lab</h1>
       <p className="ders-giris">
         Sanal Lab'daki deneyler tarayıcında çalışır; hiçbir şey kurman gerekmez. Her deney bir üniteye bağlıdır.

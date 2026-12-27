@@ -15,6 +15,7 @@ import { OZELLIKLER } from "../lib/icerik";
 import { BUGUNLER, bugunSay, bugunSuz, useBugun, type BugunSecimi } from "../lib/bugun";
 import type { Question, SoruDurumlari, Topic } from "../../shared/api";
 import { KarmaIskeleti } from "../components/Iskelet";
+import { DersSelami } from "../components/DersSelami";
 
 const SAYILAR = [10, 20, 30, 50, 0] as const;
 const AYAR = "pratik:karma-ayar";
@@ -216,6 +217,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
     ].join(", ");
     return (
       <div className="karma">
+        <DersSelami />
         <h1 className="sayfa-h1">Karma test</h1>
         {hazirlar.map((e, sirasi) => {
           const sorular = suz({ kaynak: e.id, bugun: "" });

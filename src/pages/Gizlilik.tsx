@@ -47,8 +47,8 @@ export function Gizlilik() {
       <p>
         Sitede reklam, analitik ya da üçüncü taraf takip çerezi yoktur. Oturum çerezi
         sitenin çalışması için zorunludur. Tema tercihin, bütün pratiklerde aynı görünsün diye "tema" adlı bir
-        tercih çerezinde de durur (yalnızca seçtiğin temanın adı); karma test ayarların ve site turunu
-        görüp görmediğin yalnızca senin tarayıcında (localStorage) durur. Günlük tekrar sayın misafirken tarayıcında,
+        tercih çerezinde de durur (yalnızca seçtiğin temanın adı); karma test ayarların, site turunu
+        görüp görmediğin, açılış ekranı ve duyuru tercihlerin yalnızca senin tarayıcında (localStorage) durur. Günlük tekrar sayın misafirken tarayıcında,
         giriş yapmışken hesabında tutulur.
       </p>
 

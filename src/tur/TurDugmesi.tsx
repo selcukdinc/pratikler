@@ -34,7 +34,13 @@ export function TurDugmesi({ route }: { route: Route }) {
 
   useEffect(() => {
     const durum = { ilkZiyaret: ILK_ZIYARET, goruldu: turGoruldu(), me, page: route.page, havuzda: !!aktifHavuz() };
-    if (yuklendi && kendiligindenAcilir(durum)) void baslat(true);
+    if (!yuklendi || !kendiligindenAcilir(durum)) return;
+    if ((window as { __pratikAcilisAcik?: boolean }).__pratikAcilisAcik) {
+      const bitti = () => void baslat(true);
+      window.addEventListener("pratik:acilis-bitti", bitti, { once: true });
+      return () => window.removeEventListener("pratik:acilis-bitti", bitti);
+    }
+    void baslat(true);
   }, [route, yuklendi]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (

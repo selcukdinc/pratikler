@@ -20,14 +20,19 @@ export function OturumSaglayici({ children }: { children: ReactNode }) {
   const [epostaAcik, setEpostaAcik] = useState(false);
 
   const yenile = useCallback(async () => {
+    let gelen: Me | null = null;
     try {
       const r = await api.me();
       setEpostaAcik(r.epostaAcik);
-      setMe(r.id ? (r as Me) : null);
+      gelen = r.id ? (r as Me) : null;
+      setMe(gelen);
     } catch {
       setMe(null);
     } finally {
       setYuklendi(true);
+      const ad = uye(gelen) ? gelen.username : "Ziyaretçi";
+      (window as { __pratikOturum?: { yuklendi: boolean; ad: string } }).__pratikOturum = { yuklendi: true, ad };
+      window.dispatchEvent(new CustomEvent("pratik:oturum", { detail: { ad } }));
     }
   }, []);
 

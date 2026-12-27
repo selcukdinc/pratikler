@@ -2325,6 +2325,14 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
 
 /* ---------- Sayfa başlığı ve atlama bağlantısı ---------- */
 .sayfa-h1 { margin: var(--b3) 0 var(--b2); font-family: var(--serif); font-size: var(--y6); line-height: 1.2; font-weight: 620; letter-spacing: -0.01em; text-wrap: balance; }
+.ders-selam { margin: var(--b2) 0 0; font-family: var(--serif); font-size: var(--y3); color: var(--muted); line-height: 1.35; }
+.ders-selam + .sayfa-h1 { margin-top: var(--b1); }
+.ders-selam .acilis-anim .w { display: inline-block; white-space: nowrap; }
+.ders-selam .acilis-anim .h { position: relative; display: inline-block; }
+.ders-selam .acilis-anim .h i { visibility: hidden; font-style: normal; }
+.ders-selam .acilis-anim .h b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: inherit; border-radius: 3px; }
+.ders-selam .acilis-anim .h.kilit b { animation: ders-selam-fosfor 150ms var(--iv-cik) forwards; }
+@keyframes ders-selam-fosfor { from { background: var(--fosfor); } to { background: transparent; } }
 .atla { position: fixed; left: var(--b2); top: 0; z-index: 60; padding: 10px 16px; background: var(--text); color: var(--panel); border-radius: 0 0 var(--k1) var(--k1); font-weight: 600; transform: translateY(-110%); }
 .atla:focus { transform: none; }
 #icerik:focus { outline: none; }
