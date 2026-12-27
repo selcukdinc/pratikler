@@ -189,7 +189,7 @@ Yöntem: her örnek bir kutu, her tel adı için "kim sürüyor, kim okuyor?".
 
 Şemada ayrıca belirtmen gereken iki sorun var:
 
-- **q_net[2] ve q_net[3]'ü süren yok.** Bu teller boştadır (z); q ve q_net[1] bu yüzden hiçbir zaman anlamlı bir değer almaz.
+- **q_net[2] ve q_net[3]'ü süren yok.** Bu teller boştadır (z); q ve q_net[1] bu yüzden reset bitince anlamlı bir değer almaz.
 - **supply'ı iki çıkış birden sürüyor** (u1 ve u2). Farklı değer verirlerse benzetimde x olur, gerçek yongada kısa devre akımı akar.
 
 Not: ~end module~ kâğıtta böyle basılmıştır, doğrusu ~endmodule~'dür. vlsi modülünün içi boş verildiği için şemaya yalnız adı ve portları çizilir.`,
@@ -212,7 +212,7 @@ endmodule
 - **result**: u3 sürer; hem dışarı çıkar hem u1'in data girişine **geri döner**.
 - clock ve clear, u1 ile u2'ye gider; u3'e gitmez, yani u3 kombinasyoneldir.
 
-Kodda Modul1 ve Modul2'nin içi verilmiyor. Port adlarından Modul2'nin 4 bitlik yazmaç (aset: asenkron kurma), Modul1'in toplayıcı olduğu anlaşılır. Öyleyse devre her saatte son iki değerin toplamını üretir: Fibonacci dizisini üreten bir geri besleme.
+Kodda Modul1 ve Modul2'nin içi verilmiyor. Port adlarından Modul2'nin 4 bitlik yazmaç (aset: asenkron kurma), Modul1'in toplayıcı olduğu anlaşılır. Öyleyse devre her saatte son iki değerin toplamını (mod 16) üretir. aset yazmaçlara 0001 yüklüyorsa çıkış Fibonacci dizisi gibi ilerler (2, 3, 5, 8, 13); bütün bitleri 1 yapıyorsa 14, 14, 13, 11, 8 diye gider. result kodda ~inout~ tanımlıdır; şemada iki yönlü port olarak çizilir.
 
 Bütün veri hatları 4 bittir; şemada tellerin üstüne eğik çizgi ve 4 yazılır.`,
     },

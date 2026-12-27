@@ -200,7 +200,7 @@ endmodule
 `)}
 Girişi 0, 1, 1, 1, 0 olsun. Durumlar sırayla S0, S1, S2, S2, S0; çıkış 0, 0, 1, 1, 0.
 
-Sınavdaki diyagram bununla **neredeyse** aynıdır, tek fark S2'den çıkan ~in=1~ okudur: S2'de kalmaz, S1'e döner. Bu küçük fark makineyi **örtüşmeyen** yapar: 1111 gelince çıkış iki kez değil, iki **ayrı** çift için birer kez 1 olur. Diyagramı ezberden değil, oklarından oku.
+Sınavdaki diyagram bununla **neredeyse** aynıdır, tek fark S2'den çıkan ~in=1~ okudur: S2'de kalmaz, S1'e döner. Bu küçük fark makineyi **örtüşmeyen** yapar: 1111 gelince örtüşen makinenin çıkışı üç saat (2., 3. ve 4. bitten sonra) 1 olur; sınavdaki makinede ise iki **ayrı** çift için birer saat, toplam iki saat 1 olur. Diyagramı ezberden değil, oklarından oku.
 
 > **Sık hata:** Oku tersinden okumak. S1'den S0'a giden ~in=0~ oku **S1** dalına yazılır, S0 dalına değil.
 `),

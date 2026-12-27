@@ -19,9 +19,9 @@ describe("formüller", () => {
   });
   it("hiçbir soruda, şıkta ya da çözümde dolar işareti açıkta kalmaz", () => {
     for (const [id, p] of Object.entries(SORULAR)) for (const s of p.sorular) {
-      // Formülsüz pratikte $ düz metindir (VLSI: $display, $finish)
+      // Verilog'da $ düz metindir ($display, $finish)
+      if (id === "vlsi") continue;
       const latex = pratikBul(id)!.latex;
-      if (!latex) continue;
       const metinler = [s.soru, aciklamaMetni(s), ...(s.tip === "mcq" ? s.secenekler : [])];
       for (const m of metinler) {
         for (const satir of m.split(/\n\n---\n\n|\n\n/)) {

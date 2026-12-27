@@ -209,7 +209,7 @@ endmodule
 `)}
 [[G-H7-04]]
 
-~full~ yazma saatinde, ~empty~ okuma saatinde hesaplanır. Karşıdan gelen işaretçi iki saat eskidir; bu yüzden bayraklar bazen gereğinden uzun 1 kalır ama **hiçbir zaman** dolu FIFO'yu boş göstermez. Hata güvenli yöndedir.
+~full~ yazma saatinde, ~empty~ okuma saatinde hesaplanır. Karşıdan gelen işaretçi iki saat eskidir; bu yüzden bayraklar bazen gereğinden uzun 1 kalır: yeni yazılan veri okuma tarafında birkaç saat görünmez, o sırada ~empty~ hâlâ 1'dir. Ama boş FIFO'dan okumaya ya da dolu FIFO'ya yazmaya **hiçbir zaman** izin vermezler. Hata güvenli yöndedir.
 
 > **Sık hata:** 8 bitlik veriyi sekiz ayrı eşleyiciyle geçirmek. Her bit kendi başına güvenlidir ama bütünü tutarlı değildir.
 `),
