@@ -78,5 +78,8 @@
     background: var(--window);
     border-top: 1px solid var(--border);
   }
-  .sp-yapiskan-alt button { min-height: 44px; }
+  .sp-yapiskan-alt button,
+  .sp-satir button,
+  .sp-secenek,
+  .sp-oge button { min-height: 44px; }
 }

@@ -38,3 +38,10 @@
 .not-okuma-bolum h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--text); }
 .not-okuma-bolum .md pre.code { overflow-x: auto; font-size: 13px; }
 .not-okuma-bolum .md-tablo { overflow-x: auto; }
+
+@media (max-width: 700px) {
+  .not-arac button,
+  .not-arac input {
+    min-height: 44px;
+  }
+}

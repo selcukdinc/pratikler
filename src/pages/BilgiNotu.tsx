@@ -138,7 +138,7 @@ export function BilgiNotu() {
     return (
       <div className="bilgi-notu not-okuma-kap">
         <div className="not-arac">
-          <h1 className="sayfa-h1">{not.baslik}</h1>
+          <h2 className="sayfa-h1">{not.baslik}</h2>
           <button type="button" onClick={() => setKagitGor(true)}>Kağıdı gör / yazdır</button>
         </div>
         <div className="not-okuma">

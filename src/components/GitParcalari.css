@@ -47,7 +47,7 @@
 .gs-cozum { background: var(--pre-bg); border: 1px solid var(--pre-border); padding: 6px 10px; margin: 0; font-size: 13px; }
 .gs-tebrik { margin-top: 6px; }
 .gs-tebrik button { margin-top: 6px; }
-.gs-yildiz { color: var(--warning); font-size: 20px; letter-spacing: 2px; margin-right: 8px; vertical-align: -2px; }
+.gs-yildiz { color: var(--uyari-yazi, var(--warning)); font-size: 20px; letter-spacing: 2px; margin-right: 8px; vertical-align: -2px; }
 
 /* düzen: terminal | grafik, altında üç alan */
 .gs-izgara {
@@ -179,6 +179,23 @@ button.gs-dosya:hover { text-decoration: underline; color: var(--link); }
 @media (max-width: 700px) {
   .gs-terminal { height: 42vh; max-height: 45vh; min-height: 200px; }
   .gs-grafik { height: auto; min-height: 150px; max-height: 320px; }
+  .gs-ust button,
+  .gs-ust select,
+  .gs-kip button,
+  .gs-hizli button,
+  .gs-girdi-satiri input,
+  .gs-tebrik button,
+  .gs-editor-alt button {
+    min-height: 44px;
+  }
+  .gs .panel-title .icon,
+  .mg .panel-title .icon {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* derslerdeki mini terminal */

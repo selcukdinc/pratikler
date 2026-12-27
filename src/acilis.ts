@@ -444,7 +444,7 @@ export function acilisBaslat(secenek: AcilisSecenek): () => void {
     sonZaman = simdi;
 
     if (altAdim === 4) {
-      if (dt > 16) {
+      if (dt > 20) {
         yavasKare++;
         if (yavasKare >= 10) {
           altAdim = 2;
@@ -510,8 +510,8 @@ export function acilisBaslat(secenek: AcilisSecenek): () => void {
         return;
       }
     }
-    // Boş alana dokunma hemen kapatır
-    kapat(false);
+    // Boş alana dokunma hemen kapatır (oyun modunda değilse)
+    if (!oynuyor) kapat(false);
   };
 
   const onPointerMove = (e: PointerEvent) => {
@@ -525,9 +525,16 @@ export function acilisBaslat(secenek: AcilisSecenek): () => void {
     tuval.classList.remove("tutuluyor");
   };
 
+  const MODIFIER_TUSLAR = new Set(["Shift", "Control", "Alt", "Meta"]);
   // Tuş olayı engellenmez (preventDefault yok): Tab alttaki sayfada çalışır
-  const onKeyDown = () => kapat(false);
-  const onWheel = () => kapat(false);
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (MODIFIER_TUSLAR.has(e.key)) return;
+    if (oynuyor && e.key !== "Escape") return;
+    kapat(false);
+  };
+  const onWheel = () => {
+    if (!oynuyor) kapat(false);
+  };
   const onGec = () => kapat(false);
 
   tuval.addEventListener("pointerdown", onPointerDown);

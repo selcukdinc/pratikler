@@ -231,7 +231,7 @@
 .raf-suzgec button:hover { border-color: var(--c-murekkep); }
 .raf-suzgec button[aria-pressed="true"] { background: var(--c-murekkep); border-color: var(--c-murekkep); color: var(--c-zemin); font-weight: 600; }
 .raf-unite { font-size: 0.92rem; }
-.raf-iste { margin: 28px 0 0; padding: 16px 18px; border: 1.5px dashed var(--c-cizgi); border-radius: 8px; color: var(--c-soluk); }
+.raf-iste { max-width: 65ch; margin: 28px 0 0; padding: 16px 18px; border: 1.5px dashed var(--c-cizgi); border-radius: 8px; color: var(--c-soluk); }
 .raf-iste strong { color: var(--c-murekkep); }
 .raf-iste a { color: var(--c-bag); font-weight: 650; text-underline-offset: 3px; white-space: nowrap; }
 .raf-bos { padding: 28px 0 8px; }
@@ -287,7 +287,7 @@
   margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--c-cizgi);
   color: var(--c-soluk); font-size: 0.92rem;
 }
-.cati-alt p { margin: 0; max-width: 40em; }
+.cati-alt p { margin: 0; max-width: 65ch; }
 .cati-alt nav { display: flex; gap: 20px; }
 .cati-alt a { color: var(--c-murekkep); }
 

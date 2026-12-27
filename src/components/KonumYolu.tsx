@@ -28,7 +28,7 @@ const YONETIM_ADI: Record<YonetimBolumu, string> = {
   genel: "Genel", pratikler: "Pratikler", claude: "Claude", sorular: "Sorular", oneriler: "Öneriler", mesajlar: "Mesajlar",
   kullanicilar: "Kullanıcılar", gorseller: "Görseller", kayit: "İşlem kaydı",
 };
-const SEKME_ADI: Record<AyarSekmesi, string> = { profil: "Profil", hesap: "Hesap", bildirimler: "Bildirimler", sil: "Hesabı sil" };
+const SEKME_ADI: Record<AyarSekmesi, string> = { profil: "Genel", hesap: "Hesap", bildirimler: "Bildirimler", sil: "Hesabı sil" };
 
 // Sayfanın altındaki basamak (3. hafta, bir deney, bir sınav...); yoksa undefined
 function ayrinti(r: Route, konu?: string): string | undefined {
@@ -67,7 +67,7 @@ export function yol(route: Route, konu?: string): Basamak[] {
   }
   return b;
 }
-const CATI_SAYFALARI: Route["page"][] = ["giris", "kayit", "sifre-sifirla", "gizlilik", "ayarlar", "mesajlar", "yonetim"];
+const CATI_SAYFALARI: Route["page"][] = ["giris", "kayit", "sifre-sifirla", "gizlilik", "ayarlar", "mesajlar", "yonetim", "bulunamadi"];
 
 // "3. hafta · Konu anlatımları · FPGA Pratik"
 export function sekmeBasligi(b: Basamak[]): string {
@@ -90,7 +90,7 @@ export function KonumYolu({ basamaklar, route }: { basamaklar: Basamak[]; route:
   const ara = basamaklar.filter((b, i) => i < son && !b.logo);
   const sonLogo = basamaklar.map((b, i) => i < son && !!b.logo).lastIndexOf(true);
   return (
-    <nav className="konum" aria-label="Breadcrumb">
+    <nav className="konum" aria-label="Konum yolu">
       <ol>
         {basamaklar.map((b, i) => {
           if (i === son) {

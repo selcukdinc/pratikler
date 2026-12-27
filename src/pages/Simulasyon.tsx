@@ -590,7 +590,7 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
           {busy === "sim" ? "Çalışıyor…" : "▶ Simülasyonu çalıştır"}
         </button>
         <label>
-          Top
+          Üst modül
           <select value={top} onChange={(e) => topYap(e.target.value)} disabled={!birimler.length}>
             {!top && <option value="">{birimler.length ? "seç…" : "entity yok"}</option>}
             {birimler.map((v) => (

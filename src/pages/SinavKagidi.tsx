@@ -188,12 +188,12 @@ function Baslik({ ayar, toplam, grup, ayarDegistir }: { ayar: SinavAyari; toplam
       {grup && <div className="kagit-grup" aria-label={`${grup} grubu`}><small>GRUP</small>{grup}</div>}
       <div className="kagit-baslik-ust">
         {alan("universite", "Üniversite")}
-        <span className="kagit-baslik-ayrac" aria-hidden="true"> · </span>
+        {(ayarDegistir || (ayar.universite && ayar.fakulte)) && <span className="kagit-baslik-ayrac" aria-hidden="true"> · </span>}
         {alan("fakulte", "Fakülte / bölüm")}
       </div>
       <div className="kagit-baslik-ad">
         {alan("ders", "Ders adı")}
-        <span className="kagit-baslik-ayrac" aria-hidden="true"> · </span>
+        {(ayarDegistir || (ayar.ders && ayar.sinavAdi)) && <span className="kagit-baslik-ayrac" aria-hidden="true"> · </span>}
         {alan("sinavAdi", "Sınav: ör. 2026-2027 Güz Vize")}
       </div>
       {bilgi.length > 0 && <div className="kagit-bilgi">{bilgi.join("   ·   ")}</div>}

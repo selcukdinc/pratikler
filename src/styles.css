@@ -11,13 +11,13 @@
   --hover: #e4e8ef;
   --nav: #f2f2f5;
   --border: #c2c2c2;
-  --border-soft: #eee;
+  --border-soft: #d6d6d6;
   --selection: #c7def9;
   --link: #0d54bf;
   --text: #1f1f1f;
   --muted: #666;
   --green: #1a731a;
-  --warning: #d98c00;
+  --warning: #8a5a00;
   /* Uyarı metni: dolgu rengi açık temada yazıya yetmez */
   --uyari-yazi: #8a5a00;
   --error: #cc1a1a;
@@ -43,7 +43,7 @@
   --tag-turetilmis-bg: #e6e6ec;
   --tag-turetilmis-text: #4a4a58;
   --tag-original-text: #8a5a00;
-  --bar-bg: #eee;
+  --bar-bg: #d6d6d6;
   --mark-error: #fde3e3;
   --mark-warning: #fff2d6;
   --msg-hover: #eef4fc;
@@ -170,7 +170,7 @@
   --text: #2e2118;
   --muted: #6e5848;
   --green: #3b7428;
-  --warning: #a35f00;
+  --warning: #8a4f00;
   --uyari-yazi: #8a4f00;
   --error: #b3261e;
   --denetim: #86693f;
@@ -384,7 +384,7 @@ a.topbar-status:hover { text-decoration: underline; text-underline-offset: 3px; 
 
 /* Soru havuzu ve okuma sayfaları (Hakkında, Gizlilik) */
 .questions { max-width: 820px; padding: 12px 16px 40px; }
-.about { max-width: 72ch; margin-inline: auto; padding: 12px 16px 48px; font-size: var(--y3); line-height: 1.6; }
+.about { max-width: 62ch; margin-inline: auto; padding: 12px 16px 48px; font-size: var(--y3); line-height: 1.6; }
 .about h2 { font-family: var(--serif); font-size: var(--y5); margin: 28px 0 10px; }
 .about ul { padding-left: 20px; }
 .about li + li { margin-top: 6px; }
@@ -936,7 +936,7 @@ textarea.mono { font-family: var(--mono); font-size: 12.5px; }
 .ders-satir-sag { display: flex; align-items: center; gap: var(--b2); flex: none; }
 .ders-satir-sag .serit { width: 88px; height: 12px; }
 .ders-hafta { font-size: var(--y1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.ders-ust { max-width: 72ch; }
+.ders-ust { max-width: 62ch; }
 .ders-ust h1 { margin: 2px 0 4px; }
 .ders-ust .hint { margin: 0; }
 .ders-okuma { line-height: 1.65; }
@@ -965,8 +965,8 @@ textarea.mono { font-family: var(--mono); font-size: 12.5px; }
 }
 .ders-bolum { margin: var(--b5) 0; scroll-margin-top: 56px; }
 @media (min-width: 1200px) { .ders-bolum { scroll-margin-top: var(--b4); } }
-.ders-bolum > h2 { font-family: var(--serif); font-size: var(--y5); font-weight: 620; line-height: 1.25; max-width: 72ch; margin: 0 0 var(--b3); padding-bottom: var(--b1); border-bottom: 1px solid var(--border-soft); }
-.ders-bolum > .md > :not(pre, .sekil, table, .mini-sim) { max-width: 72ch; }
+.ders-bolum > h2 { font-family: var(--serif); font-size: var(--y5); font-weight: 620; line-height: 1.25; max-width: 62ch; margin: 0 0 var(--b3); padding-bottom: var(--b1); border-bottom: 1px solid var(--border-soft); }
+.ders-bolum > .md > :not(pre, .sekil, table, .mini-sim) { max-width: 62ch; }
 .ders-bolum > p, .ders-bolum li { line-height: 1.65; }
 @media (max-width: 600px) {
   .ders-satir > a { grid-template-columns: 2em minmax(0, 1fr); }
@@ -2186,7 +2186,7 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
 .kagit-oge:hover .kagit-arac, .kagit-arac:focus-within { display: flex; }
 .kagit-arac button { padding: 1px 6px; font-size: 12px; min-width: 0; }
 .kagit-arac input { width: 52px; font-size: 12px; padding: 1px 3px; }
-@media print { .kagit-arac, .kagit-ipucu { display: none !important; } .kagit-tikla:hover { outline: 0; background: none; } }
+@media print { .kagit-arac, .kagit-ipucu, .kagit-baslik-ayrac { display: none !important; } .kagit-tikla:hover { outline: 0; background: none; } }
 
 /* Gruplar ve cevap anahtarı */
 .sinav-onizleme-kap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -2615,9 +2615,10 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
     background: var(--panel-header);
     border-bottom: 1px solid var(--border);
   }
-  .mobil-arac-sekmeler button {
+  .mobil-arac-sekmeler button,
+  .mobil-arac-sekme button {
     flex: 1 1 0;
-    min-height: 40px;
+    min-height: 44px;
     font: inherit;
     font-size: 13.5px;
     font-weight: 500;
@@ -2630,6 +2631,44 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
     align-items: center;
     justify-content: center;
     gap: 6px;
+  }
+  /* 390px dokunma hedefleri: üst çubuk, çipler ve araç denetimleri */
+  .tur-dugmesi,
+  .duyuru-dugme,
+  .konum a,
+  .konum summary,
+  .gorunum-dugme,
+  .gorunum-menu summary,
+  .sss-bag {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  a.cip,
+  button.cip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+  .toolbar button,
+  .toolbar select,
+  .toolbar input,
+  .sources li > button,
+  .betik-sekmeleri button,
+  .komut-satiri input {
+    min-height: 44px;
+  }
+  .panel-title button.icon,
+  .sources li > button.icon,
+  .betik-sekmeleri .icon {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   .mobil-arac-sekmeler button.secili {
     background: var(--panel);

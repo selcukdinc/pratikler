@@ -56,3 +56,19 @@
 .ba-bulgular { margin: 4px 0 0; padding-left: 18px; }
 .ba .sp-geri p { margin: 0 0 6px; }
 .ba-bos { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 8px 0; }
+
+@media (max-width: 700px) {
+  .ba-ekle-satir select,
+  .ba-ekle-satir button,
+  .ba-alan select,
+  .ba .bl-girdi,
+  .ba-oklar .cip,
+  .ba-oge,
+  .ba-sayi input {
+    min-height: 44px;
+  }
+  .ba-oklar .cip {
+    min-width: 44px;
+    justify-content: center;
+  }
+}

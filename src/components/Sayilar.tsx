@@ -85,12 +85,17 @@ export function Sayac({
   }, [gorunur]);
 
   const n = useSayac(deger, gorunur, anahtar);
-  const yaz = (x: number) => `${onek}${bicimle ? bicimle(x) : x}${sonek}`;
-  const son = yaz(deger);
+  const bicimli = (x: number) => (bicimle ? bicimle(x) : String(x));
+  const sonSayi = bicimli(deger);
+  const son = `${onek}${sonSayi}${sonek}`;
   return (
-    <span ref={ref} className="sayac" style={{ minWidth: `${son.length}ch` }}>
+    <span ref={ref} className="sayac">
       <span className="sr-only">{son}</span>
-      <span aria-hidden="true">{yaz(n)}</span>
+      <span aria-hidden="true">
+        {onek}
+        <span style={n !== deger ? { display: "inline-block", minWidth: `${sonSayi.length}ch`, textAlign: "right" } : undefined}>{bicimli(n)}</span>
+        {sonek}
+      </span>
     </span>
   );
 }

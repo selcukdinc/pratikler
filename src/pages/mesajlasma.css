@@ -97,3 +97,17 @@
 .ms-gorulen .ms-degisti button {
   animation: ms-yan 1.1s ease-out 1;
 }
+
+@media (max-width: 700px) {
+  .ms select,
+  .ms input[type="text"],
+  .ms-yaz button,
+  .ms-sekmeler button.cip,
+  .ms-gorev-ust,
+  .ms-cizelge button {
+    min-height: 44px;
+  }
+  .ms-cizelge button {
+    min-width: 44px;
+  }
+}

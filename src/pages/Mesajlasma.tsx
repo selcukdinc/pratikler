@@ -129,7 +129,7 @@ export function Mesajlasma() {
   const gorunumler = useMemo(() => mesajlar.map((m) => gorunum(tasarim, rol, m)), [tasarim, rol, mesajlar]);
   // Ayar değişince etkilenen mesajları 1 kez --mark-warning ile vurgula
   const oncekiGorunum = useRef<string[] | null>(null);
-  const [parlayanlar, setParlayanlar] = useState<{ set: Set<number>; tur: number }>({ set: new Set(), tur: 0 });
+  const [parlayanlar, setParlayanlar] = useState<Set<number>>(new Set());
   useEffect(() => {
     const imzalar = gorunumler.map((g) => `${g.duzey}|${g.meta.join(",")}`);
     if (oncekiGorunum.current && oncekiGorunum.current.length === imzalar.length) {
@@ -138,10 +138,17 @@ export function Mesajlasma() {
         if (imza !== oncekiGorunum.current![i]) degisen.add(i);
       });
       if (degisen.size > 0) {
-        setParlayanlar((p) => ({ set: degisen, tur: p.tur + 1 }));
-        const t = setTimeout(() => setParlayanlar((p) => ({ ...p, set: new Set() })), 1200);
+        setParlayanlar(new Set());
+        let t: ReturnType<typeof setTimeout> | undefined;
+        const raf = requestAnimationFrame(() => {
+          setParlayanlar(degisen);
+          t = setTimeout(() => setParlayanlar(new Set()), 1200);
+        });
         oncekiGorunum.current = imzalar;
-        return () => clearTimeout(t);
+        return () => {
+          cancelAnimationFrame(raf);
+          if (t !== undefined) clearTimeout(t);
+        };
       }
     }
     oncekiGorunum.current = imzalar;
@@ -274,8 +281,8 @@ export function Mesajlasma() {
       <ol className="ms-sohbet" ref={sohbetRef}>
         {mesajlar.map((m, i) => (
           <li
-            key={parlayanlar.set.has(i) ? `${m.no}-${parlayanlar.tur}` : m.no}
-            className={`ms-balon ms-${m.gonderen} ${i === secili ? "ms-secili" : ""} ${tasarim.kaybolan !== null && m.gun > tasarim.kaybolan ? "ms-silinmis" : ""} ${parlayanlar.set.has(i) ? "ms-degisti" : ""}`}
+            key={m.no}
+            className={`ms-balon ms-${m.gonderen} ${i === secili ? "ms-secili" : ""} ${tasarim.kaybolan !== null && m.gun > tasarim.kaybolan ? "ms-silinmis" : ""} ${parlayanlar.has(i) ? "ms-degisti" : ""}`}
           >
             <button type="button" onClick={() => setSecili(i)} aria-label={`${AD[m.gonderen]}, ${gunYazi(m.gun)}: ${m.metin}. Saldırgan: ${DUZEY_ADI[gorunumler[i]!.duzey]}`}>
               <span className="ms-balon-ust">
@@ -329,8 +336,8 @@ export function Mesajlasma() {
       <ol className="ms-gorulen">
         {mesajlar.map((m, i) => (
           <li
-            key={parlayanlar.set.has(i) ? `${m.no}-${parlayanlar.tur}` : m.no}
-            className={`${i === secili ? "ms-secili" : ""} ${parlayanlar.set.has(i) ? "ms-degisti" : ""}`}
+            key={m.no}
+            className={`${i === secili ? "ms-secili" : ""} ${parlayanlar.has(i) ? "ms-degisti" : ""}`}
           >
             <button type="button" onClick={() => setSecili(i)}>
               <span className={`ms-nokta ms-d-${gorunumler[i]!.duzey}`} aria-hidden="true" />

@@ -112,7 +112,7 @@ export function Lab({ deney }: { deney?: string }) {
             <Bilesen />
           </Suspense>
           <div className="lab-son-cta">
-            <a className="il-dugme birincil" href={href({ page: "pratik" })}>Bu üniteden 5 soru çöz</a>
+            <a className="il-dugme birincil" href={href({ page: "sorular", hafta: d.unite })}>Bu ünitenin sorularını çöz</a>
           </div>
         </div>
       ) : (

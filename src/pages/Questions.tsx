@@ -582,14 +582,18 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
   }, [questions, durumlar, bugunAn, suzgec, karisim]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Yanlışlar listesinden gelen #soru-<id> bağlantısı, soru daha aşağıdaysa oraya kadar yükleyip kaydırır
+  const islenenHash = useRef<string | null>(null);
   useEffect(() => {
     if (!gorunen || !location.hash.startsWith("#soru-")) return;
+    if (islenenHash.current === location.hash) return;
     const hedefId = decodeURIComponent(location.hash.slice("#soru-".length));
     const idx = gorunen.findIndex((q) => q.id === hedefId);
+    if (idx < 0) return;
     if (idx >= adet) {
       setAdet(Math.ceil((idx + 1) / SAYFA_BOYUTU) * SAYFA_BOYUTU);
       return;
     }
+    islenenHash.current = location.hash;
     document.getElementById(`soru-${hedefId}`)?.scrollIntoView();
   }, [gorunen, adet, gezinti]);
 

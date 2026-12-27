@@ -358,11 +358,14 @@ export function Karma({ topics }: { topics: Topic[] }) {
           )}
         </section>
       ) : (
-        <div className="karma-ust" data-tur="karma-durum">
-          <span>Soru <strong>{sira + 1}</strong> / {sorular.length}<span className="sr-only">, {dogru} doğru, {yanlislar.length} yanlış</span></span>
-          <button className="bagli-dugme" onClick={() => git(sorular.length)}>Testi bitir</button>
-          <Serit sonuclar={cizgiler} simdi={sira} canli />
-        </div>
+        <>
+          <h1 className="sr-only">Karma test</h1>
+          <div className="karma-ust" data-tur="karma-durum">
+            <span>Soru <strong>{sira + 1}</strong> / {sorular.length}<span className="sr-only">, {dogru} doğru, {yanlislar.length} yanlış</span></span>
+            <button className="bagli-dugme" onClick={() => git(sorular.length)}>Testi bitir</button>
+            <Serit sonuclar={cizgiler} simdi={sira} canli />
+          </div>
+        </>
       )}
       {/* Görülen kartlar açık kalır: geri dönünce verilen cevap ve açıklaması yerindedir,
           sonuç ekranında yanlışlar kapalı satırlardır, basınca aynı kart açılır */}
