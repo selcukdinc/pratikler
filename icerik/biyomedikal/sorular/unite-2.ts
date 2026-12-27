@@ -12,7 +12,7 @@ export const unite2: Soru[] = [
       soru: "EEG'yi 1929'da keşfeden bilim insanı kimdir?",
       secenekler: ["Hans Berger", "Willem Einthoven", "Joseph Fourier", "Stéphane Mallat", "Georg von Hevesy"],
       dogru: 0,
-      aciklama: "EEG'yi Alman fizikçi **Hans Berger** 1929'da keşfetmiştir. Einthoven EKG derivasyonlarıyla, Fourier dönüşümle, Mallat dalgacık algoritmasıyla, Hevesy nükleer tıpla anılır.",
+      aciklama: "İnsan EEG'sini Alman psikiyatr **Hans Berger** keşfetmiş ve 1929'da yayımlamıştır (sunumda \"fizikçi\" yazıyor). Einthoven EKG derivasyonlarıyla, Fourier dönüşümle, Mallat dalgacık algoritmasıyla, Hevesy nükleer tıpla anılır.",
     },
     {
       id: "bm-u2-evoked", tip: "tf", zorluk: 2,
@@ -91,6 +91,19 @@ export const unite2: Soru[] = [
       secenekler: ["Frekans", "Genlik", "Dalga biçimi", "Kayıt süresi"],
       dogru: 0,
       aciklama: "En önemli parametre **frekans**tır, ikinci derecede önemli parametre genliktir. Frekans, belli bir sürede tepeler sayılıp süreye bölünerek kabaca bulunabilir.",
+    },
+    {
+      id: "bm-u2-tepe-say", tip: "num", zorluk: 2,
+      soru: "Bir EEG parçasında 3 saniyede 18 tepe sayılıyor. Ortalama frekans kaç Hz'dir?",
+      bosluklar: [["6"]],
+      aciklama: "Tepe sayısı süreye bölünür: $18/3 = 6$ Hz. Bu değer **teta** bandındadır (4–8 Hz).",
+    },
+    {
+      id: "bm-u2-1020-ad", tip: "mcq", zorluk: 2,
+      soru: "10-20 sisteminde P4 adlı elektrot nerededir?",
+      secenekler: ["Sağ parietal bölgede", "Sol parietal bölgede", "Sağ frontal bölgede", "Orta çizgide, tepede"],
+      dogru: 0,
+      aciklama: "P harfi **parietal** bölgeyi, çift sayı **sağ** yarıküreyi gösterir. Tek sayılar sol, z orta çizgidir.",
     },
   ]),
 

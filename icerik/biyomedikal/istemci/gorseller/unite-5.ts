@@ -1,7 +1,7 @@
 // 5. ünite şekilleri: çarpıklık, basıklık, kutu grafiği ve IQR, eksik veri
 // tamamlama, hareketli ortalama ve medyan filtre, frekans alanı filtreleri.
 import type { Gorsel } from "../../../../src/gorseller/tip";
-import { aralikOku, cizgi, dolgu, eksen, fonksiyon, gosterge, kutu, nokta, rastgele, satirlar, stem, yazi, egri } from "./ortak";
+import { aralikOku, cizgi, dolgu, eksen, fonksiyon, gosterge, kutu, nokta, ok, rastgele, satirlar, stem, yazi, egri } from "./ortak";
 
 // ---- G-H5-01: Çarpıklık ----
 function carpiklik(): string {
@@ -138,6 +138,30 @@ function filtreler(): string {
   return s;
 }
 
+// ---- G-H5-07: Bant filtrelerinin kuruluşu, -3 dB ve bant genişliği ----
+function bantKurulus(): string {
+  let s = "";
+  const blok = (x: number, y: number, ad: string, fc: string) => kutu(x, y, 84, 40, "g-kutu") + yazi(x + 42, y + 13, ad, "g-mini g-kalin") + yazi(x + 42, y + 28, fc, "g-mini");
+  // Üst: seri bağlama
+  s += yazi(20, 22, "Bant geçiren: seri", "g-kucuk g-kalin", "start");
+  s += ok([[20, 70], [48, 70]]) + blok(48, 50, "LPF", "kesim fH") + ok([[132, 70], [172, 70]]) + blok(172, 50, "HPF", "kesim fL") + ok([[256, 70], [296, 70]]);
+  // Alt: paralel bağlama ve toplama
+  s += yazi(20, 142, "Bant söndüren: paralel", "g-kucuk g-kalin", "start");
+  s += cizgi([[20, 205], [40, 205]]) + ok([[40, 205], [40, 180], [72, 180]]) + ok([[40, 205], [40, 232], [72, 232]]);
+  s += blok(72, 160, "LPF", "kesim fL") + blok(72, 212, "HPF", "kesim fH");
+  s += ok([[156, 180], [212, 180], [212, 193]]) + ok([[156, 232], [212, 232], [212, 219]]);
+  s += `<circle cx="212" cy="206" r="12" class="g-kutu"/>` + yazi(212, 206, "+", "g-kalin") + ok([[224, 206], [272, 206]]);
+  // Sağ: bant geçiren yanıtta -3 dB noktaları
+  const H = (f: number) => 20 - 10 * Math.log10(1 + ((f - 5) / 2) ** 4);
+  const e = eksen({ x: 370, y: 40, w: 280, h: 170, x0: 0, x1: 10, y0: 0, y1: 23, yTik: [0, 17, 20], xAd: "f", yAd: "dB" });
+  s += e.s + fonksiyon(e, (f) => Math.max(0, H(f)), "g-seri-a", 300);
+  s += cizgi([[e.X(0), e.Y(17)], [e.X(7), e.Y(17)]], "g-kesik");
+  s += cizgi([[e.X(3), e.Y(17)], [e.X(3), e.Y(0)]], "g-kesik") + cizgi([[e.X(7), e.Y(17)], [e.X(7), e.Y(0)]], "g-kesik");
+  s += aralikOku(e.X(3), e.X(7), e.Y(8), "BW = fH − fL", "g-cizgi g-renk-c-cizgi");
+  s += yazi(e.X(3), e.Y(0) + 14, "fL", "g-mini g-kalin") + yazi(e.X(7), e.Y(0) + 14, "fH", "g-mini g-kalin");
+  return s;
+}
+
 export const UNITE_5_GORSELLERI: Gorsel[] = [
   {
     kod: "G-H5-01",
@@ -174,5 +198,11 @@ export const UNITE_5_GORSELLERI: Gorsel[] = [
     baslik: "Frekans alanı filtrelerinin genlik yanıtları",
     aciklama: "Alçak geçiren filtre kesim frekansının altını, yüksek geçiren üstünü geçirir. Bant geçiren yalnızca bir aralığı geçirir, bant söndüren (notch) yalnızca dar bir aralığı söndürür.",
     en: 680, boy: 335, icerik: filtreler(),
+  },
+  {
+    kod: "G-H5-07",
+    baslik: "Bant filtrelerinin kuruluşu ve bant genişliği",
+    aciklama: "Bant geçiren filtre, kesimi fH olan alçak geçiren ile kesimi fL olan yüksek geçirenin seri bağlanmasıdır. Bant söndüren filtrede kesimi fL olan alçak geçiren ile kesimi fH olan yüksek geçiren paralel bağlanır, çıkışları toplanır. Bant geçiren yanıtta tepe 20 dB, kesim noktaları 17 dB'dir; aralarındaki uzaklık bant genişliğidir.",
+    en: 680, boy: 255, icerik: bantKurulus(),
   },
 ];

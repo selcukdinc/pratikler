@@ -133,6 +133,12 @@ export const unite6: Soru[] = [
       dogru: 0,
       aciklama: "Piksellerin çoğu düşük tonlarda olduğu için görüntü **karanlık** görünür; eşitleme bu tonları bütün aralığa yayar.",
     },
+    {
+      id: "bm-u6-esitleme-hesap", tip: "num", zorluk: 3,
+      soru: "100 piksellik 8 bitlik bir görüntüde 30 tonunda 10, 60 tonunda 30, 90 tonunda 60 piksel var. Histogram eşitlemeden sonra 60 tonu kaç olur?",
+      bosluklar: [["102"]],
+      aciklama: "Değeri 60 ya da daha küçük olan piksel sayısı $10 + 30 = 40$'tır.\n---\n$s = 255 \\cdot 40/100 = 102$.",
+    },
   ]),
 
   ...sunum(U, "u6-boyut", [
@@ -191,6 +197,12 @@ export const unite6: Soru[] = [
       dogru: true,
       aciklama: "Doğru. Ön plandaki nesneler arka plandan ayrılır.",
     },
+    {
+      id: "bm-u6-esik-say", tip: "num", zorluk: 2,
+      soru: "3×3'lük bir bölgede pikseller 40, 120, 90, 100, 200, 99, 30, 180, 101'dir. T = 100 ile eşiklenince (≥ T beyaz) kaç piksel beyaz olur?",
+      bosluklar: [["5"]],
+      aciklama: "100'e eşit ya da büyük olanlar: 120, **100**, 200, 180, 101; toplam 5. Eşiğe eşit piksel de beyazdır.",
+    },
   ]),
 
   ...sunum(U, "u6-geometrik", [
@@ -219,6 +231,13 @@ export const unite6: Soru[] = [
       soru: "Öteleme, dönme ve yansıma şeklin boyutunu değiştirmez; bu tür dönüşümlere izometri denir.",
       dogru: true,
       aciklama: "Doğru. Ölçekleme ise boyutu değiştiren bir dönüşümdür.",
+    },
+    {
+      id: "bm-u6-donme-nokta", tip: "mcq", zorluk: 2,
+      soru: "(3, 1) noktası orijin etrafında +90° döndürülürse nereye gelir?",
+      secenekler: ["(−1, 3)", "(1, −3)", "(−3, 1)", "(−3, −1)"],
+      dogru: 0,
+      aciklama: "+90° (saat yönünün tersi) için $(x, y) \\to (-y,\\ x)$: $(3, 1) \\to (-1, 3)$. (1, −3) saat yönünde döndürmenin, (−3, 1) y eksenine göre yansımanın sonucudur.",
     },
   ]),
 ];

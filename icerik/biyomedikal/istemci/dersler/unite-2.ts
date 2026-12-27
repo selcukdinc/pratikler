@@ -15,7 +15,7 @@ export const UNITE_2: Ders = {
 - Beyin çalışırken **kendiliğinden** oluşan, sürekli ve ritmik potansiyel değişimleri,
 - Bir duyu almacının (reseptör) uyarılmasına bağlı olarak oluşan **uyarılmış (evoked)** potansiyeller.
 
-EEG, Alman fizikçi **Hans Berger** tarafından **1929**'da keşfedilmiştir. Bugün analog cihazların yerini dijital EEG almıştır.
+İnsan EEG'sini Alman psikiyatr **Hans Berger** keşfetmiş, sonuçlarını **1929**'da yayımlamıştır. (Sunumda "fizikçi" yazıyor; Berger hekimdi.) Bugün analog cihazların yerini dijital EEG almıştır.
 
 Beyin dalgaları yaşla, duyusal uyaranlarla, beyin hasarıyla ve vücudun kimyasal dengesiyle değişir. Bu yüzden EEG şunlar için kullanılır:
 
@@ -59,14 +59,17 @@ Gerekirse 3 saatlik, gece boyu ya da **24 saatlik** kayıtlar da yapılır.
 - **Bipolar kayıt**: iki elektrot da aktiftir.
 - **Monopolar kayıt**: bir elektrot aktiftir; diğeri **kulak bölgesindeki referans elektrottur**.
 
-Beynin farklı bölgelerini aynı anda kaydetmek için EEG cihazları genellikle **8 ya da 16 kanallıdır**. Elektrotlar **10-20 sistemi** adı verilen düzende, kafatası çevresindeki **21 elektrot bölgesine** yerleştirilir.
+Beynin farklı bölgelerini aynı anda kaydetmek için EEG cihazları genellikle **8 ya da 16 kanallıdır**. Elektrotlar **10-20 sistemi** adı verilen düzende, kafatası çevresindeki **21 elektrot bölgesine** yerleştirilir. Ad, komşu elektrotlar arasındaki uzaklığın kafa ölçüsünün **%10** ya da **%20**'si olmasından gelir. Elektrot adı iki şey söyler:
+
+- **Harf bölgeyi gösterir**: Fp ön uç (frontopolar), F alın (frontal), C orta (santral), T şakak (temporal), P yan-üst (parietal), O arka (oksipital). A1 ve A2 kulak referanslarıdır.
+- **Sayı tarafı gösterir**: **tek sayılar sol**, **çift sayılar sağ** yarıküre; **z** orta çizgi. Örneğin O2 sağ arka, Cz tepe noktasıdır.
 
 EEG dalgaları fiziksel anlamda tam periyodik değildir ama **ritmiktir**. EKG'deki P-QRS-T gibi belirli bir biçimleri yoktur; rastgele potansiyel değişimlerini andırırlar.
 
 - **Frekans**: 0,5–70 Hz
 - **Genlik**: 5–400 µV
 
-Değerlendirmede **en önemli parametre frekanstır**, ikinci sırada genlik gelir. Ortalama frekans en basit yoldan, belli bir sürede eğrideki tepeler sayılıp süreye bölünerek bulunur.
+Değerlendirmede **en önemli parametre frekanstır**, ikinci sırada genlik gelir. Ortalama frekans en basit yoldan, belli bir sürede eğrideki tepeler sayılıp süreye bölünerek bulunur: 2 saniyede 20 tepe, $20/2 = 10$ Hz demektir.
 
 > **Sık hata:** EEG genliğini EKG ile aynı ölçekte düşünmek. EKG milivolt, EEG mikrovolt mertebesindedir; EEG yaklaşık bin kat küçüktür.
 `),
@@ -87,9 +90,11 @@ Değerlendirmede **en önemli parametre frekanstır**, ikinci sırada genlik gel
 
 [[G-H2-01]]
 
-**Göz açma tepkisi**: gözler kapalı ve dinlenirken alfa ritmi belirgindir. Gözler açılınca alfa kaybolur, yerini düşük genlikli, yüksek frekanslı **beta** alır; gözler yeniden kapanınca alfa geri döner.
+**Göz açma tepkisi**: gözler kapalı ve dinlenirken alfa ritmi belirgindir. Gözler açılınca alfa kaybolur, yerini düşük genlikli, yüksek frekanslı **beta** alır; gözler yeniden kapanınca alfa geri döner. Alfa en çok başın **arka (oksipital)**, beta **ön ve yan-üst (frontal, parietal)** bölgelerinde görülür; teta çocuklarda yetişkinlerden daha belirgindir.
 
 [[G-H2-02]]
+
+**Epilepsi desenleri** bantların dışında, biçimiyle tanınan ani olaylardır: **diken** (çok kısa, sivri), **keskin dalga** (biraz daha uzun) ve ardından yavaş dalga gelen **diken-dalga**. Petit mal (absans) nöbetinde diken-dalga saniyede yaklaşık **3 kez** yinelenir.
 
 > **Sık hata:** Teta ile deltayı karıştırmak. Sıralamayı yavaştan hızlıya "delta, teta, alfa, beta, gama" diye ezberle; delta en yavaşıdır.
 `),

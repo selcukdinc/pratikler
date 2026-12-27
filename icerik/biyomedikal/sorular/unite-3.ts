@@ -167,6 +167,12 @@ export const unite3: Soru[] = [
       dogru: 0,
       aciklama: "Uyarılan sinirde yayılan etkinlik başka bir elektrotla kaydedilir; buradan **iletim hızı** ve **cevabın derecesi** bulunur.",
     },
+    {
+      id: "bm-u3-hiz-hesap", tip: "num", zorluk: 2,
+      soru: "Bir sinirde iki kayıt noktası arası 24 cm, uyarının bu yolu alma süresi 6 ms'dir. İletim hızı kaç m/s'dir?",
+      bosluklar: [["40"]],
+      aciklama: "$v = 0{,}24\\,\\text{m} / 0{,}006\\,\\text{s} = 40$ m/s. Önce cm'yi metreye, ms'yi saniyeye çevir.",
+    },
   ]),
 
   ...sunum(U, "u3-segirme", [
@@ -211,6 +217,13 @@ export const unite3: Soru[] = [
       soru: "ALS ve SMA, omurilikteki sinir hücrelerinin kaybıyla ilerleyen motor nöron hastalıklarıdır.",
       dogru: true,
       aciklama: "Doğru. Motor nöron hastalıkları ilerleyici kas zayıflığına yol açar.",
+    },
+    {
+      id: "bm-u3-genlik-ayir", tip: "mcq", zorluk: 3,
+      soru: "Sunumdaki EMG kayıtlarında nöropati ile miyopatinin genlikleri sağlıklı kasa göre nasıldır?",
+      secenekler: ["Nöropatide büyük, miyopatide küçük", "Nöropatide küçük, miyopatide büyük", "İkisinde de sağlıklı kastan büyük", "İkisinde de sağlıklı kastan küçük"],
+      dogru: 0,
+      aciklama: "Sağlıklı kas yaklaşık ±1000 µV, **nöropati ±2500 µV**, **miyopati ±400 µV** düzeyindedir. Nöropatide kalan motor üniteler büyür, miyopatide ünitenin kas lifleri azalır.",
     },
   ]),
 ];

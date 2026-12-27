@@ -17,7 +17,7 @@ export const biyomedikal: PratikMeta = {
   kaynakAdi: "Biyomedikal Veri İşleme Teknikleri ders sunumları",
   kaynakAciklamasi:
     "Sorular ve konu anlatımları dersin altı sunumuna dayanır: Biyomedikal Sinyaller 1 ve 2, Önişlemler 1 ve 2, Fourier Dönüşümü, Dalgacık Dönüşümü. Bütün sorular sunumlardaki bilgiden **kendi cümlelerimizle** yazılmıştır ve **Sunum** etiketini taşır. Sayısal değerler (EKG aralıkları, EEG bantları, kayıt süreleri) sunumdaki gibidir.\n\n" +
-    "Sunumda açıkça yazım hatası olan yerlerde (QT aralığının birimi gibi) doğru birim kullanıldı; kaynaklar arasında farklı adlandırılan yerlerde (2B dalgacık dönüşümünde LH ve HL alt bantları) anlatım bunu belirtir.",
+    "Sunumda açıkça yazım hatası olan yerlerde (QT aralığının birimi gibi) doğru birim kullanıldı; düzeltilen bilgiler (faz işareti, Berger'in mesleği gibi) yerinde kısaca belirtilir.",
   tanitim: {
     baslik: "Biyomedikal veri işlemeyi şekillerle öğren, sorularla pekiştir",
     giris:
@@ -36,6 +36,7 @@ export const biyomedikal: PratikMeta = {
   logo: "/logolar/biyomedikal.svg",
   etiketler: [
     { id: "sunum", ad: "Sunum", renk: "ders", aciklama: "Ders sunumundaki bilgiden kendi cümlelerimizle türetilmiş soru" },
+    { id: "final", ad: "Final Hazırlık", renk: "ders", hazirTest: true, aciklama: "Finale hazırlık için sekiz üniteden seçilmiş 80 soru: hesaplar ve sunumlarda en çok yer tutan bilgiler" },
   ],
   uniteler: [
     { no: 1, baslik: "Kalp ve Elektrokardiyografi (EKG)" },
@@ -152,5 +153,9 @@ export const biyomedikal: PratikMeta = {
     { tr: "yaklaşım katsayıları", en: "approximation coefficients", aciklama: "Ayrık dalgacık dönüşümünde alçak geçiren filtreden gelen, sinyalin ana hatlarını taşıyan katsayılar" },
     { tr: "detay katsayıları", en: "detail coefficients", aciklama: "Ayrık dalgacık dönüşümünde yüksek geçiren filtreden gelen, hızlı değişimleri taşıyan katsayılar" },
   ],
-  benzerler: [],
+  benzerler: [
+    ["bm-u1-hiz-hesap", "bm-u1-hiz-hesap-2"],
+    ["bm-u5-medyan-filtre", "bm-u6-tuz-biber"],
+    ["bm-u5-standart-normal", "bm-u5-z-sonuc"],
+  ],
 };

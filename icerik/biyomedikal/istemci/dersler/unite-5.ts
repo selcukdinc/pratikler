@@ -25,7 +25,7 @@ export const UNITE_5: Ders = {
       metin: md(`
 **Neden önemli?** Pek çok yöntem (ortalamayla doldurma, z-skor) verinin normale yakın dağıldığını varsayar. Dağılımın biçimine bakmadan yöntem seçmek yanıltır.
 
-**Normal dağılım** (Gauss dağılımı, çan eğrisi): değerler ortada yoğunlaşır, uçlara doğru seyrekleşir. Ortalama ve standart sapmayla tanımlanır, $-\\infty$ ile $+\\infty$ arasında sürekli bir eğridir. Standart sapma büyüdükçe eğri basıklaşır, küçüldükçe sivrileşir.
+**Normal dağılım** (Gauss dağılımı, çan eğrisi): değerler ortada yoğunlaşır, uçlara doğru seyrekleşir. Ortalama ve standart sapmayla tanımlanır, $-\\infty$ ile $+\\infty$ arasında sürekli bir eğridir; altındaki **toplam alan 1**'dir ve uçları yatay eksene yaklaşır ama değmez. Standart sapma büyüdükçe eğri basıklaşır, küçüldükçe sivrileşir.
 
 **Standart normal dağılım**: ortalaması **0**, standart sapması **1** olan dağılım. Dikey eksene göre simetriktir; değerlerin yarısı sağda, yarısı soldadır; ortalamanın solu negatif, sağı pozitiftir; **mod, medyan ve ortalama eşittir**.
 
@@ -34,7 +34,7 @@ Bir dağılımın normal olup olmadığı **skewness (çarpıklık)** ve **kurto
 **Çarpıklık** simetriden sapmayı ölçer:
 
 - Skorların çoğu ortalamanın **solunda** toplanmışsa (kuyruk sağa uzanır) dağılım **pozitif çarpıktır**. Sıra: mod < medyan < ortalama.
-- Skorların çoğu **sağda** toplanmışsa **negatif çarpıktır**.
+- Skorların çoğu **sağda** toplanmışsa **negatif çarpıktır**. Sıra tersine döner: ortalama < medyan < mod.
 
 [[G-H5-01]]
 
@@ -217,13 +217,27 @@ $$y[n] = \\frac{1}{N}\\sum_{k=0}^{N-1} x[n-k]$$
 
 [[G-H5-06]]
 
+**Kesim frekansı nasıl okunur?** Yanıtın tepe değerinden **3 dB** düştüğü yerdir: tepe 20 dB ise kesim 17 dB'dedir. Bu noktada güç yarıya, genlik $1/\\sqrt{2} \\approx 0{,}707$ katına iner. Geçen bölge **geçirme bandı**, bastırılan bölge **söndürme bandı**, ikisinin arasındaki eğimli kısım **geçiş bandıdır**.
+
+**Bant filtreleri iki basit filtreden kurulur.** Alt kesim $f_L$, üst kesim $f_H$ olsun:
+
+- **Bant geçiren**: LPF ($f_H$) ile HPF ($f_L$) **seri** bağlanır; ikisinin de geçirdiği aralık kalır.
+- **Bant söndüren**: LPF ($f_L$) ile HPF ($f_H$) **paralel** bağlanıp çıkışları toplanır; ikisinin de geçirmediği aralık söner.
+
+İkisinde de bant genişliği $BW = f_H - f_L$'dir. 8–13 Hz'i geçiren alfa filtresinin bant genişliği 5 Hz'dir.
+
+[[G-H5-07]]
+
 **Klasik filtre türleri:**
 
-- **Butterworth**: geçiş bandında olabildiğince **düz** (dalgalanmasız) yanıt; en sık kullanılan genel amaçlı filtre.
-- **Chebyshev**: kesimde daha **keskin** düşüş, ama geçiş bandında hafif dalgalanma (ripple).
+- **Butterworth**: geçirme bandında olabildiğince **düz** (dalgalanmasız) yanıt; en sık kullanılan genel amaçlı filtre.
+- **Chebyshev**: kesimde daha **keskin** düşüş, ama geçirme bandında hafif dalgalanma (ripple).
+- **Bessel**: kesimi yumuşaktır ama dalga biçimini en iyi korur; basamak girişinde Butterworth hedefi biraz aşıp salınırken Bessel neredeyse hiç aşmaz.
 - **Savitzky-Golay**: zaman alanında yerel noktalara düşük dereceli **polinom uydurur**; gürültüyü azaltırken **tepe ve diplerin yüksekliğini ve genişliğini** iyi korur.
 
 > **Sık hata:** EKG'deki 50 Hz gürültüsü için alçak geçiren filtre seçmek. Bu, 50 Hz'in üstündeki bütün EKG bileşenlerini de atar; tek bir frekansı atmak için notch filtre kullanılır.
+
+Filtrelerin matematiği (frekans yanıtı, desibel, faz) DSP pratiğinin [6. haftasında](/dsp/ders/6) anlatılır.
 `),
       dene: ["bm-u5-notch"],
     },

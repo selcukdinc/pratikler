@@ -90,9 +90,10 @@ function altBantlar(): string {
   s += satirlar(300, 40, [
     "LL: yaklaşım; düşük frekanslı, kaba yapı.",
     "    Bir sonraki seviye LL'ye uygulanır.",
-    "LH ve HL: yatay ve dikey yönlü kenarlar",
-    "    (hangi harfin hangi yön olduğu",
-    "    kaynaklara göre değişebilir).",
+    "LH: satır alçak, sütun yüksek geçiren",
+    "    → yatay kenarlar.",
+    "HL: satır yüksek, sütun alçak geçiren",
+    "    → dikey kenarlar.",
     "HH: köşegen, çapraz detaylar.",
     "",
     "Satırlara, sonra sütunlara 1B filtre",
@@ -126,7 +127,7 @@ export const UNITE_8_GORSELLERI: Gorsel[] = [
   {
     kod: "G-H8-04",
     baslik: "2B dalgacık dönüşümünün alt bantları",
-    aciklama: "Bir seviyede görüntü dört alt banda ayrılır: LL yaklaşım, LH ve HL yatay ve dikey kenarlar, HH köşegen detaylar. İkinci seviye LL bandına uygulanır ve onu yeniden dörde böler.",
+    aciklama: "Bir seviyede görüntü dört alt banda ayrılır: LL yaklaşım, LH yatay kenarlar, HL dikey kenarlar, HH köşegen detaylar. İkinci seviye LL bandına uygulanır ve onu yeniden dörde böler.",
     en: 640, boy: 280, icerik: altBantlar(),
   },
 ];

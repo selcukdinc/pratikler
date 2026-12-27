@@ -98,7 +98,7 @@ Bipolar derivasyonlar **iki ekstremite arasındaki potansiyel farkını** ölçe
 | DII | sağ kol | sol bacak |
 | DIII | sol kol | sol bacak |
 
-**Sağ bacak** ölçüme katılmaz; **toprak (referans) elektrodudur**. Üç derivasyon arasında sabit bir ilişki vardır (Einthoven kanunu): $\\mathrm{DII} = \\mathrm{DI} + \\mathrm{DIII}$.
+**Sağ bacak** ölçüme katılmaz; **toprak (referans) elektrodudur**. Üç derivasyon arasında sabit bir ilişki vardır (Einthoven kanunu): $\\mathrm{DII} = \\mathrm{DI} + \\mathrm{DIII}$. Örneğin DI = 0,5 mV ve DIII = 0,7 mV ölçülmüşse DII 1,2 mV olmalıdır.
 
 > **Sık hata:** Üçgenin dördüncü köşesini sağ bacak sanmak. Üçgen iki kol ve **sol** bacaktan oluşur; sağ bacak yalnızca topraktır.
 `),
@@ -109,7 +109,7 @@ Bipolar derivasyonlar **iki ekstremite arasındaki potansiyel farkını** ölçe
       metin: md(`
 **Neden önemli?** Bipolar derivasyonlar kalbe yalnızca frontal düzlemde üç yönden bakar. Unipolar ve göğüs derivasyonları bakış açısını artırır; özellikle kalbin ön yüzündeki bozukluklar göğüs derivasyonlarında görülür.
 
-Unipolar kayıtta bir elektrot ölçümün yapılacağı yere konur (**araştırıcı elektrot**); diğerleri dirençler üzerinden birleştirilerek tek bir **referans** oluşturur. İki türü vardır.
+Unipolar kayıtta bir elektrot ölçümün yapılacağı yere konur (**araştırıcı elektrot**); diğerleri dirençler üzerinden birleştirilerek tek bir **referans** (indiferent elektrot) oluşturur. İki türü vardır.
 
 **Goldberger derivasyonları** (unipolar ekstremite): araştırıcı elektrot bir ekstremiteye konur. Direnç düzeni sayesinde potansiyel **artırılmış (augmented)** olarak kaydedilir; adlardaki "a" buradan gelir:
 
@@ -151,6 +151,8 @@ Dalgaların arasındaki ölçüler:
 - **PR aralığı**: P'nin başından QRS'nin başına; normalde **0,12–0,20 s**. Uyarının AV düğümünde bekleme süresini yansıtır.
 - **QT aralığı**: Q'nun başından T'nin sonuna; normalde **0,35–0,44 s**. (Sunumda birim "msn" yazıyor; doğrusu saniyedir.)
 - **ST segmenti**: QRS'nin sonu ile T'nin başı arası. TP çizgisi referans alınınca ekstremite derivasyonlarında **1 mm'den fazla yükselme ya da 0,5 mm'den fazla çökme göstermez**.
+- **J noktası**: QRS'nin bitip ST segmentinin başladığı nokta; ST yüksekliği buradan başlayarak okunur.
+- **U dalgası**: T'den hemen sonra bazı kayıtlarda görülen küçük dalga.
 
 **Q dalgası** her zaman bulunmaz; kompleksin ilk dalgası negatifse Q adını alır. Normal Q, izleyen R'nin **%25'inden küçüktür** ve **0,04 s'yi** aşmaz.
 
@@ -175,7 +177,7 @@ Kağıtta 1 mm'lik küçük kareler vardır. 25 mm/s hızda:
 
 $$1\\ \\text{mm} = \\frac{1}{25}\\ \\text{s} = 0{,}04\\ \\text{s}, \\qquad 1\\ \\text{büyük kare} = 5 \\times 0{,}04 = 0{,}2\\ \\text{s}$$
 
-Dikeyde 10 küçük kare = 10 mm = 1 mV'tur.
+Dikeyde bir küçük kare **0,1 mV**, bir büyük kare **0,5 mV**'tur. 12 mm yüksekliğindeki bir R dalgasının genliği $12 \\times 0{,}1 = 1{,}2$ mV olur.
 
 [[G-H1-04]]
 
@@ -198,6 +200,10 @@ SA düğümü için **normal hız dakikada 60–100** atımdır:
 
 - **60'ın altı: bradikardi** (yavaş kalp atışı)
 - **100'ün üstü: taşikardi** (hızlı kalp atışı)
+- **200'ün üstü: flatter**
+- **300–600: fibrilasyon** (düzensiz titreşim)
+
+Flatter ve fibrilasyon hızları kulakçıktaki uyarıların sayısıdır; AV düğümü bunların hepsini geçirmediği için karıncık hızı genellikle daha düşüktür.
 
 SA düğümü yetersiz kalırsa ileti sistemindeki diğer yapılar yedek pacemaker olarak devreye girer; aşağıya inildikçe hız düşer:
 
@@ -210,7 +216,7 @@ SA düğümü yetersiz kalırsa ileti sistemindeki diğer yapılar yedek pacemak
 
 **Eksternal pacemaker** (transkütanöz kalp pili), kalp hızı tehlikeli derecede düştüğünde ya da ritim bozulduğunda **vücut dışından elektrik uyarısı** vererek ritmi sağlayan **geçici** bir cihazdır.
 
-Bir EKG değerlendirilirken sırasıyla isim-tarih, kağıt hızı (25 mm/s), P-QRS-T ilişkisi ve biçimi, hız ve ritim, aks ve hipertrofi bulgularına bakılır. Ritim bozuklukları kabaca **taşiaritmiler** (supraventriküler ve ventriküler), **bradiaritmiler** ve **dal blokları** olarak gruplanır.
+Bir EKG değerlendirilirken sırasıyla isim-tarih, kağıt hızı (25 mm/s), P-QRS-T ilişkisi ve biçimi, hız ve ritim, aks ve **hipertrofi** (kalp kasının kalınlaşması) bulgularına bakılır. **Akut koroner sendrom**, yani kalbi besleyen damarın aniden daralması ya da tıkanması, en çok ST-T değişiklikleriyle kendini gösterir. Ritim bozuklukları kabaca **taşiaritmiler** (supraventriküler ve ventriküler), **bradiaritmiler** ve **dal blokları** olarak gruplanır.
 
 > **Sık hata:** 40'lık bir hızı "SA düğümü yavaşladı" diye okumak. Bu aralık AV düğümünün kendi hızıdır; uyarı başka bir yerden geliyor olabilir.
 `),
@@ -235,9 +241,9 @@ Bloklar sırasıyla:
 1. **Yüzey elektrotları** ve **uç (derivasyon) seçim devresi**
 2. **Ön kuvvetlendirici**: küçük sinyali ilk kez büyütür.
 3. **İzolasyon devresi**: hastanın cihaz üzerinden **elektrik çarpmasına maruz kalmasını önler**.
-4. **Bant söndüren filtre**: 50/60 Hz şebeke gürültüsünü bastırır.
-5. **Kuvvetlendirici**
-6. **Bant geçiren filtre**: EKG bandının dışını atar.
+4. **Bant geçiren filtre**: EKG bandının dışını atar.
+5. **Kuvvetlendirici**: süzülmüş sinyali kaydedilecek düzeye büyütür.
+6. **Bant söndüren filtre**: bandın içinde kalan 50/60 Hz şebeke gürültüsünü bastırır.
 
 > **Sık hata:** İzolasyon devresini gürültü filtresi sanmak. Amacı sinyali temizlemek değil, hastanın güvenliğidir.
 `),
