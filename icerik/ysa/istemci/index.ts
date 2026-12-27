@@ -3,8 +3,9 @@
 import type { PratikIstemciIcerigi } from "../../../src/lib/icerik";
 import { DERSLER, KAVRAM_BOLUMU } from "./dersler/index";
 import { ETKILESIMLER } from "./etkilesim";
+import { FINAL } from "./final";
 import { GORSELLER } from "./gorseller";
 
-const icerik: PratikIstemciIcerigi = { dersler: DERSLER, kavramBolumu: KAVRAM_BOLUMU, gorseller: GORSELLER, etkilesimler: ETKILESIMLER };
+const icerik: PratikIstemciIcerigi = { dersler: DERSLER, final: FINAL, kavramBolumu: KAVRAM_BOLUMU, gorseller: GORSELLER, etkilesimler: ETKILESIMLER };
 
 export default icerik;
