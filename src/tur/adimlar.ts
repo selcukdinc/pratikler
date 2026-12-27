@@ -77,7 +77,7 @@ const EKRANLAR: Record<Route["page"], Ekran> = {
   final: {
     ad: "Final çalışma",
     ozet: "Finalde önce hangi konuya bakacağını sırayla gösterir.",
-    adimlar: [a("final-konu", "Sıradaki konu", "Önce konuyu oku, sonra o konunun final sorularını çöz.")],
+    adimlar: [a("final-konu", "Çalışma sırası", "En üstten başla: önce konuyu oku, sonra o konunun final sorularını çöz.")],
   },
   "bilgi-notu": {
     ad: "Bilgi notu",

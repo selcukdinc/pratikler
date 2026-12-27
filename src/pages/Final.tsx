@@ -38,12 +38,12 @@ export function Final() {
       </section>
       <section className="karma-bolum" aria-labelledby="final-sira">
         <h2 id="final-sira">Çalışma sırası</h2>
-        <ol className="il-liste final-liste">
+        <ol className="il-liste" data-tur="final-konu">
           {final.konular.map((k, i) => {
             const l = tekil(sorular.filter((q) => k.kavramlar.includes(q.kavram ?? "")));
             const bolum = dersBul(k.hafta)?.bolumler[k.bolum];
             return (
-              <li key={k.baslik} className="final-konu" data-tur={i === 0 ? "final-konu" : undefined}>
+              <li key={k.baslik} className="final-konu">
                 <div>
                   <h3><span className="il-no">{i + 1}.</span> {k.baslik}</h3>
                   <p className="hint">{k.neden}</p>
