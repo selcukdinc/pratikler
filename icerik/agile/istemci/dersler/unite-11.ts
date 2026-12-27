@@ -108,7 +108,12 @@ Squad her Sprint test yazmayı atlayarak "hız kazanırsa" velocity kısa vadede
 
 [[G-S11-01]]
 
-Martin Fowler borcu iki eksende sınıflar: **bilinçli** ya da **farkında olmadan**, **tedbirli** ya da **pervasız**. "Yayına yetişmek için bu kısayolu bilerek alıyoruz ve sonra düzelteceğiz" bilinçli ve tedbirli borçtur; "tasarıma vaktimiz yok" pervasız borçtur.
+Martin Fowler borcu iki eksende sınıflar: **bilinçli** ya da **farkında olmadan**, **tedbirli** (ihtiyatlı) ya da **pervasız**:
+
+| | Pervasız (reckless) | Tedbirli / İhtiyatlı (prudent) |
+|---|---|---|
+| **Bilinçli** | "Tasarıma vaktimiz yok." | "Şimdi teslim edip sonra düzelteceğiz." |
+| **Farkında olmadan** | "Katman da ne?" | "Şimdi nasıl yapmamız gerektiğini anladık." |
 
 > **Sahada:** Borcu ödeme işleri ayrı bir gizli listede değil, **Product Backlog'da** öteki işlerle birlikte görünür durmalı ve PO'nun sırasına girmelidir. Developers faizin maliyetini PO'nun anlayacağı dille anlatır: "Bu modüle her dokunuş iki gün fazla sürüyor."
 `),

@@ -30,27 +30,18 @@ Squad'ın cümlelerini doğru artefakta ya da taahhüde yerleştir:
     {
       baslik: "Product Backlog ve Product Goal",
       metin: md(`
-Product Backlog, ürünü iyileştirmek için gerekenlerin **ortaya çıkan, sıralı** listesidir ve Scrum Takımı'nın **tek iş kaynağıdır**. Yeni özellikler, hatalar, teknik iyileştirmeler, deneyler: hepsi aynı listede, PO'nun koyduğu sırayla durur.
+**Product Backlog**, ürünü iyileştirmek için gerekenlerin (özellik, hata, teknik iş) **ortaya çıkan, sıralı** listesidir ve Scrum Takımı'nın **tek iş kaynağıdır**; birden fazla ayrı liste tutmak bu ilkeyle çelişir.
 
-Squad'da özellikler bir araçta, hatalar başka bir araçta, teknik işler Can'ın defterinde tutulduğunda kimse gerçek sırayı göremiyordu; her liste kendi önceliğini savunuyordu. Tek backlog bu yarışı PO'nun önüne getirir.
-
-**Product Goal** ürünün gelecekteki durumunu anlatır. Squad'ınki: "Dönem sonunda öğrencilerin yarısı yemeğini uygulamadan sipariş edip sırasız alsın." Birkaç Sprint sürer ve Sprint Goal'lerin yönünü verir.
-
-> **Rehber ne der:** Scrum Takımı bir seferde **tek** bir Product Goal'e odaklanır ve bir sonrakine geçmeden önce onu **ya gerçekleştirmeli ya da bırakmalıdır**.
+Taahhüdü olan **Product Goal** ürünün gelecekteki durumunu tarif eder (ör. "Dönem sonunda öğrencilerin yarısı yemeğini uygulamadan sipariş edip sırasız alsın"). Scrum Takımı bir seferde **tek** bir Product Goal'e odaklanır ve bir sonrakine geçmeden onu **ya gerçekleştirmeli ya da bırakmalıdır**. Product Backlog'un derinlemesine incelenmesi, DEEP ve backlog kokuları [Backlog, 1. ünite](/backlog/ders/1)'dedir.
 `),
       dene: [p("iki-backlog"), p("pg-ornek")],
     },
     {
       baslik: "Refinement: backlog'u hazır tutmak",
       metin: md(`
-**Product Backlog refinement**, öğeleri daha küçük ve kesin parçalara bölme ve onlara açıklama, sıra, büyüklük gibi ayrıntılar ekleme işidir. Rehber'de **ayrı bir etkinlik değildir**; Sprint boyunca sürekli yapılır. Çoğu takım haftada bir saatlik bir refinement oturumu yapar, ama bu bir tercihtir.
+**Product Backlog refinement**, öğeleri daha küçük ve kesin parçalara bölüp ayrıntı ekleyen **sürekli bir etkinliktir**; Scrum'un beş etkinliğinden biri değildir. Büyüklüğü **işi yapacak Developers** tahmin eder ve bir Sprint içinde Done yapılabilecek kadar netleşmiş öğeler Sprint Planning'de **seçime hazır** sayılır.
 
-- Büyüklüğü **işi yapacak Developers** tahmin eder; PO ödünleşimleri anlamalarına yardım eder.
-- Bir Sprint içinde Done yapılabilecek kadar netleşmiş öğeler Sprint Planning'de **seçime hazır** sayılır.
-
-Eski Rehber sürümleri refinement için kapasitenin **%10'unu** geçmemeyi öneriyordu; 2020 Rehberi oran vermez, ama sahada bu oran kaba bir ölçü olarak yaşar. 12 kişilik squad'da iki haftalık Sprint için bu 12 × 10 × 8 × 0,1 = 96 kişi-saattir; hepsinin aynı odada olması gerekmez.
-
-> **Sahada:** Sprint Planning'in yarısı öğeleri anlamaya gidiyorsa refinement yetersizdir. Öğeleri bölmenin teknikleri (INVEST, hikâye bölme kalıpları) 2. pratiğin konusudur.
+2020 Rehberi bir süre sınırı vermez; eski sürümlerdeki "kapasitenin en fazla **%10'u**" ölçüsü sahada kaba bir rehber olarak yaşar (örneğin 12 kişilik squad'da iki haftalık Sprint için yaklaşık 96 kişi-saat). Refinement oturumunun akışı ve hazır olma pratikleri [Backlog, 11. ünite](/backlog/ders/11)'de ayrıntılı işlenir.
 `),
       dene: [p("refinement-yuzde")],
     },
@@ -77,7 +68,7 @@ Esnekliğin anlamı şudur: Sprint ortasında "sipariş geçmişi" öğesi bekle
 
 > **Rehber ne der:** Bir öğe **ancak DoD'u karşıladığında** Increment'in parçası olur. Karşılamayan iş Sprint Review'da sunulamaz ve **Product Backlog'a döner**.
 
-**Kabul ölçütleri** ile DoD karıştırılmamalıdır: kabul ölçütleri **tek bir öğenin** ne yapması gerektiğini söyler ("alerjenli yemek filtrelenince listeden çıkar"); DoD **her öğe için** ortak kalite çıtasıdır ("test edildi, incelendi, kuruldu").
+**Kabul ölçütleri** ile DoD karıştırılmamalıdır: kabul ölçütleri **tek bir öğenin** ne yapması gerektiğini söyler ([Backlog, 6. ünite](/backlog/ders/6)); DoD ise **her öğe için** ortak kalite çıtasıdır ("test edildi, incelendi, kuruldu").
 
 Squad için bir DoD kur, sonra bir öğenin Done olup olmadığına bak:
 
@@ -101,13 +92,9 @@ Squad "Sipariş" ve "Menü" diye ikiye bölündüğünde iki takım **ortak bir 
     {
       baslik: "Definition of Ready: Rehber'de yok",
       metin: md(`
-Birçok takım bir **Definition of Ready** (DoR) kullanır: bir öğenin Sprint'e alınmadan önce karşılaması gereken koşullar (kabul ölçütleri yazıldı, bağımlılıklar biliniyor, tasarım taslağı var).
+Birçok takımın Sprint'e giriş kontrol listesi olarak kullandığı **Definition of Ready** (DoR) Scrum Rehberi'nde **geçmez**; Rehber yalnızca bir Sprint içinde Done yapılabilecek öğeleri "seçime hazır" sayar ve üç taahhüt tanımlar (Product Goal, Sprint Goal, DoD).
 
-> **Rehber ne der:** DoR Rehber'de **geçmez**. Rehber yalnızca bir Sprint içinde Done yapılabilecek öğelerin "seçime hazır" sayıldığını söyler. Taahhütler üçtür: Product Goal, Sprint Goal, DoD.
-
-DoR bir **kontrol listesi** olarak yardımcı olabilir. Riski, katı bir **kapıya** dönüşmesidir: tasarım, bütün ayrıntılar ve onay Sprint'ten önce tamamlanmadan hiçbir öğe alınmıyorsa analiz Sprint'in dışına taşınır ve Sprint küçük bir waterfall'a döner. Manifesto'nun "müşteriyle iş birliği" ve "değişime karşılık vermek" değerleri bu kapının önünde bekler.
-
-> **Sahada:** DoR'u sorun çıktıkça Retro'da konuşup kısa tutmak, onu bir onay kapısı değil bir hatırlatma olarak kullanmak işe yarar.
+DoR bir hatırlatma olarak yararlı olsa da katı bir **onay kapısına** dönüşürse analiz ve tasarım Sprint dışına itilir, Sprint küçük bir waterfall'a döner. DoR'un DoD ve kabul ölçütleriyle karşılaştırması ile kapı bekçisi tuzağının ayrıntısı [Backlog, 11. ünite](/backlog/ders/11)'de işlenir.
 `),
       dene: [p("dor-risk")],
     },

@@ -14,7 +14,7 @@ export const UNITE_11: Ders = {
 
 Üç şeye dikkat:
 
-1. Refinement beş Scrum etkinliğinden biri **değildir**. Takımlar onu haftalık bir toplantıya bağlayabilir; Rehber bunu şart koşmaz.
+1. Refinement beş Scrum etkinliğinden biri **değildir**; büyüklüğü **işi yapacak Developers** belirler, PO ödünleşimleri anlamalarına yardım eder. Takımlar onu haftalık bir toplantıya bağlayabilir; Rehber bunu şart koşmaz.
 2. Rehber'in "hazır" tanımı tek cümledir: bir Sprint içinde Done yapılabilecek öğe. **Definition of Ready** ve **onay akışları** Rehber'de yoktur.
 3. Eski Rehber sürümleri (2013-2017) refinement'ın "genellikle kapasitenin %10'undan fazlasını almadığını" söylüyordu. 2020'de bu sayı kalktı; sahada hâlâ iyi bir başlangıç ölçüsüdür.
 `),
@@ -72,20 +72,17 @@ O zaman olan şey tanıdıktır: her şeyin önceden tamamen belirlenmesi isteni
 
 > **Sahada:** Elif'in Sprint Goal için kritik bir story'sinde bir kabul kriteri hâlâ belirsiz. Katı DoR "alma" der. Squad'ın kararı: belirsiz kısım ayrı bir story'ye bölündü, kalan kısım Sprint'e girdi; belirsizlik Sprint'in ilk iki gününde paydaşla çözüldü.
 
-DoR'u sağlıklı tutmanın yolu onu **kısa** tutmak ve bir rehber gibi kullanmaktır. Bir maddesi sürekli esneyen DoR, o maddenin gereksiz olduğunu söylüyor olabilir.
+DoR'u sağlıklı tutmanın yolu onu **kısa** tutmak, sorun çıktıkça Retro'da gözden geçirmek ve bir onay kapısı değil bir rehber gibi kullanmaktır. Bir maddesi sürekli esneyen DoR, o maddenin gereksiz olduğunu söylüyor olabilir.
 `),
       dene: [p("kapi")],
     },
     {
       baslik: "Story onay akışları",
       metin: md(`
-Bazı organizasyonlarda Product Owner'ın yazdığı story'ler bir teknik liderlik grubunun onayından geçer. Squad'da da böyle: Elif'in story'leri Teknik Liderlik'e (Tribe Lead Zeynep Hanım, baş mimar Levent Bey) gider.
+Bazı organizasyonlarda Product Owner'ın yazdığı story'ler bir teknik liderlik grubunun onayından geçer (squad'da Tribe Lead Zeynep Hanım ve baş mimar Levent Bey). Onay zincirinin PO hesap verebilirliğiyle gerilimi [Agile ve Scrum, 12. ünite](/agile/ders/12)'de işlenir; Rehber böyle bir akış tanımlamaz, onay yalnızca bir girdi olabilir, karar yeri değil.
 
-**Faydası:** birden çok takımı etkileyen mimari riskler, ortak servisler ve bağımlılıklar erken görülür.
-
-**Riski:** story'ler kuyrukta bekler. Haftada bir toplanan bir kurul, her story için iki haftaya kadar bekleme demektir. Geri bildirim gecikir, refinement'taki ortak anlayış soğur.
-
-**Rehber'le ilişkisi:** Rehber onay akışı tanımlamaz. Product Owner, Product Backlog yönetimini başkasına yaptırabilir ama **hesap verebilirlik onda kalır**. Onay bir girdi olabilir, karar yeri değil.
+- **Faydası:** birden çok takımı etkileyen mimari riskler, ortak servisler ve bağımlılıklar erken görülür.
+- **Riski:** story'ler kuyrukta bekler, geri bildirim gecikir ve refinement'taki ortak anlayış soğur.
 
 Akışı hafif tutmanın yolları:
 

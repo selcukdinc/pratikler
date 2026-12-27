@@ -66,17 +66,7 @@ Sekiz takımı aşan ürünler için **LeSS Huge** ürünü müşteri alanların
       metin: md(`
 **SAFe** (Scaled Agile Framework), Dean Leffingwell'in büyük kurumlar için tanımladığı ve en yaygın kullanılan ölçekleme çerçevesidir. Temel yapı taşı **Agile Release Train**'dir (ART): yaklaşık 50-125 kişilik, ortak bir takvimle birlikte planlayıp teslim eden takımlar topluluğu. Birkaç iterasyonluk dönemin başında bütün tren **PI Planning** adlı büyük bir planlama toplantısı yapar.
 
-Squad'ının aracında gördüğün iş hiyerarşisi de büyük ölçüde buradan gelir:
-
-| Terim | Nereden |
-|---|---|
-| Product Backlog öğesi | Scrum Rehberi |
-| Story (user story) | XP ve agile topluluğu |
-| Epic | Agile topluluğu, SAFe'in portföy katmanı |
-| Feature, Capability | SAFe |
-| Task | İş takip araçları |
-
-Scrum Rehberi bunların hiçbirini kullanmaz; yalnızca Product Backlog öğesinden söz eder. Bu hiyerarşinin nasıl yazıldığı, bölündüğü ve inceltildiği **Backlog** pratiğinin konusudur.
+İş takip araçlarında sık görülen **Epic → Feature → Story → Task** hiyerarşisi Scrum Rehberi'nde yoktur; büyük ölçüde SAFe, XP ve araçlardan gelir (Rehber yalnızca Product Backlog öğesinden söz eder). Bu hiyerarşinin seviyeleri, kökeni ve araçlardaki karşılıkları [Backlog, 2. ünite](/backlog/ders/2)'de ayrıntılı işlenir.
 
 > **Sahada:** SAFe'e en sık yöneltilen eleştiri ağırlığıdır: çok sayıda rol, katman ve etkinlik, mevcut hiyerarşinin yeni adlarla korunmasına izin verebilir. Hangi çerçeve olursa olsun ölçü aynıdır: her Sprint entegre, çalışan bir ürün.
 `),

@@ -47,13 +47,9 @@ Bir fonksiyonu Fourier serisine açmaya **harmonik analiz** denir; $n\\omega_0$ 
 
 Seri, fonksiyonu ancak **sonsuz sayıda terim** alındığında tam olarak gösterir. Sınırlı sayıda terim bir yaklaşımdır.
 
-**Kare dalga örneği:** genliği 1 olan bir kare dalga yalnızca **tek harmoniklerden** oluşur:
-
-$$f(t) = \\frac{4}{\\pi}\\left( \\sin \\omega_0 t + \\frac{1}{3}\\sin 3\\omega_0 t + \\frac{1}{5}\\sin 5\\omega_0 t + \\cdots \\right)$$
+**Kare dalga** yalnızca tek harmoniklerden oluşur; kare, üçgen ve testere dişi dalga açılımlarıyla Gibbs olayı [DSP, 5. hafta](/dsp/ders/5) içinde ayrıntılı işlenir.
 
 [[G-H7-02]]
-
-Harmonik genliklerinin üçgen ve testere dişi dalgadaki karşılığı ile Gibbs olayı DSP pratiğinin [5. haftasındadır](/dsp/ders/5).
 
 **Karmaşık biçim:** trigonometrik terimler yerine **Euler formülü** ($e^{i\\theta} = \\cos\\theta + i\\sin\\theta$) kullanılırsa hesaplar basitleşir: $f(t) = \\sum_{n=-\\infty}^{\\infty} c_n e^{in\\omega_0 t}$.
 
@@ -64,34 +60,28 @@ Harmonik genliklerinin üçgen ve testere dişi dalgadaki karşılığı ile Gib
     {
       baslik: "Fourier dönüşümü, genlik ve faz",
       metin: md(`
-**Neden önemli?** Gerçek biyomedikal olaylar (bir atım, bir nöbet) çoğu zaman tekrarlanmaz. Fourier dönüşümü seriyi periyodik olmayan sinyallere genişletir.
+**Neden önemli?** Gerçek biyomedikal olaylar (bir atım, bir nöbet) çoğu zaman tekrarlanmaz. Periyodik olmayan bu sinyallerde veri sonsuzda periyodikmiş gibi düşünülür ve Fourier serisi **Fourier integraline (Fourier dönüşümüne)** genellenir; sezgisel türetimi ve sürekli spektrum yorumu [DSP, 5. hafta](/dsp/ders/5) içinde anlatılır.
 
-Uygulamadaki çoğu olay bir kez olur ve tekrarlanmaz; bu **periyodik olmayan** fonksiyonlara Fourier serisi uygulanamaz. Eldeki T uzunluğundaki veri, periyodu sonsuz olan bir sinyal gibi düşünülür; bu genelleme **Fourier integralini** verir.
-
-**Fourier dönüşümü** zaman ortamından frekans ortamına geçişi sağlayan **tersinir** bir araçtır (Joseph Fourier, 1807):
+**Fourier çifti** ($\\omega = 2\\pi f$):
 
 $$F(\\omega) = \\int_{-\\infty}^{\\infty} f(t)\\, e^{-i\\omega t}\\, dt, \\qquad f(t) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} F(\\omega)\\, e^{i\\omega t}\\, d\\omega$$
 
-İlki **Fourier dönüşümü**, ikincisi **ters Fourier dönüşümüdür**; $f(t)$ ile $F(\\omega)$'ya **Fourier çifti** denir. Uygulamada $\\omega$ yerine $\\omega = 2\\pi f$ ile frekans $f$ kullanılır.
+İlki **Fourier dönüşümü**, ikincisi **ters Fourier dönüşümüdür**; $f(t)$ ile $F(\\omega)$'ya birlikte **Fourier çifti** denir.
 
-**$F(\\omega)$ karmaşıktır** ve iki biçimde yazılır:
-
-$$F(\\omega) = a(\\omega) + i\\,b(\\omega) = |F(\\omega)|\\, e^{i\\phi(\\omega)}$$
+**Genlik ve faz:** $F(\\omega) = a(\\omega) + i\\,b(\\omega) = |F(\\omega)|\\, e^{i\\phi(\\omega)}$ karmaşıktır:
 
 $$|F(\\omega)| = \\sqrt{a^2 + b^2}, \\qquad \\phi(\\omega) = \\arctan\\frac{b}{a}$$
 
-- **Genlik** $|F(\\omega)|$: $\\omega$ frekansındaki bileşenin ne kadar **büyük (güçlü)** olduğu.
-- **Faz** $\\phi(\\omega)$: o bileşenin zaman eksenine göre **kayması** (başlangıç açısı).
+- **Genlik spektrumu** $|F(\\omega)|$: $\\omega$ frekansındaki bileşenin büyüklüğü (gücü).
+- **Faz spektrumu** $\\phi(\\omega)$: o bileşenin zaman eksenine göre **kayması** (başlangıç açısı).
 
 (Sunumda üs eksi, kök içi bir yerde $a^2 - b^2$ yazılmış; $\\phi = \\arctan(b/a)$ tanımıyla doğrusu buradaki biçimdir.)
 
 [[G-H7-03]]
 
-Genliklerin frekansa göre çizimine **genlik spektrumu**, faz açılarının çizimine **faz spektrumu** denir.
+**Doğrusallık:** Fourier dönüşümü tamamen **doğrusal** bir işlemdir; bir ortamda yapılan her işlemin öteki ortamda karşılığı vardır ve bilgi iki ortamda **eşit kesinliktedir**.
 
-**Doğrusallık:** Fourier dönüşümü tamamen **doğrusal** bir işlemdir. Bir ortamda yapılan her işlemin öteki ortamda bir karşılığı vardır ve bilgi iki ortamda **eşit kesinliktedir**; yalnızca bazı işlemler bir ortamda daha kolaydır.
-
-> **Sık hata:** Genlik spektrumunun bütün bilgiyi taşıdığını düşünmek. Faz atılırsa sinyal geri elde edilemez; dönüşüm genlik ve faz birlikte, yani karmaşık sayıyla tamdır.
+> **Sık hata:** Genlik spektrumunun bütün bilgiyi taşıdığını düşünmek. Faz atılırsa sinyal geri elde edilemez; dönüşüm genlik ve faz birlikte tamdır.
 `),
       dene: ["bm-u7-periyodik-degil"],
     },
@@ -121,47 +111,32 @@ Gerçekte **tek bir frekanstaki enerji sıfırdır**; enerji ancak bir frekans a
     {
       baslik: "Ayrık Fourier dönüşümü (DFT) ve FFT",
       metin: md(`
-**Neden önemli?** Bilgisayar sonsuz uzunlukta, sürekli bir frekans ekseniyle çalışamaz. Sayısal sinyal işlemede kullanılan her spektrum aslında bir DFT'dir ve neredeyse her zaman FFT ile hesaplanır.
-
-Ayrık zamanlı bir $x(n)$ dizisinin Fourier dönüşümü (AZFD) sonsuz uzunlukta dizi için tanımlıdır ve **sürekli** $\\omega$'nın fonksiyonudur. Bilgisayarda dizi sınırlandırılmalı ve sonlu sayıda frekansta hesap yapılmalıdır. **Ayrık Fourier dönüşümü (DFT)** bu sorunu çözer:
+**Neden önemli?** Ayrık zaman Fourier dönüşümü (AZFD) sürekli $\\omega$'nın fonksiyonu olduğu için bilgisayarda doğrudan hesaplanamaz; **DFT** diziyi sonlu uzunlukta sınırlayıp eşit aralıklı $N$ frekans noktasında (z-düzleminde birim çember üzerinde) hesaplar:
 
 $$X(k) = \\sum_{n=0}^{N-1} x(n)\\, e^{-j 2\\pi k n / N}, \\qquad k = 0, 1, \\dots, N-1$$
 
-- DFT, Fourier dönüşümünün **eşit aralıklı N frekanstaki örnekleridir**; z-düzleminde birim çember üzerindeki N noktaya karşılık gelir.
-- L ≤ N uzunluklu bir diziyi N uzunluklu bir frekans dizisine çevirir. Ters DFT (IDFT) geri dönüşü sağlar: $x(n) = \\frac{1}{N}\\sum_{k=0}^{N-1} X(k)\\, e^{j2\\pi kn/N}$.
-- Doğrusal filtreleme, korelasyon ve **spektrum analizinde** temel araçtır.
+**FFT (Hızlı Fourier Dönüşümü)** yeni bir dönüşüm değil, aynı DFT'yi çok daha hızlı ($N^2$ yerine $N \\log_2 N$ mertebesinde) hesaplayan algoritmaların ortak adıdır. Klasik FFT için dizinin eleman sayısı **2'nin kuvveti** ($N = 2^k$: 256, 512, 1024, …) seçilir.
 
-**Hızlı Fourier dönüşümü (FFT):** DFT'yi doğrudan hesaplamak eleman sayısı arttıkça çok uzun sürer; özellikle görüntü işlemede veri çok olduğu için yavaştır. DFT'yi verimli hesaplayan algoritmaların ortak adı **FFT**'dir. İşlem sayısı yaklaşık $N^2$'den $N \\log_2 N$'ye iner; nasıl olduğunu DSP pratiğinin [8. haftası](/dsp/ders/8) anlatır.
+DFT özellikleri, ters DFT ve sıfır doldurma [DSP, 7. hafta](/dsp/ders/7), FFT algoritması ve işlem yükü [DSP, 8. hafta](/dsp/ders/8) içinde ayrıntılı anlatılır.
 
-Dikkat edilecek nokta: klasik FFT için dizinin eleman sayısı **2'nin kuvveti** (256, 512, 1024, …) olmalıdır.
-
-> **Sık hata:** FFT'yi DFT'den farklı bir dönüşüm sanmak. FFT yeni bir dönüşüm değil, DFT'yi hızlı hesaplayan bir algoritmadır; sonuç aynıdır.
+> **Sık hata:** FFT'yi DFT'den farklı bir dönüşüm sanmak. Sonuç birebir aynıdır; fark yalnızca hızdır.
 `),
       dene: ["bm-u7-fft-neden"],
     },
     {
       baslik: "FFT ile spektrum çıkarma",
       metin: md(`
-**Neden önemli?** Sunumdaki örnek, bir sinyalin hangi frekansları içerdiğini FFT ile adım adım bulmayı gösterir. Bu kalıp EKG, EEG ve EMG analizinde aynen kullanılır.
+**Neden önemli?** EKG, EEG ve EMG spektrumları FFT ile okunur. Genel FFT spektrum hesabı ve uygulaması [DSP, 8. hafta](/dsp/ders/8) içindedir; burada biyomedikal dersteki tek taraflı spektrum adımları ve yorum kalıpları özetlenir.
 
-**Sinyal:** örnekleme frekansı $F_s = 1000$ Hz, uzunluk L = 1000 örnek (1 saniye). Sinyal, **50 Hz'de 0,7** genlikli ve **120 Hz'de 1** genlikli iki sinüsün toplamıdır:
+**Örnek sinyal:** $F_s = 1000$ Hz, $L = 1000$ örnek için $S(t) = 0{,}7\\sin(2\\pi \\cdot 50\\, t) + \\sin(2\\pi \\cdot 120\\, t)$ (üstüne gürültü eklenince zaman grafiğinde seçilmez, tek taraflı spektrumda **50 Hz'de 0,7** ve **120 Hz'de 1** tepesi verir):
 
-$$S(t) = 0{,}7\\sin(2\\pi \\cdot 50\\, t) + \\sin(2\\pi \\cdot 120\\, t)$$
-
-Üstüne sıfır ortalamalı beyaz gürültü eklenince zaman grafiğine bakarak frekansları seçmek neredeyse imkânsızdır.
-
-**Adımlar:**
-
-1. ~Y = fft(X)~ ile Fourier dönüşümü alınır.
-2. **İki taraflı spektrum**: ~P2 = abs(Y/L)~.
-3. **Tek taraflı spektrum**: ilk yarı alınır, ~P1 = P2(1:L/2+1)~; uçlar dışındaki değerler **2 ile çarpılır**, ~P1(2:end-1) = 2*P1(2:end-1)~. Gerçel bir sinyalin spektrumu simetrik olduğu için negatif frekanslardaki enerji pozitif tarafa eklenir.
-4. Frekans ekseni: ~f = Fs*(0:(L/2))/L~. Frekans adımı $F_s / L$'dir.
+1. ~Y = fft(X)~, iki taraflı spektrum ~P2 = abs(Y/L)~.
+2. Tek taraflı spektrum ~P1 = P2(1:L/2+1)~; 0 Hz ve Nyquist dışındaki uç olmayan değerler **2 ile çarpılır** (~P1(2:end-1) = 2*P1(2:end-1)~), çünkü gerçel sinyalde negatif frekanslardaki yarı pozitif tarafa eklenir.
+3. Frekans ekseni ~f = Fs*(0:(L/2))/L~; frekans adımı $\\Delta f = F_s / L$'dir (ör. 256 Hz ve 512 örneklik EEG'de $\\Delta f = 0{,}5$ Hz, $k = 20$ noktası 10 Hz alfa bandıdır).
 
 [[G-H7-01]]
 
-Gürültüsüz sinyalde tepeler tam olarak 50 Hz'de 0,7 ve 120 Hz'de 1'dir. Gürültülü sinyalde tepeler aynı yerde çıkar ama yükseklikleri tam 0,7 ve 1 olmaz; **daha uzun sinyaller** ortalamada daha iyi frekans kestirimi verir.
-
-**Bir spektruma bakınca ne görmeli?** Sık karşılaşılan sinyallerin izleri şöyledir (T: periyot):
+**Spektrum izleri** ($T$: periyot):
 
 | Sinyal | Spektrumu |
 |---|---|
@@ -172,9 +147,9 @@ Gürültüsüz sinyalde tepeler tam olarak 50 Hz'de 0,7 ve 120 Hz'de 1'dir. Gür
 | Sabit kayma (DC ofset) | 0 Hz'de çizgi |
 | Rastgele gürültü | bütün frekanslara yayılmış, düzensiz |
 
-**Mühendislik örneği:** Sorunlu bir elektrikli süpürgenin ses kaydının FFT'si **5445 Hz'de büyük bir tepe** gösterir. Bu ton, fan kanatlarının geçişinden kaynaklanır. Eşit aralıklı kanatlar tek bir saf ton üretir; kanat aralıkları düzensiz yapılırsa ses, daha düşük genlikli ve geniş bir frekans aralığına yayılmış tonlara dönüşür.
+**Sunumdaki ses örneği:** Elektrikli süpürgenin FFT'sinde **5445 Hz'deki** büyük tepe eşit aralıklı fan kanadı geçişinden kaynaklanır; kanat aralıkları düzensiz yapıldığında tek saf ton yerine daha düşük genlikli, geniş aralığa yayılmış tonlar oluşur.
 
-> **Sık hata:** İki taraflı spektrumdaki tepe yüksekliğini sinüsün genliği sanmak. İki taraflı spektrumda genlik iki tarafa bölünür (0,35 + 0,35); genliği tek taraflı spektrum verir.
+> **Sık hata:** İki taraflı spektrumdaki tepe yüksekliğini sinüsün genliği sanmak. İki taraflı spektrumda genlik iki tarafa bölünür (ör. genlik 3 ise 1,5 + 1,5); gerçek genliği tek taraflı spektrum verir.
 `),
       dene: ["bm-u7-tek-taraf"],
     },

@@ -120,18 +120,11 @@ Squad'da test uzmanları story'leri eskiden Sprint'in son günlerinde görüyord
     {
       baslik: "Kabul kriteri ve Definition of Done",
       metin: md(`
-İki kavram sık karışır; farkları basittir:
+**Kabul kriteri** yalnızca **o story'ye özgü** işlevsel davranışı tanımlar ("Ayırtma yemekten 30 dakika öncesine kadar iptal edilebilir"). **Definition of Done (DoD)** ise Scrum Rehberi'nde Increment'in taahhüdüdür ve **bütün öğeler için ortak** kalite çıtasını belirler ("Kod incelendi, otomatik testler geçti"); DoD'nin ayrıntısı ve organizasyon standardı [Agile ve Scrum, 8. ünite](/agile/ders/8)'dedir.
 
-| | Kabul kriteri | Definition of Done |
-|---|---|---|
-| Kapsam | **O story'ye** özgü | **Bütün** öğeler için ortak |
-| Konu | İşlevsel davranış | Kalite ölçütleri |
-| Rehber'de | Yok | Var: Increment'in taahhüdü |
-| Örnek | "Ayırtma yemekten 30 dakika öncesine kadar iptal edilebilir." | "Kod incelendi, otomatik testler geçti, erişilebilirlik denetlendi." |
+Bir öğe ancak **ikisini birden** karşılarsa Done olur.
 
-Bir öğe ancak **ikisini birden** karşılarsa Done olur. Kabul kriterleri sağlandı ama kod incelenmediyse Done değildir; kod incelendi ama iptal kuralı çalışmıyorsa da Done değildir.
-
-> **Sahada:** Her story'ye "kod incelendi" yazmak bir koku işaretidir: DoD'de olması gereken bir madde kabul kriterlerine kopyalanıyordur. Tersi de olur: "Bakiye 10 TL'nin altına inince bildirim gider" DoD'ye yazılmaz, çünkü yalnızca bir story'yi ilgilendirir.
+> **Sahada:** Her story'ye "kod incelendi" yazmak bir koku işaretidir: DoD'de olması gereken bir madde kabul kriterlerine kopyalanıyordur. Tersi de olur: tek bir story'nin iş kuralı DoD'ye yazılmaz.
 `),
       dene: [p("fark"), p("hangisi-1")],
     },
