@@ -2,6 +2,7 @@
 
 import { Cozum } from "./Cozum";
 import type { ReactNode } from "react";
+import { Sik } from "./Sik";
 import { Markdown, inline } from "./Markdown";
 import { boslukEtiketi, bosluklariAyir } from "../lib/bosluk";
 
@@ -16,22 +17,42 @@ interface Props {
   ust?: ReactNode;
 }
 
+const ORNEK_METIN: Record<Props["type"], string> = {
+  mcq: "Örnek: Aşağıdakilerden hangisi bu kavramın temel özelliğidir?",
+  tf: "Örnek: Bu ifade her koşulda geçerlidir.",
+  fill: "Örnek: Verilen işlem sonucunda elde edilen değer nedir?",
+  num: "Örnek: Devrenin çıkış gerilimi kaç volttur?",
+  code: "Örnek: Verilen giriş için beklenen çıkışı üreten kodu yaz.",
+};
+
+const ORNEK_SIKLAR = [
+  "Doğru olan birinci seçenek",
+  "İkinci seçenek",
+  "Üçüncü seçenek",
+  "Dördüncü seçenek",
+];
+
 export function SoruOnizleme({ type, prompt, choices, dogruSik, bosluk, explanation, aciklamaBasligi, ust }: Props) {
-  const ayrik = type === "fill" || type === "num" ? bosluklariAyir(prompt, bosluk) : null;
+  const bos = !prompt.trim() && !explanation.trim() && (type !== "mcq" || choices.every((c) => !c.trim()));
+  const gosterilenMetin = bos ? ORNEK_METIN[type] : prompt;
+  const gosterilenSiklar = bos ? ORNEK_SIKLAR : choices;
+  const gosterilenAciklama = bos ? "Cevaptan sonra görünecek kısa açıklama burada yer alır." : explanation;
+  const ayrik = !bos && (type === "fill" || type === "num") ? bosluklariAyir(prompt, bosluk) : null;
+
   return (
-    <article className="question">
+    <article className={`question${bos ? " onizleme-ornek" : ""}`}>
       <header>
-        <span className="q-num">Soru</span>
+        <span className="q-num">{bos ? "Örnek görünüm" : "Soru"}</span>
         {ust}
       </header>
-      <Markdown text={(ayrik ? ayrik.metin : prompt) || "Soru metni burada görünür."} />
-      {type === "tf" && <div className="choices"><label>○ Doğru</label><label>○ Yanlış</label></div>}
+      <Markdown text={(ayrik ? ayrik.metin : gosterilenMetin) || "Soru metni burada görünür."} />
+      {type === "tf" && <div className="sik-listesi"><Sik name="onizleme" harf="D" harfGizli secili={false}>Doğru</Sik><Sik name="onizleme" harf="Y" harfGizli secili={false}>Yanlış</Sik></div>}
       {type === "mcq" && (
-        <div className="choices">
-          {choices.map((c, i) => (
-            <label key={i} className={dogruSik === i ? "dogru-sik" : undefined}>
-              <span className="choice-letter">{String.fromCharCode(65 + i)})</span> <span>{inline(c)}</span>
-            </label>
+        <div className="sik-listesi">
+          {gosterilenSiklar.map((c, i) => (
+            <Sik key={i} name="onizleme" harf={String.fromCharCode(65 + i)} secili={false} durum={dogruSik === i ? "dogru" : undefined}>
+              {c.trim() ? inline(c) : <span className="hint">{String.fromCharCode(65 + i)} şıkkı…</span>}
+            </Sik>
           ))}
         </div>
       )}
@@ -48,10 +69,10 @@ export function SoruOnizleme({ type, prompt, choices, dogruSik, bosluk, explanat
           ))}
         </div>
       )}
-      {explanation && (
+      {gosterilenAciklama && (
         <footer>
           {aciklamaBasligi && <strong>{aciklamaBasligi}</strong>}
-          <Cozum key={explanation} text={explanation} tumu />
+          <Cozum key={gosterilenAciklama} text={gosterilenAciklama} tumu />
         </footer>
       )}
     </article>

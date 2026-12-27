@@ -1,16 +1,17 @@
 // Hesap formlarının ortak parçaları
 
-import { useEffect, useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
+import { useEffect, useId, useState, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
 import { parolaGucu } from "../../shared/hesap";
 
 interface AlanProps extends InputHTMLAttributes<HTMLInputElement> {
   etiket: string;
   hata?: string | null;
   not?: ReactNode;
+  inputRef?: Ref<HTMLInputElement>;
   onDeger: (v: string) => void;
 }
 
-export function Alan({ etiket, hata, not, onDeger, ...input }: AlanProps) {
+export function Alan({ etiket, hata, not, inputRef, onDeger, ...input }: AlanProps) {
   const id = useId();
   const notId = `${id}-not`;
   return (
@@ -18,6 +19,7 @@ export function Alan({ etiket, hata, not, onDeger, ...input }: AlanProps) {
       <label htmlFor={id}>{etiket}</label>
       <input
         id={id}
+        ref={inputRef}
         {...input}
         onChange={(e) => onDeger(e.target.value)}
         aria-invalid={hata ? true : undefined}
@@ -61,10 +63,11 @@ export function useGeriSayim(baslangic: number): [number, (s: number) => void] {
   return [kalan, setKalan];
 }
 
-export function KodAlani({ kod, setKod, hata }: { kod: string; setKod: (k: string) => void; hata?: string | null }) {
+export function KodAlani({ kod, setKod, hata, inputRef }: { kod: string; setKod: (k: string) => void; hata?: string | null; inputRef?: Ref<HTMLInputElement> }) {
   return (
     <Alan
       etiket="4 haneli kod"
+      inputRef={inputRef}
       className="kod-girisi mono"
       inputMode="numeric"
       autoComplete="one-time-code"
@@ -84,5 +87,18 @@ export function FormHatasi({ hata }: { hata: string | null }) {
     <p className="form-hata" role="alert">
       {hata}
     </p>
+  );
+}
+
+export function HesapFaydalari() {
+  return (
+    <aside className="hesap-fayda" aria-label="Hesap ne kazandırır">
+      <h2>Hesap ne kazandırır?</h2>
+      <ul>
+        <li>İlerlemen ve tekrar sıran kaybolmaz; misafirken çözdüklerin hesabına taşınır.</li>
+        <li>Telefon, tablet ve bilgisayarda kaldığın yerden devam edersin.</li>
+        <li>Kendi sorularını önerebilir, yöneticiyle doğrudan mesajlaşabilirsin.</li>
+      </ul>
+    </aside>
   );
 }

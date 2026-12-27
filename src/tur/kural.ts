@@ -5,7 +5,7 @@ import type { Route } from "../lib/router";
 
 const GORULDU = "pratik:tur-goruldu";
 // Her açılışta kendiliğinden yazılanlar siteyi daha önce kullanmış olmayı göstermez
-const IZ_SAYILMAZ = ["tema", "pratikler:yerel-pratik", "pratikler:tasindi"];
+const IZ_SAYILMAZ = ["tema", "pratikler:yerel-pratik", "pratikler:tasindi", "pratik:duyuru-dur", "pratik:acilis"];
 
 export const ilkZiyaretMi = (anahtarlar: string[], cerezler: string) =>
   !/(?:^|;\s*)pratikler_yenilik=/.test(cerezler) && anahtarlar.every((a) => IZ_SAYILMAZ.includes(a));

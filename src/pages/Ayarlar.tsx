@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { api, type Sonuc } from "../lib/api";
 import { href, navigate, type AyarSekmesi } from "../lib/router";
 import { uye, useOturum } from "../lib/oturum";
@@ -11,18 +11,33 @@ import type { Me } from "../../shared/api";
 import { ALEV, HEDEF_SECENEKLERI } from "../../shared/motivasyon";
 import { OLCEK_SECENEKLERI, VARSAYILAN_OLCEK } from "../../shared/gorunum";
 import { useYaziOlcek } from "../lib/olcek";
+import { TEMA_ADI, TEMA_SIRASI, useTema, type Tema } from "../lib/tema";
 import { PRATIK, PRATIK_YA_DA_KATALOG } from "../lib/pratik";
 
 function Bolum({ baslik, children }: { baslik: string; children: ReactNode }) {
   return (
     <section className="ayar-bolum">
-      <h3>{baslik}</h3>
+      <h2>{baslik}</h2>
       {children}
     </section>
   );
 }
 
-// Her bölümün kendi gönderim durumu ve mesajı olur
+// Anlık kaydedilen satırlar için 2 saniyelik "Kaydedildi" etiketi
+function useKaydedildi() {
+  const [goster, setGoster] = useState(false);
+  const zamanlayici = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(zamanlayici.current), []);
+  const bildir = () => {
+    setGoster(true);
+    clearTimeout(zamanlayici.current);
+    zamanlayici.current = setTimeout(() => setGoster(false), 2000);
+  };
+  const rozet = goster ? <span className="kaydedildi-rozet" role="status">Kaydedildi</span> : null;
+  return { bildir, rozet };
+}
+
+// Açıkça "Kaydet" gerektiren bölümlerin gönderim durumu ve mesajı
 function useGonderim() {
   const [hata, setHata] = useState<string | null>(null);
   const [tamam, setTamam] = useState<string | null>(null);
@@ -50,19 +65,27 @@ function ProfilAyari({ me }: { me: Me & { username: string } }) {
   const { setMe } = useOturum();
   const [secici, setSecici] = useState(false);
   const [acik, setAcik] = useState(me.publicProfile);
-  const g = useGonderim();
+  const [hata, setHata] = useState<string | null>(null);
+  const k = useKaydedildi();
   const avatarAdi = AVATARLAR.find((a) => a.id === me.avatar)?.ad ?? "Avatar seçilmedi";
 
-  const kaydet = (e: FormEvent) => {
-    e.preventDefault();
-    void g.calistir(() => api.ayarlar.profil({ publicProfile: acik }), "Kaydedildi.", setMe);
+  const gizlilikDegistir = async (yeni: boolean) => {
+    setAcik(yeni);
+    setHata(null);
+    const r = await api.ayarlar.profil({ publicProfile: yeni });
+    if (!r.ok) {
+      setAcik(me.publicProfile);
+      return setHata(r.hata.error);
+    }
+    setMe(r.data);
+    k.bildir();
   };
 
   return (
     <Bolum baslik="Profil">
       <div className="avatar-onizleme">
         <button type="button" className="avatar-dugme" onClick={() => setSecici(true)} title="Avatarı değiştir">
-          <Avatar id={me.avatar} bg={me.avatarBg} size={64} />
+          <Avatar id={me.avatar} bg={me.avatarBg} size={64} harf={me.username} />
         </button>
         <div>
           <strong>{avatarAdi}</strong>
@@ -72,15 +95,15 @@ function ProfilAyari({ me }: { me: Me & { username: string } }) {
         </div>
       </div>
       {secici && <AvatarSecici me={me} kapat={() => setSecici(false)} />}
-      <form onSubmit={kaydet}>
+      <div className="ayar-satir">
         <label className="onay">
-          <input type="checkbox" checked={acik} onChange={(e) => setAcik(e.target.checked)} />
+          <input type="checkbox" checked={acik} onChange={(e) => void gizlilikDegistir(e.target.checked)} />
           Profilim ve ilerlemem herkese açık olsun
         </label>
-        <p className="hint">Kapalıyken profil sayfanı sadece sen görürsün, diğerleri "Bu profil gizli" yazısını görür.</p>
-        {g.mesaj}
-        <button className="primary" type="submit" disabled={acik === me.publicProfile || g.mesgul}>Kaydet</button>
-      </form>
+        {k.rozet}
+      </div>
+      <p className="hint">Kapalıyken profil sayfanı sadece sen görürsün, diğerleri "Bu profil gizli" yazısını görür.</p>
+      <FormHatasi hata={hata} />
     </Bolum>
   );
 }
@@ -88,22 +111,32 @@ function ProfilAyari({ me }: { me: Me & { username: string } }) {
 function BildirimAyari({ me }: { me: Me }) {
   const { setMe } = useOturum();
   const [bildirim, setBildirim] = useState(me.notifyEmail);
-  const g = useGonderim();
-  const kaydet = (e: FormEvent) => {
-    e.preventDefault();
-    void g.calistir(() => api.ayarlar.profil({ notifyEmail: bildirim }), "Kaydedildi.", setMe);
+  const [hata, setHata] = useState<string | null>(null);
+  const k = useKaydedildi();
+
+  const degistir = async (yeni: boolean) => {
+    setBildirim(yeni);
+    setHata(null);
+    const r = await api.ayarlar.profil({ notifyEmail: yeni });
+    if (!r.ok) {
+      setBildirim(me.notifyEmail);
+      return setHata(r.hata.error);
+    }
+    setMe(r.data);
+    k.bildir();
   };
+
   return (
     <Bolum baslik="E-posta bildirimleri">
-      <form onSubmit={kaydet}>
+      <div className="ayar-satir">
         <label className="onay">
-          <input type="checkbox" checked={bildirim} onChange={(e) => setBildirim(e.target.checked)} />
+          <input type="checkbox" checked={bildirim} onChange={(e) => void degistir(e.target.checked)} />
           Yönetici mesajıma cevap verince e-postayla haber ver
         </label>
-        <p className="hint">Okunmamış cevaplar her durumda menüdeki Mesajlarım bölümünde görünür.</p>
-        {g.mesaj}
-        <button className="primary" type="submit" disabled={bildirim === me.notifyEmail || g.mesgul}>Kaydet</button>
-      </form>
+        {k.rozet}
+      </div>
+      <p className="hint">Okunmamış cevaplar her durumda menüdeki Mesajlarım bölümünde görünür.</p>
+      <FormHatasi hata={hata} />
     </Bolum>
   );
 }
@@ -111,51 +144,78 @@ function BildirimAyari({ me }: { me: Me }) {
 function GunlukHedefAyari({ me }: { me: Me }) {
   const { setMe } = useOturum();
   const [hedef, setHedef] = useState(me.gunlukHedef);
-  const g = useGonderim();
-  const kaydet = (e: FormEvent) => {
-    e.preventDefault();
-    void g.calistir(() => api.ayarlar.profil({ gunlukHedef: hedef }), "Kaydedildi.", setMe);
+  const [hata, setHata] = useState<string | null>(null);
+  const k = useKaydedildi();
+
+  const degistir = async (yeni: number) => {
+    setHedef(yeni);
+    setHata(null);
+    const r = await api.ayarlar.profil({ gunlukHedef: yeni });
+    if (!r.ok) {
+      setHedef(me.gunlukHedef);
+      return setHata(r.hata.error);
+    }
+    setMe(r.data);
+    k.bildir();
   };
+
   return (
     <Bolum baslik="Günlük hedef">
-      <form onSubmit={kaydet}>
+      <div className="ayar-satir">
         <label>
           Her gün{" "}
-          <select value={hedef} onChange={(e) => setHedef(Number(e.target.value))}>
+          <select value={hedef} onChange={(e) => void degistir(Number(e.target.value))}>
             {HEDEF_SECENEKLERI.map((h) => (
               <option key={h} value={h}>{h ? `${h} doğru cevap` : "hedef yok"}</option>
             ))}
           </select>
         </label>
-        <p className="hint">
-          {PRATIK_YA_DA_KATALOG
-            ? `Bu hedef yalnızca ${PRATIK.ad} için geçerli; yalnızca bu pratikte verdiğin doğru cevaplar sayılır. `
-            : "Burada seçtiğin hedef, ayrıca hedef seçmediğin pratiklerde geçerli olur. "}
-          Hedefe ulaştığın an kısa bir kutlama görürsün; İlerlemem sayfası da bugünkü durumunu gösterir. Bir günde{" "}
-          {ALEV} doğruya ulaşırsan takvimde o günün kutusu alev alır.
-        </p>
-        {g.mesaj}
-        <button className="primary" type="submit" disabled={hedef === me.gunlukHedef || g.mesgul}>Kaydet</button>
-      </form>
+        {k.rozet}
+      </div>
+      <p className="hint">
+        {PRATIK_YA_DA_KATALOG
+          ? `Bu hedef yalnızca ${PRATIK.ad} için geçerli; yalnızca bu pratikte verdiğin doğru cevaplar sayılır. `
+          : "Burada seçtiğin hedef, ayrıca hedef seçmediğin pratiklerde geçerli olur. "}
+        Hedefe ulaştığın an kısa bir kutlama görürsün; İlerlemem sayfası da bugünkü durumunu gösterir. Bir günde{" "}
+        {ALEV} doğruya ulaşırsan takvimde o günün kutusu alev alır.
+      </p>
+      <FormHatasi hata={hata} />
     </Bolum>
   );
 }
 
 function GorunumAyari() {
   const [olcek, sec] = useYaziOlcek();
+  const [tema, temaSec] = useTema();
+  const kTema = useKaydedildi();
+  const kOlcek = useKaydedildi();
+
   return (
-    <Bolum baslik="Metin boyutu">
-      <label>
-        Sayfalardaki yazılar{" "}
-        <select value={olcek} onChange={(e) => sec(Number(e.target.value))}>
-          {OLCEK_SECENEKLERI.map((o) => (
-            <option key={o} value={o}>%{o}{o === VARSAYILAN_OLCEK ? " (varsayılan)" : ""}</option>
-          ))}
-        </select>
-      </label>
+    <Bolum baslik="Görünüm">
+      <div className="ayar-satir">
+        <label>
+          Tema{" "}
+          <select value={tema} onChange={(e) => { temaSec(e.target.value as Tema); kTema.bildir(); }}>
+            {TEMA_SIRASI.map((t) => (
+              <option key={t} value={t}>{TEMA_ADI[t]}</option>
+            ))}
+          </select>
+        </label>
+        {kTema.rozet}
+      </div>
+      <div className="ayar-satir">
+        <label>
+          Metin boyutu{" "}
+          <select value={olcek} onChange={(e) => { sec(Number(e.target.value)); kOlcek.bildir(); }}>
+            {OLCEK_SECENEKLERI.map((o) => (
+              <option key={o} value={o}>%{o}{o === VARSAYILAN_OLCEK ? " (varsayılan)" : ""}</option>
+            ))}
+          </select>
+        </label>
+        {kOlcek.rozet}
+      </div>
       <p className="hint">
-        Seçim hemen uygulanır ve hesabına kaydedilir; başka bir cihazda giriş yaptığında da aynı boyut gelir. Üst çubuktaki
-        A− ve A+ düğmeleri de aynı ayarı değiştirir.
+        Seçimler hemen uygulanır; metin boyutu hesabına da kaydedilir. Üst çubuktaki Aa menüsü de aynı ayarları değiştirir.
       </p>
     </Bolum>
   );
@@ -194,8 +254,8 @@ function KullaniciAdiAyari({ me }: { me: Me & { username: string } }) {
           }
         />
         {g.mesaj}
-        <button type="submit" disabled={kilitli || yeniK === me.username || !!kullaniciAdiHatasi(yeniK) || g.mesgul}>
-          Değiştir
+        <button className="il-dugme birincil" type="submit" disabled={kilitli || yeniK === me.username || !!kullaniciAdiHatasi(yeniK) || g.mesgul}>
+          Kaydet
         </button>
       </form>
     </Bolum>
@@ -238,14 +298,14 @@ function EpostaAyari({ me }: { me: Me }) {
         <form onSubmit={dogrula}>
           <KodAlani kod={kod} setKod={setKod} />
           {g.mesaj}
-          <button className="primary" type="submit" disabled={kod.length !== 4 || g.mesgul}>Doğrula</button>
+          <button className="il-dugme birincil" type="submit" disabled={kod.length !== 4 || g.mesgul}>Doğrula</button>
         </form>
       ) : (
         <form onSubmit={iste}>
           <Alan etiket="Yeni e-posta" type="email" value={yeni} onDeger={setYeni} autoComplete="email" />
           <Alan etiket="Parolan" type="password" value={parola} onDeger={setParola} autoComplete="current-password" />
           {g.mesaj}
-          <button type="submit" disabled={!yeni || !parola || g.mesgul}>Kod gönder</button>
+          <button className="il-dugme" type="submit" disabled={!yeni || !parola || g.mesgul}>Kod gönder</button>
         </form>
       )}
     </Bolum>
@@ -283,8 +343,8 @@ function ParolaAyari({ me }: { me: Me }) {
           hata={tekrar && tekrar !== yeni ? "Parolalar eşleşmiyor." : null}
         />
         {g.mesaj}
-        <button type="submit" disabled={!mevcut || parolaGucu(yeni, ilgili).seviye === 0 || yeni !== tekrar || g.mesgul}>
-          Parolayı değiştir
+        <button className="il-dugme birincil" type="submit" disabled={!mevcut || parolaGucu(yeni, ilgili).seviye === 0 || yeni !== tekrar || g.mesgul}>
+          Kaydet
         </button>
       </form>
     </Bolum>
@@ -297,7 +357,7 @@ function OturumAyari() {
     <Bolum baslik="Oturumlar">
       <p className="hint">Başka bir bilgisayarda açık kalan oturumların varsa hepsini buradan kapatabilirsin.</p>
       {g.mesaj}
-      <button onClick={() => g.calistir(() => api.ayarlar.oturumlariKapat(), "Diğer tüm oturumlar kapatıldı.")} disabled={g.mesgul}>
+      <button className="il-dugme" onClick={() => g.calistir(() => api.ayarlar.oturumlariKapat(), "Diğer tüm oturumlar kapatıldı.")} disabled={g.mesgul}>
         Diğer cihazlardan çıkış yap
       </button>
     </Bolum>
@@ -336,7 +396,7 @@ function HesapSilme({ me }: { me: Me & { username: string } }) {
 }
 
 const SEKMELER: { id: AyarSekmesi; ad: string }[] = [
-  { id: "profil", ad: "Profil" },
+  { id: "profil", ad: "Genel" },
   { id: "hesap", ad: "Hesap" },
   { id: "bildirimler", ad: "Bildirimler" },
   { id: "sil", ad: "Hesabı sil" },
@@ -348,14 +408,18 @@ export function Ayarlar({ sekme = "profil" }: { sekme?: AyarSekmesi }) {
   if (!uye(me)) {
     return (
       <div className="hesap-sayfa">
-        <p data-tur="baslik">
-          Ayarlar için <a href={href({ page: "giris", sonra: "/ayarlar" })}>giriş yapmalısın</a>.
-        </p>
+        <div className="hesap-kart">
+          <h1 className="sayfa-h1">Ayarlar</h1>
+          <p>
+            Ayarlar için <a href={href({ page: "giris", sonra: "/ayarlar" })}>giriş yapmalısın</a>.
+          </p>
+        </div>
       </div>
     );
   }
   return (
     <div className="ayarlar">
+      <h1 className="sayfa-h1">Ayarlar</h1>
       <nav className="sekmeler ayar-sekmeleri" data-tur="ayar-sekmeleri" aria-label="Ayarlar">
         {SEKMELER.map((s) => (
           <a key={s.id} href={href({ page: "ayarlar", sekme: s.id })} aria-current={s.id === sekme ? "page" : undefined}

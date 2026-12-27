@@ -97,10 +97,35 @@ function Oyun({ ana, gorevler }: { ana: Senaryo; gorevler: SprintGorevi[] }) {
     setOyun({ gorev: g?.id ?? null, durum: baslat(s, g ? g.ayar : { tohum: yeniTohum(), rol }), aktarim: atolye && !g });
   };
 
+  const secimDegeri = oyun.aktarim ? "__atolye__" : (gorev?.id ?? "__serbest__");
+  const senaryoSec = (v: string) => {
+    if (v === "__serbest__") basla(null);
+    else if (v === "__atolye__") basla(null, d.rol, true);
+    else {
+      const g = gorevler.find((x) => x.id === v);
+      if (g) basla(g);
+    }
+  };
+
   return (
     <div className="sp">
       <section className="sp-ust" aria-label="Görevler">
-        <div className="sp-cipler" role="group" aria-label="Görev seç" data-tur="sprint-gorevler">
+        <select
+          className="sp-gorev-sec"
+          aria-label="Senaryo seç"
+          value={secimDegeri}
+          onChange={(e) => senaryoSec(e.target.value)}
+        >
+          <option value="__serbest__">Serbest oyun</option>
+          {aktarim && <option value="__atolye__">Backlog Atölyesi'ndeki backlog'un</option>}
+          {gorevler.map((g, i) => (
+            <option key={g.id} value={g.id}>
+              {tamam.has(g.id) ? "✓ " : ""}
+              {i + 1}. {g.ad}
+            </option>
+          ))}
+        </select>
+        <div className="sp-cipler sp-gorev-cipler" role="group" aria-label="Görev seç" data-tur="sprint-gorevler">
           <button type="button" className="cip" aria-pressed={!gorev && !oyun.aktarim} onClick={() => basla(null)}>
             Serbest oyun
           </button>
@@ -175,6 +200,14 @@ function Oyun({ ana, gorevler }: { ana: Senaryo; gorevler: SprintGorevi[] }) {
           {d.asama === "gun" && <Karar d={d} s={senaryo} oyna={oyna} />}
         </div>
       </div>
+      {d.asama === "gun" && !d.olay && (
+        <div className="sp-yapiskan-alt">
+          <span className="sp-not">Sprint {d.sprint} · {d.gun}. gün</span>
+          <button type="button" className="primary" onClick={() => oyna({ tur: "ilerle" })}>
+            {d.gun >= senaryo.gunSayisi ? "Sprint'i bitir" : "Günü bitir"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

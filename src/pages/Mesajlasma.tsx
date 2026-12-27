@@ -44,13 +44,24 @@ function Cipler<T extends string>({ ad, secenekler, deger, degis }: { ad: string
   );
 }
 
-function Alan({ baslik, children, not }: { baslik: string; children: ReactNode; not?: string }) {
+function Alan({ baslik, children, not, acik = false }: { baslik: string; children: ReactNode; not?: string; acik?: boolean }) {
+  if (acik) {
+    return (
+      <fieldset className="ms-alan">
+        <legend>{baslik}</legend>
+        {children}
+        {not && <p className="ms-not">{not}</p>}
+      </fieldset>
+    );
+  }
   return (
-    <fieldset className="ms-alan">
-      <legend>{baslik}</legend>
-      {children}
-      {not && <p className="ms-not">{not}</p>}
-    </fieldset>
+    <details className="ms-grup">
+      <summary>{baslik}</summary>
+      <div className="ms-grup-ic">
+        {children}
+        {not && <p className="ms-not">{not}</p>}
+      </div>
+    </details>
   );
 }
 
@@ -116,6 +127,32 @@ export function Mesajlasma() {
   }, [saglanan, tamamlanan]);
 
   const gorunumler = useMemo(() => mesajlar.map((m) => gorunum(tasarim, rol, m)), [tasarim, rol, mesajlar]);
+  // Ayar değişince etkilenen mesajları 1 kez --mark-warning ile vurgula
+  const oncekiGorunum = useRef<string[] | null>(null);
+  const [parlayanlar, setParlayanlar] = useState<Set<number>>(new Set());
+  useEffect(() => {
+    const imzalar = gorunumler.map((g) => `${g.duzey}|${g.meta.join(",")}`);
+    if (oncekiGorunum.current && oncekiGorunum.current.length === imzalar.length) {
+      const degisen = new Set<number>();
+      imzalar.forEach((imza, i) => {
+        if (imza !== oncekiGorunum.current![i]) degisen.add(i);
+      });
+      if (degisen.size > 0) {
+        setParlayanlar(new Set());
+        let t: ReturnType<typeof setTimeout> | undefined;
+        const raf = requestAnimationFrame(() => {
+          setParlayanlar(degisen);
+          t = setTimeout(() => setParlayanlar(new Set()), 1200);
+        });
+        oncekiGorunum.current = imzalar;
+        return () => {
+          cancelAnimationFrame(raf);
+          if (t !== undefined) clearTimeout(t);
+        };
+      }
+    }
+    oncekiGorunum.current = imzalar;
+  }, [gorunumler]);
   const k = Math.min(calinma, mesajlar.length - 1);
   const cizelge = useMemo(() => zamanCizelgesi(tasarim, mesajlar, k, anahtar), [tasarim, mesajlar, k, anahtar]);
   const sayilar = gorunumler.reduce<Record<Duzey, number>>((a, g) => ({ ...a, [g.duzey]: a[g.duzey] + 1 }), { metin: 0, bayt: 0, metadata: 0, hicbiri: 0 });
@@ -154,7 +191,7 @@ export function Mesajlasma() {
   const tasarimPaneli = (
     <section className="ms-panel" aria-label="Tasarım">
       <h3 data-tur="ms-tasarim">Tasarım</h3>
-      <Alan baslik="Hazır ayarlar: gerçek uygulamalar">
+      <Alan baslik="Hazır ayarlar: gerçek uygulamalar" acik>
         <div className="ms-cipler" role="group" aria-label="Hazır ayarlar">
           {VAKALAR.map((v) => (
             <button
@@ -243,7 +280,10 @@ export function Mesajlasma() {
       <h3 data-tur="ms-sohbet">Sohbet</h3>
       <ol className="ms-sohbet" ref={sohbetRef}>
         {mesajlar.map((m, i) => (
-          <li key={m.no} className={`ms-balon ms-${m.gonderen} ${i === secili ? "ms-secili" : ""} ${tasarim.kaybolan !== null && m.gun > tasarim.kaybolan ? "ms-silinmis" : ""}`}>
+          <li
+            key={m.no}
+            className={`ms-balon ms-${m.gonderen} ${i === secili ? "ms-secili" : ""} ${tasarim.kaybolan !== null && m.gun > tasarim.kaybolan ? "ms-silinmis" : ""} ${parlayanlar.has(i) ? "ms-degisti" : ""}`}
+          >
             <button type="button" onClick={() => setSecili(i)} aria-label={`${AD[m.gonderen]}, ${gunYazi(m.gun)}: ${m.metin}. Saldırgan: ${DUZEY_ADI[gorunumler[i]!.duzey]}`}>
               <span className="ms-balon-ust">
                 {AD[m.gonderen]} · {gunYazi(m.gun)}
@@ -295,7 +335,10 @@ export function Mesajlasma() {
       </div>
       <ol className="ms-gorulen">
         {mesajlar.map((m, i) => (
-          <li key={m.no} className={i === secili ? "ms-secili" : ""}>
+          <li
+            key={m.no}
+            className={`${i === secili ? "ms-secili" : ""} ${parlayanlar.has(i) ? "ms-degisti" : ""}`}
+          >
             <button type="button" onClick={() => setSecili(i)}>
               <span className={`ms-nokta ms-d-${gorunumler[i]!.duzey}`} aria-hidden="true" />
               <span className={gorunumler[i]!.duzey === "bayt" ? "ms-mono" : ""}>{gorulen(m, i)}</span>
@@ -309,8 +352,8 @@ export function Mesajlasma() {
   return (
     <div className="ms">
       <div className="ms-ust">
-        <p>
-          Ayarları değiştir, saldırgan rolünü seç ve her mesajdan ne gördüğüne bak. Bu bir öğretim modelidir; gerçek uygulamaları sadeleştirir.
+        <p className="ms-rehber">
+          <strong>1.</strong> Tasarımı seç · <strong>2.</strong> Saldırgan rolünü seç · <strong>3.</strong> Her mesajda ne gördüğüne bak.
         </p>
         <Rozet tur="webcrypto" />
       </div>

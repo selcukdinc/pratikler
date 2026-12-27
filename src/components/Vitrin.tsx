@@ -36,7 +36,7 @@ const SIKLAR = [
   "Ventriküllerin depolarizasyonu, yaklaşık 0,4 s",
 ];
 
-function OgrenciSahnesi() {
+export function OgrenciSahnesi() {
   const t = useSahneZamani();
   const soru = useDaktilo(SORU, { hiz: 32, gecikme: 300 });
   const isaret = t >= 4200;

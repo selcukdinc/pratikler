@@ -175,13 +175,13 @@ export function KodSorusu({ id, bilgi, onSonuc }: { id: string; bilgi: KodBilgis
         <VhdlEditor value={kod} onChange={setKod} marks={isaretler} gotoLine={gotoLine} />
       </BoyutluEditor>
       <div className="kod-dugmeler">
-        <button className="primary" onClick={sina} disabled={durum !== null}>
-          {durum && durum !== "kontrol" ? DURUM_METNI[durum] : "▶ Sına"}
+        <button className="il-dugme birincil" onClick={sina} disabled={durum !== null}>
+          {durum && durum !== "kontrol" ? DURUM_METNI[durum] : "Sına"}
         </button>
-        <button onClick={kontrol} disabled={durum !== null}>
-          {durum === "kontrol" ? DURUM_METNI.kontrol : "✓ Sözdizimi kontrolü"}
+        <button className="il-dugme" onClick={kontrol} disabled={durum !== null}>
+          {durum === "kontrol" ? DURUM_METNI.kontrol : "Sözdizimi kontrolü"}
         </button>
-        <button onClick={sablonaDon} disabled={durum !== null}>Şablona dön</button>
+        <button className="bagli-dugme" onClick={sablonaDon} disabled={durum !== null}>Şablona dön</button>
       </div>
 
       {hata && <p className="bad" role="alert">{hata}</p>}

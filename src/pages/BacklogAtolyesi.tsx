@@ -94,6 +94,13 @@ function Atolye({ senaryo, gorevler }: { senaryo: Senaryo; gorevler: AtolyeGorev
   const [acik, setAcik] = useState<Set<string>>(new Set());
   const gorev = gorevler.find((g) => g.id === oyun.gorev) ?? null;
   const b = oyun.backlog;
+  const [basladi, setBasladi] = useState(
+    () =>
+      b.onay.tur > 0 ||
+      b.bulunan.length > 0 ||
+      storyler(b).some((s) => s.puan != null || (s.kriterler?.length ?? 0) > 0) ||
+      b.ogeler.length > (gorev?.baslangic.length ?? 1),
+  );
   const basarili = !!gorev && gorev.hedef(b, senaryo);
 
   useEffect(() => kayitliYaz(oyun), [oyun]);
@@ -108,12 +115,38 @@ function Atolye({ senaryo, gorevler }: { senaryo: Senaryo; gorevler: AtolyeGorev
   const uygula = (h: Hamle | Hamle[]): Backlog => {
     const y = oyna(b, Array.isArray(h) ? h : [h], senaryo);
     setOyun({ ...oyun, backlog: y });
+    setBasladi(true);
     return y;
   };
   const basla = (g: AtolyeGorevi | null) => {
     setOyun({ gorev: g?.id ?? null, backlog: baslat(g ? g.baslangic : serbestBaslangic(senaryo), yeniTohum()) });
     setSecili(null);
     setAcik(new Set());
+    setBasladi(false);
+  };
+  const ogeSec = (id: string | null) => {
+    setSecili(id);
+    if (id) setBasladi(true);
+  };
+  const ilkStoryEkle = () => {
+    const havuzStory = senaryo.havuz.find((k) => k.tur === "story" && !b.ogeler.some((x) => x.kart === k.id));
+    if (havuzStory) {
+      const y = uygula({ tur: "kartEkle", kart: havuzStory.id, ust: ustBul(b, null, "story") });
+      const son = y.ogeler.at(-1);
+      if (son) setSecili(son.id);
+      return;
+    }
+    const mevcut = storyler(b)[0];
+    if (mevcut) {
+      ogeSec(mevcut.id);
+      return;
+    }
+    const y = uygula({
+      tur: "yaz",
+      oge: { tur: "story", ust: ustBul(b, null, "story"), baslik: "", rol: "", istek: "", fayda: "", katmanlar: [], kriterler: [], puan: null },
+    });
+    const son = y.ogeler.at(-1);
+    if (son) setSecili(son.id);
   };
   const o = ogeBul(b, secili) ?? null;
 
@@ -163,17 +196,26 @@ function Atolye({ senaryo, gorevler }: { senaryo: Senaryo; gorevler: AtolyeGorev
             “{senaryo.istek.metin}”
             <footer>{senaryo.istek.kim}</footer>
           </blockquote>
-          <Agac b={b} secili={secili} sec={setSecili} />
-          <Ekle b={b} s={senaryo} secili={o} uygula={uygula} sec={setSecili} />
-          <Sira b={b} secili={secili} sec={setSecili} uygula={uygula} />
+          <Agac b={b} secili={secili} sec={ogeSec} />
+          <Ekle b={b} s={senaryo} secili={o} uygula={uygula} sec={ogeSec} />
+          <Sira b={b} secili={secili} sec={ogeSec} uygula={uygula} />
         </section>
         <section className="sp-kutu ba-orta" aria-label="Seçili öğe">
-          {o ? <Duzenleyici o={o} b={b} s={senaryo} uygula={uygula} sec={setSecili} /> : <p className="sp-not">Soldaki ağaçtan bir öğe seç ya da yeni bir öğe ekle.</p>}
+          {o ? (
+            <Duzenleyici o={o} b={b} s={senaryo} uygula={uygula} sec={ogeSec} />
+          ) : (
+            <div className="ba-bos">
+              <p className="sp-not">Backlog'dan bir öğe seç ya da havuzdan yeni bir story ekle.</p>
+              <button type="button" className="primary" onClick={ilkStoryEkle}>
+                Havuzdan ilk story'yi ekle
+              </button>
+            </div>
+          )}
         </section>
         <section className="sp-kutu ba-sag" aria-label="Takım masası">
           <Poker o={o} b={b} s={senaryo} uygula={uygula} acik={o ? acik.has(o.id) : false} ac={() => o && setAcik(new Set(acik).add(o.id))} />
-          <Onay b={b} uygula={uygula} sec={setSecili} />
-          <KarneKutusu b={b} s={senaryo} />
+          <Onay b={b} uygula={uygula} sec={ogeSec} />
+          {basladi && <KarneKutusu b={b} s={senaryo} />}
         </section>
       </div>
     </div>

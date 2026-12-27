@@ -1,0 +1,110 @@
+.acilis-katman {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--window);
+  color: var(--text);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity var(--s2) var(--iv-cik);
+}
+.acilis-katman.sonuyor {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.acilis-tuval {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.acilis-tuval.tutuluyor {
+  cursor: grabbing;
+}
+
+.acilis-gec {
+  position: absolute;
+  top: var(--b4);
+  right: var(--b4);
+  z-index: 2;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--b4);
+  border-radius: var(--k3);
+  border: 1px solid var(--denetim);
+  background: var(--panel);
+  color: var(--text);
+  font-size: var(--y2);
+  font-weight: 550;
+  cursor: pointer;
+  transition: background var(--s1) var(--iv-tasi), border-color var(--s1) var(--iv-tasi);
+}
+.acilis-gec:hover {
+  background: var(--hover);
+}
+.acilis-gec:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.acilis-yazi {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: calc(100% - 32px);
+  max-width: 18em;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--y7);
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  user-select: none;
+}
+.acilis-satir {
+  display: block;
+}
+@media (max-width: 520px) {
+  .acilis-yazi.acilis-uzun {
+    font-size: var(--y5);
+  }
+}
+
+.acilis-anim .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.acilis-anim .h {
+  position: relative;
+  display: inline-block;
+}
+.acilis-anim .h i {
+  visibility: hidden;
+  font-style: normal;
+}
+.acilis-anim .h b {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: inherit;
+  border-radius: 3px;
+}
+.acilis-anim .h.kilit b {
+  animation: acilis-fosfor 150ms var(--iv-cik) forwards;
+}
+
+@keyframes acilis-fosfor {
+  from { background: var(--fosfor); }
+  to { background: transparent; }
+}

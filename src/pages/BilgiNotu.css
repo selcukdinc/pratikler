@@ -26,3 +26,22 @@
 .not-sayfa .md-tablo th, .not-sayfa .md-tablo td { padding: 0.05em 0.35em; border: 0.1mm solid #999; }
 .not-sayfa .md-tablo th { background: #e4eaf2; }
 .not-ipucu { color: var(--muted); font-size: 0.9em; }
+.not-yuzde { min-width: 3.4em; font-variant-numeric: tabular-nums; font-size: 0.9em; color: var(--muted); }
+
+/* 390px okuma görünümü: tek sütun, 15px, .kagit baskı kurallarına dokunmaz */
+.not-okuma-kap { max-width: 680px; margin: 0 auto; }
+.not-okuma-kap .not-arac { justify-content: space-between; }
+.not-okuma-kap .sayfa-h1 { margin: 0; font-size: 1.25rem; }
+.not-okuma { display: flex; flex-direction: column; gap: 16px; font-size: 15px; line-height: 1.6; }
+.not-okuma-bolum { border-top: 1px solid var(--border-soft); padding-top: 12px; }
+.not-okuma-bolum:first-child { border-top: 0; padding-top: 0; }
+.not-okuma-bolum h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--text); }
+.not-okuma-bolum .md pre.code { overflow-x: auto; font-size: 13px; }
+.not-okuma-bolum .md-tablo { overflow-x: auto; }
+
+@media (max-width: 700px) {
+  .not-arac button,
+  .not-arac input {
+    min-height: 44px;
+  }
+}

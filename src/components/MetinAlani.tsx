@@ -52,11 +52,11 @@ export function bicimle(m: string, bas: number, son: number, b: Bicim): Duzenlem
   return { metin: once + yeni + sonra, bas: once.length + basa.length + 4, son: once.length + basa.length + 4 + icerik.length };
 }
 
-const DUGMELER: { b: Bicim; ad: string; isaret: string; kisayol?: string }[] = [
-  { b: "kalin", ad: "Kalın", isaret: "B", kisayol: "Ctrl+B" },
-  { b: "kod", ad: "Satır içi kod", isaret: "</>", kisayol: "Ctrl+E" },
-  { b: "blok", ad: "Kod bloğu", isaret: "{ }" },
-  { b: "liste", ad: "Madde listesi", isaret: "•" },
+const DUGMELER: { b: Bicim; ad: string; kisa: string; isaret: string; kisayol?: string }[] = [
+  { b: "kalin", ad: "Kalın", kisa: "Kalın", isaret: "B", kisayol: "Ctrl+B" },
+  { b: "kod", ad: "Satır içi kod", kisa: "Kod", isaret: "</>", kisayol: "Ctrl+E" },
+  { b: "blok", ad: "Kod bloğu", kisa: "Kod bloğu", isaret: "{ }" },
+  { b: "liste", ad: "Madde listesi", kisa: "Liste", isaret: "•" },
 ];
 
 interface Props {
@@ -98,7 +98,8 @@ export function MetinAlani({ id, value, onChange, rows = 6, maxLength, mono }: P
         {DUGMELER.map((d) => (
           <button key={d.b} type="button" className={`arac-${d.b}`} onMouseDown={(e) => e.preventDefault()} onClick={() => uygula(d.b)}
             title={d.kisayol ? `${d.ad} (${d.kisayol})` : d.ad} aria-label={d.ad}>
-            {d.isaret}
+            <span className="arac-isaret" aria-hidden="true">{d.isaret}</span>
+            <span>{d.kisa}</span>
           </button>
         ))}
         <span className="hint metin-ipucu">Metni seçip bir düğmeye bas.</span>

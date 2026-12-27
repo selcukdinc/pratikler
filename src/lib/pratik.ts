@@ -64,4 +64,4 @@ export const pratikBaglantisi = (p: PratikMeta, yol = "/") =>
   p.yol && yerelMi() ? `/${p.yol}${yol === "/" ? "" : yol}` : yerelMi() ? `${yol}?pratik=${p.id}` : `${pratikAdresi(p)}${yol === "/" ? "" : yol}`;
 // Tam adresle (ya da yerelde ?pratik= ile) yazılır; yol tabanlı pratikte de yönlendirici
 // onu pratiğin içi saymaz ve sayfa baştan yüklenir (router.ts tamYuklemeMi)
-export const catiBaglantisi = () => (yerelMi() ? "/?pratik=katalog" : catiAdresi);
+export const catiBaglantisi = (yol = "") => (yerelMi() ? `${yol || "/"}?pratik=katalog` : catiAdresi + yol);

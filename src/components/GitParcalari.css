@@ -47,7 +47,7 @@
 .gs-cozum { background: var(--pre-bg); border: 1px solid var(--pre-border); padding: 6px 10px; margin: 0; font-size: 13px; }
 .gs-tebrik { margin-top: 6px; }
 .gs-tebrik button { margin-top: 6px; }
-.gs-yildiz { color: var(--warning); font-size: 20px; letter-spacing: 2px; margin-right: 8px; vertical-align: -2px; }
+.gs-yildiz { color: var(--uyari-yazi, var(--warning)); font-size: 20px; letter-spacing: 2px; margin-right: 8px; vertical-align: -2px; }
 
 /* düzen: terminal | grafik, altında üç alan */
 .gs-izgara {
@@ -116,14 +116,14 @@
 .gs-commitler { list-style: none; margin: 0; padding: 0; }
 .gs-commitler li { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px; padding-left: 4px; }
 .gs-commitler li.head { font-weight: 600; }
-.gs-grafik .gs-sari, .gs-alanlar .gs-sari { color: var(--warning); }
+.gs-grafik .gs-sari, .gs-alanlar .gs-sari { color: var(--uyari-yazi); }
 .gs-ozet { overflow: hidden; text-overflow: ellipsis; }
 .gs-cip { font-size: 11px; padding: 0 6px; border-radius: 9px; border: 1px solid; line-height: 17px; font-weight: 600; }
 .gs-cip-dal { color: var(--green); border-color: var(--green); }
 .gs-cip-dal.etkin { background: var(--green); color: #fff; }
 .gs-cip-head { color: var(--error); border-color: var(--error); }
 .gs-cip-uzak { color: var(--error); border-color: currentColor; opacity: 0.85; }
-.gs-cip-etiket { color: var(--warning); border-color: var(--warning); }
+.gs-cip-etiket { color: var(--uyari-yazi); border-color: var(--warning); }
 
 /* üç alan */
 .gs-alanlar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; align-items: stretch; }
@@ -166,14 +166,36 @@ button.gs-dosya:hover { text-decoration: underline; color: var(--link); }
 @media (max-width: 900px) {
   .gs { padding: 6px; }
   .gs-gorev-govde { grid-template-columns: 1fr; gap: 6px; }
-  .gs-izgara { grid-template-columns: minmax(0, 1fr); grid-template-areas: "terminal" "alanlar" "grafik"; }
-  .gs-terminal { height: 60vh; min-height: 320px; }
+  .gs-izgara { grid-template-columns: minmax(0, 1fr); grid-template-areas: "terminal" "grafik" "alanlar"; }
+  .gs-terminal { height: 55vh; min-height: 280px; }
   .gs-grafik { height: auto; max-height: 360px; }
   .gs-alanlar { grid-template-columns: minmax(0, 1fr); }
   .gs-ok { flex-direction: row; justify-content: center; }
   .gs-alan { min-height: 0; }
   /* iOS'ta odaklanınca yakınlaştırmasın */
   .gs-girdi-satiri input { font-size: 16px; }
+}
+
+@media (max-width: 700px) {
+  .gs-terminal { height: 42vh; max-height: 45vh; min-height: 200px; }
+  .gs-grafik { height: auto; min-height: 150px; max-height: 320px; }
+  .gs-ust button,
+  .gs-ust select,
+  .gs-kip button,
+  .gs-hizli button,
+  .gs-girdi-satiri input,
+  .gs-tebrik button,
+  .gs-editor-alt button {
+    min-height: 44px;
+  }
+  .gs .panel-title .icon,
+  .mg .panel-title .icon {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* derslerdeki mini terminal */
@@ -212,7 +234,7 @@ button.gs-dosya:hover { text-decoration: underline; color: var(--link); }
 .gs-uzak-adres { font-family: var(--mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .gs-uzak ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
 .gs-uzak li { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
-.gs-uzak li .mono { color: var(--warning); }
+.gs-uzak li .mono { color: var(--uyari-yazi); }
 .gs-uzak-mesaj { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gs-uzak-bos { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
 

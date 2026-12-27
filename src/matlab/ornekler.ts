@@ -32,6 +32,12 @@ for k = 1:n
     end
 end
 fprintf('10''dan büyüklerin toplamı: %d\\n', toplam)
+
+stem(1:n, x, 'filled')
+grid on
+title('x vektörünün elemanları')
+xlabel('İndis')
+ylabel('Değer')
 `,
   },
   {
