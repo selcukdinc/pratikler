@@ -2,6 +2,7 @@
 // anlatımları ve şekiller.
 import type { PratikIstemciIcerigi } from "../../../src/lib/icerik";
 import { DERSLER, KAVRAM_BOLUMU } from "./dersler/index";
+import { FINAL } from "./final";
 import { UNITE_1_GORSELLERI } from "./gorseller/unite-1";
 import { UNITE_2_GORSELLERI } from "./gorseller/unite-2";
 import { UNITE_3_GORSELLERI } from "./gorseller/unite-3";
@@ -13,6 +14,7 @@ import { UNITE_8_GORSELLERI } from "./gorseller/unite-8";
 
 const icerik: PratikIstemciIcerigi = {
   dersler: DERSLER,
+  final: FINAL,
   kavramBolumu: KAVRAM_BOLUMU,
   gorseller: [
     ...UNITE_1_GORSELLERI,
