@@ -80,13 +80,6 @@ export const unite5: Soru[] = [
   ]),
 
   ...cikmis(U, K, [
-    {
-      id: "u5-c24", no: 24, kavram: "u5-ekonomi",
-      soru: "Döviz kurları, faiz, kredi, enflasyon oranları, büyüme verileri gibi makroekonomik göstergeler hangi çevre faktörünün kapsamına girmektedir?",
-      secenekler: ["Politik faktörler", "Ürün faktörü", "Ekonomik faktörler", "Teknolojik faktörler", "Sosyal faktörler"],
-      dogru: 2,
-      aciklama: "Büyüme hızı, faiz, döviz kuru, işsizlik ve enflasyon **ekonomik faktörler**dir; kitapta ekonomik koşulların temel göstergeleri olarak geçer.",
-    },
   ]),
 
   ...turet(U, K, "u5-ekonomi", [

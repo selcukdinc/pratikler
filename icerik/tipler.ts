@@ -40,6 +40,8 @@ export interface EtiketTanim {
   aciklama: string;
   renk: "kitap" | "cikmis" | "turetilmis" | "ders";
   gercek?: boolean;
+  // Karma testin başında bu etiketin bütün sorularını tek düğmeyle başlatan kart çıkar
+  hazirTest?: true;
 }
 
 export interface PratikMeta {

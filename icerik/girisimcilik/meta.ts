@@ -14,14 +14,14 @@ export const girisimcilik: PratikMeta = {
   kaynakAdi: "KOSGEB Girişimcilik El Kitabı",
   bagimsizlikNotu: "Bu site KOSGEB ile bağlantılı değildir.",
   kaynakAciklamasi:
-    "Üç kaynak var ve her soru etiketlidir:\n- **GES**: KOSGEB Girişimcilik El Kitabı'ndaki bölüm sonu (\"Kendimizi Sınayalım\") soruları, kitaptaki haliyle.\n- **Çıkmış**: geçmiş sınavlarda sorulmuş sorular. Kitapla aynı olan çıkmış sorular ayrıca eklenmez; kitap sorusuna Çıkmış etiketi eklenir.\n- **Türetilmiş**: kitabın aynı konusundan kendi cümlelerimizle yazılan yeni sorular.",
+    "Her soru etiketlidir:\n- **GES**: KOSGEB Girişimcilik El Kitabı'ndaki bölüm sonu (\"Kendimizi Sınayalım\") soruları, kitaptaki haliyle.\n- **Çıkmış**: geçmiş sınavlarda sorulmuş sorular. Kitapla aynı olan çıkmış sorular ayrıca eklenmez; kitap sorusuna Çıkmış etiketi eklenir.\n- **Türetilmiş**: kitabın aynı konusundan kendi cümlelerimizle yazılan yeni sorular.\n\n**Final Hazırlık** etiketi kitabın ilk sekiz ünitesindeki 80 bölüm sonu sorusunu toplar.",
   tanitim: {
     baslik: "Girişimcilik sorularını karışık sırayla çöz",
     giris:
       "Girişimcilik Pratik, KOSGEB Girişimcilik El Kitabı'na dayanan ücretsiz ve açık kaynaklı bir soru çalışma sitesi. Kitabın bölüm sonu soruları (GES), geçmiş sınavlarda çıkmış sorular ve aynı konulardan türetilmiş sorular etiketli olarak tek yerde; sorular ve şıklar her seferinde karışık gelir.",
     kitleler: [
       { baslik: "Girişimcilik dersini alan öğrenciler", metin: "Vize ve finalden önce kitabın bölüm sonu sorularını ve çıkmış soruları karışık sırayla çöz, soru kalıplarını tanı. Yanlış yaptıkların aralıklı tekrarla yeniden karşına çıkar." },
-      { baslik: "KOSGEB girişimcilik eğitimine hazırlananlar", metin: "Kitabın ilk yedi ünitesindeki bütün \"Kendimizi Sınayalım\" soruları ve aynı konulardan türetilmiş yüzlerce soru tek yerde." },
+      { baslik: "KOSGEB girişimcilik eğitimine hazırlananlar", metin: "Kitabın ilk sekiz ünitesindeki bütün \"Kendimizi Sınayalım\" soruları ve aynı konulardan türetilmiş yüzlerce soru tek yerde." },
       { baslik: "Kısa sürede çok soru görmek isteyenler", metin: "Karma testte 10, 20, 30 ya da 50 soruluk bir test kur; her soruda şıkların yeri değişir, ezber değil anlayış sınanır." },
     ],
   },
@@ -34,6 +34,7 @@ export const girisimcilik: PratikMeta = {
     { id: "ges", ad: "GES", renk: "kitap", gercek: true, aciklama: "Girişimcilik El Kitabı'nın bölüm sonu sorusu (Kendimizi Sınayalım)" },
     { id: "cikmis", ad: "Çıkmış", renk: "cikmis", gercek: true, aciklama: "Daha önce sınavda çıkmış soru" },
     { id: "turetilmis", ad: "Türetilmiş", renk: "turetilmis", aciklama: "Kitaptaki bilgiden türetilmiş yeni soru" },
+    { id: "final", ad: "Final Hazırlık", renk: "ders", hazirTest: true, aciklama: "Kitabın ilk sekiz ünitesindeki 80 bölüm sonu sorusu" },
   ],
   uniteler: [
   { no: 1, baslik: "Girişimciliğin Temel Kavramları" },
@@ -103,8 +104,10 @@ export const girisimcilik: PratikMeta = {
   "u7-ilkeler": { ad: "Girişimcinin etik ilkeleri" },
   "u7-liderlik": { ad: "Etik liderlik ve etik öğrenme" },
 
-  // 8. ünite: Pazarlama İlkeleri ve Yönetimi (şimdilik yalnız çıkmış ve türetilmiş)
+  // 8. ünite: Pazarlama İlkeleri ve Yönetimi
   "u8-kavramlar": { ad: "Tüketici, müşteri, ihtiyaç, istek ve talep" },
+  "u8-yonetim": { ad: "Pazarlama yönetimi süreci, dış çevre ve talep tahmini" },
+  "u8-hedef": { ad: "Pazar bölümlendirme, hedef pazar ve konumlama" },
   "u8-karma": { ad: "Pazarlama karması ve müşteri değeri" },
   },
   terimler: [

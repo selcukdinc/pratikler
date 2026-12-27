@@ -24,6 +24,16 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 84,
+    tarih: "2026-12-27",
+    baslik: "Girişimcilik: 80 soruluk Final Hazırlık testi",
+    maddeler: [
+      "Girişimcilik'te karma testin başına **Final Hazırlık** kartı geldi: KOSGEB kitabının ilk sekiz ünitesindeki 80 bölüm sonu sorusunu tek düğmeyle, karışık sırayla çözersin.",
+      "8. ünitenin (Pazarlama) eksik 7 kitap sorusu eklendi. Sitede zaten olan sorular yinelenmedi, onlara da **Final Hazırlık** etiketi verildi.",
+      "Soru havuzunda **Kaynak** satırından Final Hazırlık'ı seçerek aynı soruları ünite ünite de çalışabilirsin.",
+    ],
+  },
+  {
     pr: 83,
     tarih: "2026-12-26",
     baslik: "Bilgi notu Safari'de de doğru yazdırılıyor",

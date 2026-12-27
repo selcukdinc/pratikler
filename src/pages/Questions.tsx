@@ -503,11 +503,12 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
   const tekil = useMemo(() => questions && benzerleriAyikla(questions, (id) => durumlar?.[id] !== undefined, PRATIK.benzerler), [questions, durumlar]);
 
   const gorunen = useMemo(() => {
-    if (!tekil) return null;
+    if (!questions) return null;
     const ara = sade(suzgec.ara.trim());
-    const suzulen = tekil.filter((q) => {
+    // Kaynak önce süzülür: ikizin öbür kaynaktaki eşi, seçilen kaynağın sorusunu düşürmesin
+    const kaynaktan = benzerleriAyikla(questions.filter((q) => kaynagaUyar(q, suzgec.kaynak)), (id) => durumlar?.[id] !== undefined, PRATIK.benzerler);
+    const suzulen = kaynaktan.filter((q) => {
       const d = durumlar?.[q.id];
-      if (!kaynagaUyar(q, suzgec.kaynak)) return false;
       if (suzgec.durum === "cozulmemis" && d === "dogru") return false;
       if (suzgec.durum === "yanlis" && d !== "yanlis") return false;
       if (suzgec.durum === "dogru" && d !== "dogru") return false;
@@ -517,7 +518,7 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
     });
     if (suzgec.sira === "karisik") suzulen.sort((a, b) => (karisim.get(a.id) ?? 0) - (karisim.get(b.id) ?? 0));
     return suzulen;
-  }, [tekil, durumlar, suzgec, karisim]);
+  }, [questions, durumlar, suzgec, karisim]);
 
   // Yanlışlar listesinden gelen #soru-<id> bağlantısı, sorular yüklenince o soruya kaydırır
   useEffect(() => {

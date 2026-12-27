@@ -26,8 +26,10 @@ const eskiKonular: Konu[] = [
 
 export const konular: Konu[] = eskiKonular.map((k) => ({ ...k, id: ONEK + k.id }));
 
+// Final Hazırlık: kitabın 8 ünitesindeki 80 bölüm sonu sorusu; GES etiketli her soru bu gruptadır
 export const sorular: Soru[] = [...unite1, ...unite2, ...unite3, ...unite4, ...unite5, ...unite6, ...unite7, ...unite8].map((s) => ({
   ...s,
   id: ONEK + s.id,
   konu: ONEK + s.konu,
+  etiketler: s.etiketler.includes("ges") ? [...s.etiketler, "final"] : s.etiketler,
 }));
