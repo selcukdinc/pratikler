@@ -264,5 +264,12 @@ export const backlog: PratikMeta = {
     { tr: "etkinleştirici", en: "enabler", aciklama: "SAFe'te gelecekteki işleri mümkün kılan mimari, altyapı, keşif ya da uyum işi" },
     { tr: "teknik borç", en: "technical debt", aciklama: "Bugün alınan kısayolların ileride yavaşlık ve hata olarak geri ödenen bedeli (Ward Cunningham)" },
   ],
-  benzerler: [],
+  benzerler: [
+    ["bl-u11-hazir-rehber", "bl-u1-hazir"],
+    ["bl-u11-tanim", "bl-u1-refinement"],
+    ["bl-u11-etkinlik-mi", "bl-u1-surekli"],
+    ["bl-u9-kim-tahmin", "bl-u1-buyukluk"],
+    ["bl-u4-confirmation", "bl-u6-confirmation"],
+    ["bl-u1-yuzde-on", "bl-u11-yuzde-on"],
+  ],
 };

@@ -286,5 +286,7 @@ export const isIngilizcesi: PratikMeta = {
     { tr: "algoritma", en: "algorithm", aciklama: "Bir problemi çözen adımlar" },
     { tr: "optimizasyon", en: "optimization", aciklama: "Verilen sınırlar içinde en iyi çözümü arama" },
   ],
-  benzerler: [],
+  benzerler: [
+    ["ie-u4-inverter-neden", "ie-u4-panel-dc"],
+  ],
 };

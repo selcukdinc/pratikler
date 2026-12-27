@@ -149,5 +149,7 @@ export const kimya: PratikMeta = {
   { tr: "elektroliz", en: "electrolysis" },
   { tr: "VSEPR", en: "valence shell electron pair repulsion", buyuk: true },
   ],
-  benzerler: [],
+  benzerler: [
+    ["km-v24-15", "km-v24-18"],
+  ],
 };

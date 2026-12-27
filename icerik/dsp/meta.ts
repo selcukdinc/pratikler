@@ -289,7 +289,7 @@ export const dsp: PratikMeta = {
     ["ds-h7-os-atilan", "ds-t7-os-atilan-2"],
     ["ds-h8-dft-carpma", "ds-t8-dft-carpma-2"],
     ["ds-h8-fft-carpma", "ds-t8-fft-carpma-2"],
-    ["ds-h8-sure", "ds-t8-sure-2"],
+    ["ds-h8-sure", "ds-t8-sure-2", "ds-c-a3"],
     ["ds-h8-dit-ikinci-yari", "ds-t8-dit-ikinci-yari-2"],
     ["ds-h8-dit-g-dizi", "ds-t8-dit-g-dizi-2"],
     ["ds-h8-kelebek-hesap", "ds-t8-kelebek-hesap-2"],

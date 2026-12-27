@@ -367,5 +367,12 @@ export const sifreleme: PratikMeta = {
     { tr: "hibrit anahtar değişimi", en: "hybrid key exchange", aciklama: "Klasik (X25519) ve post-kuantum (ML-KEM) anahtar değişiminin birlikte yapılıp sırların birleştirilmesi" },
     { tr: "steganaliz", en: "steganalysis", aciklama: "Bir verinin içinde gizli mesaj olup olmadığını istatistikle ortaya çıkarma" },
   ],
-  benzerler: [],
+  benzerler: [
+    ["sf-u8-sabit", "sf-u17-sabit"],
+    ["sf-u2-math-random", "sf-u17-math-random"],
+    ["sf-u8-erken-cikis", "sf-u17-erken-cikis"],
+    ["sf-u14-ne-saklar", "sf-u19-gonderen"],
+    ["sf-u10-guvenlik", "sf-u3-tek-yon"],
+    ["sf-u1-tls-sunucu", "sf-u13-fark"],
+  ],
 };
