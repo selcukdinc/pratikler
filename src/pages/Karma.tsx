@@ -9,7 +9,7 @@ import { KAYNAKLAR, QuestionCard, kaynagaUyar, karistir, type KaynakSecimi } fro
 import { PRATIK, uniteYazi } from "../lib/pratik";
 import { dersBul } from "../dersler";
 import { inline } from "../components/Markdown";
-import { useSayac } from "../components/Sayilar";
+import { Sayac } from "../components/Sayilar";
 import { Serit } from "../components/Serit";
 import { OZELLIKLER } from "../lib/icerik";
 import { BUGUNLER, bugunSay, bugunSuz, useBugun, type BugunSecimi } from "../lib/bugun";
@@ -106,14 +106,8 @@ function UniteDokumu({ sorular, sonuclar }: { sorular: Question[]; sonuclar: Map
 }
 
 function Puan({ cevaplanan, dogru }: { cevaplanan: number; dogru: number }) {
-  const n = useSayac(dogru);
   if (!cevaplanan) return <>Hiç soru cevaplamadın</>;
-  return (
-    <>
-      <span className="sr-only">{cevaplanan} sorudan {dogru} doğru</span>
-      <span aria-hidden="true">{cevaplanan} sorudan {n} doğru</span>
-    </>
-  );
+  return <>{cevaplanan} sorudan <Sayac deger={dogru} /> doğru</>;
 }
 
 export function Karma({ topics }: { topics: Topic[] }) {

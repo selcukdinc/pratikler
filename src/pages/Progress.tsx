@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { href, tabanaEkle } from "../lib/router";
 import { uye, useOturum } from "../lib/oturum";
 import { basamak } from "../lib/ilerleme";
 import { ALEV, KIVILCIM, PARILTI, gunSusu, rozetler } from "../../shared/motivasyon";
+import { benzerleriAyikla } from "../../shared/benzerler";
 import type { IlerlemeAyrintisi, TopicProgress } from "../../shared/api";
 import { IlerlemeIskeleti } from "../components/Iskelet";
+import { hareketAzaltilmis } from "../components/Daktilo";
+import { Sayac } from "../components/Sayilar";
 import { PRATIK, uniteBul, uniteYazi } from "../lib/pratik";
 
 type Gun = IlerlemeAyrintisi["takvim"][number];
@@ -93,8 +96,34 @@ const UNITE = PRATIK.uniteAdi.charAt(0).toLocaleUpperCase("tr") + PRATIK.uniteAd
 
 function Cubuk({ deger, toplam, etiket }: { deger: number; toplam: number; etiket: string }) {
   const y = toplam ? Math.min(100, Math.round((deger / toplam) * 100)) : 0;
+  const ref = useRef<HTMLDivElement>(null);
+  const [gorundu, setGorundu] = useState(() => hareketAzaltilmis() || typeof IntersectionObserver === "undefined");
+  useEffect(() => {
+    if (gorundu) return;
+    const el = ref.current;
+    if (!el) return;
+    const g = new IntersectionObserver(
+      (girdiler) => {
+        if (girdiler.some((e) => e.isIntersecting)) {
+          setGorundu(true);
+          g.disconnect();
+        }
+      },
+      { threshold: 0.1 },
+    );
+    g.observe(el);
+    return () => g.disconnect();
+  }, [gorundu]);
   return (
-    <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={toplam} aria-valuenow={Math.min(deger, toplam)} aria-label={etiket}>
+    <div
+      ref={ref}
+      className={`bar bar-anim${gorundu ? " gorundu" : ""}`}
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={toplam}
+      aria-valuenow={Math.min(deger, toplam)}
+      aria-label={etiket}
+    >
       <div style={{ width: `${y}%` }} />
     </div>
   );
@@ -146,7 +175,7 @@ function Bugun({ dogru, hedef, seri, yanlis, hicYok, uyeMi }: { dogru: number; h
 }
 
 // Sayfada ilk anda gösterilen yanlış sayısı; gerisi "Hepsini göster" ile açılır
-const YANLIS_ILK = 6;
+const YANLIS_ILK = 3;
 
 export function Progress() {
   const { me } = useOturum();
@@ -156,7 +185,26 @@ export function Progress() {
   const [tumYanlislar, setTumYanlislar] = useState(false);
 
   useEffect(() => {
-    api.progress().then(setRows, (e) => setError(String(e)));
+    // İkiz sorular Karma test ve soru havuzuyla aynı kurala göre tek sayılır (PRATIK.benzerler)
+    Promise.all([api.topics(), api.questions(), api.soruDurumlari()]).then(
+      ([{ topics }, sorular, durumlar]) => {
+        const tekil = benzerleriAyikla(sorular, (id) => durumlar[id] !== undefined, PRATIK.benzerler);
+        setRows(
+          topics.map((t) => {
+            const liste = tekil.filter((q) => q.topicId === t.id);
+            return {
+              topicId: t.id,
+              title: t.title,
+              week: t.week,
+              total: liste.length,
+              attempted: liste.filter((q) => durumlar[q.id] !== undefined).length,
+              correct: liste.filter((q) => durumlar[q.id] === "dogru").length,
+            };
+          }),
+        );
+      },
+      (e) => setError(String(e)),
+    );
     api.ilerlemeAyrintisi().then(setAyrinti, () => setAyrinti({ takvim: [], yanlislar: [], hedef: 0, seri: { simdi: 0, enUzun: 0 }, alevGunleri: 0, hedefGunleri: 0 }));
   }, []);
 
@@ -198,10 +246,10 @@ export function Progress() {
       )}
 
       <dl className="il-ozet" data-tur="il-ozet">
-        <div><dt>Çözülen soru</dt><dd>{dogru}<span> / {toplam}</span></dd></div>
-        <div><dt>İsabet (12 hafta)</dt><dd>{deneme ? yuzde(dogruDeneme / deneme) : "–"}</dd></div>
-        <div><dt>Aktif gün (12 hafta)</dt><dd>{aktifGun}</dd></div>
-        <div><dt>Günlük seri</dt><dd>{ayrinti.seri.simdi}<span> gün, en uzun {ayrinti.seri.enUzun}</span></dd></div>
+        <div><dt>Çözülen soru</dt><dd><Sayac deger={dogru} anahtar="il-dogru" /><span> / {toplam}</span></dd></div>
+        <div><dt>İsabet (12 hafta)</dt><dd>{deneme ? <Sayac deger={Math.round((dogruDeneme / deneme) * 100)} onek="%" anahtar="il-isabet" /> : "–"}</dd></div>
+        <div><dt>Aktif gün (12 hafta)</dt><dd><Sayac deger={aktifGun} anahtar="il-aktif" /></dd></div>
+        <div><dt>Günlük seri</dt><dd><Sayac deger={ayrinti.seri.simdi} anahtar="il-seri" /><span> gün, en uzun {ayrinti.seri.enUzun}</span></dd></div>
       </dl>
 
       {!hicYok && (

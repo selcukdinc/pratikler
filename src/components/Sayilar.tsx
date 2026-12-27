@@ -1,8 +1,10 @@
 // Hareketli sayılar. Ekran okuyucu yalnızca son değeri okur; hareketli kopya gizlidir.
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { hareketAzaltilmis } from "./Daktilo";
 
 const RAKAM = Array.from({ length: 10 }, (_, i) => i);
+// Oturum boyunca bir kez saymış anahtarlar: veri yeniden gelince baştan saymaz
+const OYNANDI = new Set<string>();
 
 // Kilometre sayacı: yalnızca değer değişince ilgili basamak döner, ilk çizimde durur
 export function Odometre({ n }: { n: number }) {
@@ -20,11 +22,22 @@ export function Odometre({ n }: { n: number }) {
   );
 }
 
-// 0'dan hedefe 600 ms'de sayan değer; son kare hedefin kendisidir
-export function useSayac(hedef: number): number {
-  const [n, setN] = useState(() => (hareketAzaltilmis() ? hedef : 0));
+// 0'dan hedefe 600 ms'de sayan değer; son kare hedefin kendisidir.
+// etkin: görünür olunca başlar. anahtar: aynı oturumda yeniden saymayı önler.
+export function useSayac(hedef: number, etkin = true, anahtar?: string): number {
+  const zatenOynandi = (anahtar !== undefined && OYNANDI.has(anahtar)) || hareketAzaltilmis();
+  const oynandi = useRef(zatenOynandi);
+  const [n, setN] = useState(() => (zatenOynandi ? hedef : 0));
+
   useEffect(() => {
-    if (hareketAzaltilmis()) return setN(hedef);
+    if (hareketAzaltilmis() || oynandi.current || (anahtar !== undefined && OYNANDI.has(anahtar))) {
+      oynandi.current = true;
+      setN(hedef);
+      return;
+    }
+    if (!etkin) return;
+    oynandi.current = true;
+    if (anahtar !== undefined) OYNANDI.add(anahtar);
     const bas = performance.now();
     let kare = requestAnimationFrame(function adim(an) {
       const t = Math.min(1, Math.max(0, (an - bas) / 600));
@@ -32,6 +45,52 @@ export function useSayac(hedef: number): number {
       if (t < 1) kare = requestAnimationFrame(adim);
     });
     return () => cancelAnimationFrame(kare);
-  }, [hedef]);
+  }, [hedef, etkin, anahtar]);
+
   return n;
+}
+
+// Görünür olunca bir kez sayan bileşen; genişlik son değere göre ayrılır, zıplamaz
+export function Sayac({
+  deger,
+  onek = "",
+  sonek = "",
+  anahtar,
+  bicimle,
+}: {
+  deger: number;
+  onek?: string;
+  sonek?: string;
+  anahtar?: string;
+  bicimle?: (n: number) => string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [gorunur, setGorunur] = useState(() => hareketAzaltilmis() || typeof IntersectionObserver === "undefined");
+
+  useEffect(() => {
+    if (gorunur) return;
+    const el = ref.current;
+    if (!el) return;
+    const g = new IntersectionObserver(
+      (girdiler) => {
+        if (girdiler.some((e) => e.isIntersecting)) {
+          setGorunur(true);
+          g.disconnect();
+        }
+      },
+      { threshold: 0.1 },
+    );
+    g.observe(el);
+    return () => g.disconnect();
+  }, [gorunur]);
+
+  const n = useSayac(deger, gorunur, anahtar);
+  const yaz = (x: number) => `${onek}${bicimle ? bicimle(x) : x}${sonek}`;
+  const son = yaz(deger);
+  return (
+    <span ref={ref} className="sayac" style={{ minWidth: `${son.length}ch` }}>
+      <span className="sr-only">{son}</span>
+      <span aria-hidden="true">{yaz(n)}</span>
+    </span>
+  );
 }

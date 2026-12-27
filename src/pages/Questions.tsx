@@ -494,6 +494,14 @@ function suzgecYaz(s: Suzgec) {
 
 const sade = (x: string) => x.toLocaleLowerCase("tr").replace(/[~`*]/g, "");
 
+const SAYFA_BOYUTU = 20;
+const durumEtiketi = (d: Durum): string => {
+  const genel = DURUMLAR.find(([k]) => k === d)?.[1];
+  if (genel) return genel;
+  const b = BUGUNLER.find(([k]) => k === d)?.[1];
+  return b ? `Bugün: ${b}` : d;
+};
+
 // gezinti: her sayfa geçişinde yenilenen rota (sayfa gizliyken de açık kalır)
 export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; hafta?: number; topics: Topic[]; gezinti: Route }) {
   const { me, epostaAcik } = useOturum();
@@ -506,6 +514,8 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
   const [bugunAn, setBugunAn] = useState<SoruDurumlari>({});
   const durumlariAl = () => api.soruDurumlari().then((d) => (setDurumlar(d), setBugunAn(bugunDurumlar())), () => setDurumlar({}));
   const [suzgec, setSuzgec] = useState<Suzgec>(suzgecOku);
+  // 20'şer soru gösterilir; "20 soru daha" ile ya da #soru- bağlantısıyla artar
+  const [adet, setAdet] = useState(SAYFA_BOYUTU);
   // Karışık sırada her sorunun yeri; sorular yüklenince ve "Yeniden karıştır"da yenilenir
   const [karisim, setKarisim] = useState<Map<string, number>>(new Map());
   const yenidenKaristir = (liste: Question[]) => {
@@ -515,6 +525,7 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
 
   useEffect(() => {
     setQuestions(null);
+    setAdet(SAYFA_BOYUTU);
     setSuzgec(suzgecOku());
     api.questions(topic).then((q) => {
       const liste = hafta ? q.filter((x) => x.week === hafta) : q;
@@ -528,12 +539,14 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
   useEffect(() => {
     if (gezinti.page !== "sorular" || !new URLSearchParams(location.search).has("durum")) return;
     setSuzgec(suzgecOku());
+    setAdet(SAYFA_BOYUTU);
     void durumlariAl();
   }, [gezinti]);
 
   const degistir = (yeni: Partial<Suzgec>) => {
     const s = { ...suzgec, ...yeni };
     setSuzgec(s);
+    setAdet(SAYFA_BOYUTU);
     suzgecYaz(s);
   };
 
@@ -568,96 +581,151 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
     return suzulen;
   }, [questions, durumlar, bugunAn, suzgec, karisim]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Yanlışlar listesinden gelen #soru-<id> bağlantısı, sorular yüklenince o soruya kaydırır
+  // Yanlışlar listesinden gelen #soru-<id> bağlantısı, soru daha aşağıdaysa oraya kadar yükleyip kaydırır
   useEffect(() => {
-    if (gorunen && location.hash.startsWith("#soru-")) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-  }, [gorunen !== null]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!gorunen || !location.hash.startsWith("#soru-")) return;
+    const hedefId = decodeURIComponent(location.hash.slice("#soru-".length));
+    const idx = gorunen.findIndex((q) => q.id === hedefId);
+    if (idx >= adet) {
+      setAdet(Math.ceil((idx + 1) / SAYFA_BOYUTU) * SAYFA_BOYUTU);
+      return;
+    }
+    document.getElementById(`soru-${hedefId}`)?.scrollIntoView();
+  }, [gorunen, adet, gezinti]);
 
-  const suzuluyor = suzgec.durum !== VARSAYILAN_DURUM || !!suzgec.kaynak || !!suzgec.tur || !!suzgec.zorluk || !!suzgec.ara.trim();
+  const etkinler: { id: string; ad: string; kaldir: () => void }[] = [
+    ...(suzgec.durum !== VARSAYILAN_DURUM ? [{ id: "durum", ad: durumEtiketi(suzgec.durum), kaldir: () => durumSec(VARSAYILAN_DURUM) }] : []),
+    ...(suzgec.kaynak ? [{ id: "kaynak", ad: KAYNAKLAR.find(([k]) => k === suzgec.kaynak)?.[1] ?? suzgec.kaynak, kaldir: () => degistir({ kaynak: "" }) }] : []),
+    ...(suzgec.tur ? [{ id: "tur", ad: TURLER.find(([t]) => t === suzgec.tur)?.[1] ?? suzgec.tur, kaldir: () => degistir({ tur: "" }) }] : []),
+    ...(suzgec.zorluk ? [{ id: "zorluk", ad: "★".repeat(suzgec.zorluk) + "☆".repeat(3 - suzgec.zorluk), kaldir: () => degistir({ zorluk: 0 }) }] : []),
+    ...(suzgec.sira === "kitap" ? [{ id: "sira", ad: "Kitap sırası", kaldir: () => degistir({ sira: "karisik" }) }] : []),
+  ];
+  const suzuluyor = etkinler.length > 0 || !!suzgec.ara.trim();
   const cozulen = tekil && durumlar ? tekil.filter((q) => durumlar[q.id] === "dogru").length : 0;
+  const gosterilen = gorunen ? gorunen.slice(0, adet) : null;
+  const kalanSoru = gorunen ? gorunen.length - adet : 0;
 
   return (
     <div className="questions">
       <h1 className="sayfa-h1">Soru havuzu</h1>
+      <a className="atla-yerel" href="#soru-listesi">Sorulara geç</a>
       <KonuSecici topics={topics} topic={topic} hafta={hafta} />
       {questions && questions.length > 0 && (
-        <div className="soru-suzgec" role="search">
-          <div className="secici-satir" role="group" aria-label="Durum" data-tur="soru-durum">
-            <span className="secici-etiket">Genel</span>
-            {DURUMLAR.map(([d, ad]) => (
-              <button key={d} className="cip" aria-pressed={suzgec.durum === d} onClick={() => durumSec(d)}>
-                {ad}
-              </button>
-            ))}
-          </div>
-          <div className="secici-satir bugun-satiri" role="group" aria-label="Bugün">
-            <span className="secici-etiket">Bugün</span>
-            {BUGUNLER.map(([b, ad], i) => (
-              <button key={b} className="cip" aria-pressed={suzgec.durum === b} onClick={() => durumSec(b)}>
-                {ad}
-                <span className="cip-sayi">{bugunSayilari![i]}</span>
-              </button>
-            ))}
-          </div>
-          <div className="secici-satir" role="group" aria-label="Kaynak">
-            <span className="secici-etiket">Kaynak</span>
-            {KAYNAKLAR.map(([k, ad]) => (
-              <button key={k} className="cip" aria-pressed={suzgec.kaynak === k} onClick={() => degistir({ kaynak: k })}>
-                {ad}
-              </button>
-            ))}
-          </div>
-          <div className="secici-satir" role="group" aria-label="Sıra">
-            <span className="secici-etiket">Sıra</span>
-            <button className="cip" aria-pressed={suzgec.sira === "karisik"} onClick={() => degistir({ sira: "karisik" })}>Karışık</button>
-            <button className="cip" aria-pressed={suzgec.sira === "kitap"} onClick={() => degistir({ sira: "kitap" })}>Kitap sırası</button>
-            {suzgec.sira === "karisik" && <button className="cip" onClick={() => questions && yenidenKaristir(questions)}>Yeniden karıştır</button>}
-          </div>
-          <div className="suzgec-alanlar" data-tur="soru-suzgec">
-            <select aria-label="Soru türü" value={suzgec.tur} onChange={(e) => degistir({ tur: e.target.value })}>
-              {TURLER.map(([t, ad]) => <option key={t} value={t}>{ad}</option>)}
-            </select>
-            <select aria-label="Zorluk" value={suzgec.zorluk} onChange={(e) => degistir({ zorluk: Number(e.target.value) })}>
-              <option value={0}>Tüm zorluklar</option>
-              {[1, 2, 3].map((z) => <option key={z} value={z}>{"★".repeat(z)}{"☆".repeat(3 - z)}</option>)}
-            </select>
-            <input type="search" aria-label="Sorularda ara" placeholder="Sorularda ara" value={suzgec.ara} onChange={(e) => degistir({ ara: e.target.value })} />
-            {suzuluyor && <button onClick={() => degistir({ durum: VARSAYILAN_DURUM, kaynak: "", tur: "", zorluk: 0, ara: "" })}>Temizle</button>}
+        <div className="soru-suzgec" role="search" data-tur="soru-suzgec">
+          <div className="suzgec-satir">
+            <input
+              type="search"
+              className="suzgec-ara"
+              aria-label="Sorularda ara"
+              placeholder="Sorularda ara…"
+              value={suzgec.ara}
+              onChange={(e) => degistir({ ara: e.target.value })}
+            />
+            <details className="suzgec-panel">
+              <summary className="suzgec-dugme">
+                Süzgeç{etkinler.length > 0 ? ` (${etkinler.length})` : ""}
+              </summary>
+              <div className="suzgec-panel-ic">
+                <div className="secici-satir" role="group" aria-label="Durum" data-tur="soru-durum">
+                  <span className="secici-etiket">Durum</span>
+                  {DURUMLAR.map(([d, ad]) => (
+                    <button key={d} type="button" className="cip" aria-pressed={suzgec.durum === d} onClick={() => durumSec(d)}>
+                      {ad}
+                    </button>
+                  ))}
+                  {BUGUNLER.map(([b, ad], i) => (
+                    <button key={b} type="button" className="cip" aria-pressed={suzgec.durum === b} onClick={() => durumSec(b)}>
+                      Bugün: {ad}
+                      <span className="cip-sayi">{bugunSayilari![i]}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="secici-satir" role="group" aria-label="Kaynak">
+                  <span className="secici-etiket">Kaynak</span>
+                  {KAYNAKLAR.map(([k, ad]) => (
+                    <button key={k} type="button" className="cip" aria-pressed={suzgec.kaynak === k} onClick={() => degistir({ kaynak: k })}>
+                      {ad}
+                    </button>
+                  ))}
+                </div>
+                <div className="secici-satir" role="group" aria-label="Sıra">
+                  <span className="secici-etiket">Sıra</span>
+                  <button type="button" className="cip" aria-pressed={suzgec.sira === "karisik"} onClick={() => degistir({ sira: "karisik" })}>Karışık</button>
+                  <button type="button" className="cip" aria-pressed={suzgec.sira === "kitap"} onClick={() => degistir({ sira: "kitap" })}>Kitap sırası</button>
+                  {suzgec.sira === "karisik" && <button type="button" className="cip" onClick={() => questions && yenidenKaristir(questions)}>Yeniden karıştır</button>}
+                </div>
+                <div className="suzgec-alanlar">
+                  <select aria-label="Soru türü" value={suzgec.tur} onChange={(e) => degistir({ tur: e.target.value })}>
+                    {TURLER.map(([t, ad]) => <option key={t} value={t}>{ad}</option>)}
+                  </select>
+                  <select aria-label="Zorluk" value={suzgec.zorluk} onChange={(e) => degistir({ zorluk: Number(e.target.value) })}>
+                    <option value={0}>Tüm zorluklar</option>
+                    {[1, 2, 3].map((z) => <option key={z} value={z}>{"★".repeat(z)}{"☆".repeat(3 - z)}</option>)}
+                  </select>
+                </div>
+              </div>
+            </details>
+            {etkinler.length > 0 && (
+              <div className="suzgec-etkin" aria-label="Etkin süzgeçler">
+                {etkinler.map((e) => (
+                  <button key={e.id} type="button" className="cip suzgec-cip" onClick={e.kaldir} aria-label={`${e.ad} süzgecini kaldır`}>
+                    {e.ad} <span aria-hidden="true">×</span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="bagli-dugme"
+                  onClick={() => degistir({ durum: VARSAYILAN_DURUM, kaynak: "", sira: "karisik", tur: "", zorluk: 0, ara: "" })}
+                >
+                  Temizle
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
-      {error ? (
-        <p className="empty">Sorular yüklenemedi: {error}</p>
-      ) : !questions ? (
-        <HavuzIskeleti />
-      ) : !gorunen ? (
-        <SoruIskeleti />
-      ) : questions.length === 0 ? (
-        <p className="empty">Burada henüz soru yok.</p>
-      ) : (
-        <>
-          <p className="hint">
-            {suzuluyor
-              ? `${tekil!.length} sorudan ${gorunen.length} tanesi gösteriliyor. `
-              : `${tekil!.length} soru, ${cozulen} tanesini çözdün${cozulen ? "; çözdüklerin gizli, görmek için Tümü'ne bas" : ""}. `}
-            {!uye(me) && (
-              <>
-                Giriş yapmadan da çözebilirsin; ilerlemen bu tarayıcıda misafir olarak saklanır.
-                {epostaAcik ? <> <a href={tabanaEkle("/kayit")}>Hesap açarsan</a> bu ilerleme hesabına taşınır.</> : " Hesap açma yakında açılacak; o zaman bu ilerleme hesabına taşınabilecek."}
-              </>
-            )}{" "}
-            Aklına iyi bir soru geldiyse <a href={tabanaEkle("/oner")}>öner</a>.
-          </p>
-          {gorunen.length === 0 && (
-            <p className="empty">
-              {suzgec.durum === "cozulmemis" ? "Burada çözmediğin soru kalmamış." : suzgec.durum === "yanlis" ? "Burada yanlış yaptığın soru yok." : suzgec.durum === "bugun-yanlis" ? "Burada bugün çözemediğin soru yok." : suzgec.durum === "bugun-dogru" ? "Burada bugün çözdüğün soru yok." : "Bu süzgeçlere uyan soru yok."}
+      <div id="soru-listesi" tabIndex={-1}>
+        {error ? (
+          <p className="empty">Sorular yüklenemedi: {error}</p>
+        ) : !questions ? (
+          <HavuzIskeleti />
+        ) : !gorunen || !gosterilen ? (
+          <SoruIskeleti />
+        ) : questions.length === 0 ? (
+          <p className="empty">Burada henüz soru yok.</p>
+        ) : (
+          <>
+            <p className="hint">
+              {suzuluyor
+                ? `${tekil!.length} sorudan ${gorunen.length} tanesi gösteriliyor. `
+                : `${tekil!.length} soru, ${cozulen} tanesini çözdün${cozulen ? "; çözdüklerin gizli, görmek için Süzgeç'ten Tümü'nü seç" : ""}. `}
+              {!uye(me) && (
+                <>
+                  Giriş yapmadan da çözebilirsin; ilerlemen bu tarayıcıda misafir olarak saklanır.
+                  {epostaAcik ? <> <a href={tabanaEkle("/kayit")}>Hesap açarsan</a> bu ilerleme hesabına taşınır.</> : " Hesap açma yakında açılacak; o zaman bu ilerleme hesabına taşınabilecek."}
+                </>
+              )}{" "}
+              Aklına iyi bir soru geldiyse <a href={tabanaEkle("/oner")}>öner</a>.
             </p>
-          )}
-          {gorunen.map((q, i) => (
-            <QuestionCard key={q.id} q={q} n={i + 1} durum={durumlar?.[q.id]} />
-          ))}
-        </>
-      )}
+            {gorunen.length === 0 && (
+              <p className="empty">
+                {suzgec.durum === "cozulmemis" ? "Burada çözmediğin soru kalmamış." : suzgec.durum === "yanlis" ? "Burada yanlış yaptığın soru yok." : suzgec.durum === "bugun-yanlis" ? "Burada bugün çözemediğin soru yok." : suzgec.durum === "bugun-dogru" ? "Burada bugün çözdüğün soru yok." : "Bu süzgeçlere uyan soru yok."}
+              </p>
+            )}
+            {gosterilen.map((q, i) => (
+              <QuestionCard key={q.id} q={q} n={i + 1} durum={durumlar?.[q.id]} />
+            ))}
+            {kalanSoru > 0 && (
+              <div className="soru-daha">
+                <button type="button" className="il-dugme" onClick={() => setAdet((n) => n + SAYFA_BOYUTU)}>
+                  {Math.min(SAYFA_BOYUTU, kalanSoru)} soru daha
+                </button>
+                <span className="hint">{gosterilen.length} / {gorunen.length} soru gösteriliyor</span>
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }
