@@ -31,7 +31,7 @@ export function Profil({ ad }: { ad: string }) {
         <header className="profil-ust" data-tur="profil-ust">
           <Avatar id={null} size={64} title="Gizli profil" />
           <div>
-            <h2>{p.username}</h2>
+            <h1 className="sayfa-h1">{p.username}</h1>
             <p className="hint">Bu profil gizli.</p>
           </div>
         </header>
@@ -47,14 +47,14 @@ export function Profil({ ad }: { ad: string }) {
       <header className="profil-ust" data-tur="profil-ust">
         {p.kendisi && uye(me) ? (
           <button type="button" className="avatar-dugme" onClick={() => setSecici(true)} title="Avatarını değiştir">
-            <Avatar id={me.avatar} bg={me.avatarBg} size={72} />
+            <Avatar id={me.avatar} bg={me.avatarBg} size={72} harf={me.username} />
           </button>
         ) : (
-          <Avatar id={p.avatar} bg={p.avatarBg} size={72} />
+          <Avatar id={p.avatar} bg={p.avatarBg} size={72} harf={p.username} />
         )}
         {secici && uye(me) && <AvatarSecici me={me} kapat={() => setSecici(false)} />}
         <div>
-          <h2>{p.username}</h2>
+          <h1 className="sayfa-h1">{p.username}</h1>
           <p className="hint">{tarih(p.joinedAt)} tarihinde katıldı</p>
           {p.kendisi && (
             <p className="hint">
@@ -69,7 +69,7 @@ export function Profil({ ad }: { ad: string }) {
         </div>
       </header>
 
-      <h3 data-tur="profil-konular">Konular</h3>
+      <h2 data-tur="profil-konular">Konular</h2>
       <ul className="konu-cubuklari">
         {p.konular.map((k) => {
           const pct = k.total ? Math.round((k.correct / k.total) * 100) : 0;
@@ -89,7 +89,7 @@ export function Profil({ ad }: { ad: string }) {
         })}
       </ul>
 
-      <h3>Son çözülen sorular</h3>
+      <h2>Son çözülen sorular</h2>
       {p.son.length === 0 ? (
         <p className="empty">Henüz doğru çözülmüş soru yok.</p>
       ) : (

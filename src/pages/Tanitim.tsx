@@ -61,7 +61,7 @@ export function Tanitim() {
   return (
     <div className="tanitim">
       <header className="tanitim-ust">
-        <h2>{PRATIK.tanitim.baslik}</h2>
+        <h1 className="sayfa-h1">{PRATIK.tanitim.baslik}</h1>
         <p>{PRATIK.tanitim.giris}</p>
         <p className="tanitim-bagimsizlik">
           <strong>{BAGIMSIZLIK_BASLIK}</strong> {BAGIMSIZLIK_METNI}
@@ -82,7 +82,7 @@ export function Tanitim() {
       </header>
 
       <section>
-        <h3>Kimler için?</h3>
+        <h2>Kimler için?</h2>
         <div className="kitleler">
           {KITLELER.map((k) => (
             <div key={k.baslik} className="kitle">
@@ -94,12 +94,12 @@ export function Tanitim() {
       </section>
 
       <section>
-        <h3>Nasıl kullanılır?</h3>
+        <h2>Nasıl kullanılır?</h2>
         <ol className="adimlar adimlar-metin">
           {ADIMLAR.map((a) => (
             <li key={a.baslik}>
               <div>
-                <h4>{a.baslik}</h4>
+                <h3>{a.baslik}</h3>
                 <p>{a.metin}</p>
                 <a href={href(a.bag)}>{a.bagMetni} →</a>
               </div>
@@ -109,7 +109,7 @@ export function Tanitim() {
       </section>
 
       <section className="tanitim-alt">
-        <h3>Senin için ne değişir?</h3>
+        <h2>Senin için ne değişir?</h2>
         <ul>
           {ARTILAR.map((a) => <li key={a.baslik}><strong>{a.baslik}</strong> {a.metin}</li>)}
         </ul>
@@ -124,10 +124,11 @@ export function Tanitim() {
 export function Sss() {
   return (
     <div className="sss">
+      <h1 className="sayfa-h1">Sık sorulan sorular</h1>
       <p className="hint">Sorunun cevabı burada yoksa giriş yapıp Mesajlarım'dan yöneticiye yazabilirsin.</p>
       {SSS.map((b) => (
         <section key={b.baslik}>
-          <h3>{b.baslik}</h3>
+          <h2>{b.baslik}</h2>
           {b.sorular.map((s) => (
             <details key={s.soru} className="sss-soru" data-tur="sss-soru">
               <summary>{s.soru}</summary>

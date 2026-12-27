@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { icerikYukle } from "./lib/icerik";
 import { LOGO, PRATIK_YA_DA_KATALOG } from "./lib/pratik";
+import "@fontsource-variable/literata";
 import "./styles.css";
 
 // Sekme simgesi pratiğin logosu olur

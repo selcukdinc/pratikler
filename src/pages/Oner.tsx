@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { api } from "../lib/api";
+import { PRATIK } from "../lib/pratik";
 import { href, tabanaEkle } from "../lib/router";
 import { uye, useOturum } from "../lib/oturum";
 import { FormHatasi } from "../components/Form";
@@ -68,6 +69,7 @@ export function Oner() {
   if (!uye(me)) {
     return (
       <div className="form-sayfa">
+        <h1 className="sayfa-h1">Soru öner</h1>
         <p>Soru önermek için <a href={href({ page: "giris", sonra: "/oner" })}>giriş yap</a> ya da <a href={tabanaEkle("/kayit")}>hesap aç</a>.</p>
       </div>
     );
@@ -95,6 +97,7 @@ export function Oner() {
 
   return (
     <div className="oner-sayfa">
+      <h1 className="sayfa-h1">Soru öner</h1>
       <p className="oner-giris">
         Aklına gelen bir soruyu öner. Yönetici inceler; uygun bulursa düzenleyip soru havuzuna ekler. Yazdıkça sorunun
         nasıl görüneceğini önizlemede görebilirsin.
@@ -110,7 +113,7 @@ export function Oner() {
           <Alan etiket="Konu">
             {(id) => (
               <select id={id} value={g.topicId} onChange={(e) => ayarla({ topicId: e.target.value })}>
-                {konular.map((k) => <option key={k.id} value={k.id}>H{k.week} · {k.title}</option>)}
+                {konular.map((k) => <option key={k.id} value={k.id}>{PRATIK.uniteKisa}{k.week} · {k.title}</option>)}
               </select>
             )}
           </Alan>
@@ -202,7 +205,7 @@ export function Oner() {
       </div>
 
       <section className="onerilerim">
-        <h3 data-tur="onerilerim">Önerilerim</h3>
+        <h2 data-tur="onerilerim">Önerilerim</h2>
         {oneriler === null ? (
           <p className="empty">Yükleniyor…</p>
         ) : oneriler.length === 0 ? (

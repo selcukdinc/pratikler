@@ -185,6 +185,7 @@ export function Progress() {
 
   return (
     <div className="progress">
+      <h1 className="sayfa-h1">İlerlemem</h1>
       <Bugun
         dogru={ayrinti.takvim[ayrinti.takvim.length - 1]?.dogru ?? 0} hedef={ayrinti.hedef} seri={ayrinti.seri.simdi}
         yanlis={ayrinti.yanlislar.length} hicYok={hicYok} uyeMi={uye(me)}

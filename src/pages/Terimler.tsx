@@ -12,6 +12,7 @@ export function Terimler() {
     .filter((t) => !a || sade(t.tr).includes(a) || sade(t.en).includes(a));
   return (
     <div className="terimler">
+      <h1 className="sayfa-h1">Terimler</h1>
       <p className="hint">
         {PRATIK.kaynakAdi} içinde geçen temel kavramlar ve İngilizce karşılıkları. İngilizcesi kaynak ararken işine yarar.
       </p>

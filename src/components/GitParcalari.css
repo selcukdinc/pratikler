@@ -116,14 +116,14 @@
 .gs-commitler { list-style: none; margin: 0; padding: 0; }
 .gs-commitler li { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px; padding-left: 4px; }
 .gs-commitler li.head { font-weight: 600; }
-.gs-grafik .gs-sari, .gs-alanlar .gs-sari { color: var(--warning); }
+.gs-grafik .gs-sari, .gs-alanlar .gs-sari { color: var(--uyari-yazi); }
 .gs-ozet { overflow: hidden; text-overflow: ellipsis; }
 .gs-cip { font-size: 11px; padding: 0 6px; border-radius: 9px; border: 1px solid; line-height: 17px; font-weight: 600; }
 .gs-cip-dal { color: var(--green); border-color: var(--green); }
 .gs-cip-dal.etkin { background: var(--green); color: #fff; }
 .gs-cip-head { color: var(--error); border-color: var(--error); }
 .gs-cip-uzak { color: var(--error); border-color: currentColor; opacity: 0.85; }
-.gs-cip-etiket { color: var(--warning); border-color: var(--warning); }
+.gs-cip-etiket { color: var(--uyari-yazi); border-color: var(--warning); }
 
 /* üç alan */
 .gs-alanlar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; align-items: stretch; }
@@ -212,7 +212,7 @@ button.gs-dosya:hover { text-decoration: underline; color: var(--link); }
 .gs-uzak-adres { font-family: var(--mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .gs-uzak ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
 .gs-uzak li { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
-.gs-uzak li .mono { color: var(--warning); }
+.gs-uzak li .mono { color: var(--uyari-yazi); }
 .gs-uzak-mesaj { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gs-uzak-bos { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
 

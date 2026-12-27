@@ -34,7 +34,7 @@ export function Giris({ sonra }: { sonra?: string }) {
 
   return (
     <form className="hesap-sayfa" onSubmit={gonder} noValidate>
-      <h2 data-tur="baslik">Giriş</h2>
+      <h1 className="sayfa-h1">Giriş</h1>
       <p className="hint">Giriş yapmadan da soruları çözebilirsin. Hesap, ilerlemeni cihazlar arasında taşımak için.</p>
       <Alan etiket="Kullanıcı adı ya da e-posta" value={kimlik} onDeger={setKimlik} autoComplete="username" autoFocus />
       <Alan etiket="Parola" type="password" value={parola} onDeger={setParola} autoComplete="current-password" />

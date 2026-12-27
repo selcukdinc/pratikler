@@ -125,9 +125,11 @@ interface Props {
   bg?: string | null;
   size?: number;
   title?: string;
+  // Avatarı olmayan üyede adının baş harfi görünür
+  harf?: string;
 }
 
-export function Avatar({ id, bg, size = 32, title }: Props) {
+export function Avatar({ id, bg, size = 32, title, harf }: Props) {
   const cizim = id ? CIZIMLER[id] : undefined;
   const ad = title ?? (id ? AVATARLAR.find((a) => a.id === id)?.ad : undefined) ?? "Avatar";
   return (
@@ -138,11 +140,11 @@ export function Avatar({ id, bg, size = 32, title }: Props) {
       height={size}
       role="img"
       aria-label={ad}
-      style={bg ? { background: bg, color: "#1f1f1f" } : undefined}
+      style={!cizim && harf ? { background: "var(--text)", color: "var(--panel)" } : bg ? { background: bg, color: "#1f1f1f" } : undefined}
     >
       <title>{ad}</title>
       <g fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
-        {cizim ?? <T x={24} y={25} s={22}>?</T>}
+        {cizim ?? <T x={24} y={25} s={22}>{harf?.charAt(0).toLocaleUpperCase("tr") ?? "?"}</T>}
       </g>
     </svg>
   );

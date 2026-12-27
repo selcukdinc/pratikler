@@ -566,6 +566,7 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
 
   return (
     <div className="questions">
+      <h1 className="sayfa-h1">Soru havuzu</h1>
       <KonuSecici topics={topics} topic={topic} hafta={hafta} />
       {questions && questions.length > 0 && (
         <div className="soru-suzgec" role="search">

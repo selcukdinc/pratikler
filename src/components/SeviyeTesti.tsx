@@ -103,7 +103,7 @@ export function SeviyeTestiEkrani({ tanim, onSonuc, kapat }: { tanim: SeviyeTest
   const ust = (
     <div className="seviye-ust">
       <button type="button" className="bagli-dugme" onClick={kapat}>← Konu anlatımları</button>
-      <h2>Nereden başlamalıyım?</h2>
+      <h1 className="sayfa-h1">Nereden başlamalıyım?</h1>
     </div>
   );
 

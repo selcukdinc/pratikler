@@ -6,7 +6,7 @@ import { api } from "../lib/api";
 import { href, tabanaEkle } from "../lib/router";
 import { useGunlukTekrar } from "../lib/tekrarAyar";
 import { QuestionCard } from "./Questions";
-import { PRATIK } from "../lib/pratik";
+import { PRATIK, uniteYazi } from "../lib/pratik";
 import {
   ARALIKLAR, EK_TEKRAR, GUNLUK_SECENEKLERI, GUNLUK_TEKRAR, TAKVIM_GUN, sonrakiKutu,
   type TakvimSorusu, type TekrarCevabi, type TekrarSorusu,
@@ -67,7 +67,7 @@ function Takvim({ d }: { d: TekrarCevabi }) {
   const gununSorulari = secili === null ? [] : d.takvimSorular.filter((s) => s.gun === secili);
   return (
     <div className="tekrar-takvim">
-      <h3 data-tur="tekrar-takvim">Önümüzdeki {TAKVIM_GUN} gün</h3>
+      <h2 data-tur="tekrar-takvim">Önümüzdeki {TAKVIM_GUN} gün</h2>
       <div className="tekrar-izgara" role="group" aria-label="Tekrar takvimi">
         {["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"].map((g) => <span key={g} className="takvim-baslik">{g}</span>)}
         {Array.from({ length: bosluk }, (_, i) => <span key={`b${i}`} />)}
@@ -92,14 +92,14 @@ function Takvim({ d }: { d: TekrarCevabi }) {
       </div>
       {secili !== null && (
         <div className="takvim-liste">
-          <h4>
+          <h3>
             {(() => { const t = tarih(secili); return `${t.getDate()} ${AYLAR[t.getMonth()]} ${GUNLER[t.getDay()]}`; })()}:{" "}
             {gununSorulari.length} soru
-          </h4>
+          </h3>
           <ul>
             {gununSorulari.map((s: TakvimSorusu) => (
               <li key={s.id}>
-                <span className="tag">{s.kutu}. kutu</span> <span className="tag">H{s.hafta}</span>{" "}
+                <span className="tag">{s.kutu}. kutu</span> <span className="tag">{PRATIK.uniteKisa}{s.hafta}</span>{" "}
                 <a href={`${href({ page: "sorular", topic: s.topicId })}?durum=tumu#soru-${encodeURIComponent(s.id)}`}>{s.ozet || s.id}</a>
               </li>
             ))}
@@ -142,6 +142,7 @@ export function Tekrar() {
 
   return (
     <div className="tekrar">
+      <h1 className="sayfa-h1">Tekrar</h1>
       <section className="tekrar-ozet">
         <div className="tekrar-ayarlar">
           <div className="secici-satir" role="group" aria-label="Günlük tekrar sayısı" data-tur="tekrar-gunluk">
@@ -156,10 +157,10 @@ export function Tekrar() {
           {(kutudaki > 0 || suzgecli) && (
             <div className="secici-satir">
               {(d.haftalar.length > 1 || hafta !== null) && <label>
-                <span className="secici-etiket">Hafta</span>{" "}
+                <span className="secici-etiket">Ünite</span>{" "}
                 <select value={hafta ?? ""} onChange={(e) => (setEk(0), setHafta(e.target.value ? Number(e.target.value) : null))}>
-                  <option value="">Tüm haftalar</option>
-                  {d.haftalar.map((h) => <option key={h.hafta} value={h.hafta}>{h.hafta}. hafta ({h.n})</option>)}
+                  <option value="">Hepsi</option>
+                  {d.haftalar.map((h) => <option key={h.hafta} value={h.hafta}>{uniteYazi(h.hafta)} ({h.n})</option>)}
                 </select>
               </label>}
               <label className="tekrar-yanlis">

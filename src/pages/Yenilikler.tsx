@@ -28,6 +28,7 @@ export function Yenilikler() {
 
   return (
     <div className="yenilikler">
+      <h1 className="sayfa-h1">Yenilikler</h1>
       <p className="hint">
         Sitede değişen her şey burada, en yenisi en üstte. Bir hata ya da öneri için giriş yapıp Mesajlarım'dan yazabilirsin.
       </p>
@@ -39,7 +40,7 @@ export function Yenilikler() {
               {y.pr > acilistaGorulen && <span className="tag yeni-etiket">Yeni</span>}
               {etiketli && <KitleEtiketi k={y.kitle} />}
             </header>
-            <h3>{y.baslik}</h3>
+            <h2>{y.baslik}</h2>
             <ul>
               {y.maddeler.map((m, i) => (
                 <li key={i}>

@@ -114,6 +114,7 @@ function DersListesi() {
     return <SeviyeTestiEkrani tanim={seviyeTesti} onSonuc={setOnerilen} kapat={testiKapat} />;
   return (
     <div className="ders-sayfa">
+      <h1 className="sayfa-h1">Konu anlatımları</h1>
       <p className="ders-giris">
         {hazir ? (
           <>
@@ -142,10 +143,10 @@ function DersListesi() {
           if (!liste.length) return null;
           return (
             <section key={g.ad} aria-labelledby={`grup-${i}`}>
-              <h3 className="donem-baslik" id={`grup-${i}`}>
+              <h2 className="donem-baslik" id={`grup-${i}`}>
                 {i + 1}. {g.ad}
                 {onerilen === i && <span className="tag seviye-rozet">Önerilen başlangıç</span>}
-              </h3>
+              </h2>
               {g.aciklama && <p className="hint grup-aciklama">{g.aciklama}</p>}
               <ol className="ders-listesi">
                 {liste.map((no) => <UniteSatiri key={no} no={no} ilerleme={ilerleme} />)}
@@ -159,7 +160,7 @@ function DersListesi() {
           if (!liste.length) return null;
           return (
             <section key={donem} aria-labelledby={`donem-${donem}`}>
-              <h3 className="donem-baslik" id={`donem-${donem}`}>{DONEM_ADI[donem]} konuları</h3>
+              <h2 className="donem-baslik" id={`donem-${donem}`}>{DONEM_ADI[donem]} konuları</h2>
               <ol className="ders-listesi">
                 {liste.map((no) => <UniteSatiri key={no} no={no} ilerleme={ilerleme} />)}
               </ol>
@@ -197,7 +198,7 @@ function KendiniDene({ ids, sorular, durumlar }: { ids: string[]; sorular: SoruD
   if (!liste.length) return null;
   return (
     <div className="kendini-dene">
-      <h4>Kendini dene</h4>
+      <h3>Kendini dene</h3>
       {liste.map((q, i) => (
         <QuestionCard key={q.id} q={q} n={i + 1} dersBagi={false} durum={durumlar[q.id]} />
       ))}
@@ -239,7 +240,7 @@ function DersSayfasi({ ders }: { ders: DersVerisi }) {
     <div className="ders-sayfa">
       <header className="ders-ust">
         <span className="ders-hafta">{uniteYazi(ders.hafta)}{ders.donem && ` · ${DONEM_ADI[ders.donem]}`}</span>
-        <h2>{ders.baslik}</h2>
+        <h1 className="sayfa-h1">{ders.baslik}</h1>
         <p className="hint">{ders.ozet}</p>
         {ders.bolumler.length > 0 ? (
           <IlerlemeCubugu biten={biten} toplam={ders.bolumler.length} />
@@ -264,7 +265,7 @@ function DersSayfasi({ ders }: { ders: DersVerisi }) {
 
       {ders.bolumler.map((b, i) => (
         <section key={b.baslik} id={bolumId(i)} className="ders-bolum">
-          <h3>{inline(b.baslik, true)}</h3>
+          <h2>{inline(b.baslik, true)}</h2>
           <Markdown text={b.metin} terim />
           {b.matlab && (
             <Suspense fallback={<p className="hint">MatStudio örneği yükleniyor…</p>}>
@@ -293,7 +294,7 @@ function DersSayfasi({ ders }: { ders: DersVerisi }) {
 
       {testVar && (
         <section id="test" className="ders-bolum ders-test">
-          <h3>Konu sonu testi</h3>
+          <h2>Konu sonu testi</h2>
           <KonuSonuTesti ders={ders} sorular={sorular} durumlar={durumlar} />
         </section>
       )}

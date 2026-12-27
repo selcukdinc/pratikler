@@ -20,6 +20,7 @@ import type { AnswerResult, Question, SoruDurumlari } from "../../shared/api";
 function SinavListesi() {
   return (
     <div className="ders-sayfa">
+      <h1 className="sayfa-h1">Çıkmış sorular</h1>
       <p className="ders-giris">
         Önceki yılların sınavlarında çıkmış sorular, kâğıttaki sırasıyla. Bir sınavı deneme sınavı olarak baştan sona
         çöz; bitirince puanını ve hangi ünitelerde eksiğin olduğunu gör. Aynı konulardan türetilen yeni sorular{" "}
@@ -29,7 +30,7 @@ function SinavListesi() {
         const liste = SINAVLAR.filter((s) => s.donem === donem);
         return (
           <section key={donem} aria-labelledby={`cikmis-${donem}`}>
-            <h3 className="donem-baslik" id={`cikmis-${donem}`}>{DONEM_ADI[donem]}</h3>
+            <h2 className="donem-baslik" id={`cikmis-${donem}`}>{DONEM_ADI[donem]}</h2>
             {liste.length === 0 ? (
               <p className="empty">{DONEM_ADI[donem]} sınavlarından henüz çıkmış soru eklenmedi.</p>
             ) : (
@@ -98,7 +99,7 @@ function Ozet({ sinav, sorular, secimler, sonuclar }: {
   }).sort((a, b) => a.dogru / a.toplam - b.dogru / b.toplam || a.w - b.w);
   return (
     <section className="deneme-ozet" aria-live="polite">
-      <h3>Sonuç: {dogru} / {sorular.length} doğru</h3>
+      <h2>Sonuç: {dogru} / {sorular.length} doğru</h2>
       <p className="hint">{yanlis} yanlış, {bos} boş. Yanlış yaptığın sorular yarından itibaren Tekrar sayfasında karşına çıkar.</p>
       <table className="deneme-dokum">
         <thead><tr><th>Ünite (en zayıfı önce)</th><th>Doğru</th></tr></thead>
@@ -168,7 +169,7 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
     <div className="ders-sayfa">
       <header className="ders-ust">
         <span className="ders-hafta">Çıkmış sorular · {DONEM_ADI[sinav.donem]}</span>
-        <h2>{sinav.ad}</h2>
+        <h1 className="sayfa-h1">{sinav.ad}</h1>
         <p className="hint">{sinav.aciklama}</p>
         <div className="secici-satir" role="group" aria-label="Çözme düzeni" data-tur="cikmis-duzen">
           <span className="secici-etiket">Düzen</span>

@@ -4,7 +4,7 @@ import { SITE_ADI } from "../lib/pratik";
 export function Gizlilik() {
   return (
     <div className="about">
-      <h2 data-tur="baslik">Gizlilik ve kişisel veriler</h2>
+      <h1 className="sayfa-h1">Gizlilik ve kişisel veriler</h1>
       <p className="hint">Son güncelleme: Kasım 2026</p>
       <p>
         {SITE_ADI}, Pratikler çatısı (*.selcukdinc.dev) altında sınavlara hazırlanmak için yapılmış, kâr amacı gütmeyen ve açık kaynaklı bir pratik
@@ -12,10 +12,10 @@ export function Gizlilik() {
         işlediğimizi anlatır.
       </p>
 
-      <h3>Veri sorumlusu</h3>
+      <h2>Veri sorumlusu</h2>
       <p>Site, selcukdinc.dev alan adının sahibi tarafından yayımlanır. İletişim için GitHub deposundaki sorun bildirme sayfası kullanılabilir.</p>
 
-      <h3>Hangi verileri tutuyoruz?</h3>
+      <h2>Hangi verileri tutuyoruz?</h2>
       <ul>
         <li>
           <strong>Misafir olarak:</strong> İlk cevabını gönderdiğinde rastgele bir kimlik oluşturulur ve tarayıcına tek
@@ -36,14 +36,14 @@ export function Gizlilik() {
         </li>
       </ul>
 
-      <h3>Ne için kullanıyoruz?</h3>
+      <h2>Ne için kullanıyoruz?</h2>
       <ul>
         <li>Cevaplarını kontrol etmek ve ilerlemeni göstermek için.</li>
         <li>E-postanı hesabını doğrulamak, parolanı unutursan sıfırlamak ve (Ayarlar'dan kapatabileceğin) yönetici cevap verdi bildirimi için. Bülten, reklam ya da başka bir amaçla e-posta gönderilmez.</li>
         <li>Profilini herkese açık yaparsan, kullanıcı adını, avatarını ve ilerlemeni diğer ziyaretçilere göstermek için.</li>
       </ul>
 
-      <h3>Çerezler ve takip</h3>
+      <h2>Çerezler ve takip</h2>
       <p>
         Sitede reklam, analitik ya da üçüncü taraf takip çerezi yoktur. Oturum çerezi
         sitenin çalışması için zorunludur. Tema tercihin, bütün pratiklerde aynı görünsün diye "tema" adlı bir
@@ -52,14 +52,14 @@ export function Gizlilik() {
         giriş yapmışken hesabında tutulur.
       </p>
 
-      <h3>Veriler nerede duruyor, kimlerle paylaşılıyor?</h3>
+      <h2>Veriler nerede duruyor, kimlerle paylaşılıyor?</h2>
       <ul>
         <li>Veriler Cloudflare'in sunucularında (Workers ve D1 veritabanı) saklanır.</li>
         <li>E-postalar Resend aracılığıyla gönderilir; Resend'e yalnızca e-posta adresin ve e-postanın metni (kod ya da "cevap var" bildirimi) gider. Mesajlarının içeriği e-postaya konmaz.</li>
         <li>Bunların dışında hiçbir kişi ya da kurumla paylaşılmaz, satılmaz.</li>
       </ul>
 
-      <h3>Ne kadar süre saklanıyor?</h3>
+      <h2>Ne kadar süre saklanıyor?</h2>
       <p>
         Hesabın açık kaldığı sürece. Hesabını Ayarlar sayfasından sildiğinde hesabın, tüm denemelerin, önerilerin,
         yazışmaların ve oturumların hemen ve kalıcı olarak silinir. Yayımlanmış bir önerinin sorusu havuzda kalır ama
@@ -67,7 +67,7 @@ export function Gizlilik() {
         sadece rastgele bir kimlikle durur ve artık kimseyle ilişkilendirilemez.
       </p>
 
-      <h3>Hakların</h3>
+      <h2>Hakların</h2>
       <p>
         KVKK'nın 11. maddesi uyarınca verilerinin işlenip işlenmediğini öğrenme, düzeltilmesini ya da silinmesini
         isteme ve işlemeye itiraz etme hakların vardır. Hesabını silmek için Ayarlar sayfasını, diğer talepler için

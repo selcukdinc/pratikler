@@ -12,19 +12,16 @@
   --c-tahta: var(--text);
   --c-tahta-ust: var(--panel);
   --c-bag: var(--link);
-  --c-fosfor: #f1e05a;
-  --c-fosfor-dolu: #e3cd2e;
+  --c-fosfor: var(--fosfor);
+  --c-fosfor-dolu: var(--fosfor-dolu);
   --c-kalem: var(--error);
-  --c-serif: "Literata Variable", "Literata", Georgia, serif;
+  --c-serif: var(--serif);
 }
-:root[data-theme="dark"] .cati { --c-fosfor: rgb(222 205 82 / 34%); --c-fosfor-dolu: #b9a93a; }
-:root[data-theme="kahve"] .cati { --c-fosfor: #f0d77a; --c-fosfor-dolu: #d9b84a; }
 
 /* Üst çubuk: çatıda sayfanın zeminiyle birleşir */
 .cati .katalog-ust .brand-ad { font-family: var(--c-serif); font-size: 15px; font-weight: 600; color: var(--c-murekkep); }
 .cati > main { scroll-behavior: smooth; }
 .cati > main:has(> .katalog) { background: var(--c-zemin); }
-@media (prefers-reduced-motion: reduce) { .cati > main { scroll-behavior: auto; } }
 
 .katalog {
   color: var(--c-murekkep);
@@ -204,7 +201,7 @@
 /* ---------- Ders rafı ---------- */
 .raf { padding: 44px 0 0; scroll-margin-top: 12px; }
 .raf-ust { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-bottom: 4px; }
-.raf-ust h2 { margin: 0; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); font-weight: 600; letter-spacing: -0.01em; }
+.raf-ust :is(h1, h2) { margin: 0; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); font-weight: 600; letter-spacing: -0.01em; }
 .raf-suzgec { display: flex; flex-wrap: wrap; gap: 8px; }
 .raf-suzgec button {
   min-height: 44px; padding: 0 16px;
@@ -270,10 +267,6 @@
   .nasil-sekmeler button { flex: 1; padding: 0 6px; font-size: 1rem; }
   .raf-suzgec { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
   .raf-suzgec button { flex: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vitrin-siklar li, .vitrin-kagit li, .vitrin-anahtar, .vitrin-kopya, .vitrin-havuz, .vitrin-cubuk span, .kabarcik { transition: none; }
 }
 
 /* Akademisyenin alanındaki ders kartında küçük etiket */

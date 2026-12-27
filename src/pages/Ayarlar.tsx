@@ -16,7 +16,7 @@ import { PRATIK, PRATIK_YA_DA_KATALOG } from "../lib/pratik";
 function Bolum({ baslik, children }: { baslik: string; children: ReactNode }) {
   return (
     <section className="ayar-bolum">
-      <h3>{baslik}</h3>
+      <h2>{baslik}</h2>
       {children}
     </section>
   );
@@ -62,7 +62,7 @@ function ProfilAyari({ me }: { me: Me & { username: string } }) {
     <Bolum baslik="Profil">
       <div className="avatar-onizleme">
         <button type="button" className="avatar-dugme" onClick={() => setSecici(true)} title="Avatarı değiştir">
-          <Avatar id={me.avatar} bg={me.avatarBg} size={64} />
+          <Avatar id={me.avatar} bg={me.avatarBg} size={64} harf={me.username} />
         </button>
         <div>
           <strong>{avatarAdi}</strong>
@@ -348,7 +348,7 @@ export function Ayarlar({ sekme = "profil" }: { sekme?: AyarSekmesi }) {
   if (!uye(me)) {
     return (
       <div className="hesap-sayfa">
-        <p data-tur="baslik">
+        <p>
           Ayarlar için <a href={href({ page: "giris", sonra: "/ayarlar" })}>giriş yapmalısın</a>.
         </p>
       </div>
@@ -356,6 +356,7 @@ export function Ayarlar({ sekme = "profil" }: { sekme?: AyarSekmesi }) {
   }
   return (
     <div className="ayarlar">
+      <h1 className="sayfa-h1">Ayarlar</h1>
       <nav className="sekmeler ayar-sekmeleri" data-tur="ayar-sekmeleri" aria-label="Ayarlar">
         {SEKMELER.map((s) => (
           <a key={s.id} href={href({ page: "ayarlar", sekme: s.id })} aria-current={s.id === sekme ? "page" : undefined}

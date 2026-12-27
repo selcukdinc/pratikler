@@ -1,5 +1,5 @@
 import { aktifHavuz, havuzdanCik } from "../lib/havuz";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { LOGO, PRATIK, PRATIK_YA_DA_KATALOG, SITE_ADI, catiBaglantisi } from "../lib/pratik";
 import { DERSLER } from "../dersler";
 import { DENEYLER } from "../lab/deneyler";
@@ -102,6 +102,20 @@ function darOku(): boolean {
   } catch {
     return false;
   }
+}
+
+// Dar ekranda menü soldan açılan çekmecedir (styles.css'teki 900 piksel eşiği)
+const DAR_EKRAN = typeof matchMedia === "function" ? matchMedia("(max-width: 900px)") : null;
+const useDarEkran = () =>
+  useSyncExternalStore((f) => { DAR_EKRAN?.addEventListener("change", f); return () => DAR_EKRAN?.removeEventListener("change", f); }, () => !!DAR_EKRAN?.matches);
+
+// Klavyeyle menüyü atlayıp içeriğe geçme; adrese # eklememek için odak elle verilir
+export function AtlamaBagi() {
+  return (
+    <a className="atla" href="#icerik" onClick={(e) => { e.preventDefault(); document.getElementById("icerik")?.focus(); }}>
+      İçeriğe geç
+    </a>
+  );
 }
 
 const TEMA_ISARETI = { sistem: "◐", acik: "☀", koyu: "☾", kahve: "☕" } as const;
@@ -221,7 +235,7 @@ export function HesapAlani({ route }: { route: Route }) {
   return (
     <details className="hesap-alani hesap-menu" data-tur="hesap" ref={menu}>
       <summary aria-label={toplam > 0 ? `${me.username}, ${toplam} okunmamış` : undefined}>
-        <Avatar id={me.avatar} bg={me.avatarBg} size={22} />
+        <Avatar id={me.avatar} bg={me.avatarBg} size={22} harf={me.username} />
         <span>{me.username}</span>
         {rozet(toplam)}
       </summary>
@@ -316,6 +330,22 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
 
   // Mobilde sayfa değişince menü kapanır
   useEffect(() => setMenuAcik(false), [route]);
+  // Çekmece açıkken odak içindedir ve arkası kullanılmaz; kapanınca odak menü düğmesine döner
+  const darEkran = useDarEkran();
+  const cekmece = darEkran && menuAcik;
+  const menu = useRef<HTMLElement>(null);
+  const menuDugmesi = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!cekmece) return;
+    menu.current?.querySelector<HTMLElement>(".menu-kapat")?.focus();
+    const tus = (e: KeyboardEvent) => e.key === "Escape" && setMenuAcik(false);
+    document.addEventListener("keydown", tus);
+    return () => {
+      document.removeEventListener("keydown", tus);
+      // Arka plan bu çizimden sonra yeniden kullanılır olur
+      requestAnimationFrame(() => menuDugmesi.current?.focus({ preventScroll: true }));
+    };
+  }, [cekmece]);
 
   // Açık tutulan sayfalara (soru havuzu, simülasyon alanı) dönüldüğünde kaldığın
   // kaydırma yerine gidilir
@@ -339,9 +369,10 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
   };
 
   return (
-    <div className={`shell${dar ? " dar" : ""}${menuAcik ? " menu-acik" : ""}`}>
-      <header className="topbar">
-        <button className="menu-dugmesi icon" data-tur="menu-dugmesi" onClick={() => setMenuAcik(!menuAcik)} aria-expanded={menuAcik} aria-controls="ana-menu" aria-label="Menü">
+    <div className={`shell${dar ? " dar" : ""}${cekmece ? " menu-acik" : ""}`}>
+      <AtlamaBagi />
+      <header className="topbar" inert={cekmece}>
+        <button ref={menuDugmesi} className="menu-dugmesi icon" data-tur="menu-dugmesi" onClick={() => setMenuAcik(true)} aria-expanded={cekmece} aria-controls="ana-menu" aria-label="Menü">
           <Ikon ad="menu" boyut={20} />
         </button>
         {PRATIK_YA_DA_KATALOG && (
@@ -367,12 +398,13 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
       </header>
 
       <div className="menu-perde" onClick={() => setMenuAcik(false)} aria-hidden="true" />
-      <aside className="flow-nav" data-tur="menu" id="ana-menu" aria-label="Ana menü">
+      <aside className="flow-nav" data-tur="menu" id="ana-menu" aria-label="Ana menü" ref={menu} inert={darEkran && !menuAcik}>
         <div className="panel-title">
           <span className="nav-ad">FLOW NAVIGATOR</span>
           <button className="icon menu-daralt" onClick={() => darDegistir(!dar)} aria-label={dar ? "Menüyü genişlet" : "Menüyü daralt"} title={dar ? "Menüyü genişlet" : "Menüyü daralt"}>
             <Ikon ad={dar ? "genislet" : "daralt"} />
           </button>
+          <button className="icon menu-kapat" onClick={() => setMenuAcik(false)} aria-label="Menüyü kapat">×</button>
         </div>
 
         {PRATIK_YA_DA_KATALOG && (
@@ -426,7 +458,7 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
         )}
       </aside>
 
-      <main className="workspace">
+      <main className="workspace" inert={cekmece}>
         <HavuzSeridi />
         {duyuru && (
           <div className="duyuru" role="status">
@@ -437,6 +469,8 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
         <div className="section-header" data-tur="baslik">{title}</div>
         <div
           className="workspace-body"
+          id="icerik"
+          tabIndex={-1}
           ref={govde}
           onScroll={(e) => anahtarRef.current && kaydirmalar.current.set(anahtarRef.current, e.currentTarget.scrollTop)}
         >

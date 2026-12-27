@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { PRATIK_YA_DA_KATALOG, SITE_ADI, uniteYazi } from "./lib/pratik";
-import { HesapAlani, RolCipi, Shell, TemaDugmesi } from "./components/Shell";
+import { AtlamaBagi, HesapAlani, RolCipi, Shell, TemaDugmesi } from "./components/Shell";
 import { KademeSayfasi, Katalog } from "./pages/Katalog";
 import { TurDugmesi } from "./tur/TurDugmesi";
 import { OlcekliSayfa } from "./components/Olcek";
@@ -89,6 +89,9 @@ function baslik(route: Route, topicTitle?: string): string {
   }
 }
 
+// Sayfa ölçeğinin dışında, ekranı kaplayan çalışma alanları (bilgi notu ölçeklenir ama kağıttır)
+const ARACLAR: Route["page"][] = ["matstudio", "simulasyon", "sandbox", "mesajlasma", "sprint", "atolye", "bilgi-notu"];
+
 // Çatı sitesi: katalog, giriş/kayıt ve gizlilik; pratik sayfaları pratiklerin kendi adreslerinde
 function CatiApp() {
   const route = useRoute();
@@ -108,6 +111,7 @@ function CatiApp() {
   return (
     <OturumSaglayici>
       <div className="cati">
+        <AtlamaBagi />
         <header className="topbar katalog-ust">
           <a className="brand" data-tur="marka" href={tabanaEkle("/")}>
             <img src="/logolar/pratikler.svg" alt="" width={18} height={18} />
@@ -119,7 +123,7 @@ function CatiApp() {
           <HesapAlani route={route} />
           <TurDugmesi route={route} />
         </header>
-        <main>{sayfa.type === Katalog || sayfa.type === KademeSayfasi ? sayfa : <div className="cati-sayfa">{sayfa}</div>}</main>
+        <main id="icerik" tabIndex={-1}>{sayfa.type === Katalog || sayfa.type === KademeSayfasi ? sayfa : <div className="cati-sayfa">{sayfa}</div>}</main>
       </div>
     </OturumSaglayici>
   );
@@ -173,6 +177,8 @@ function PratikApp() {
 
   const topicTitle = route.page === "sorular" && route.topic ? topics.find((t) => t.id === route.topic)?.title : undefined;
   const title = baslik(route, topicTitle);
+  // Araç ekranlarında görünen bir sayfa başlığı yoktur; ekran okuyucuya adı söylenir
+  const arac = ARACLAR.includes(route.page) || route.page === "yonetim" || (route.page === "sinavlar" && !!route.id);
 
   useEffect(() => {
     document.title = `${title} · ${SITE_ADI}`;
@@ -181,6 +187,7 @@ function PratikApp() {
   return (
     <OturumSaglayici>
       <Shell route={route} currentWeek={currentWeek} title={title} status={status} duyuru={duyuru}>
+        {arac && <h1 className="sr-only">{title}</h1>}
         {matstudioVar && matstudioAcildi && (
           <div className="sayfa-tut" hidden={route.page !== "matstudio"}>
             <Suspense fallback={<p className="empty">MatStudio yükleniyor…</p>}>
@@ -217,7 +224,7 @@ function PratikApp() {
             <BacklogAtolyesi yukle={OZELLIKLER.atolye} />
           </Suspense>
         ) : <p className="empty">Bu pratikte Backlog Atölyesi yok.</p>)}
-        <OlcekliSayfa gizli={route.page === "matstudio" || route.page === "simulasyon" || route.page === "sandbox" || route.page === "mesajlasma" || route.page === "sprint" || route.page === "atolye"}>
+        <OlcekliSayfa gizli={ARACLAR.includes(route.page) && route.page !== "bilgi-notu"}>
           {route.page === "pratik" && <Karma topics={topics} />}
           {sorularProps && (
             <div className="sayfa-tut" hidden={route.page !== "sorular"}>
@@ -260,9 +267,10 @@ function PratikApp() {
             </Suspense>
           )}
           {route.page === "bulunamadi" && (
-            <p className="empty">
-              Bu adreste bir sayfa yok. <a href={tabanaEkle("/sorular")}>Sorulara git</a>
-            </p>
+            <div className="hesap-sayfa">
+              <h1 className="sayfa-h1">Bu adreste bir sayfa yok</h1>
+              <p><a href={tabanaEkle("/pratik")}>Karma teste</a> ya da <a href={tabanaEkle("/sorular")}>soru havuzuna</a> git.</p>
+            </div>
           )}
         </OlcekliSayfa>
       </Shell>

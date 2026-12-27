@@ -12,7 +12,6 @@ import { useOturum } from "../lib/oturum";
 import { KartIskeleti } from "../components/Iskelet";
 import { KITLELER, Vitrin } from "../components/Vitrin";
 import { dersAra, vurguParcalari } from "../lib/ders-arama";
-import "@fontsource-variable/literata";
 import "../cati.css";
 import { BAGIMSIZLIK_BASLIK, BAGIMSIZLIK_KISA, BAGIMSIZLIK_METNI } from "../lib/bagimsizlik";
 
@@ -338,7 +337,7 @@ export function KademeSayfasi({ id }: { id: string }) {
     <div className="katalog">
       <section className="raf" aria-labelledby="kademe-baslik">
         <div className="raf-ust">
-          <h2 id="kademe-baslik" data-tur="baslik">{k.ad}</h2>
+          <h1 id="kademe-baslik">{k.ad}</h1>
           <p>{k.aciklama}</p>
         </div>
         {liste === null ? (

@@ -38,7 +38,7 @@ export function Sinavlar() {
     const alanlar = (me?.alanlar ?? []).flatMap((a) => pratikBul(a) ?? []);
     return (
       <div className="sinavlar">
-        <h2>Sınav hazırla</h2>
+        <h1 className="sayfa-h1">Sınav hazırla</h1>
         <p>
           {PRATIK.ad} senin alanında değil; burada sınav hazırlayamaz ve soru havuzu açamazsın.
           Bu dersin alanlarına eklenmesini istiyorsan <a href={tabanaEkle("/mesajlar")}>yöneticiye yaz</a>.
@@ -57,7 +57,7 @@ export function Sinavlar() {
   if (!yetkili) {
     return (
       <div className="sinavlar">
-        <h2>Sınav hazırla</h2>
+        <h1 className="sayfa-h1">Sınav hazırla</h1>
         <p>
           Bu bölüm öğretim üyeleri içindir: sitedeki sorulardan seçip kendi sınav kağıdını hazırlar, PDF olarak indirirsin.
           Akademisyen hesabı için <a href={tabanaEkle("/mesajlar")}>yöneticiye yaz</a>.
@@ -84,7 +84,7 @@ export function Sinavlar() {
     <div className="sinavlar">
       <div className="sinavlar-ust">
         <div>
-          <h2>Sınavlarım · {PRATIK.ad}</h2>
+          <h1 className="sayfa-h1">Sınavlarım · {PRATIK.ad}</h1>
           <p className="soluk">Sorulardan seç, kağıdın üzerinde düzenle, PDF olarak indir. Değişiklikler kendiliğinden kaydedilir.</p>
         </div>
         <button className="primary" data-tur="sinav-yeni" onClick={() => yeni()} disabled={mesgul}>Yeni sınav</button>
@@ -110,7 +110,7 @@ export function Sinavlar() {
       )}
       {havuzlar.length > 0 && (
         <section className="havuz-listesi">
-          <h3>Öğrencilere açtığın soru havuzları</h3>
+          <h2>Öğrencilere açtığın soru havuzları</h2>
           <ul className="sinav-listesi">
             {havuzlar.map((h) => (
               <li key={h.kod}>

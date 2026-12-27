@@ -37,7 +37,7 @@ function KodAdimi({ id, eposta, tekrar }: { id: string; eposta: string; tekrar: 
 
   return (
     <form className="hesap-sayfa" onSubmit={dogrula} noValidate>
-      <h2 data-tur="baslik">E-postanı doğrula</h2>
+      <h1 className="sayfa-h1">E-postanı doğrula</h1>
       <p>
         <strong>{eposta}</strong> adresine 4 haneli bir kod gönderdik. Kod 15 dakika geçerli.
       </p>
@@ -97,7 +97,7 @@ export function Kayit() {
   if (!epostaAcik) {
     return (
       <div className="hesap-sayfa">
-        <h2 data-tur="baslik">Kayıt ol</h2>
+        <h1 className="sayfa-h1">Kayıt ol</h1>
         <p className="uyari">
           Kayıt şu an kapalı, çünkü doğrulama e-postası gönderimi henüz kurulmadı. Soruları ve karma testi giriş
           yapmadan kullanabilirsin, ilerlemen bu tarayıcıda saklanır.
@@ -133,7 +133,7 @@ export function Kayit() {
 
   return (
     <form className="hesap-sayfa" onSubmit={gonder} noValidate>
-      <h2 data-tur="baslik">Kayıt ol</h2>
+      <h1 className="sayfa-h1">Kayıt ol</h1>
       <p className="hint">Misafirken çözdüğün sorular yeni hesabına taşınır.</p>
       <Alan
         etiket="Kullanıcı adı"

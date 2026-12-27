@@ -28,7 +28,7 @@ function YeniMesaj() {
 
   return (
     <form className="mesaj-form" onSubmit={gonder}>
-      <h3 data-tur="mesaj-yaz">Yöneticiye yaz</h3>
+      <h2 data-tur="mesaj-yaz">Yöneticiye yaz</h2>
       <p className="hint">
         Bir soruyla ilgili itirazın, hesabınla ilgili bir sorun ya da önerin varsa buraya yaz. Cevap gelince bu sayfada ve
         menüde görünür; istersen <a href={tabanaEkle("/ayarlar")}>Ayarlar</a>'dan e-postayla da haber alabilirsin.
@@ -58,7 +58,8 @@ export function Mesajlar({ id }: { id?: string }) {
   if (!giris) {
     return (
       <div className="form-sayfa">
-        <p data-tur="baslik">Yöneticiye yazmak için <a href={href({ page: "giris", sonra: "/mesajlar" })}>giriş yap</a>.</p>
+        <h1 className="sayfa-h1">Mesajlar</h1>
+        <p>Yöneticiye yazmak için <a href={href({ page: "giris", sonra: "/mesajlar" })}>giriş yap</a>.</p>
       </div>
     );
   }
@@ -66,6 +67,7 @@ export function Mesajlar({ id }: { id?: string }) {
   if (id) {
     return (
       <div className="mesajlar-sayfa">
+      <h1 className="sayfa-h1">Mesajlar</h1>
         <YazismaGorunumu key={id} yukle={() => api.uye.yazisma(id)} gonder={(b) => api.uye.yaz(id, b)} geri="/mesajlar" />
       </div>
     );
@@ -73,9 +75,10 @@ export function Mesajlar({ id }: { id?: string }) {
 
   return (
     <div className="mesajlar-sayfa">
+      <h1 className="sayfa-h1">Mesajlar</h1>
       <YeniMesaj />
       <section>
-        <h3 data-tur="mesaj-liste">Yazışmalarım</h3>
+        <h2 data-tur="mesaj-liste">Yazışmalarım</h2>
         <YazismaListesi liste={liste} bag={(y) => href({ page: "mesajlar", id: y })} bos="Henüz bir yazışman yok." />
       </section>
     </div>

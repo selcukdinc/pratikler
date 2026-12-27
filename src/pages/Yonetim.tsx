@@ -13,8 +13,7 @@ import { SoruPanosu } from "../components/SoruPanosu";
 import type { Topic } from "../../shared/api";
 import type { PanelKayit, PanelKullanici, PanelOzet, PanelPratik, PanelSoru } from "../../shared/yonetim";
 import { ClaudeIsleri } from "./YonetimClaude";
-import { PRATIK_YA_DA_KATALOG } from "../lib/pratik";
-import { pratikBaglantisi } from "../lib/pratik";
+import { PRATIK, PRATIK_YA_DA_KATALOG, pratikBaglantisi } from "../lib/pratik";
 import { PRATIKLER, pratikBul } from "../../icerik/index";
 import type { PanelOneri, YazismaOzeti } from "../../shared/sosyal";
 
@@ -273,7 +272,7 @@ function SoruListesi() {
         <select value={filtre.konu} onChange={(e) => setFiltre({ ...filtre, konu: e.target.value })} aria-label="Konu">
           <option value="">Tüm konular</option>
           {konular.map((k) => (
-            <option key={k.id} value={k.id}>H{k.week} · {k.title}</option>
+            <option key={k.id} value={k.id}>{PRATIK.uniteKisa}{k.week} · {k.title}</option>
           ))}
         </select>
         <select value={filtre.kaynak} onChange={(e) => setFiltre({ ...filtre, kaynak: e.target.value })} aria-label="Kaynak">
@@ -318,7 +317,7 @@ function SoruListesi() {
                     <td>
                       <a href={href({ page: "yonetim", bolum: "sorular", soru: s.id })} className="mono">{s.id}</a>
                       <span className={`tag tag-${s.source}`}>{s.source === "original" ? "Orijinal" : "Türetilmiş"}</span>
-                      <span className="tag">H{s.week}</span>
+                      <span className="tag">{PRATIK.uniteKisa}{s.week}</span>
                       {s.updatedAt && <span className="tag" title="Panelde değiştirildi">panel</span>}
                       {s.yedek && <span className="tag" title="Soru listesinde görünmez, aralıklı tekrarda gelir">yedek</span>}
                       <div className="panel-ozet">{inline(s.prompt.replace(/```[\s\S]*?```/g, "[kod]").slice(0, 140))}</div>
@@ -710,7 +709,7 @@ export function Yonetim({ bolum, soru, alt }: { bolum: YonetimBolumu; soru?: str
       {/* Pratik sitesinde başlığı kabuk gösterir; çatıda kabuk yok */}
       {cati && (
         <header className="yonetim-ust">
-          <h2 data-tur="baslik">Yönetim paneli</h2>
+          <h1 className="sayfa-h1">Yönetim paneli</h1>
           <p>Bütün pratikler, hesaplar ve Claude işleri. Bir pratiğin ayarları ve soruları kendi panelindedir.</p>
         </header>
       )}

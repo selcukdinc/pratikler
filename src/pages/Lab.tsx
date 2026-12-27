@@ -10,6 +10,7 @@ import { uniteYazi } from "../lib/pratik";
 function Katalog() {
   return (
     <div className="ders-sayfa">
+      <h1 className="sayfa-h1">Sanal Lab</h1>
       <p className="ders-giris">
         Sanal Lab'daki deneyler tarayıcında çalışır; hiçbir şey kurman gerekmez. Her deney bir üniteye bağlıdır.
         Düzenekle oynadıktan sonra o ünitenin sorularıyla kendini dene.
@@ -45,7 +46,7 @@ export function Lab({ deney }: { deney?: string }) {
     <div className="ders-sayfa">
       <header className="ders-ust">
         <span className="ders-hafta">{uniteYazi(d.unite)}</span>
-        <h2>{d.ad}</h2>
+        <h1 className="sayfa-h1">{d.ad}</h1>
         <p className="hint">{d.ozet}</p>
       </header>
       {Bilesen ? (
