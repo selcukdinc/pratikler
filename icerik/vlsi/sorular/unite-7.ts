@@ -116,6 +116,52 @@ Puan getiren üç yer:
 - Yazma ve okuma ~full~ ve ~empty~ ile korunur.
 - Aynı anda yazma ve okumada sayaç **değişmez**. İki ayrı ~if~ içinde artırıp azaltmak hatalıdır, son atama kazanır.`,
     },
+    {
+      id: "vl-7-fifo-fazla-bit-yaz", tip: "yaz", zorluk: 3,
+      soru: "16 bit genişliğinde, 8 gözlü senkron bir FIFO (~fifo8_ptr~) yaz. Girişler ~clk, rst, wr_en, rd_en, [15:0] din~; çıkışlar ~[15:0] dout, full, empty, [3:0] adet~ olsun. Ayrı eleman sayacı tutmadan dolu ve boş bayraklarını **fazladan bir işaretçi biti** ile üret; ~adet~ çıkışını işaretçi farkından hesapla. Senkron yüksek reset kullan.",
+      aciklama: `${kod(`
+module fifo8_ptr (
+    input             clk, rst, wr_en, rd_en,
+    input      [15:0] din,
+    output reg [15:0] dout,
+    output            full, empty,
+    output     [3:0]  adet
+);
+    reg [15:0] bellek [0:7];
+    reg [3:0]  wptr, rptr;                  // 3 adres biti + 1 tur biti
+
+    assign empty = (wptr == rptr);
+    assign full  = (wptr[2:0] == rptr[2:0]) && (wptr[3] != rptr[3]);
+    assign adet  = wptr - rptr;
+
+    wire yaz = wr_en && !full;
+    wire oku = rd_en && !empty;
+
+    always @(posedge clk)
+        if (rst) begin
+            wptr <= 4'd0;
+            rptr <= 4'd0;
+            dout <= 16'd0;
+        end else begin
+            if (yaz) begin
+                bellek[wptr[2:0]] <= din;
+                wptr <= wptr + 4'd1;
+            end
+            if (oku) begin
+                dout <= bellek[rptr[2:0]];
+                rptr <= rptr + 4'd1;
+            end
+        end
+endmodule
+`)}
+
+Önemli noktalar:
+
+- 8 göz için 3 adres biti gerekir; fazladan tur bitiyle ~wptr~ ve ~rptr~ 4 bittir, bellek yalnız alt 3 bitle (~[2:0]~) adreslenir.
+- Alt 3 bit eşitken üst bitler aynıysa **boş**, farklıysa **dolu**dur.
+- ~wptr - rptr~ 4 bitlik modüler çıkarma olduğu için işaretçiler başa döndüğünde de 0–8 arası doğru eleman sayısını verir.
+- İki ~if~ ayrı yazmaçları (~wptr~ ve ~rptr~) güncellediği için aynı kenarda yazma ve okuma birbirini bozmaz.`,
+    },
   ]),
   ...turet(7, "u7-es", [
     {
