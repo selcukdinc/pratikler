@@ -1,0 +1,63 @@
+// /final: Final çalışma. Konuları öncelik sırasıyla verir; anlatım tekrarlanmaz,
+// okunacak ders bölümüne ve o konunun sorularına götürür.
+
+import { useEffect, useState } from "react";
+import { api } from "../lib/api";
+import { PRATIK } from "../lib/pratik";
+import { OZELLIKLER } from "../lib/icerik";
+import { href, tabanaEkle } from "../lib/router";
+import { bolumId } from "../dersler/bolumBul";
+import { dersBul } from "../dersler";
+import { benzerleriAyikla } from "../../shared/benzerler";
+import type { Question, SoruDurumlari } from "../../shared/api";
+
+export function Final() {
+  const [sorular, setSorular] = useState<Question[]>([]);
+  const [durumlar, setDurumlar] = useState<SoruDurumlari>({});
+  const [hata, setHata] = useState<string | null>(null);
+  useEffect(() => {
+    api.questions().then((l) => setSorular(l.filter((q) => q.etiketler.includes("final"))), (e) => setHata(String(e)));
+    api.soruDurumlari().then(setDurumlar, () => {});
+  }, []);
+  const final = OZELLIKLER.final;
+  if (!final) return <p className="empty">Bu pratikte final çalışma sayfası yok.</p>;
+  if (hata) return <p className="empty">Sorular yüklenemedi: {hata}</p>;
+
+  const cozulen = (l: Question[]) => l.filter((q) => durumlar[q.id] === "dogru").length;
+  const tekil = (l: Question[]) => benzerleriAyikla(l, (id) => durumlar[id] !== undefined, PRATIK.benzerler);
+  const hepsi = tekil(sorular);
+  return (
+    <div className="karma">
+      <section className="il-bugun" aria-labelledby="final-baslik">
+        <div className="il-bugun-metin">
+          <h2 id="final-baslik">Finale {final.konular.length} konuda hazırlan</h2>
+          <p>{final.giris}</p>
+          {hepsi.length > 0 && <p className="hint">{hepsi.length} sorunun {cozulen(hepsi)} tanesini doğru çözdün.</p>}
+        </div>
+        <a className="il-dugme birincil" href={href({ page: "pratik" })}>Bütün final sorularına git</a>
+      </section>
+      <section className="karma-bolum" aria-labelledby="final-sira">
+        <h2 id="final-sira">Çalışma sırası</h2>
+        <ol className="il-liste" data-tur="final-konu">
+          {final.konular.map((k, i) => {
+            const l = tekil(sorular.filter((q) => k.kavramlar.includes(q.kavram ?? "")));
+            const bolum = dersBul(k.hafta)?.bolumler[k.bolum];
+            return (
+              <li key={k.baslik} className="final-konu">
+                <div>
+                  <h3><span className="il-no">{i + 1}.</span> {k.baslik}</h3>
+                  <p className="hint">{k.neden}</p>
+                  {l.length > 0 && <p className="il-sayi">{cozulen(l)} / {l.length} çözüldü</p>}
+                </div>
+                <div className="il-bugun-dugmeler">
+                  {bolum && <a className="il-dugme" href={`${href({ page: "ders", hafta: k.hafta })}#${bolumId(k.bolum)}`} title={bolum.baslik}>Konuyu oku</a>}
+                  {l.length > 0 && <a className="il-dugme" href={tabanaEkle(`/pratik?final=${i}`)}>{l.length} soruyu çöz</a>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    </div>
+  );
+}

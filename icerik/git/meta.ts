@@ -309,5 +309,10 @@ export const git: PratikMeta = {
     { tr: "açık anahtar", en: "public key", aciklama: "Paylaşılabilen anahtar; GitHub'a eklenir" },
     { tr: "özel anahtar", en: "private key", aciklama: "Bilgisayarında kalan, kimseyle paylaşılmayan anahtar" },
   ],
-  benzerler: [],
+  benzerler: [
+    ["gt-u4-rm-cached", "gt-u14-rm-cached"],
+    ["gt-u3-git-sil", "gt-u17-git-sil"],
+    ["gt-u8-kendi-onay", "gt-u13-kendi-onay"],
+    ["gt-u9-reflog-nedir", "gt-u18-reflog-ne"],
+  ],
 };

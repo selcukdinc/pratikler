@@ -113,7 +113,7 @@ function olcumBlok(): string {
   const w = 120;
   const h = 46;
   const ust = [["Elektrotlar", "RA, LA, LL, RL"], ["Uç seçim", "devresi"], ["Ön", "kuvvetlendirici"], ["İzolasyon", "devresi"]];
-  const alt = [["Bant söndüren", "filtre (50 Hz)"], ["Kuvvet-", "lendirici"], ["Bant geçiren", "filtre"], ["EKG", "çıkışı"]];
+  const alt = [["Bant geçiren", "filtre"], ["Kuvvet-", "lendirici"], ["Bant söndüren", "filtre (50 Hz)"], ["EKG", "çıkışı"]];
   let s = "";
   ust.forEach((b, i) => {
     const x = 20 + i * 170;
@@ -123,7 +123,7 @@ function olcumBlok(): string {
   s += ok([[20 + 3 * 170 + w / 2, 76], [20 + 3 * 170 + w / 2, 100], [80, 100], [80, 130]]);
   alt.forEach((b, i) => {
     const x = 20 + i * 170;
-    s += kutu(x, 130, w, h, i === 0 ? "g-dolu" : "g-kutu") + satirlar(x + w / 2, 146, b, "g-mini", "middle", 14);
+    s += kutu(x, 130, w, h, i === 2 ? "g-dolu" : "g-kutu") + satirlar(x + w / 2, 146, b, "g-mini", "middle", 14);
     if (i < 3) s += ok([[x + w, 153], [x + 170, 153]]);
   });
   s += yazi(20, 205, "EKG: 0,1–100 Hz, en çok yaklaşık 1 mV · izolasyon hastayı elektrik çarpmasından korur", "g-mini g-soluk", "start");
@@ -158,7 +158,7 @@ export const UNITE_1_GORSELLERI: Gorsel[] = [
   {
     kod: "G-H1-05",
     baslik: "EKG ölçüm devresinin blok şeması",
-    aciklama: "Elektrotlardan gelen sinyal uç seçim devresinden ön kuvvetlendiriciye, oradan hastayı koruyan izolasyon devresine gider; ardından 50 Hz için bant söndüren filtre, kuvvetlendirici ve bant geçiren filtreden geçip EKG olarak çıkar.",
+    aciklama: "Elektrotlardan gelen sinyal uç seçim devresinden ön kuvvetlendiriciye, oradan hastayı koruyan izolasyon devresine gider; ardından bant geçiren filtre, kuvvetlendirici ve 50 Hz için bant söndüren filtreden geçip EKG olarak çıkar.",
     en: 700, boy: 215, icerik: olcumBlok(),
   },
 ];

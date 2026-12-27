@@ -54,6 +54,14 @@ describe.each(PRATIKLER)("istemci içeriği: %s", (id, icerik) => {
     if (ilkFinal >= 0) expect(dersler.slice(ilkFinal).every((d) => d.donem === "final")).toBe(true);
   });
 
+  it("final konuları var olan bölümlere bakar ve her birinin final sorusu var", () => {
+    for (const k of icerik.final?.konular ?? []) {
+      expect(dersler.find((d) => d.hafta === k.hafta)?.bolumler[k.bolum], k.baslik).toBeDefined();
+      const final = sorular.filter((s) => s.etiketler.includes("final") && k.kavramlar.includes(s.kavram));
+      expect(new Set(final.map((s) => s.kavram)), k.baslik).toEqual(new Set(k.kavramlar));
+    }
+  });
+
   it("kavram-bölüm eşlemesi var olan kavramlara ve bölümlere bakar", () => {
     const meta = pratikBul(id)!;
     for (const [h, harita] of Object.entries(icerik.kavramBolumu ?? {})) {

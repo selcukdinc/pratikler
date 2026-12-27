@@ -47,7 +47,7 @@ Dönüşümde kullanılan bütün dalgacıklar tek bir özgün dalgacıktan tür
 
 Zaman-ölçek yöntemine dayandığı için, odağı ayarlanarak sinyalin farklı kısımlarına bakabilen bir **matematik mikroskobu** gibi davranır.
 
-**Dalgacık çeşitleri:** Haar, Daubechies, Coiflet, Morlet, Mexican hat, Shannon. Örneğin **Shannon dalgacığı**:
+**Dalgacık çeşitleri:** Haar, Daubechies, Coiflet, biortogonal, Meyer, Morlet, Mexican hat, Shannon. Örneğin **Shannon dalgacığı**:
 
 $$\\psi(t) = 2\\,\\mathrm{sinc}(2t) - \\mathrm{sinc}(t)$$
 
@@ -128,6 +128,17 @@ Her seviyede:
 
 **Katsayı sayısı:** N örneklik bir sinyalde üç seviye sonunda $D_1$: N/2, $D_2$: N/4, $D_3$: N/8 ve $A_3$: N/8 katsayı çıkar; toplam yine **N**'dir. Örneğin N = 256 için 128 + 64 + 32 + 32 = 256.
 
+**Hangi seviye hangi frekans?** Örnekleme frekansı $F_s$ olan sinyal 0 ile $F_s/2$ arasını taşır ve her seviye kalan bandı ikiye böler: $D_j$ yaklaşık $F_s/2^{j+1}$ ile $F_s/2^{j}$ arasıdır. $F_s = 256$ Hz'lik bir EEG'de beş seviye, 2. ünitedeki bantlara neredeyse birebir oturur:
+
+| Katsayı | Bant (Hz) | EEG karşılığı |
+|---|---|---|
+| D1 | 64–128 | yüksek gama |
+| D2 | 32–64 | gama |
+| D3 | 16–32 | beta |
+| D4 | 8–16 | alfa |
+| D5 | 4–8 | teta |
+| A5 | 0–4 | delta |
+
 > **Sık hata:** Her seviyede detay katsayılarının da yeniden ayrıştırıldığını sanmak. Klasik DWT'de yalnızca yaklaşım kolu bölünmeye devam eder.
 `),
       dene: ["bm-u8-mallat"],
@@ -145,7 +156,8 @@ Görüntüler için **ayrılabilir** dalgacık dönüşümü kullanılır:
 Böylece bir seviyede görüntü **dört alt banda** ayrılır: bir yaklaşım görüntüsü ve yatay, dikey, köşegen yönlere karşılık gelen üç yüksek geçiren kanal.
 
 - **LL (yaklaşım)**: düşük frekanslı, temel ve kaba yapı; özgün görüntünün küçültülmüş hâline çok benzer.
-- **LH ve HL**: yatay ve dikey yönlü kenarlar ve ayrıntılar. Hangi harf çiftinin hangi yöne karşılık geldiği kaynaklara göre değişir; sunumda bile iki farklı eşleme geçer.
+- **LH**: satırlar alçak, sütunlar yüksek geçiren filtreden geçer. Dikey yöndeki hızlı değişimi, yani **yatay kenarları** gösterir.
+- **HL**: satırlar yüksek, sütunlar alçak geçiren filtreden geçer. Yatay yöndeki hızlı değişimi, yani **dikey kenarları** gösterir.
 - **HH (köşegen)**: köşegen ve çapraz ayrıntılar, en yüksek frekanslar.
 
 **Bir sonraki seviyede dönüşüm yalnızca LL bandına uygulanır**; LL yeniden dörde bölünür (LL2, LH2, HL2, HH2).
@@ -159,6 +171,8 @@ Böylece bir seviyede görüntü **dört alt banda** ayrılır: bir yaklaşım g
 3. **Ters dönüşümle** temizlenmiş görüntü elde edilir.
 
 > **Sık hata:** LL bandını da eşiklemek. LL görüntünün ana yapısını taşır; eşik yalnızca detay bantlarına uygulanır.
+
+Bazı kitaplar ilk harfi sütunlara verir ve LH ile HL yer değiştirir; bu derste ilk harf satır filtresidir. Eşiklemenin bir ses sinyalindeki uygulaması DSP pratiğinin [proje bölümündedir](/dsp/ders/9).
 `),
       dene: ["bm-u8-ll"],
     },

@@ -7,6 +7,7 @@ import { api } from "../lib/api";
 import { href } from "../lib/router";
 import { KAYNAKLAR, QuestionCard, kaynagaUyar, karistir, type KaynakSecimi } from "./Questions";
 import { PRATIK } from "../lib/pratik";
+import { OZELLIKLER } from "../lib/icerik";
 import { BUGUNLER, bugunSay, bugunSuz, useBugun, type BugunSecimi } from "../lib/bugun";
 import type { Question, SoruDurumlari, Topic } from "../../shared/api";
 import { KarmaIskeleti } from "../components/Iskelet";
@@ -22,6 +23,8 @@ interface Ayar {
   oncelik: boolean;
   // Bugün çözülenler, çözülemeyenler ya da bakılmayanlar; kaydedilmez, ertesi gün anlamı kalmaz
   bugun: BugunSecimi | "";
+  // Final çalışma sayfasından açılan konu testi; kaydedilen ayarlara girmez
+  kavramlar?: string[];
 }
 
 const VARSAYILAN: Ayar = { uniteler: [], kaynak: "", sayi: 20, oncelik: true, bugun: "" };
@@ -109,8 +112,8 @@ export function Karma({ topics }: { topics: Topic[] }) {
 
   // Kaynağa ve bugünkü duruma uyan sorular; aynı bilgiyi soran ikizlerden biri kalır
   // (kaynağa göre süzdükten sonra: ikizin öbür kaynaktaki eşi seçilen kaynağın sorusunu düşürmesin)
-  const suz = (a: Pick<Ayar, "kaynak" | "bugun">, d = durumlar) =>
-    bugunSuz((havuz ?? []).filter((q) => kaynagaUyar(q, a.kaynak)), a.bugun, bugun, (id) => d[id] !== undefined, PRATIK.benzerler);
+  const suz = (a: Pick<Ayar, "kaynak" | "bugun" | "kavramlar">, d = durumlar) =>
+    bugunSuz((havuz ?? []).filter((q) => kaynagaUyar(q, a.kaynak) && (!a.kavramlar || a.kavramlar.includes(q.kavram ?? ""))), a.bugun, bugun, (id) => d[id] !== undefined, PRATIK.benzerler);
   const tekil = useMemo(() => suz(ayar), [havuz, durumlar, bugun, ayar.kaynak, ayar.bugun]); // eslint-disable-line react-hooks/exhaustive-deps
   const uniteSayilari = useMemo(() => {
     const m = new Map<number, number>();
@@ -131,6 +134,14 @@ export function Karma({ topics }: { topics: Topic[] }) {
       setDurumlar(d);
       kur(testKur(suz(a, d).filter(seciliUnite(a)), d, a), a);
     });
+  // /pratik?final=<konu sırası>: Final çalışma sayfasındaki düğme testi doğrudan başlatır
+  useEffect(() => {
+    if (!havuz) return;
+    const konu = OZELLIKLER.final?.konular[Number(new URLSearchParams(location.search).get("final") ?? NaN)];
+    if (!konu) return;
+    history.replaceState(history.state, "", location.pathname);
+    void baslat({ uniteler: [], kaynak: "final", sayi: 0, oncelik: true, bugun: "", kavramlar: konu.kavramlar });
+  }, [havuz]); // eslint-disable-line react-hooks/exhaustive-deps
   const yenidenCoz = (sorular: Question[]) => kur(karistir(sorular.length).map((i) => sorular[i]!), test!.ayar);
 
   const bitir = () => {

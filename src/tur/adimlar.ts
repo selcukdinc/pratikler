@@ -74,6 +74,11 @@ const EKRANLAR: Record<Route["page"], Ekran> = {
       a("ders-gezinti", "Öbür üniteler", "Önceki ya da sonraki üniteye geç."),
     ],
   },
+  final: {
+    ad: "Final çalışma",
+    ozet: "Finalde önce hangi konuya bakacağını sırayla gösterir.",
+    adimlar: [a("final-konu", "Çalışma sırası", "En üstten başla: önce konuyu oku, sonra o konunun final sorularını çöz.")],
+  },
   "bilgi-notu": {
     ad: "Bilgi notu",
     ozet: "Dersin en önemli ayrıntıları tek bir A4'ün önünde ve arkasında.",

@@ -1,0 +1,135 @@
+// VLSI Pratik (pratikler.selcukdinc.dev/vlsi): "VLSI Devre Tasarımı" dersi. Kaynaklar:
+// resmî haftalık ders içeriği, vize çalışma notları, çıkmış sınavlar ve bir UART + FIFO
+// projesi. VHDL burada anlatılmaz; FPGA pratiğine bağlantı verilir.
+import type { PratikMeta } from "../tipler.ts";
+
+export const vlsi: PratikMeta = {
+  id: "vlsi",
+  alt: "vlsi",
+  yol: "vlsi",
+  ad: "VLSI",
+  alan: "Mühendislik",
+  aciklama:
+    "VLSI Devre Tasarımı: Verilog ile sayısal tasarım, sayıcılar, testbench, sonlu durum makineleri, FIFO; ASIC akışı, yerleşim planı ve test edilebilirlik üzerine şekilli anlatımlar ve sorular.",
+  kaynakAdi: "ders içeriği, vize çalışma notları ve çıkmış sınavlar",
+  kaynakAciklamasi:
+    "Konular dersin resmî haftalık içeriğine göre sıralandı. **Çıkmış** etiketli sorular Ocak 2023 finali, Kasım 2024 vizesi ve tarihi bilinmeyen eski bir vizeden, sınavdaki metniyle alındı. Cevap anahtarı yayımlanmadığı için çözümler bizimdir. **Çalışma notu** etiketli sorular el yazısı vize notlarından gelir; notlardaki yanlışlar düzeltildi ve açıklamada belirtildi. **Türetilmiş** sorular aynı konulardan kendi cümlelerimizle yazıldı.\n\n" +
+    "Sitedeki Verilog örnekleri Icarus Verilog ile derlendi; söylenen çıkışlar benzetimle doğrulandı.",
+  tanitim: {
+    baslik: "Verilog ile sayısal tasarımı kod yazarak öğren",
+    giris:
+      "VLSI Pratik, VLSI Devre Tasarımı dersi için ücretsiz ve açık kaynaklı bir çalışma sitesi. Ağırlık finalde beklenen konularda: durum makineleri, vize konuları ve FIFO. Her ünitede şekilli bir anlatım, çözümlü Verilog örnekleri ve sorular var; durum makinesini ve FIFO'yu adım adım kendin çalıştırabilirsin.",
+    kitleler: [
+      { baslik: "VLSI dersini alan öğrenciler", metin: "Çıkmış soruları ve vize notlarındaki soruları çöz, yazma sorularında kendi kodunu örnek çözümle karşılaştır." },
+      { baslik: "VHDL bilip Verilog'a geçenler", metin: "FPGA pratiğinde öğrendiğin kavramların Verilog'daki karşılığını ve iki dilin ayrıldığı yerleri gör." },
+      { baslik: "Yongaya giden yolu merak edenler", metin: "RTL koddan maskeye uzanan ASIC akışını, yerleşim planını, tasarım kurallarını ve üretim testini tanı." },
+    ],
+  },
+  bagimsizlikNotu: "Bu site dersi veren öğretim elemanı ya da üniversite tarafından hazırlanmamıştır.",
+  uniteAdi: "ünite",
+  uniteKisa: "Ü",
+  yayinda: true,
+  // Kodda $display, $finish gibi görevler geçtiği için formül dizgisi kapalı
+  latex: false,
+  logo: "/logolar/vlsi.svg",
+  etiketler: [
+    { id: "cikmis", ad: "Çıkmış", renk: "cikmis", gercek: true, aciklama: "Geçmiş vize ve finallerde sorulmuş soru" },
+    { id: "calisma", ad: "Çalışma notu", renk: "ders", aciklama: "Vize çalışma notlarında çözülmüş soru; çözümü denetlendi" },
+    { id: "turetilmis", ad: "Türetilmiş", renk: "turetilmis", aciklama: "Aynı konudan yazılmış yeni soru" },
+    { id: "final", ad: "Final Hazırlık", renk: "ders", hazirTest: true, aciklama: "Finalde beklenen konular: durum makineleri, vize konuları ve FIFO" },
+  ],
+  uniteler: [
+    { no: 1, baslik: "VLSI Temelleri, Gösterimler ve Tasarım Akışı" },
+    { no: 2, baslik: "Verilog Temelleri ve Yapısal Tasarım" },
+    { no: 3, baslik: "Kombinasyonel Tasarım" },
+    { no: 4, baslik: "Ardışıl Tasarım: Sayıcılar, Yazmaçlar, Bellek" },
+    { no: 5, baslik: "Testbench, Benzetim ve Araçlar" },
+    { no: 6, baslik: "Sonlu Durum Makineleri (FSM)" },
+    { no: 7, baslik: "Bellek ve FIFO" },
+    { no: 8, baslik: "ASIC, Yerleşim Planı ve Test" },
+  ],
+  // Her ünitenin kavramları ders bölümleriyle aynı sıradadır (istemci/dersler/index.ts buna dayanır)
+  kavramlar: {
+    "u1-temel": { ad: "VLSI ve Moore yasası" },
+    "u1-cmos": { ad: "CMOS kapılar ve güç" },
+    "u1-uretim": { ad: "MOS üretim adımları" },
+    "u1-gosterim": { ad: "Tasarım gösterimleri ve Y diyagramı" },
+    "u1-hiyerarsi": { ad: "Hiyerarşik tasarım ilkeleri" },
+    "u1-akis": { ad: "ASIC tasarım akışı" },
+
+    "u2-modul": { ad: "Modül, port ve soyutlama düzeyi" },
+    "u2-net": { ad: "wire, reg ve dört değer" },
+    "u2-sabit": { ad: "Sayı sabitleri" },
+    "u2-islem": { ad: "Operatörler" },
+    "u2-kapi": { ad: "Kapı düzeyinde yazım" },
+    "u2-yapisal": { ad: "Yapısal kod ve şema çizme" },
+
+    "u3-assign": { ad: "assign ve çoklayıcı" },
+    "u3-always": { ad: "always @(*), if ve case" },
+    "u3-latch": { ad: "İstenmeyen latch" },
+    "u3-toplayici": { ad: "Toplayıcılar ve elde" },
+    "u3-karsilastirici": { ad: "Karşılaştırıcı ve kod çözücü" },
+
+    "u4-dff": { ad: "D flip-flop" },
+    "u4-atama": { ad: "= ve <= farkı" },
+    "u4-reset": { ad: "Senkron ve asenkron reset" },
+    "u4-sayici": { ad: "Sayıcılar" },
+    "u4-aralik": { ad: "50-100 sayıcısı ve gecikmeli karşılaştırma" },
+    "u4-kaydirma": { ad: "Kaydırmalı yazmaç" },
+    "u4-dizi": { ad: "Bellek dizileri" },
+
+    "u5-yapi": { ad: "Testbench'in yapısı" },
+    "u5-gecikme": { ad: "Gecikmeler ve dalga formu" },
+    "u5-gorev": { ad: "Sistem görevleri" },
+    "u5-saat": { ad: "Saat üretimi ve kendini sınayan testbench" },
+    "u5-arac": { ad: "Derleme, benzetim ve sentez araçları" },
+    "u5-sentez": { ad: "Sentezlenebilir kod" },
+
+    "u6-tanim": { ad: "FSM'nin parçaları, durum tablosu" },
+    "u6-zaman": { ad: "Moore ve Mealy zamanlaması" },
+    "u6-kodlama": { ad: "Durum kodlama" },
+    "u6-yazim": { ad: "Bir, iki ve üç always'li yazım" },
+    "u6-diyagram": { ad: "Diyagramdan koda" },
+    "u6-dizi": { ad: "Dizi yakalayıcılar" },
+    "u6-kilit": { ad: "Düğme ve şifre makineleri" },
+    "u6-zamanli": { ad: "Sayıcılı durum makinesi" },
+    "u6-uart": { ad: "UART alıcı" },
+
+    "u7-ram": { ad: "Senkron RAM" },
+    "u7-fifo": { ad: "FIFO ve işaretçiler" },
+    "u7-bayrak": { ad: "Dolu ve boş bayrakları" },
+    "u7-es": { ad: "Aynı anda yazma ve okuma" },
+    "u7-gecikme": { ad: "Okuma gecikmesi ve derinlik" },
+    "u7-saat": { ad: "Saat alanları ve asenkron FIFO" },
+
+    "u8-tur": { ad: "ASIC türleri" },
+    "u8-plan": { ad: "Yerleşim planı (floorplanning)" },
+    "u8-zaman": { ad: "Yerleştirme, saat ağacı ve zamanlama" },
+    "u8-kural": { ad: "Tasarım kuralları, DRC ve LVS" },
+    "u8-hata": { ad: "Üretim testi ve hata modelleri" },
+    "u8-dft": { ad: "Test edilebilir tasarım" },
+    "u8-veriyolu": { ad: "Yonga içi veri yolları" },
+  },
+  terimler: [
+    { tr: "bağlantı listesi", en: "netlist", aciklama: "Kapıları ve aralarındaki telleri sayan, sentezin çıktısı olan liste" },
+    { tr: "yazmaç aktarım düzeyi", en: "register transfer level (RTL)", aciklama: "Devreyi yazmaçlar ve aralarındaki işlemlerle anlatan soyutlama düzeyi" },
+    { tr: "blok atama", en: "blocking assignment", aciklama: "Verilog'da = ile yapılan, bitmeden sonraki satıra geçilmeyen atama" },
+    { tr: "blok olmayan atama", en: "nonblocking assignment", aciklama: "Verilog'da <= ile yapılan, sağ tarafı hemen okunup sol tarafı adımın sonunda güncellenen atama" },
+    { tr: "duyarlılık listesi", en: "sensitivity list", aciklama: "always bloğunu hangi sinyallerin çalıştıracağını söyleyen liste" },
+    { tr: "kaydırmalı yazmaç", en: "shift register", aciklama: "Her saat kenarında bitlerini bir yana kaydıran flip-flop dizisi" },
+    { tr: "sonlu durum makinesi", en: "finite state machine (FSM)", aciklama: "Sınırlı sayıda durum arasında girişe göre geçen ardışıl devre" },
+    { tr: "bir sıcak kodlama", en: "one-hot encoding", aciklama: "Her durum için bir bit ayrılan ve o anda yalnızca birinin 1 olduğu kodlama" },
+    { tr: "dizi yakalayıcı", en: "sequence detector", aciklama: "Seri girişte belirli bir bit dizisini bulan durum makinesi" },
+    { tr: "ilk giren ilk çıkar kuyruğu", en: "first in first out (FIFO)", aciklama: "Verileri yazıldıkları sırayla veren tampon bellek" },
+    { tr: "yarı kararlılık", en: "metastability", aciklama: "Kurulum ya da tutma süresi çiğnenen flip-flop'un bir süre 0 ile 1 arasında kalması" },
+    { tr: "yerleşim planı", en: "floorplan", aciklama: "Blokların, bacakların ve güç hatlarının kalıp üzerindeki ilk düzeni" },
+    { tr: "saat ağacı", en: "clock tree", aciklama: "Saati bütün flip-flop'lara yakın gecikmeyle taşıyan tampon ağı" },
+    { tr: "saat kayması", en: "clock skew", aciklama: "Aynı saat kenarının iki flip-flop'a farklı anda ulaşması" },
+    { tr: "tasarım kuralı denetimi", en: "design rule check (DRC)", aciklama: "Maske çiziminin üretim kurallarına uyduğunun denetimi" },
+    { tr: "yerleşim şema karşılaştırması", en: "layout versus schematic (LVS)", aciklama: "Maske çiziminden çıkarılan devrenin bağlantı listesiyle aynı olduğunun denetimi" },
+    { tr: "takılı kalma hatası", en: "stuck-at fault", aciklama: "Bir hattın sürekli 0'da ya da 1'de kaldığını varsayan üretim hatası modeli" },
+    { tr: "tarama zinciri", en: "scan chain", aciklama: "Test kipinde flip-flop'ların uzun bir kaydırmalı yazmaca bağlanması" },
+    { tr: "hata kapsamı", en: "fault coverage", aciklama: "Test vektörlerinin yakaladığı hataların modeldeki bütün hatalara oranı" },
+  ],
+  benzerler: [],
+};

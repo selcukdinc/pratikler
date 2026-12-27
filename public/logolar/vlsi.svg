@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5E35B1"/>
+      <stop offset="1" stop-color="#311B92"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <!-- vlsi: bacaklı bir yonga ve içinde yerleşim planı -->
+  <g stroke="#FFFFFF" stroke-width="36" stroke-linecap="round">
+    <path d="M400 300V220M512 300V220M624 300V220M400 804V724M512 804V724M624 804V724"/>
+    <path d="M300 400H220M300 512H220M300 624H220M804 400H724M804 512H724M804 624H724"/>
+  </g>
+  <rect x="300" y="300" width="424" height="424" rx="40" fill="none" stroke="#FFFFFF" stroke-width="40"/>
+  <g fill="#FFD54F">
+    <rect x="360" y="360" width="140" height="190" rx="14"/>
+    <rect x="530" y="360" width="134" height="90" rx="14"/>
+    <rect x="530" y="480" width="134" height="184" rx="14"/>
+    <rect x="360" y="580" width="140" height="84" rx="14"/>
+  </g>
+</svg>

@@ -140,5 +140,7 @@ export const isletme: PratikMeta = {
     { tr: "atıl kapasite", en: "idle capacity", aciklama: "Pratik kapasite ile fiili kapasite arasındaki fark" },
     { tr: "organize sanayi bölgesi", en: "organized industrial zone", aciklama: "Altyapısı hazır, devletin desteklediği sanayi alanı" },
   ],
-  benzerler: [],
+  benzerler: [
+    ["ib-u7-geriye", "ib-u7-tekstil"],
+  ],
 };

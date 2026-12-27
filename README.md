@@ -8,12 +8,14 @@ Ders, kitap ve beceriler için açık kaynaklı, ücretsiz çalışma siteleri: 
 | --- | --- | --- |
 | Git ve GitHub | [/git](https://pratikler.selcukdinc.dev/git) | Acemiden ustaya 5 kademe, 18 ünite; derslerde ve sandbox'ta tarayıcıda çalışan sanal Git, GitHub ve GitLab, seviye testi |
 | FPGA | [/fpga](https://pratikler.selcukdinc.dev/fpga) | VHDL dersleri, otomatik sınanan kod soruları, tarayıcıda VHDL simülatörü (NVC) |
+| VLSI | [/vlsi](https://pratikler.selcukdinc.dev/vlsi) | Verilog ile sayısal tasarım: durum makineleri, sayıcılar, testbench, FIFO; ASIC akışı ve test |
 | DSP | [/dsp](https://pratikler.selcukdinc.dev/dsp) | Sayısal sinyal işleme: etkileşimli şekilli dersler, MatStudio betik ortamı |
 | Kimya | [/kimya](https://pratikler.selcukdinc.dev/kimya) | Genel Kimya: ünite anlatımları, Sanal Lab deneyleri, çıkmış sorular |
 | Fizik | [/fizik](https://pratikler.selcukdinc.dev/fizik) | Fizik I çözümlü örnekler ve adım adım çözülen türetilmiş sorular |
 | Ayrık | [/ayrik](https://pratikler.selcukdinc.dev/ayrik) | Ayrık Matematik (Rosen): mantık, ispat, kümeler, fonksiyonlar ve final soruları |
 | Tıp Elektroniği | [/tipelektronigi](https://pratikler.selcukdinc.dev/tipelektronigi) | Fizyolojik sinyaller, ölçüm zinciri, EKG, EEG, EMG ve sensörler |
 | Biyomedikal | [/biyomedikal](https://pratikler.selcukdinc.dev/biyomedikal) | Biyomedikal veri işleme: sinyal ve görüntü işleme, Fourier ve dalgacık dönüşümü |
+| Yapay Sinir Ağları | [/ysa](https://pratikler.selcukdinc.dev/ysa) | Perceptron, geri yayılım, SOM, LVQ, ART ve Elman: adım adım hesaplar, etkileşimli şekiller, çıkmış sorular |
 | Programlama (C) | [/programlama](https://pratikler.selcukdinc.dev/programlama) | C dersinin çıkmış sınav soruları: kod okuma, boşluk doldurma ve kod yazma |
 | Elektrik Enerjisi Dağıtımı | [/enerjidagitimi](https://pratikler.selcukdinc.dev/enerjidagitimi) | Kompanzasyon, gerilim düşümü, kesit seçimi ve güç kaybı hesapları |
 | Aydınlatma ve İç Tesisat | [/aydinlatma](https://pratikler.selcukdinc.dev/aydinlatma) | Tesisat tarifleri, anahtar bağlantı şemaları, kaçak akım rölesi |

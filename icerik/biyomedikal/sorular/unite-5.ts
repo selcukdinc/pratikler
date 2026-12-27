@@ -145,6 +145,12 @@ export const unite5: Soru[] = [
       dogru: true,
       aciklama: "Doğru. Kutu Q1'den Q3'e uzanır, bıyıklar 1,5 × IQR sınırlarına kadar gider, dışındaki noktalar aykırıdır.",
     },
+    {
+      id: "bm-u5-alt-sinir-hesap", tip: "num", zorluk: 3,
+      soru: "10, 12, 14, 15, 16, 18, 20, 45 verisinde Q1 alt yarının, Q3 üst yarının medyanıdır. 1,5 kuralına göre alt sınır kaçtır?",
+      bosluklar: [["4"]],
+      aciklama: "$Q_1 = (12+14)/2 = 13$, $Q_3 = (18+20)/2 = 19$, $IQR = 6$.\n---\nAlt sınır $13 - 1{,}5 \\times 6 = 4$, üst sınır $19 + 9 = 28$. 45 üst sınırı aştığı için aykırıdır.",
+    },
   ]),
 
   ...sunum(U, "u5-olcek", [
@@ -179,6 +185,12 @@ export const unite5: Soru[] = [
       secenekler: ["Veri dönüştürme", "Veri temizleme", "Veri entegrasyonu", "Veri azaltma"],
       dogru: 0,
       aciklama: "Normalizasyon, standardizasyon ve kategorik dönüşüm (encoding) **veri dönüştürme** başlığındadır.",
+    },
+    {
+      id: "bm-u5-z-ters", tip: "num", zorluk: 2,
+      soru: "Ortalaması 70, standart sapması 8 olan bir değişkende z-skoru −1,5 olan ölçümün özgün değeri kaçtır?",
+      bosluklar: [["58"]],
+      aciklama: "$z = (x - \\mu)/\\sigma$ bağıntısından $x = \\mu + z\\sigma = 70 - 1{,}5 \\times 8 = 58$.",
     },
   ]),
 
@@ -256,6 +268,12 @@ export const unite5: Soru[] = [
       dogru: 0,
       aciklama: "**Üstel yumuşatma** ağırlıkları geçmişe doğru üstel olarak azaltır.",
     },
+    {
+      id: "bm-u5-wma-hesap", tip: "num", zorluk: 3,
+      soru: "Son üç örnek eskiden yeniye 4, 6, 11'dir. Ağırlıklar sırayla 1, 2, 3 ise ağırlıklı hareketli ortalama kaçtır? (iki ondalık)",
+      bosluklar: [["8.17±0.01"]],
+      aciklama: "$(1 \\cdot 4 + 2 \\cdot 6 + 3 \\cdot 11)/(1+2+3) = 49/6 \\approx 8{,}17$. Basit ortalama 7 verirdi; ağırlıklı ortalama son değere daha çabuk yaklaşır.",
+    },
   ]),
 
   ...sunum(U, "u5-frekans-filtre", [
@@ -287,10 +305,10 @@ export const unite5: Soru[] = [
     },
     {
       id: "bm-u5-butterworth", tip: "mcq", zorluk: 2,
-      soru: "Geçiş bandında olabildiğince düz (dalgalanmasız) bir frekans yanıtı veren klasik filtre hangisidir?",
+      soru: "Geçirme bandında olabildiğince düz (dalgalanmasız) bir frekans yanıtı veren klasik filtre hangisidir?",
       secenekler: ["Butterworth", "Chebyshev", "Notch", "Medyan"],
       dogru: 0,
-      aciklama: "**Butterworth** geçiş bandında düzdür. Chebyshev kesimde daha keskin düşer ama dalgalanma (ripple) yaratır.",
+      aciklama: "**Butterworth** geçirme bandında düzdür. (Sunumda \"geçiş bandı\" yazıyor; geçiş bandı, geçirme ile söndürme arasındaki eğimli bölgedir.) Chebyshev kesimde daha keskin düşer ama dalgalanma (ripple) yaratır.",
     },
     {
       id: "bm-u5-savgol", tip: "mcq", zorluk: 3,
@@ -298,6 +316,26 @@ export const unite5: Soru[] = [
       secenekler: ["Savitzky-Golay", "Butterworth", "Chebyshev", "Basit hareketli ortalama"],
       dogru: 0,
       aciklama: "**Savitzky-Golay** filtresi polinom uydurur; dalga biçimini diğer yumuşatıcılardan daha iyi korur.",
+    },
+    {
+      id: "bm-u5-3db", tip: "mcq", zorluk: 2,
+      soru: "Bant geçiren bir filtrenin tepe kazancı 20 dB'dir. Kesim frekanslarında kazanç kaç dB'dir?",
+      secenekler: ["17 dB", "20 dB", "10 dB", "0 dB"],
+      dogru: 0,
+      aciklama: "Kesim frekansı, yanıtın tepeden **3 dB** düştüğü yerdir: $20 - 3 = 17$ dB. Bu noktada güç yarıya iner.",
+    },
+    {
+      id: "bm-u5-bpf-kurulus", tip: "mcq", zorluk: 2,
+      soru: "Alçak ve yüksek geçiren iki filtreden bant geçiren filtre nasıl kurulur?",
+      secenekler: ["Seri bağlanır; ikisinin de geçirdiği aralık kalır", "Paralel bağlanıp çıkışları toplanır", "Yalnızca alçak geçirenin kesimi yükseltilir", "İki filtrenin çıkışları birbirinden çıkarılır"],
+      dogru: 0,
+      aciklama: "**Seri** bağlantıda sinyal iki süzgeçten de geçer; $f_L$ ile $f_H$ arası kalır. Paralel bağlayıp toplamak **bant söndüren** filtreyi verir.",
+    },
+    {
+      id: "bm-u5-bant-genislik", tip: "num", zorluk: 1,
+      soru: "EKG için alt kesimi 0,5 Hz, üst kesimi 40 Hz olan bir bant geçiren filtre seçiliyor. Bant genişliği kaç Hz'dir?",
+      bosluklar: [["39.5"]],
+      aciklama: "$BW = f_H - f_L = 40 - 0{,}5 = 39{,}5$ Hz.",
     },
   ]),
 
