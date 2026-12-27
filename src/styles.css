@@ -387,7 +387,7 @@ a.topbar-status:hover { text-decoration: underline; }
 .sik-dogru .sik-not { color: color-mix(in srgb, var(--green) 80%, var(--text)); }
 .sik-yanlis .sik-not { color: color-mix(in srgb, var(--error) 80%, var(--text)); }
 .ok { color: color-mix(in srgb, var(--green) 80%, var(--text)); }
-.bad { color: var(--error); }
+.bad { color: color-mix(in srgb, var(--error) 80%, var(--text)); }
 .md pre.code { background: var(--pre-bg); border: 1px solid var(--pre-border); padding: 8px; overflow-x: auto; }
 .md p, .md li { line-height: 1.6; }
 /* Ders ve soru metnindeki tablolar: dar ekranda kendi içinde kayar */
@@ -1259,8 +1259,9 @@ body.boyutlaniyor-dikey { cursor: ns-resize; user-select: none; }
 .karma-bugun p, .karma-bolum > p, .karma-sonuc > p { margin: 0; }
 .karma .cip { padding: 5px 12px; border-radius: 16px; font-size: 13.5px; }
 .karma .secici-etiket { font-size: 13px; min-width: 52px; padding-top: 0; align-self: center; }
-.karma .secici-satir { flex-wrap: wrap; overflow: visible; }
+.karma .secici-satir, .bugun-satiri { flex-wrap: wrap; overflow: visible; }
 .cip-sayi { margin-left: 6px; font-size: 0.85em; color: var(--muted); }
+.cip[aria-pressed="true"] .cip-sayi { color: inherit; }
 .karma-bugun { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 0 2px; }
 .karma-bolum { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
 .karma-bolum .form-dugmeler { margin: 4px 0 0; }
@@ -1272,6 +1273,8 @@ body.boyutlaniyor-dikey { cursor: ns-resize; user-select: none; }
 .karma-soru { outline: none; }
 .karma-soru .question { margin: 0; }
 .karma-soru .q-num { display: none; } /* sıra numarası üst satırda yazar */
+/* Klavyeyle gelinen düğme yapışkan çubuğun altında kalmasın */
+.workspace-body:has(.karma-gezinti) { scroll-padding-bottom: 72px; }
 .karma-gezinti { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; background: var(--window); }
 .karma-sonuc { display: flex; flex-direction: column; gap: 14px; }
 .karma-sonuc h2 { font-size: 26px; outline: none; }

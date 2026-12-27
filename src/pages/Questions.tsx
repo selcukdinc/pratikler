@@ -144,7 +144,7 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
   // Doğru şık işaretlenir; adım adım çözümde yanlıştan sonra işaretlenmez, öğrenci adımlarla kendisi bulsun
   const dogruSik = result && (result.correct || !cozumParcalari(result.explanation ?? "").adimlar.length) ? result.dogruSik : undefined;
   const sikSinifi = (i: number) => (i === dogruSik ? "sik-dogru" : result && !result.correct && i === choice ? "sik-yanlis" : undefined);
-  // Şıkta Enter cevabı kontrol eder (boşluk doldurmadaki gibi)
+  // Enter cevabı kontrol eder; odak "Sonraki"ye geçtiği için aynı tuş onu da tetiklemesin
   const enter = (e: React.KeyboardEvent) => {
     if (e.key !== "Enter" || e.repeat || result) return;
     e.preventDefault();
@@ -260,7 +260,7 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
                 disabled={!!result}
                 onFocus={() => { sonBosluk.current = i; }}
                 onChange={(e) => setBlanks(blanks.map((x, j) => (j === i ? e.target.value : x)))}
-                onKeyDown={(e) => e.key === "Enter" && submit()}
+                onKeyDown={enter}
                 inputMode={q.type === "num" ? "text" : undefined}
                 autoComplete="off"
                 spellCheck={false}
@@ -577,7 +577,7 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
               </button>
             ))}
           </div>
-          <div className="secici-satir" role="group" aria-label="Bugün">
+          <div className="secici-satir bugun-satiri" role="group" aria-label="Bugün">
             <span className="secici-etiket">Bugün</span>
             {BUGUNLER.map(([b, ad], i) => (
               <button key={b} className="cip" aria-pressed={suzgec.durum === b} onClick={() => durumSec(b)}>

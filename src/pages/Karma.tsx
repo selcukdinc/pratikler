@@ -323,7 +323,8 @@ export function Karma({ topics }: { topics: Topic[] }) {
       {!bitti && (
         <div className="karma-gezinti" data-tur="karma-gezinti">
           <button className="il-dugme" onClick={() => setSira(sira - 1)} disabled={sira === 0}>Önceki</button>
-          <button ref={sonraki} className={`il-dugme${sonuclar.has(q!.id) ? " birincil" : ""}`} onClick={() => setSira(sira + 1)}>
+          <button ref={sonraki} className={`il-dugme${sonuclar.has(q!.id) ? " birincil" : ""}`} onClick={() => setSira(sira + 1)}
+            onKeyDown={(e) => { if (e.repeat && e.key === "Enter") e.preventDefault(); }}>
             {sira + 1 === sorular.length ? "Sonucu gör" : sonuclar.has(q!.id) ? "Sonraki soru" : "Boş geç"}
           </button>
         </div>

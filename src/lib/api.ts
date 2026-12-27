@@ -146,7 +146,11 @@ if (PRATIK_ID) {
 async function oturumIstegi<T>(path: string, body: unknown = {}): Promise<Sonuc<T>> {
   await kuyruguGonder();
   const r = await post<T>(path, body);
-  if (r.ok) oturumDegisti();
+  if (r.ok) {
+    oturumDegisti();
+    // Önceki kişinin sayıları ekranda kalmasın
+    durumlariKur({}, null);
+  }
   return r;
 }
 
@@ -175,9 +179,10 @@ export const api = {
   },
   // Kod soruları (FPGA): tek kullanımlık sınama ve tarayıcıdaki benzetimin izi
   sinama: (id: string) => post<Sinama>(`/questions/${encodeURIComponent(id)}/sinama`),
-  async sinamaGonder(id: string, iz: string[]) {
+  async sinamaGonder(soruId: string, id: string, iz: string[]) {
     const r = await post<KodSonucu>(`/sinama/${encodeURIComponent(id)}`, { iz });
     if (r.ok) {
+      durumIsle(soruId, r.data.correct);
       gunlukEsitle(r.data.gunluk);
       kutlamaBildir(r.data.gunluk);
       if (tekrar) tekrar.kirli = true;
