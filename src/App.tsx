@@ -219,7 +219,7 @@ function PratikApp() {
           {route.page === "pratik" && <Karma topics={topics} />}
           {sorularProps && (
             <div className="sayfa-tut" hidden={route.page !== "sorular"}>
-              <Questions topic={sorularProps.topic} hafta={sorularProps.hafta} topics={topics} />
+              <Questions topic={sorularProps.topic} hafta={sorularProps.hafta} topics={topics} gezinti={route} />
             </div>
           )}
           {route.page === "ders" && <Ders hafta={route.hafta} />}

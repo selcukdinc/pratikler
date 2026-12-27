@@ -20,7 +20,7 @@ const GENEL_ADIMLAR = [
   },
   {
     baslik: "2. Soru havuzunda ünite ünite çalış",
-    metin: "Bir ünite seç; soruları kaynak sırasıyla ya da karışık gör. Çözmediklerini ya da yanlış yaptıklarını süz. Her cevaptan sonra kaynağa dayanan kısa bir açıklama çıkar.",
+    metin: "Bir ünite seç; soruları kaynak sırasıyla ya da karışık gör. Çözmediklerini, yanlış yaptıklarını ya da yalnız bugün çözemediklerini süz. Her cevaptan sonra kaynağa dayanan kısa bir açıklama çıkar.",
     bag: { page: "sorular" } as const,
     bagMetni: "Soru havuzunu aç",
   },

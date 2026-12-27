@@ -83,7 +83,7 @@ function baslangic(): Promise<Baslangic> {
   bas ??= kuyruguGonder().then(() => get<Baslangic>(`/baslangic${PRATIK_ID ? `?gunluk=${yerelGunlukTekrar()}` : ""}`)).then((b) => {
     okunmamis = { deger: b.okunmamis, an: Date.now() };
     if (b.pratik) {
-      durumlariKur(b.pratik.durumlar, b.pratik.gunluk);
+      durumlariKur(b.pratik.durumlar, b.pratik.gunluk, b.pratik.bugun);
       tekrar = { gunluk: b.pratik.tekrarGunluk, n: b.pratik.tekrarSayisi, kirli: false };
     }
     return b;

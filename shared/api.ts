@@ -79,6 +79,8 @@ export interface AnswerResult {
   explanation: string | null;
   // Boşluk doldurmada her boşluğun doğru olup olmadığı, sırasıyla
   bosluklar?: boolean[];
+  // Çoktan seçmelide doğru şıkkın asıl sırası (tarayıcıda değerlendirilen cevaplarda)
+  dogruSik?: number;
   istatistik?: SoruIstatistigi;
   // Doğru cevaptan sonra bugünkü doğru sayısı ve hedef
   gunluk?: GunlukDurum;
@@ -109,6 +111,8 @@ export interface Baslangic {
     topics: Topic[];
     announcement: string | null;
     durumlar: SoruDurumlari;
+    // Aynı kuralla, yalnızca bugünkü (Türkiye saati) denemelere göre
+    bugun: SoruDurumlari;
     // Sayının hesaplandığı günlük tekrar sınırı (üyede hesaptaki, misafirde istekteki)
     tekrarSayisi: number;
     tekrarGunluk: number;

@@ -98,12 +98,17 @@ async function konular(c: Context<Env>): Promise<KonuCevabi> {
 
 app.get("/topics", async (c) => c.json(await konular(c)));
 
-async function soruDurumlari(c: Context<Env>, userId: string): Promise<SoruDurumlari> {
+async function soruDurumlari(c: Context<Env>, userId: string): Promise<{ durumlar: SoruDurumlari; bugun: SoruDurumlari }> {
   const { results } = await c.env.DB.prepare(
-    `SELECT a.question_id AS id, MAX(a.correct) AS dogru FROM attempts a JOIN questions q ON q.id = a.question_id
+    `SELECT a.question_id AS id, MAX(a.correct) AS dogru, MAX(CASE WHEN a.created_at >= ? THEN a.correct END) AS bugun
+     FROM attempts a JOIN questions q ON q.id = a.question_id
      WHERE a.user_id = ? AND ${pratikKosulu(pid(c))} GROUP BY a.question_id`,
-  ).bind(userId).all<{ id: string; dogru: number }>();
-  return Object.fromEntries(results.map((r) => [r.id, r.dogru ? "dogru" : "yanlis"]));
+  ).bind(bugunBasi(), userId).all<{ id: string; dogru: number; bugun: number | null }>();
+  const durum = (d: number | null) => (d ? "dogru" : "yanlis");
+  return {
+    durumlar: Object.fromEntries(results.map((r) => [r.id, durum(r.dogru)])),
+    bugun: Object.fromEntries(results.filter((r) => r.bugun !== null).map((r) => [r.id, durum(r.bugun)])),
+  };
 }
 
 // Sayfa açılışında gerekenlerin hepsi tek istekte: oturum, okunmamış sayıları ve pratikte
@@ -118,13 +123,13 @@ app.get("/baslangic", async (c) => {
   if (c.get("pratik")) {
     // Üyenin günlük tekrar sınırı hesabındadır; misafirinki tarayıcıdan gelir
     const tekrarGunluk = me?.kind === "member" && gunlukGecerli(me.gunlukTekrar) ? me.gunlukTekrar : gunlukSecimi(c.req.query("gunluk"));
-    const [k, durumlar, sayi, gunluk] = await Promise.all([
+    const [k, durum, sayi, gunluk] = await Promise.all([
       konular(c),
-      me ? soruDurumlari(c, me.id) : {},
+      me ? soruDurumlari(c, me.id) : { durumlar: {}, bugun: {} },
       me ? tekrarSayisi(c.env.DB, pid(c), c.get("havuz"), me.id, tekrarGunluk) : 0,
       me ? gunlukDurum(c.env.DB, pid(c), me.id, me.gunlukHedef) : { dogru: 0, hedef: VARSAYILAN_HEDEF },
     ]);
-    cevap.pratik = { ...k, durumlar, tekrarSayisi: sayi, tekrarGunluk, gunluk };
+    cevap.pratik = { ...k, ...durum, tekrarSayisi: sayi, tekrarGunluk, gunluk };
   }
   return c.json(cevap);
 });
@@ -308,7 +313,7 @@ app.get("/progress", async (c) => c.json(await konuIlerlemesi(c.env.DB, pid(c), 
 
 app.get("/questions/durum", async (c) => {
   const me = c.get("me");
-  return c.json<SoruDurumlari>(me ? await soruDurumlari(c, me.id) : {});
+  return c.json<SoruDurumlari>(me ? (await soruDurumlari(c, me.id)).durumlar : {});
 });
 
 app.get("/progress/ayrinti", async (c) => {

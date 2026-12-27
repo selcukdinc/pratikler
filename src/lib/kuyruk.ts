@@ -42,6 +42,13 @@ let durumlar: SoruDurumlari = {};
 let gunluk: GunlukDurum | null = null;
 let gunlukGunu = 0;
 
+// Yalnızca bugünkü cevaplara göre durumlar. Nesne her değişiklikte yenilenir (React
+// karşılaştırması için); gün değişince boş sayılır
+const BOS: SoruDurumlari = {};
+let bugun: SoruDurumlari = BOS;
+let bugunGunu = 0;
+const izleyenler = new Set<() => void>();
+
 const GUN_MS = 86_400_000;
 const TR_FARK = 3 * 3_600_000;
 // Türkiye saatine göre günün başlangıcı (sunucudaki bugunBasi ile aynı)
@@ -68,6 +75,25 @@ function yaz(l: Bekleyen[]) {
   }
 }
 
+export const bugunDurumlar = (): SoruDurumlari => (bugunGunu === gunBasi(Date.now()) ? bugun : BOS);
+
+export function bugunuIzle(f: () => void): () => void {
+  izleyenler.add(f);
+  // Sekme gece yarısını açık geçerse dünün sayıları ekranda kalmasın
+  const saat = setInterval(f, 60_000);
+  return () => {
+    izleyenler.delete(f);
+    clearInterval(saat);
+  };
+}
+
+function bugunIsle(id: string, dogru: boolean) {
+  const d = bugunDurumlar();
+  bugun = { ...d, [id]: dogru || d[id] === "dogru" ? "dogru" : "yanlis" };
+  bugunGunu = gunBasi(Date.now());
+  for (const f of izleyenler) f();
+}
+
 export function kuyruguKur(k: Kurulum) {
   kurulum = k;
   if (oku().length) zamanla();
@@ -76,13 +102,14 @@ export function kuyruguKur(k: Kurulum) {
 export const bekleyenSayisi = () => oku().length;
 
 // Açılışta sunucudan gelen durumlar; henüz gönderilmemiş cevaplar üstüne işlenir
-export function durumlariKur(d: SoruDurumlari, g: GunlukDurum | null) {
+export function durumlariKur(d: SoruDurumlari, g: GunlukDurum | null, b: SoruDurumlari = {}) {
   durumlar = { ...d };
   const bekleyen = oku();
-  for (const b of bekleyen) durumIsle(b.id, b.dogru);
-  const bugun = gunBasi(Date.now());
-  gunlukGunu = bugun;
-  gunluk = g && { hedef: g.hedef, dogru: g.dogru + bekleyen.filter((b) => b.dogru && b.at >= bugun).length };
+  gunlukGunu = bugunGunu = gunBasi(Date.now());
+  bugun = b;
+  for (const x of bekleyen) durumIsle(x.id, x.dogru, x.at);
+  gunluk = g && { hedef: g.hedef, dogru: g.dogru + bekleyen.filter((x) => x.dogru && x.at >= gunlukGunu).length };
+  for (const f of izleyenler) f();
 }
 
 export const yerelDurumlar = (): SoruDurumlari => ({ ...durumlar });
@@ -99,8 +126,9 @@ export function gunlukEsitle(g: GunlukDurum | undefined) {
 }
 
 // Sunucuda puanlanan cevaplar (kod soruları) da buradan işlenir
-export function durumIsle(id: string, dogru: boolean) {
+export function durumIsle(id: string, dogru: boolean, at = Date.now()) {
   durumlar[id] = dogru || durumlar[id] === "dogru" ? "dogru" : "yanlis";
+  if (at >= gunBasi(Date.now())) bugunIsle(id, dogru);
 }
 
 // Sorunun cevabını burada değerlendirir ve kuyruğa ekler. Soru cevap anahtarı
@@ -115,6 +143,7 @@ export function yerelCevapla(q: Question, answer: Answer): AnswerResult | null {
   }
   const correct = grade(q.type, anahtar.a, answer);
   const sonuc: AnswerResult = { correct, explanation: anahtar.e };
+  if (q.type === "mcq") sonuc.dogruSik = (anahtar.a as { index: number }).index;
   if (q.type === "fill" || q.type === "num") sonuc.bosluklar = boslukSonuclari(anahtar.a, answer, q.type) ?? undefined;
 
   // Toplamlar herkesin ilk denemesini sayar: bu kişinin ilk denemesiyse kendi cevabı eklenir.
@@ -226,6 +255,7 @@ export function sifirla() {
   kurulum = null;
   bellek = [];
   durumlar = {};
+  bugun = BOS;
   gunluk = null;
   if (zamanlayici !== null) clearTimeout(zamanlayici);
   zamanlayici = null;
