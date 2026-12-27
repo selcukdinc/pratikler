@@ -17,6 +17,7 @@ import { KutlamaBildirimi } from "./Kutlama";
 import { OlcekDugmeleri } from "./Olcek";
 import { useTamEn } from "../lib/tamEn";
 import { gorulmemisSayisi, hesapla, useSonGorulen, uyeRolu } from "../lib/yenilik";
+import { bugunSay, useBugun } from "../lib/bugun";
 import { GUNLUK_OLAYI, gunlukTekrar } from "../lib/tekrarAyar";
 import { sinavYetkisi, yoneticiMi } from "../lib/yetki";
 import { BAGIMSIZLIK_BASLIK, BAGIMSIZLIK_KISA, BAGIMSIZLIK_METNI } from "../lib/bagimsizlik";
@@ -260,11 +261,23 @@ function TanitimSeridi({ route }: { route: Route }) {
   };
   return (
     <div className="tanitim-seridi">
-      <span>Siteye yeni misin? Neler yapabileceğini iki dakikada gör:</span>
+      <span>Siteye yeni misin?</span>
       <a href={href({ page: "tanitim" })} onClick={kapat}>Nasıl kullanılır</a>
       {!aktifHavuz() && <span className="tanitim-bagimsiz">{BAGIMSIZLIK_KISA}</span>}
       <button className="icon" aria-label="Kapat" onClick={kapat}>×</button>
     </div>
+  );
+}
+
+// Üst çubuktaki durum yazısı: araç sayfaları kendi durumunu yazar, boştayken bugünün özeti görünür
+function Durum({ status = "Hazır" }: { status?: string }) {
+  const { dogru, yanlis, toplam } = bugunSay(useBugun());
+  if (status !== "Hazır" || !toplam) return <span className={`topbar-status${status === "Hazır" ? " bos" : ""}`}>{status}</span>;
+  return (
+    <a className="topbar-status" href={tabanaEkle(`/sorular?durum=${yanlis ? "bugun-yanlis" : "bugun-dogru"}`)}
+      title={yanlis ? "Bugün çözemediklerini aç" : "Bugün çözdüklerini aç"}>
+      Bugün {toplam} soru: <span className="ok">{dogru} doğru</span>, <span className={yanlis ? "bad" : undefined}>{yanlis} yanlış</span>
+    </a>
   );
 }
 
@@ -340,7 +353,7 @@ export function Shell({ route, currentWeek, title, status, duyuru, children }: P
           <img src={LOGO} alt="" width={18} height={18} />
           <span className="brand-ad">{SITE_ADI}</span>
         </a>
-        <span className="topbar-status">{status}</span>
+        <Durum status={status} />
         {yeniSayisi > 0 && route.page !== "yenilikler" && (
           <a className="yeni-isareti" href={tabanaEkle("/yenilikler")} title="Son ziyaretinden sonra eklenenler">
             Yeni <span className="sayi-rozeti">{yeniSayisi}</span>

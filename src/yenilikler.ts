@@ -24,6 +24,19 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 85,
+    tarih: "2026-12-27",
+    baslik: "Bugünkü çalışman ve daha rahat bir test ekranı",
+    maddeler: [
+      "Soru havuzunda **Bugün** süzgeci var: bugün çözdüklerin, çözemediklerin ve henüz bakmadıkların. Eski cevapların bu sayılara karışmaz.",
+      "Üst çubukta bugün kaç soru cevapladığın, kaçının doğru kaçının yanlış olduğu yazar. Üstüne basınca bugün çözemediklerin açılır.",
+      "Karma testin başında bugünkü yanlışlarını tek düğmeyle yeniden çözersin. **Final Hazırlık** bugün baktığın soruları işaretler ve kalanlarla devam eder; ertesi gün baştan başlar.",
+      "Sorular ve şıklar daha büyük; şıkkın bütün satırına basabilirsin. Cevaptan sonra seçtiğin ve doğru olan şık yerinde işaretlenir.",
+      "Testte **Sonraki soru** düğmesi hep görünür, klavyede Enter ile de ilerlersin. Önceki soruya dönünce cevabın ve açıklaması yerinde durur.",
+      "Test bitince yanlışların açıklamalarıyla aynı sayfada listelenir; yanlışlarını yeniden çözebilir ya da boş bıraktıklarınla devam edebilirsin.",
+    ],
+  },
+  {
     pr: 84,
     tarih: "2026-12-27",
     baslik: "Girişimcilik: 80 soruluk Final Hazırlık testi",

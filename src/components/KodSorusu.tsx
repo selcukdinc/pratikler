@@ -152,7 +152,7 @@ export function KodSorusu({ id, bilgi, onSonuc }: { id: string; bilgi: KodBilgis
       );
     }
     setDurum("gonderim");
-    const g = await api.sinamaGonder(s.data.id, izOku(r.log));
+    const g = await api.sinamaGonder(id, s.data.id, izOku(r.log));
     setDurum(null);
     if (!g.ok) return setHata(g.hata.error);
     setSonuc(g.data);

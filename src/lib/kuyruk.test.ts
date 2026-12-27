@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { KuyrukCevabi, Question } from "../../shared/api";
 import { perdele } from "../../shared/perde";
 import {
-  ESIK, bekleyenSayisi, durumlariKur, kuyruguGonder, kuyruguKur, sifirla, yerelCevapla, yerelCozum, yerelDurumlar, type GonderimSonucu,
+  ESIK, bekleyenSayisi, bugunDurumlar, durumlariKur, kuyruguGonder, kuyruguKur, sifirla, yerelCevapla, yerelCozum, yerelDurumlar, type GonderimSonucu,
 } from "./kuyruk";
 
 const soru = (id: string, ek: Partial<Question> = {}, anahtar: unknown = { index: 1 }, aciklama: string | null = "Çünkü öyle."): Question => ({
@@ -76,6 +76,33 @@ describe("cevap kuyruğu", () => {
   it("yazma sorusunun örnek çözümünü soruyla gelen açıklamadan verir", () => {
     expect(yerelCozum(soru("s1", { type: "yaz" }, {}, "Örnek çözüm"))).toBe("Örnek çözüm");
     expect(yerelCozum(soru("s1", { cozum: undefined }))).toBeNull();
+  });
+
+  it("bugünkü durum geçmişe bakmaz; bugün bir kez doğruysa doğru kalır", () => {
+    durumlariKur({ s1: "dogru", s2: "yanlis" }, null, { s2: "yanlis" });
+    yerelCevapla(soru("s1"), { index: 0 });
+    expect(bugunDurumlar()).toEqual({ s1: "yanlis", s2: "yanlis" });
+    expect(yerelDurumlar().s1).toBe("dogru");
+    yerelCevapla(soru("s1"), { index: 1 });
+    yerelCevapla(soru("s1"), { index: 0 });
+    expect(bugunDurumlar()).toEqual({ s1: "dogru", s2: "yanlis" });
+  });
+
+  it("gece yarısından (Türkiye saati) sonra dünün cevapları bugün sayılmaz", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-27T23:59:00+03:00"));
+    durumlariKur({}, null, { s0: "dogru" });
+    yerelCevapla(soru("s1"), { index: 1 });
+    expect(Object.keys(bugunDurumlar())).toEqual(["s0", "s1"]);
+    vi.setSystemTime(new Date("2026-12-28T00:01:00+03:00"));
+    expect(bugunDurumlar()).toEqual({});
+    yerelCevapla(soru("s2"), { index: 0 });
+    expect(bugunDurumlar()).toEqual({ s2: "yanlis" });
+    // Gönderilmemiş cevaplar açılışta kendi gününe göre işlenir
+    durumlariKur({}, null, {});
+    expect(bugunDurumlar()).toEqual({ s2: "yanlis" });
+    expect(yerelDurumlar()).toEqual({ s1: "dogru", s2: "yanlis" });
+    vi.useRealTimers();
   });
 
   it("eşik dolunca cevaplar tek istekte gider", async () => {

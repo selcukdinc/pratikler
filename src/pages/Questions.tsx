@@ -1,17 +1,18 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
-import { Cozum } from "../components/Cozum";
+import { Cozum, cozumParcalari } from "../components/Cozum";
 import { PRATIK, uniteBul } from "../lib/pratik";
 import { doneminiBul, donemliMi } from "../dersler";
 import { DONEM_ADI, DONEMLER } from "../dersler/tipler";
 import { api } from "../lib/api";
 import { uye, useOturum } from "../lib/oturum";
 import { Markdown, inline } from "../components/Markdown";
-import { href, tabanaEkle } from "../lib/router";
+import { href, tabanaEkle, type Route } from "../lib/router";
 import { boslukEtiketi, bosluklariAyir } from "../lib/bosluk";
 import { enUzunSatir, koduAyir, SUTUNA_SIGAN } from "../lib/kodAyir";
 import { sonucCumlesi } from "../lib/sonuc";
 import { bolumId, soruBolumu } from "../dersler/bolumBul";
-import { benzerleriAyikla } from "../../shared/benzerler";
+import { BUGUNLER, bugunSuz, useBugun, type BugunSecimi } from "../lib/bugun";
+import { bugunDurumlar } from "../lib/kuyruk";
 import type { AnswerResult, Etiket, Question, SoruDurumlari, SoruIstatistigi, Topic } from "../../shared/api";
 import type { Answer, OzDegerlendirme } from "../../shared/grade";
 import { SembolKlavyesi, sembolEkle } from "../components/SembolKlavyesi";
@@ -140,6 +141,16 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
     setOdak(null);
   }, [odak]);
 
+  // Doğru şık işaretlenir; adım adım çözümde yanlıştan sonra işaretlenmez, öğrenci adımlarla kendisi bulsun
+  const dogruSik = result && (result.correct || !cozumParcalari(result.explanation ?? "").adimlar.length) ? result.dogruSik : undefined;
+  const sikSinifi = (i: number) => (i === dogruSik ? "sik-dogru" : result && !result.correct && i === choice ? "sik-yanlis" : undefined);
+  // Enter cevabı kontrol eder; odak "Sonraki"ye geçtiği için aynı tuş onu da tetiklemesin
+  const enter = (e: React.KeyboardEvent) => {
+    if (e.key !== "Enter" || e.repeat || result) return;
+    e.preventDefault();
+    void submit();
+  };
+
   const answer: Answer | null =
     q.type === "tf" ? (tf === null ? null : { value: tf })
     : q.type === "mcq" ? (choice === null ? null : { index: choice })
@@ -209,22 +220,24 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
       <SoruMetni metin={metin} />
 
       {q.type === "tf" && (
-        <div className="choices">
+        <div className="choices sik-listesi" onKeyDown={enter}>
           {[true, false].map((v) => (
-            <label key={String(v)}>
+            <label key={String(v)} className={result && tf !== null ? (v === (result.correct === tf) ? "sik-dogru" : v === tf ? "sik-yanlis" : undefined) : undefined}>
               <input type="radio" name={q.id} checked={tf === v} onChange={() => setTf(v)} disabled={!!result} />
               {v ? "Doğru" : "Yanlış"}
+              {result && tf === v && <span className="sik-not">{result.correct ? "✓" : "✗"} seçtiğin</span>}
             </label>
           ))}
         </div>
       )}
 
       {q.type === "mcq" && (
-        <div className="choices">
+        <div className="choices sik-listesi" onKeyDown={enter}>
           {sira.map((i, yer) => (
-            <label key={i}>
+            <label key={i} className={sikSinifi(i)}>
               <input type="radio" name={q.id} checked={choice === i} onChange={() => setChoice(i)} disabled={!!result} />
               <span className="choice-letter">{String.fromCharCode(65 + yer)})</span> <span>{inline(q.payload.choices![i]!, true)}</span>
+              {result && (i === dogruSik || i === choice) && <span className="sik-not">{i === dogruSik ? "✓ doğru" : "✗ seçtiğin"}</span>}
             </label>
           ))}
         </div>
@@ -247,7 +260,7 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
                 disabled={!!result}
                 onFocus={() => { sonBosluk.current = i; }}
                 onChange={(e) => setBlanks(blanks.map((x, j) => (j === i ? e.target.value : x)))}
-                onKeyDown={(e) => e.key === "Enter" && submit()}
+                onKeyDown={enter}
                 inputMode={q.type === "num" ? "text" : undefined}
                 autoComplete="off"
                 spellCheck={false}
@@ -298,10 +311,10 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
       <footer>
         {result ? (
           <>
-            <strong className={result.correct ? "ok" : "bad"}>{sonucCumlesi(q.type, result.correct, tf, bosSonuc, dogruBosluk, oz)}</strong>
+            <strong role="status" className={`sonuc-satiri ${result.correct ? "ok" : "bad"}`}>{sonucCumlesi(q.type, result.correct, tf, bosSonuc, dogruBosluk, oz)}</strong>
             {result.explanation && q.type !== "yaz" && <Cozum key={result.explanation} text={result.explanation} />}
-            {result.istatistik && <Istatistik i={result.istatistik} secilen={choice} sira={sira} />}
             <button onClick={reset}>{!result.correct && dogruBosluk > 0 ? "Yanlış boşlukları düzelt" : "Tekrar dene"}</button>
+            {result.istatistik && <Istatistik i={result.istatistik} secilen={choice} sira={sira} />}
           </>
         ) : q.type === "yaz" ? (
           cozum === null ? (
@@ -341,28 +354,28 @@ export function karistir(n: number): number[] {
 function Istatistik({ i, secilen, sira }: { i: SoruIstatistigi; secilen: number | null; sira: number[] }) {
   if (!i.kisi) return null;
   const toplam = i.siklar?.reduce((a, b) => a + b, 0) ?? 0;
+  const oran = (
+    <>İlk denemesinde doğru cevaplayanlar: <strong>%{Math.round((i.ilkDogru / i.kisi) * 100)}</strong> ({i.kisi} kişi denedi)</>
+  );
+  if (!i.siklar || !toplam) return <p className="soru-istatistik">{oran}</p>;
   return (
-    <div className="soru-istatistik">
-      <p>
-        İlk denemesinde doğru cevaplayanlar: <strong>%{Math.round((i.ilkDogru / i.kisi) * 100)}</strong> ({i.kisi} kişi denedi)
-      </p>
-      {i.siklar && toplam > 0 && <p className="hint">Şıkların ilk denemelerde seçilme oranı:</p>}
-      {i.siklar && toplam > 0 && (
-        <ul className="sik-dagilimi" aria-label="İlk denemelerde şıkların seçilme oranı">
-          {sira.map((j, yer) => {
-            const n = i.siklar![j] ?? 0;
-            const pct = Math.round((n / toplam) * 100);
-            return (
-              <li key={j} className={secilen === j ? "secilen" : undefined}>
-                <span className="choice-letter">{String.fromCharCode(65 + yer)})</span>
-                <div className="bar" aria-hidden="true"><div style={{ width: `${pct}%` }} /></div>
-                <span>%{pct}{secilen === j ? " · senin seçimin" : ""}</span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
+    <details className="soru-istatistik">
+      <summary>{oran}</summary>
+      <p className="hint">Şıkların ilk denemelerde seçilme oranı:</p>
+      <ul className="sik-dagilimi" aria-label="İlk denemelerde şıkların seçilme oranı">
+        {sira.map((j, yer) => {
+          const n = i.siklar![j] ?? 0;
+          const pct = Math.round((n / toplam) * 100);
+          return (
+            <li key={j} className={secilen === j ? "secilen" : undefined}>
+              <span className="choice-letter">{String.fromCharCode(65 + yer)})</span>
+              <div className="bar" aria-hidden="true"><div style={{ width: `${pct}%` }} /></div>
+              <span>%{pct}{secilen === j ? " · senin seçimin" : ""}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 
@@ -406,8 +419,9 @@ function KonuSecici({ topics, topic, hafta }: { topics: Topic[]; topic?: string;
   );
 }
 
-type Durum = "tumu" | "cozulmemis" | "yanlis" | "dogru";
+type Durum = "tumu" | "cozulmemis" | "yanlis" | "dogru" | BugunSecimi;
 const DURUMLAR: [Durum, string][] = [["cozulmemis", "Çözmediklerim"], ["tumu", "Tümü"], ["yanlis", "Yanlışlarım"], ["dogru", "Doğrularım"]];
+const bugunSecimi = (d: Durum): BugunSecimi | "" => BUGUNLER.find(([b]) => b === d)?.[0] ?? "";
 // Havuz açılınca çözülen sorular gizlenir; derste ya da tekrarda çözülenler de sayılır
 const VARSAYILAN_DURUM: Durum = "cozulmemis";
 const TURLER: [string, string][] = [["", "Tüm türler"], ["tf", "Doğru/Yanlış"], ["mcq", "Çoktan seçmeli"], ["fill", "Boşluk doldurma"], ["num", "Sayısal"], ["yaz", "Yazma (klasik)"], ["code", "Kod"]];
@@ -443,7 +457,7 @@ function suzgecOku(): Suzgec {
   const durum = p.get("durum") as Durum;
   const zorluk = Number(p.get("zorluk"));
   return {
-    durum: DURUMLAR.some(([d]) => d === durum) ? durum : VARSAYILAN_DURUM,
+    durum: DURUMLAR.some(([d]) => d === durum) || bugunSecimi(durum) ? durum : VARSAYILAN_DURUM,
     kaynak: KAYNAKLAR.some(([k]) => k === p.get("kaynak")) ? (p.get("kaynak") as KaynakSecimi) : "",
     sira: p.get("sira") === "kitap" ? "kitap" : "karisik",
     tur: TURLER.some(([t]) => t === p.get("tur")) ? p.get("tur")! : "",
@@ -468,12 +482,17 @@ function suzgecYaz(s: Suzgec) {
 
 const sade = (x: string) => x.toLocaleLowerCase("tr").replace(/[~`*]/g, "");
 
-export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: number; topics: Topic[] }) {
+// gezinti: her sayfa geçişinde yenilenen rota (sayfa gizliyken de açık kalır)
+export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; hafta?: number; topics: Topic[]; gezinti: Route }) {
   const { me, epostaAcik } = useOturum();
   const [questions, setQuestions] = useState<Question[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Durumlar sayfa açılırken bir kez alınır; çözdükçe liste kaymasın diye canlı güncellenmez
   const [durumlar, setDurumlar] = useState<SoruDurumlari | null>(null);
+  // Bugünkü durumlar: sayılar canlıdır, liste ise durumlar gibi süzgeç seçilince yenilenir
+  const bugun = useBugun();
+  const [bugunAn, setBugunAn] = useState<SoruDurumlari>({});
+  const durumlariAl = () => api.soruDurumlari().then((d) => (setDurumlar(d), setBugunAn(bugunDurumlar())), () => setDurumlar({}));
   const [suzgec, setSuzgec] = useState<Suzgec>(suzgecOku);
   // Karışık sırada her sorunun yeri; sorular yüklenince ve "Yeniden karıştır"da yenilenir
   const [karisim, setKarisim] = useState<Map<string, number>>(new Map());
@@ -490,8 +509,15 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
       yenidenKaristir(liste);
       setQuestions(liste);
     }, (e) => setError(String(e)));
-    api.soruDurumlari().then(setDurumlar, () => setDurumlar({}));
-  }, [topic, hafta]);
+    void durumlariAl();
+  }, [topic, hafta]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Açık kalan havuza süzgeçli bir bağlantıyla dönülürse (?durum=) o süzgeç uygulanır
+  useEffect(() => {
+    if (gezinti.page !== "sorular" || !new URLSearchParams(location.search).has("durum")) return;
+    setSuzgec(suzgecOku());
+    void durumlariAl();
+  }, [gezinti]);
 
   const degistir = (yeni: Partial<Suzgec>) => {
     const s = { ...suzgec, ...yeni };
@@ -499,14 +525,24 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
     suzgecYaz(s);
   };
 
+  const durumSec = (durum: Durum) => {
+    degistir({ durum });
+    void durumlariAl();
+  };
+
   // Aynı bilgiyi soran ikizlerden yalnızca biri listelenir (shared/benzerler.ts)
-  const tekil = useMemo(() => questions && benzerleriAyikla(questions, (id) => durumlar?.[id] !== undefined, PRATIK.benzerler), [questions, durumlar]);
+  const denendi = (id: string) => durumlar?.[id] !== undefined;
+  const tekil = useMemo(() => questions && bugunSuz(questions, "", {}, denendi, PRATIK.benzerler), [questions, durumlar]); // eslint-disable-line react-hooks/exhaustive-deps
+  const bugunSayilari = useMemo(
+    () => questions && BUGUNLER.map(([b]) => bugunSuz(questions, b, bugun, denendi, PRATIK.benzerler).length),
+    [questions, durumlar, bugun], // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
   const gorunen = useMemo(() => {
     if (!questions) return null;
     const ara = sade(suzgec.ara.trim());
     // Kaynak önce süzülür: ikizin öbür kaynaktaki eşi, seçilen kaynağın sorusunu düşürmesin
-    const kaynaktan = benzerleriAyikla(questions.filter((q) => kaynagaUyar(q, suzgec.kaynak)), (id) => durumlar?.[id] !== undefined, PRATIK.benzerler);
+    const kaynaktan = bugunSuz(questions.filter((q) => kaynagaUyar(q, suzgec.kaynak)), bugunSecimi(suzgec.durum), bugunAn, denendi, PRATIK.benzerler);
     const suzulen = kaynaktan.filter((q) => {
       const d = durumlar?.[q.id];
       if (suzgec.durum === "cozulmemis" && d === "dogru") return false;
@@ -518,7 +554,7 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
     });
     if (suzgec.sira === "karisik") suzulen.sort((a, b) => (karisim.get(a.id) ?? 0) - (karisim.get(b.id) ?? 0));
     return suzulen;
-  }, [questions, durumlar, suzgec, karisim]);
+  }, [questions, durumlar, bugunAn, suzgec, karisim]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Yanlışlar listesinden gelen #soru-<id> bağlantısı, sorular yüklenince o soruya kaydırır
   useEffect(() => {
@@ -534,9 +570,19 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
       {questions && questions.length > 0 && (
         <div className="soru-suzgec" role="search">
           <div className="secici-satir" role="group" aria-label="Durum" data-tur="soru-durum">
+            <span className="secici-etiket">Genel</span>
             {DURUMLAR.map(([d, ad]) => (
-              <button key={d} className="cip" aria-pressed={suzgec.durum === d} onClick={() => degistir({ durum: d })}>
+              <button key={d} className="cip" aria-pressed={suzgec.durum === d} onClick={() => durumSec(d)}>
                 {ad}
+              </button>
+            ))}
+          </div>
+          <div className="secici-satir bugun-satiri" role="group" aria-label="Bugün">
+            <span className="secici-etiket">Bugün</span>
+            {BUGUNLER.map(([b, ad], i) => (
+              <button key={b} className="cip" aria-pressed={suzgec.durum === b} onClick={() => durumSec(b)}>
+                {ad}
+                <span className="cip-sayi">{bugunSayilari![i]}</span>
               </button>
             ))}
           </div>
@@ -581,10 +627,7 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
             {suzuluyor
               ? `${tekil!.length} sorudan ${gorunen.length} tanesi gösteriliyor. `
               : `${tekil!.length} soru, ${cozulen} tanesini çözdün${cozulen ? "; çözdüklerin gizli, görmek için Tümü'ne bas" : ""}. `}
-            Sorular karışık sırayla, şıklar da her açılışta karışık gelir; cevaplar sunucuda kontrol edilir.{" "}
-            {uye(me) ? (
-              "İlerlemen hesabına kaydedilir."
-            ) : (
+            {!uye(me) && (
               <>
                 Giriş yapmadan da çözebilirsin; ilerlemen bu tarayıcıda misafir olarak saklanır.
                 {epostaAcik ? <> <a href={tabanaEkle("/kayit")}>Hesap açarsan</a> bu ilerleme hesabına taşınır.</> : " Hesap açma yakında açılacak; o zaman bu ilerleme hesabına taşınabilecek."}
@@ -594,7 +637,7 @@ export function Questions({ topic, hafta, topics }: { topic?: string; hafta?: nu
           </p>
           {gorunen.length === 0 && (
             <p className="empty">
-              {suzgec.durum === "cozulmemis" ? "Burada çözmediğin soru kalmamış." : suzgec.durum === "yanlis" ? "Burada yanlış yaptığın soru yok." : "Bu süzgeçlere uyan soru yok."}
+              {suzgec.durum === "cozulmemis" ? "Burada çözmediğin soru kalmamış." : suzgec.durum === "yanlis" ? "Burada yanlış yaptığın soru yok." : suzgec.durum === "bugun-yanlis" ? "Burada bugün çözemediğin soru yok." : suzgec.durum === "bugun-dogru" ? "Burada bugün çözdüğün soru yok." : "Bu süzgeçlere uyan soru yok."}
             </p>
           )}
           {gorunen.map((q, i) => (
