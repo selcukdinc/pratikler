@@ -1,0 +1,138 @@
+// Yapay Sinir Ağları (pratikler.selcukdinc.dev/ysa): "Yapay Sinir Ağlarına Giriş" dersinin
+// on sunumu, 2020 vize ve final soruları ve iki soru derlemesi. Hesaplar hesap.ts'te
+// yapılır ve ysa.test.ts'te sınanır. Ondalıklar sınavdaki gibi noktayla yazılır.
+import type { PratikMeta } from "../tipler.ts";
+
+export const ysa: PratikMeta = {
+  id: "ysa",
+  alt: "ysa",
+  yol: "ysa",
+  ad: "Yapay Sinir Ağları",
+  alan: "Mühendislik",
+  aciklama:
+    "Perceptron ve ADALINE'dan geri yayılıma, SOM, LVQ, ART, Elman ve Hopfield ağlarına şekilli anlatımlar, adım adım çözülen hesap soruları ve çıkmış sorular.",
+  kaynakAdi: "Yapay Sinir Ağlarına Giriş ders sunumları ve çıkmış sorular",
+  kaynakAciklamasi:
+    "Anlatımlar ve **Sunum** etiketli sorular dersin on sunumundaki bilgiden **kendi cümlelerimizle** yazıldı; formüller ve gösterim (NET, B, Ç, E, λ, α) sunumlardaki gibidir. **Çıkmış** etiketli sorular 2020 vize ve final sınavından ve iki soru derlemesinden gelir. Bu soruların cevapları yeniden çözüldü; anahtarı yanlış olan ya da tek doğru cevabı bulunmayan sorular alınmadı, yoruma açık olanlarda açıklama bunu söyler.\n\n" +
+    "Bütün sayısal cevaplar programla yeniden hesaplandı. Sayılar sınav kâğıdındaki gibi noktayla yazılır (0.5); tek sayılı cevapta virgül de kabul edilir, köşeli parantezli dizide nokta kullanılır.",
+  tanitim: {
+    baslik: "Yapay sinir ağlarını elle hesaplayarak öğren",
+    giris:
+      "Yapay Sinir Ağları Pratik, giriş düzeyindeki YSA dersi için ücretsiz ve açık kaynaklı bir çalışma sitesi. Ağırlık güncelleme, geri yayılım, kazanan hücre ve ART hesapları adım adım çözülür; perceptron ve SOM/LVQ şekillerinde adımları kendin ilerletebilirsin.",
+    kitleler: [
+      { baslik: "YSA dersini alan öğrenciler", metin: "Vize ve final sorularının kalıbını tanı: perceptron ve ADALINE eğitimi, bir geri yayılım adımı, ağ türlerini açıklama." },
+      { baslik: "Hesapta takılanlar", metin: "Her sayısal soruda çözüm adımları sırayla açılır; hangi formülün hangi adımda kullanıldığını gör." },
+      { baslik: "Makine öğrenmesine yeni başlayanlar", metin: "Bugünkü derin ağların altındaki temel fikirleri iki girdili küçük ağlarla öğren." },
+    ],
+  },
+  bagimsizlikNotu: "Bu site dersi veren öğretim elemanı ya da üniversite tarafından hazırlanmamıştır; sorular ve anlatımlar ders sunumlarından bağımsız olarak yazılmıştır.",
+  uniteAdi: "ünite",
+  uniteKisa: "Ü",
+  yayinda: true,
+  latex: true,
+  logo: "/logolar/ysa.svg",
+  etiketler: [
+    { id: "final", ad: "Final Hazırlık", renk: "ders", hazirTest: true, aciklama: "Finalde çıkması beklenen sorular: 2020 finalinin konuları, vize sonrası üniteler ve tekrar eden hesaplar" },
+    { id: "cikmis", ad: "Çıkmış", renk: "cikmis", gercek: true, aciklama: "2020 vize ve final sınavının ve iki soru derlemesinin soruları" },
+    { id: "hesap", ad: "Hesap", renk: "kitap", hazirTest: true, aciklama: "Cevabı verilen değerlerden hesaplanan soru: NET, çıktı, hata, yeni ağırlık, uzaklık" },
+    { id: "sunum", ad: "Sunum", renk: "ders", aciklama: "Ders sunumundaki bilgiden kendi cümlelerimizle türetilmiş soru" },
+  ],
+  uniteler: [
+    { no: 1, baslik: "Yapay Zekâ ve YSA'ya Giriş" },
+    { no: 2, baslik: "Yapay Sinir Hücresi ve Aktivasyon Fonksiyonları" },
+    { no: 3, baslik: "Ağ Yapısı, Öğrenme ve Eğitim" },
+    { no: 4, baslik: "Perceptron" },
+    { no: 5, baslik: "ADALINE ve MADALINE" },
+    { no: 6, baslik: "Çok Katmanlı Algılayıcı ve Geri Yayılım" },
+    { no: 7, baslik: "ÇKA Çözümlü Örnekler ve Uygulama" },
+    { no: 8, baslik: "SOM ve LVQ" },
+    { no: 9, baslik: "ART Ağları" },
+    { no: 10, baslik: "Elman ve Hopfield Ağları" },
+  ],
+  kavramlar: {
+    "u1-yz": { ad: "Yapay zekâ, uzman sistem ve makine öğrenmesi" },
+    "u1-tanim": { ad: "YSA'nın tanımı ve uygulama alanları" },
+    "u1-tarih": { ad: "YSA'nın tarihi" },
+    "u1-ozellik": { ad: "YSA'nın genel özellikleri" },
+    "u1-dezavantaj": { ad: "YSA'nın dezavantajları" },
+
+    "u2-biyolojik": { ad: "Biyolojik sinir hücresi" },
+    "u2-yapi": { ad: "Yapay sinir hücresinin elemanları" },
+    "u2-toplama": { ad: "Toplama fonksiyonları ve NET girdi" },
+    "u2-aktivasyon": { ad: "Aktivasyon fonksiyonları" },
+    "u2-secim": { ad: "Aktivasyon fonksiyonunun seçimi ve türevi" },
+
+    "u3-katman": { ad: "Giriş, ara ve çıkış katmanı" },
+    "u3-baglanti": { ad: "İleri ve geri beslemeli ağlar" },
+    "u3-ogrenme": { ad: "Danışmanlı, danışmansız ve destekleyici öğrenme" },
+    "u3-zaman": { ad: "Statik ve dinamik öğrenme" },
+    "u3-egitim": { ad: "Eğitim, test ve genelleme" },
+    "u3-bilgi": { ad: "Bilginin ağırlıklarda saklanması" },
+    "u3-kural": { ad: "Öğrenme kuralları" },
+
+    "u4-tek": { ad: "Tek katmanlı algılayıcı ve bias" },
+    "u4-kural": { ad: "Perceptron öğrenme kuralı" },
+    "u4-epok": { ad: "Perceptronu epok epok eğitme" },
+    "u4-sinir": { ad: "Karar doğrusu, doğrusal ayrılabilirlik ve XOR" },
+
+    "u5-adaline": { ad: "ADALINE'ın yapısı ve en küçük kareler" },
+    "u5-delta": { ad: "Delta kuralı" },
+    "u5-epok": { ad: "ADALINE'ı epok epok eğitme" },
+    "u5-madaline": { ad: "MADALINE" },
+
+    "u6-yapi": { ad: "ÇKA'nın yapısı ve genelleştirilmiş delta kuralı" },
+    "u6-ileri": { ad: "İleri doğru hesaplama" },
+    "u6-hata": { ad: "Çıktı hatası ve toplam hata" },
+    "u6-cikti": { ad: "Çıktı katmanı δ'sı, ağırlık değişimi ve momentum" },
+    "u6-ara": { ad: "Ara katman δ'sı ve girdi ağırlıkları" },
+    "u6-ornek": { ad: "3-2-2 ağında tam bir geri yayılım adımı" },
+
+    "u7-xor": { ad: "Bias'lı XOR ağında geri yayılım" },
+    "u7-final": { ad: "2-2-2 ağında final tipi geri yayılım" },
+    "u7-performans": { ad: "Performans ölçümü ve ezberleme" },
+    "u7-veri": { ad: "Örnek seçimi, sayısal gösterim ve ölçekleme" },
+    "u7-parametre": { ad: "Başlangıç değerleri, öğrenme ve momentum katsayısı" },
+    "u7-sunum": { ad: "Örnek sunumu, güncelleme zamanı ve durdurma" },
+    "u7-boyut": { ad: "Ara katman boyutu, büyütme ve budama" },
+
+    "u8-som": { ad: "SOM'un yapısı" },
+    "u8-kazanan": { ad: "Kazanan elemanın bulunması" },
+    "u8-guncelle": { ad: "Kohonen kuralı ve komşuluk" },
+    "u8-lvq": { ad: "LVQ'nun yapısı" },
+    "u8-lvq-kural": { ad: "LVQ öğrenme kuralı" },
+    "u8-turev": { ad: "LVQ2, cezalı LVQ ve LVQ-X" },
+
+    "u9-tanim": { ad: "ART'ın özellikleri ve bellek türleri" },
+    "u9-yapi": { ad: "ART'ın yapısı ve çalışma mantığı" },
+    "u9-algoritma": { ad: "ART1 algoritması ve benzerlik testi" },
+    "u9-ornek": { ad: "ART1 çözümlü örnek" },
+    "u9-tur": { ad: "ART türleri ve diğer ağlardan farkı" },
+
+    "u10-geri": { ad: "Tam ve kısmi geri dönüşümlü ağlar" },
+    "u10-elman": { ad: "Elman ağının yapısı" },
+    "u10-elman-hesap": { ad: "Elman ağının çalışması ve eğitimi" },
+    "u10-hopfield": { ad: "Hopfield ağının yapısı ve türleri" },
+    "u10-hopfield-hesap": { ad: "Hopfield ağırlıkları ve çıktı hesabı" },
+  },
+  terimler: [
+    { tr: "yapay sinir ağı", en: "artificial neural network", aciklama: "Örneklerden öğrenen, birbirine ağırlıklı bağlarla bağlı işlem elemanlarından oluşan bilgisayar sistemi" },
+    { tr: "işlem elemanı", en: "processing element", aciklama: "Yapay sinir hücresi; proses elemanı ya da nöron da denir" },
+    { tr: "ağırlık", en: "weight", aciklama: "Bir girişin çıkışa ne kadar ve hangi yönde etki ettiğini gösteren sayı" },
+    { tr: "bias", en: "bias", aciklama: "Girişi her zaman 1 olan, ağırlığı eğitilebilen ek giriş" },
+    { tr: "aktivasyon fonksiyonu", en: "activation function", aciklama: "NET girdiyi hücrenin çıktısına çeviren fonksiyon" },
+    { tr: "öğrenme katsayısı", en: "learning rate", aciklama: "Her adımda ağırlıkların ne kadar değişeceğini belirleyen sayı (η, λ ya da α)" },
+    { tr: "momentum", en: "momentum", aciklama: "Bir önceki ağırlık değişiminin belirli bir oranını yeni değişime ekleyen terim" },
+    { tr: "epok", en: "epoch", aciklama: "Eğitim setindeki bütün örneklerin ağa bir kez gösterilmesi" },
+    { tr: "danışmanlı öğrenme", en: "supervised learning", aciklama: "Her girdiyle birlikte beklenen çıktının da verildiği öğrenme" },
+    { tr: "danışmansız öğrenme", en: "unsupervised learning", aciklama: "Yalnızca girdilerin verildiği, ağın örnekleri kendi grupladığı öğrenme" },
+    { tr: "geri yayılım", en: "backpropagation", aciklama: "Çıktıdaki hatanın ağırlıklar üzerinden geriye dağıtılması" },
+    { tr: "ileri beslemeli", en: "feedforward", aciklama: "Bilginin yalnızca girişten çıkışa doğru aktığı ağ yapısı" },
+    { tr: "kazanan hepsini alır", en: "winner takes all", aciklama: "Yarışı kazanan elemanın çıktısının 1, ötekilerin 0 olması" },
+    { tr: "referans vektörü", en: "reference vector", aciklama: "LVQ'da bir Kohonen elemanının giriş ağırlıklarından oluşan vektör" },
+    { tr: "benzerlik katsayısı", en: "vigilance parameter", aciklama: "ART'ta girdinin var olan sınıfa kabul edilme eşiği (ρ)" },
+    { tr: "içerik elemanı", en: "context unit", aciklama: "Elman ağında ara katmanın önceki çıktısını saklayan eleman" },
+    { tr: "ezberleme", en: "overfitting", aciklama: "Ağın eğitim örneklerini bilip görmediği örneklerde başarısız olması" },
+    { tr: "budama", en: "pruning", aciklama: "Büyük bir ağdan eğitim sırasında eleman çıkararak ağı küçültme" },
+  ],
+  benzerler: [],
+};
