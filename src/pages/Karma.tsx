@@ -83,18 +83,20 @@ export function Karma({ topics }: { topics: Topic[] }) {
   };
 
   // Aynı bilgiyi soran ikizlerden biri kalır
-  const tekil = useMemo(() => (havuz ? benzerleriAyikla(havuz, (id) => durumlar[id] !== undefined, PRATIK.benzerler) : null), [havuz, durumlar]);
+  // (kaynağa göre süzdükten sonra: ikizin öbür kaynaktaki eşi seçilen kaynağın sorusunu düşürmesin)
+  const tekilYap = (kaynak: KaynakSecimi) =>
+    havuz && benzerleriAyikla(havuz.filter((q) => kaynagaUyar(q, kaynak)), (id) => durumlar[id] !== undefined, PRATIK.benzerler);
+  const tekil = useMemo(() => tekilYap(ayar.kaynak), [havuz, durumlar, ayar.kaynak]); // eslint-disable-line react-hooks/exhaustive-deps
   const uniteSayilari = useMemo(() => {
     const m = new Map<number, number>();
-    for (const q of tekil ?? []) if (kaynagaUyar(q, ayar.kaynak)) m.set(q.week, (m.get(q.week) ?? 0) + 1);
+    for (const q of tekil ?? []) m.set(q.week, (m.get(q.week) ?? 0) + 1);
     return m;
-  }, [tekil, ayar.kaynak]);
+  }, [tekil]);
   const uygunSayi = [...uniteSayilari].filter(([u]) => ayar.uniteler.length === 0 || ayar.uniteler.includes(u)).reduce((t, [, n]) => t + n, 0);
   const acikUniteler = PRATIK.uniteler.filter((u) => topics.length === 0 || topics.some((t) => t.week === u.no));
 
-  const baslat = () => {
-    if (!tekil) return;
-    setTest(testKur(tekil, durumlar, ayar));
+  const baslat = (a: Ayar = ayar) => {
+    setTest(testKur(tekilYap(a.kaynak) ?? [], durumlar, a));
     setSira(0);
     setSonuclar(new Map());
   };
@@ -116,6 +118,20 @@ export function Karma({ topics }: { topics: Topic[] }) {
           Seçtiğin ünitelerden sorular <strong>karışık sırayla</strong> gelir, şıkların yeri de her soruda değişir. Amaç
           kitabın bölüm sonu sorularını ve çıkmış soruları ezberlemeden, soru kalıplarını tanıyarak çözmek.
         </p>
+        {PRATIK.etiketler.filter((e) => e.hazirTest).map((e) => {
+          const hazir: Ayar = { uniteler: [], kaynak: e.id, sayi: 0, oncelik: true };
+          return (
+            <section key={e.id} className="karma-ayar" aria-label={e.ad}>
+              <strong>{e.ad}</strong>
+              <span>{e.aciklama}. Yarıda bırakırsan yeniden başlattığında çözmediklerin önce gelir.</span>
+              <div>
+                <button className="primary" onClick={() => { degistir(hazir); baslat(hazir); }}>
+                  {tekilYap(e.id)!.length} soruyu çözmeye başla
+                </button>
+              </div>
+            </section>
+          );
+        })}
         <section className="karma-ayar" aria-label="Test ayarları">
           <div className="secici-satir" role="group" aria-label="Üniteler" data-tur="karma-unite">
             <span className="secici-etiket">Ünite</span>
@@ -144,7 +160,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
             Önce hiç çözmediğim ve yanlış yaptığım sorular gelsin
           </label>
           <div className="form-dugmeler" data-tur="karma-basla">
-            <button className="primary" onClick={baslat} disabled={uygunSayi === 0}>
+            <button className="primary" onClick={() => baslat()} disabled={uygunSayi === 0}>
               Testi başlat ({ayar.sayi ? Math.min(ayar.sayi, uygunSayi) : uygunSayi} soru)
             </button>
             <span className="hint">Seçimlere uyan {uygunSayi} soru var.</span>
@@ -194,7 +210,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
             </>
           )}
           <div className="form-dugmeler">
-            <button className="primary" onClick={baslat}>Aynı ayarlarla yeni test</button>
+            <button className="primary" onClick={() => baslat()}>Aynı ayarlarla yeni test</button>
             <button onClick={bitir}>Ayarları değiştir</button>
           </div>
         </section>
