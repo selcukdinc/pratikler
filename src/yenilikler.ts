@@ -24,6 +24,18 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 86,
+    tarih: "2026-12-27",
+    baslik: "İki yeni pratik ve Final çalışma sayfası",
+    maddeler: [
+      "**VLSI** pratiği açıldı: CMOS'tan Verilog'a, durum makinelerinden (FSM) FIFO'ya sekiz ünite. Çıkmış sınav soruları çözümleriyle burada; Moore ve Mealy makinesini ve FIFO'yu adım adım çalıştırabilirsin.",
+      "**Yapay Sinir Ağları** pratiği açıldı: perceptron'dan geri yayılıma, SOM, LVQ, ART, Elman ve Hopfield ağlarına on ünite. Hesap soruları adım adım çözülür.",
+      "**Final çalışma** sayfası geldi (VLSI, Yapay Sinir Ağları, Biyomedikal): neye hangi sırayla çalışacağını nedeniyle söyler. Her konudan dersteki yerine gider ya da yalnızca o konunun sorularını çözersin. Karma testteki **Final Hazırlık** kartı hepsini birden sorar.",
+      "Biyomedikal sunumlarla yeniden karşılaştırıldı: altı yanlış bilgi düzeltildi, eksik ayrıntılar ve 25 soru eklendi.",
+      "Sekiz pratikte aynı bilgiyi soran sorular eşleştirildi; soru havuzunda artık art arda çıkmaz.",
+    ],
+  },
+  {
     pr: 85,
     tarih: "2026-12-27",
     baslik: "Bugünkü çalışman ve daha rahat bir test ekranı",
