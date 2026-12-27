@@ -29,6 +29,21 @@ export interface NotBolumu {
   metin: string;
 }
 
+// Final çalışma sayfası: bilgiyi tekrar yazmaz; öncelik sırasını, okunacak dersi ve o konunun testini verir
+export interface FinalCalisma {
+  giris: string;
+  konular: {
+    baslik: string;
+    // Neden öncelikli, tek cümle
+    neden: string;
+    // Okunacak dersin ünitesi ve bölüm sırası (0'dan)
+    hafta: number;
+    bolum: number;
+    // Testteki "final" etiketli sorular bu kavramlardan süzülür
+    kavramlar: string[];
+  }[];
+}
+
 export interface PratikIstemciIcerigi {
   dersler?: Ders[];
   // Ünite -> kavram -> soru kartındaki "Derste oku" bağlantısının bölümü (0'dan)
@@ -52,12 +67,14 @@ export interface PratikIstemciIcerigi {
   backlogAtolyesi?: () => Promise<AtolyeIcerigi>;
   // Yazdırılabilir bilgi notu: menüde sayfası; içeriği sayfa açılınca yüklenir
   bilgiNotu?: () => Promise<BilgiNotuIcerigi>;
+  // Final çalışma sayfası (menüde); meta.etiketler'de "final" etiketi de olmalı
+  final?: FinalCalisma;
   // "Nereden başlamalıyım?" seviye testi (ders listesinin başında; uniteGruplari gerekir)
   seviyeTesti?: SeviyeTestiTanimi;
 }
 
 // Açık pratiğin özellikleri; menü ve sayfalar buna bakar
-export const OZELLIKLER: { matstudio: boolean; vhdl: boolean; gitSandbox: (() => Promise<Gorev[]>) | null; mesajlasma: boolean; sprint: (() => Promise<SprintIcerigi>) | null; atolye: (() => Promise<AtolyeIcerigi>) | null; bilgiNotu: (() => Promise<BilgiNotuIcerigi>) | null; seviyeTesti: SeviyeTestiTanimi | null } = {
+export const OZELLIKLER: { matstudio: boolean; vhdl: boolean; gitSandbox: (() => Promise<Gorev[]>) | null; mesajlasma: boolean; sprint: (() => Promise<SprintIcerigi>) | null; atolye: (() => Promise<AtolyeIcerigi>) | null; bilgiNotu: (() => Promise<BilgiNotuIcerigi>) | null; seviyeTesti: SeviyeTestiTanimi | null; final: FinalCalisma | null } = {
   matstudio: false,
   mesajlasma: false,
   sprint: null,
@@ -66,6 +83,7 @@ export const OZELLIKLER: { matstudio: boolean; vhdl: boolean; gitSandbox: (() =>
   gitSandbox: null,
   bilgiNotu: null,
   seviyeTesti: null,
+  final: null,
 };
 
 const MODULLER = import.meta.glob<{ default: PratikIstemciIcerigi }>("../../icerik/*/istemci/index.ts");
@@ -88,6 +106,7 @@ export function icerigiKur(i: PratikIstemciIcerigi) {
   OZELLIKLER.atolye = i.backlogAtolyesi ?? null;
   OZELLIKLER.bilgiNotu = i.bilgiNotu ?? null;
   OZELLIKLER.seviyeTesti = i.seviyeTesti ?? null;
+  OZELLIKLER.final = i.final ?? null;
 }
 
 export async function icerikYukle(pratikId: string | null): Promise<void> {

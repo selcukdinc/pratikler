@@ -7,6 +7,7 @@ import { OlcekliSayfa } from "./components/Olcek";
 import { useRoute, type Route, tabanaEkle } from "./lib/router";
 import { api } from "./lib/api";
 import { OturumSaglayici } from "./lib/oturum";
+import { Final } from "./pages/Final";
 import { Karma } from "./pages/Karma";
 import { Ders } from "./pages/Ders";
 import { Lab } from "./pages/Lab";
@@ -63,6 +64,7 @@ function baslik(route: Route, topicTitle?: string): string {
     case "cikmis": return route.sinav ? `ÇIKMIŞ SORULAR - ${sinavBul(route.sinav)?.ad ?? "Sınav"}` : "ÇIKMIŞ SORULAR";
     case "sorular": return `SORU HAVUZU - ${topicTitle ?? (route.hafta ? uniteYazi(route.hafta) : "Tüm sorular")}`;
     case "bilgi-notu": return "BİLGİ NOTU - Bir A4'te bütün ders";
+    case "final": return "FİNAL ÇALIŞMA - Önce neye bakmalı?";
     case "ders": return route.hafta ? `KONU ANLATIMI - ${dersBul(route.hafta)?.proje ? "Proje" : uniteYazi(route.hafta)}` : "KONU ANLATIMLARI";
     case "ilerleme": return "İLERLEME - Konu bazlı durum";
     case "tekrar": return "TEKRAR - Aralıklı tekrar";
@@ -228,6 +230,7 @@ function PratikApp() {
               <BilgiNotu />
             </Suspense>
           )}
+          {route.page === "final" && <Final />}
           {route.page === "lab" && <Lab deney={route.deney} />}
           {route.page === "cikmis" && <Cikmis sinav={route.sinav} />}
           {route.page === "ilerleme" && <Progress />}

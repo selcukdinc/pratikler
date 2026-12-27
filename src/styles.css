@@ -2186,3 +2186,9 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
 }
 .takvim-tablo table { border-collapse: collapse; }
 .takvim-tablo th, .takvim-tablo td { padding: 4px 12px 4px 0; text-align: left; border-bottom: 1px solid var(--border-soft); }
+
+/* Final çalışma: öncelik sırası */
+.final-konu { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding: 16px 2px; }
+.final-konu > div:first-child { flex: 1 1 320px; min-width: 0; }
+.final-konu h3 { margin: 0; font-size: 17px; font-weight: 650; }
+.final-konu p { margin: 4px 0 0; }
