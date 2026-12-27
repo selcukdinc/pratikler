@@ -44,12 +44,12 @@ const EKRANLAR: Record<Route["page"], Ekran> = {
     ad: "Karma test",
     ozet: "Seçtiğin ünitelerden karışık sorular çözersin. Sıra ve şıklar her testte değişir.",
     adimlar: [
-      a("karma-unite", "Üniteleri seç", "Çalışmak istediğin ünitelere bas ya da hepsinde bırak."),
-      a("karma-kaynak", "Kaynağı seç", "Soruların hangi kaynaktan geleceğini belirle."),
-      a("karma-basla", "Testi başlat", "Seçimlerine uyan soru sayısını burada görür, testi başlatırsın."),
-      a("karma-durum", "Testin durumu", "Kaçıncı soruda olduğunu ve doğru sayını gösterir. Testi buradan erken bitirebilirsin."),
+      a("karma-unite", "Üniteleri seç", "Yalnızca bazı ünitelerden çözmek istersen işaretle; işaretlemezsen hepsinden sorulur."),
+      a("karma-kaynak", "Testi değiştir", "Kaynağı, soru sayısını ve soruların sırasını buradan seçersin."),
+      a("karma-basla", "Testi başlat", "Tek basışla karışık sorular gelir."),
+      a("karma-durum", "Testin durumu", "Her soru bir çizgidir: doğru tam boy, yanlış yarım boy olur. Testi buradan erken bitirebilirsin."),
       a("karma-gezinti", "Sorular arasında geç", "Önceki soruya dön ya da bu soruyu boş geç."),
-      a("karma-sonuc", "Test sonucu", "Kaç doğru yaptığını, yanlış ve boş bıraktığın soruları burada görürsün."),
+      a("karma-sonuc", "Test sonucu", "Kaç doğru yaptığını, en zayıf üniteni ve yanlışlarını burada görürsün."),
     ],
   },
   sorular: {

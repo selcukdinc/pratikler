@@ -5,6 +5,7 @@
 // sonuç yalnızca bu tarayıcıda hatırlanır.
 import { useEffect, useState } from "react";
 import { inline } from "./Markdown";
+import { Sik } from "./Sik";
 import { PRATIK } from "../lib/pratik";
 import { href } from "../lib/router";
 
@@ -64,7 +65,7 @@ export function SeviyeKarti({ tanim, seviye, ac }: { tanim: SeviyeTestiTanimi; s
           <strong>Nereden başlamalıyım?</strong>
           <span className="hint"> {tanim.sorular.length} soruluk seviye testi, yaklaşık 3 dakika.</span>
         </div>
-        <button type="button" className="primary" onClick={ac}>Seviye testini başlat</button>
+        <button type="button" className="il-dugme birincil" onClick={ac}>Seviye testini başlat</button>
       </div>
     );
   const g = gruplar[seviye];
@@ -132,9 +133,9 @@ export function SeviyeTestiEkrani({ tanim, onSonuc, kapat }: { tanim: SeviyeTest
             </span>
           </div>
           <div className="seviye-dugmeler">
-            {ilkUnite !== undefined && <a className="seviye-git" href={href({ page: "ders", hafta: ilkUnite })}>{ilkUnite}. üniteye git</a>}
-            <button type="button" onClick={kapat}>Ünite listesine dön</button>
-            <button type="button" onClick={() => { setSonuc(null); setCevaplar({}); }}>Yeniden çöz</button>
+            {ilkUnite !== undefined && <a className="il-dugme birincil" href={href({ page: "ders", hafta: ilkUnite })}>{ilkUnite}. üniteye git</a>}
+            <button type="button" className="il-dugme" onClick={kapat}>Ünite listesine dön</button>
+            <button type="button" className="il-dugme" onClick={() => { setSonuc(null); setCevaplar({}); }}>Yeniden çöz</button>
           </div>
         </div>
       </div>
@@ -155,20 +156,19 @@ export function SeviyeTestiEkrani({ tanim, onSonuc, kapat }: { tanim: SeviyeTest
               <div className="seviye-soru" role="group" aria-labelledby={`seviye-soru-${i}`}>
                 <div className="seviye-soru-metin" id={`seviye-soru-${i}`}>{inline(s.soru)}</div>
                 {[...s.secenekler.map((x, j) => [x, j] as const), ["Bilmiyorum", BILMIYORUM] as const].map(([x, j]) => (
-                  <label key={j} className="seviye-sik">
-                    <input type="radio" name={`seviye-${i}`} checked={cevaplar[i] === j} onChange={() => setCevaplar({ ...cevaplar, [i]: j })} />
-                    <span>{inline(x)}</span>
-                  </label>
+                  <Sik key={j} name={`seviye-${i}`} harf={j === BILMIYORUM ? "?" : String.fromCharCode(65 + j)} harfGizli={j === BILMIYORUM} secili={cevaplar[i] === j} sec={() => setCevaplar({ ...cevaplar, [i]: j })}>
+                    {inline(x)}
+                  </Sik>
                 ))}
               </div>
             </li>
           ))}
         </ol>
         <div className="seviye-dugmeler">
-          <button type="button" className="primary" disabled={eksik > 0} onClick={bitir}>
+          <button type="button" className="il-dugme birincil" disabled={eksik > 0} onClick={bitir}>
             {eksik > 0 ? `${eksik} soru kaldı` : "Sonucu gör"}
           </button>
-          <button type="button" onClick={kapat}>Vazgeç</button>
+          <button type="button" className="il-dugme" onClick={kapat}>Vazgeç</button>
         </div>
       </div>
     </div>

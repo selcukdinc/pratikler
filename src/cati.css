@@ -18,7 +18,7 @@
   --c-serif: var(--serif);
 }
 
-.cati > main { scroll-behavior: smooth; }
+.cati > main { position: relative; scroll-behavior: smooth; }
 .cati > main:has(> .katalog) { background: var(--c-zemin); }
 
 .katalog {
@@ -105,16 +105,9 @@
   opacity: 0; transform: translateY(4px); transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .vitrin-siklar.acik li { opacity: 1; transform: none; }
-.kabarcik {
-  flex: none; display: inline-grid; place-items: center; width: 1.75em; height: 1.75em;
-  border: 1.5px solid var(--c-murekkep); border-radius: 50%;
-  font-size: 0.78rem; font-weight: 650; color: var(--c-murekkep);
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.kabarcik.dolu { background: var(--c-murekkep); color: var(--c-kagit); }
 .vitrin-siklar li.dogru .sik-metin { background: linear-gradient(transparent 55%, var(--c-fosfor) 55%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .vitrin-siklar li.yanlis .sik-metin { text-decoration: line-through 2px var(--c-kalem); }
-.vitrin-siklar li.yanlis .kabarcik { border-color: var(--c-kalem); background: var(--c-kalem); color: var(--c-kagit); }
+.vitrin-siklar li.yanlis .kabarcik { border-color: var(--c-kalem); background: var(--c-kalem); }
 .vitrin-durum { margin: 16px 0 0; min-height: 5.2em; font-size: 0.95rem; }
 .vitrin-durum strong { color: var(--c-kalem); }
 .vitrin-not { display: block; margin-top: 6px; color: var(--c-soluk); font-size: 0.88rem; }

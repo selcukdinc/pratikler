@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Cozum, cozumParcalari } from "../components/Cozum";
-import { PRATIK, uniteBul } from "../lib/pratik";
+import { hareketAzaltilmis } from "../components/Daktilo";
+import { Sik } from "../components/Sik";
+import { PRATIK, uniteBul, uniteYazi } from "../lib/pratik";
 import { doneminiBul, donemliMi } from "../dersler";
 import { DONEM_ADI, DONEMLER } from "../dersler/tipler";
 import { api } from "../lib/api";
@@ -42,26 +44,27 @@ function DersBagi({ q }: { q: Question }) {
   const b = soruBolumu(q);
   if (!b) return null;
   const adres = href({ page: "ders", hafta: b.hafta }) + (b.bolum === null ? "" : `#${bolumId(b.bolum)}`);
-  return <a className="q-ref" href={adres} title="Bu sorunun konusunu derste oku">Derste oku: {b.baslik}</a>;
+  return <a href={adres} title="Bu sorunun konusunu derste oku">Derste oku: {b.baslik}</a>;
 }
 
 type IcOzellikler = Required<Omit<KartOzellikleri, "durum" | "onSonuc">> & Pick<KartOzellikleri, "durum" | "onSonuc">;
 
-function Baslik({ q, n, dersBagi, durum }: IcOzellikler) {
+// Sorunun kimliği (kaynak, ünite, zorluk, ders bağlantısı) kartın sonunda sessiz tek satırdır:
+// öğrencinin ilk okuyacağı şey sorunun kendisidir
+function Bilgi({ q, dersBagi, durum }: Pick<IcOzellikler, "q" | "dersBagi" | "durum">) {
   return (
-    <header data-tur="soru-ust">
-      <span className="q-num">Soru {n}</span>
+    <p className="q-bilgi" data-tur="soru-ust">
+      {durum === "dogru" && <span className="tag-cozuldu" title="Bu soruyu daha önce doğru çözdün">✓ Çözdün</span>}
+      {durum === "yanlis" && <span className="tag-yanlisti" title="Bu soruyu denedin ama henüz doğru çözmedin">Yanlış yapmıştın</span>}
       <EtiketRozetleri q={q} />
-      <span className="tag" title={`${q.week}. ünite`}>Ü{q.week}</span>
-      {q.type === "num" && <span className="tag">Sayısal</span>}
-      {q.type === "code" && <span className="tag">Kod</span>}
-      {durum === "dogru" && <span className="tag tag-cozuldu" title="Bu soruyu daha önce doğru çözdün">✓ Çözdün</span>}
-      {durum === "yanlis" && <span className="tag tag-yanlisti" title="Bu soruyu denedin ama henüz doğru çözmedin">Yanlış yapmıştın</span>}
-      <span className="tag" title={`Zorluk ${q.difficulty}/3`}>{"★".repeat(q.difficulty)}{"☆".repeat(3 - q.difficulty)}</span>
+      <span>{uniteYazi(q.week)}</span>
+      {q.type === "num" && <span>Sayısal</span>}
+      {q.type === "code" && <span>Kod</span>}
+      <span title={`Zorluk ${q.difficulty}/3`}><span className="sr-only">Zorluk {q.difficulty}/3</span><span aria-hidden="true">{"★".repeat(q.difficulty)}{"☆".repeat(3 - q.difficulty)}</span></span>
       {dersBagi && <DersBagi q={q} />}
-      {q.source === "original" && q.sourceRef && <span className="q-ref">{q.sourceRef}</span>}
-      {q.oneren && <span className="q-ref">Öneren: <a href={tabanaEkle(`/profil/${encodeURIComponent(q.oneren)}`)}>@{q.oneren}</a></span>}
-    </header>
+      {q.source === "original" && q.sourceRef && <span>{q.sourceRef}</span>}
+      {q.oneren && <span>Öneren: <a href={tabanaEkle(`/profil/${encodeURIComponent(q.oneren)}`)}>@{q.oneren}</a></span>}
+    </p>
   );
 }
 
@@ -74,11 +77,12 @@ function KodKarti({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
   };
   return (
     <article className={`question kod kodlu${dogru === null ? "" : dogru ? " correct" : " wrong"}`} data-soru={q.id} id={`soru-${q.id}`}>
-      <Baslik q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} />
+      <header><span className="q-num">Soru {n}</span></header>
       <div className="q-metin"><Markdown text={q.prompt} terim /></div>
       <Suspense fallback={<p className="empty">Kod editörü yükleniyor…</p>}>
         <KodSorusu id={q.id} bilgi={q.payload.kod!} onSonuc={sonuc} />
       </Suspense>
+      <Bilgi q={q} dersBagi={dersBagi} durum={durum} />
     </article>
   );
 }
@@ -143,7 +147,12 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
 
   // Doğru şık işaretlenir; adım adım çözümde yanlıştan sonra işaretlenmez, öğrenci adımlarla kendisi bulsun
   const dogruSik = result && (result.correct || !cozumParcalari(result.explanation ?? "").adimlar.length) ? result.dogruSik : undefined;
-  const sikSinifi = (i: number) => (i === dogruSik ? "sik-dogru" : result && !result.correct && i === choice ? "sik-yanlis" : undefined);
+  const sikDurumu = (i: number) => (i === dogruSik ? "dogru" : result && !result.correct && i === choice ? "yanlis" : undefined);
+  // Sonuç cümlesi ekranın altında (ya da yapışkan düğmelerin arkasında) kaldıysa görünür olur
+  const sonucSatiri = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (result) sonucSatiri.current?.scrollIntoView({ block: "nearest", behavior: hareketAzaltilmis() ? "auto" : "smooth" });
+  }, [result]);
   // Enter cevabı kontrol eder; odak "Sonraki"ye geçtiği için aynı tuş onu da tetiklemesin
   const enter = (e: React.KeyboardEvent) => {
     if (e.key !== "Enter" || e.repeat || result) return;
@@ -216,29 +225,28 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
 
   return (
     <article className={`question${kodlu ? " kodlu" : ""}${result ? (result.correct ? " correct" : " wrong") : ""}`} data-soru={q.id} id={`soru-${q.id}`}>
-      <Baslik q={q} n={n} dersBagi={dersBagi} durum={durum} />
+      <header><span className="q-num">Soru {n}</span></header>
       <SoruMetni metin={metin} />
 
       {q.type === "tf" && (
-        <div className="choices sik-listesi" onKeyDown={enter}>
+        <div className="sik-listesi" role="radiogroup" aria-label="Doğru mu, yanlış mı?" onKeyDown={enter}>
           {[true, false].map((v) => (
-            <label key={String(v)} className={result && tf !== null ? (v === (result.correct === tf) ? "sik-dogru" : v === tf ? "sik-yanlis" : undefined) : undefined}>
-              <input type="radio" name={q.id} checked={tf === v} onChange={() => setTf(v)} disabled={!!result} />
+            <Sik key={String(v)} name={q.id} harf={v ? "D" : "Y"} harfGizli secili={tf === v} sec={result ? undefined : () => setTf(v)}
+              durum={result && tf !== null ? (v === (result.correct === tf) ? "dogru" : v === tf ? "yanlis" : undefined) : undefined}
+              not={result && tf === v && (result.correct ? "✓ seçtiğin" : "✗ seçtiğin")}>
               {v ? "Doğru" : "Yanlış"}
-              {result && tf === v && <span className="sik-not">{result.correct ? "✓" : "✗"} seçtiğin</span>}
-            </label>
+            </Sik>
           ))}
         </div>
       )}
 
       {q.type === "mcq" && (
-        <div className="choices sik-listesi" onKeyDown={enter}>
+        <div className="sik-listesi" role="radiogroup" aria-label="Şıklar" onKeyDown={enter}>
           {sira.map((i, yer) => (
-            <label key={i} className={sikSinifi(i)}>
-              <input type="radio" name={q.id} checked={choice === i} onChange={() => setChoice(i)} disabled={!!result} />
-              <span className="choice-letter">{String.fromCharCode(65 + yer)})</span> <span>{inline(q.payload.choices![i]!, true)}</span>
-              {result && (i === dogruSik || i === choice) && <span className="sik-not">{i === dogruSik ? "✓ doğru" : "✗ seçtiğin"}</span>}
-            </label>
+            <Sik key={i} name={q.id} harf={String.fromCharCode(65 + yer)} secili={choice === i} sec={result ? undefined : () => setChoice(i)}
+              durum={sikDurumu(i)} not={result && (i === dogruSik ? "✓ doğru" : i === choice && "✗ seçtiğin")}>
+              {inline(q.payload.choices![i]!, true)}
+            </Sik>
           ))}
         </div>
       )}
@@ -294,7 +302,7 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
           {cozum === null && PRATIK.yazSembolleri && <SembolKlavyesi onSembol={(sb) => sembolEkle(yaziKutusu.current, sb, setYazi)} />}
           {cozum !== null && (
             <div className="yaz-cozum">
-              <h4>Örnek çözüm</h4>
+              <h3>Örnek çözüm</h3>
               <Markdown text={cozum} terim />
             </div>
           )}
@@ -311,34 +319,38 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
       <footer>
         {result ? (
           <>
-            <strong role="status" className={`sonuc-satiri ${result.correct ? "ok" : "bad"}`}>{sonucCumlesi(q.type, result.correct, tf, bosSonuc, dogruBosluk, oz)}</strong>
+            <strong ref={sonucSatiri} role="status" className={`sonuc-satiri ${result.correct ? "ok" : oz === "kismen" ? "kismen" : "bad"}`}>{sonucCumlesi(q.type, result.correct, tf, bosSonuc, dogruBosluk, oz)}</strong>
             {result.explanation && q.type !== "yaz" && <Cozum key={result.explanation} text={result.explanation} />}
-            <button onClick={reset}>{!result.correct && dogruBosluk > 0 ? "Yanlış boşlukları düzelt" : "Tekrar dene"}</button>
+            <button className="bagli-dugme" onClick={reset}>{!result.correct && dogruBosluk > 0 ? "Yanlış boşlukları düzelt" : "Tekrar dene"}</button>
             {result.istatistik && <Istatistik i={result.istatistik} secilen={choice} sira={sira} />}
           </>
         ) : q.type === "yaz" ? (
           cozum === null ? (
-            <button className="primary" onClick={cozumuGoster} disabled={sending}>
+            <button className="il-dugme birincil" onClick={cozumuGoster} disabled={sending}>
               {sending ? "Yükleniyor…" : "Çözümü göster"}
             </button>
           ) : (
-            <div className="oz-degerlendirme">
+            <div className="oz-degerlendirme" role="group" aria-label="Kendini değerlendir">
               <span>Çözümle karşılaştır, kendini değerlendir:</span>
-              <button className="primary" onClick={() => degerlendir("dogru")} disabled={sending}>Doğru yaptım</button>
-              <button onClick={() => degerlendir("kismen")} disabled={sending}>Kısmen</button>
-              <button onClick={() => degerlendir("yanlis")} disabled={sending}>Yapamadım</button>
+              {OZ_SECENEKLERI.map(([d, ad, dolgu]) => (
+                <button key={d} className="il-dugme" onClick={() => degerlendir(d)} disabled={sending}><span className={`kabarcik ${dolgu}`} aria-hidden="true" />{ad}</button>
+              ))}
             </div>
           )
         ) : (
-          <button className="primary" onClick={() => submit()} disabled={!answer || sending}>
-            {sending ? "Gönderiliyor…" : "Cevabı kontrol et"}
+          <button className="il-dugme birincil cevap-dugmesi" onClick={() => submit()} disabled={!answer || sending}>
+            {sending ? "Gönderiliyor…" : answer ? "Cevabı kontrol et"
+              : bosluklu ? (blanks.length > 1 ? "Bütün boşlukları doldur" : "Cevabını yaz") : "Bir şık seç"}
           </button>
         )}
-        {error && <span className="bad">{error}</span>}
+        {error && <span className="bad" role="alert">{error}</span>}
       </footer>
+      <Bilgi q={q} dersBagi={dersBagi} durum={durum} />
     </article>
   );
 }
+
+const OZ_SECENEKLERI: [OzDegerlendirme, string, string][] = [["dogru", "Doğru yaptım", "dolu"], ["kismen", "Kısmen", "yarim"], ["yanlis", "Yapamadım", ""]];
 
 // 0..n-1 sayılarının rastgele bir sırası (Fisher-Yates)
 export function karistir(n: number): number[] {

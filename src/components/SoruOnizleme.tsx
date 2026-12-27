@@ -2,6 +2,7 @@
 
 import { Cozum } from "./Cozum";
 import type { ReactNode } from "react";
+import { Sik } from "./Sik";
 import { Markdown, inline } from "./Markdown";
 import { boslukEtiketi, bosluklariAyir } from "../lib/bosluk";
 
@@ -25,13 +26,11 @@ export function SoruOnizleme({ type, prompt, choices, dogruSik, bosluk, explanat
         {ust}
       </header>
       <Markdown text={(ayrik ? ayrik.metin : prompt) || "Soru metni burada görünür."} />
-      {type === "tf" && <div className="choices"><label>○ Doğru</label><label>○ Yanlış</label></div>}
+      {type === "tf" && <div className="sik-listesi"><Sik name="onizleme" harf="D" harfGizli secili={false}>Doğru</Sik><Sik name="onizleme" harf="Y" harfGizli secili={false}>Yanlış</Sik></div>}
       {type === "mcq" && (
-        <div className="choices">
+        <div className="sik-listesi">
           {choices.map((c, i) => (
-            <label key={i} className={dogruSik === i ? "dogru-sik" : undefined}>
-              <span className="choice-letter">{String.fromCharCode(65 + i)})</span> <span>{inline(c)}</span>
-            </label>
+            <Sik key={i} name="onizleme" harf={String.fromCharCode(65 + i)} secili={false} durum={dogruSik === i ? "dogru" : undefined}>{inline(c)}</Sik>
           ))}
         </div>
       )}

@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../lib/api";
 import { href, tabanaEkle } from "../lib/router";
+import { Sik } from "../components/Sik";
 import { inline, Markdown } from "../components/Markdown";
 import { QuestionCard, SoruMetni } from "./Questions";
 import { SoruIskeleti } from "../components/Iskelet";
@@ -59,23 +60,25 @@ type Sonuclar = Record<string, AnswerResult>;
 function DenemeSorusu({ q, n, secim, sec, sonuc }: {
   q: Question; n: number; secim: number | undefined; sec: (i: number) => void; sonuc?: AnswerResult;
 }) {
-  const bitti = sonuc !== undefined || false;
   const durum = sonuc ? (sonuc.correct ? " correct" : " wrong") : "";
   return (
     <article className={`question${durum}`} id={`soru-${q.id}`}>
       <header>
-        <strong>{n}.</strong>
-        <span className="tag">{uniteYazi(q.week)}</span>
+        <span className="q-num">Soru {n}</span>
+        <span className="hint">{uniteYazi(q.week)}</span>
         {sonuc && <span className={sonuc.correct ? "ok" : "bad"}>{sonuc.correct ? "✓ doğru" : "✗ yanlış"}</span>}
       </header>
       <SoruMetni metin={q.prompt} />
-      <div className="choices">
-        {(q.payload.choices ?? []).map((c, i) => (
-          <label key={i}>
-            <input type="radio" name={`deneme-${q.id}`} checked={secim === i} onChange={() => sec(i)} disabled={bitti} />
-            <span className="choice-letter">{String.fromCharCode(65 + i)})</span> <span>{inline(c, true)}</span>
-          </label>
-        ))}
+      <div className="sik-listesi" role="radiogroup" aria-label="Şıklar">
+        {(q.payload.choices ?? []).map((c, i) => {
+          const dogru = sonuc && i === (sonuc.dogruSik ?? (sonuc.correct ? secim : undefined));
+          return (
+            <Sik key={i} name={`deneme-${q.id}`} harf={String.fromCharCode(65 + i)} secili={secim === i} sec={sonuc ? undefined : () => sec(i)}
+              durum={dogru ? "dogru" : sonuc && secim === i ? "yanlis" : undefined}>
+              {inline(c, true)}
+            </Sik>
+          );
+        })}
       </div>
       {sonuc?.explanation && (
         <footer>
@@ -196,11 +199,11 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
         <div className="deneme-alt" data-tur="cikmis-bitir">
           {hata && <p className="bad">{hata}</p>}
           {sonuclar ? (
-            <button onClick={yenidenBasla}>Yeniden çöz</button>
+            <button className="il-dugme" onClick={yenidenBasla}>Yeniden çöz</button>
           ) : (
             <>
               <span className="hint">{isaretli} / {sorular.length} soru işaretlendi</span>
-              <button className="primary" onClick={bitir} disabled={gonderiliyor || isaretli === 0}>
+              <button className="il-dugme birincil" onClick={bitir} disabled={gonderiliyor || isaretli === 0}>
                 {gonderiliyor ? "Kontrol ediliyor…" : "Sınavı bitir"}
               </button>
             </>
