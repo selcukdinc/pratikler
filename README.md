@@ -8,6 +8,7 @@ Ders, kitap ve beceriler için açık kaynaklı, ücretsiz çalışma siteleri: 
 | --- | --- | --- |
 | Git ve GitHub | [/git](https://pratikler.selcukdinc.dev/git) | Acemiden ustaya 5 kademe, 18 ünite; derslerde ve sandbox'ta tarayıcıda çalışan sanal Git, GitHub ve GitLab, seviye testi |
 | FPGA | [/fpga](https://pratikler.selcukdinc.dev/fpga) | VHDL dersleri, otomatik sınanan kod soruları, tarayıcıda VHDL simülatörü (NVC) |
+| VLSI | [/vlsi](https://pratikler.selcukdinc.dev/vlsi) | Verilog ile sayısal tasarım: durum makineleri, sayıcılar, testbench, FIFO; ASIC akışı ve test |
 | DSP | [/dsp](https://pratikler.selcukdinc.dev/dsp) | Sayısal sinyal işleme: etkileşimli şekilli dersler, MatStudio betik ortamı |
 | Kimya | [/kimya](https://pratikler.selcukdinc.dev/kimya) | Genel Kimya: ünite anlatımları, Sanal Lab deneyleri, çıkmış sorular |
 | Fizik | [/fizik](https://pratikler.selcukdinc.dev/fizik) | Fizik I çözümlü örnekler ve adım adım çözülen türetilmiş sorular |

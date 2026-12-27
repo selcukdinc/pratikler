@@ -20,10 +20,11 @@ import { aydinlatma } from "./aydinlatma/meta.ts";
 import { enerjiDagitimi } from "./enerji-dagitimi/meta.ts";
 import { programlama } from "./programlama/meta.ts";
 import { armoni } from "./armoni/meta.ts";
+import { vlsi } from "./vlsi/meta.ts";
 
 export type { PratikMeta } from "./tipler.ts";
 
-export const PRATIKLER: PratikMeta[] = [tipElektronigi, biyomedikal, isIngilizcesi, isletme, kimya, dsp, fizik, ayrik, fpga, girisimcilik, sinif6Turkce, git, sifreleme, agile, backlog, programlama, enerjiDagitimi, aydinlatma, armoni];
+export const PRATIKLER: PratikMeta[] = [tipElektronigi, biyomedikal, isIngilizcesi, isletme, kimya, dsp, fizik, ayrik, fpga, vlsi, girisimcilik, sinif6Turkce, git, sifreleme, agile, backlog, programlama, enerjiDagitimi, aydinlatma, armoni];
 
 // Çatı sitesinin alt alan adı (katalog, tek hesap)
 export const CATI_ALT = "pratikler";
