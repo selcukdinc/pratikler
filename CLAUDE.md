@@ -15,7 +15,7 @@ Bu depo bütün pratiklerin (Tıp Elektroniği, ...) tek Worker ve tek D1 verita
 - Ayarlar pratik başınadır: `settings.key = "<pratik>:current_week"` kaçıncı üniteye kadar soruların görüneceğini belirler.
 - Sorular değişince: `npm run sorular:sql -- <pratik> migrations/NNNN_ad.sql`.
 - Yerelde pratik yoluyla (`/girisimcilik`) ya da `?pratik=<id>` ile seçilir (`?pratik=katalog` çatı sayfası); istemci API'ye `X-Pratik` başlığı gönderir.
-- Denetimler: `npm run denetle` (`tsc -b`, `vitest run`, `vite build`).
+- Denetimler: `npm run denetle` (`tsc -b`, `vitest run`, `vite build`). `vitest` elle çalıştırılırken `--fsModuleCache=false` verilir: dosya önbelleği `import.meta.glob` ile sonradan eklenen pratik klasörlerini görmez.
 - Roller: `admin` her yerde her şeyi yapar; `akademisyen` yalnızca `akademisyen_alanlari` tablosunda atanmış pratiklerde sınav hazırlar ve soru havuzu açar (`worker/yetki.ts` `yetkisiVar(me, izin, pratik)`, istemcide `src/lib/yetki.ts`). Alanları yönetici panelin Kullanıcılar sekmesinden atar; `Me.alanlar` oturumla gelir.
 - Çatı adresinde (pratik yokken) hesap, mesaj, kullanıcı, işlem kaydı, pratikler tablosu ve Claude uçları çalışır; soru, ilerleme, öneri ve pratik ayarı uçları `worker/index.ts`teki `PRATIGE_OZGU` listesiyle pratik ister.
 - Eski bir siteyi taşıma: `docs/tasima.md`. Veri `npm run tasi` ile taşınır; `tasima/` klasörü kişisel veri içerdiği için depoya girmez (yalnızca `tasima/ornek.json`).

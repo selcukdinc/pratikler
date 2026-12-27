@@ -25,7 +25,7 @@ Derste çıktı ±1'dir: $NET \\ge 0$ ise $\\text{Ç} = 1$, $NET < 0$ ise $\\tex
 
 [[G-H5-02]]
 
-> **Dikkat:** Birçok kaynakta ADALINE'ın eğitim hatası eşiklenmemiş NET'ten hesaplanır: $E = B - NET$. Dersin örneklerinde ve 2020 vizesinde ise hata **çıktıdan** alınır: $E = B - \\text{Ç}$. Soruda ne yazıyorsa onu kullan.
+> **Dikkat:** Birçok kaynakta ADALINE'ın eğitim hatası eşiklenmemiş NET'ten hesaplanır: $E = B - NET$. Dersin örneklerinde ise hata **çıktıdan** alınır: $E = B - \\text{Ç}$; 2020 vizesi de burada dersin yöntemiyle çözüldü. Soruda ne yazıyorsa onu kullan.
 `),
       dene: ["ys-u5-fark"],
     },

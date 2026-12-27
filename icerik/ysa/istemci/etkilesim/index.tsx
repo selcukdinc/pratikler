@@ -32,8 +32,8 @@ function Perceptron({ g }: { g: Gorsel }) {
       <Denetim>
         <Secim<Kapi> ad="Mantık işlemi" secenekler={[["and", "AND"], ["or", "OR"], ["xor", "XOR"]]} deger={kapi} degis={(k) => { setKapi(k); setD(PERCEPTRON_BAS); }} />
         <div className="etkilesim-alanlar">
-          <button type="button" className="cip" disabled={d.bitti} onClick={() => setD(perceptronAdimi(kapi, d, eta))}>Sonraki örnek</button>
-          <button type="button" className="cip" disabled={d.bitti} onClick={epokuBitir}>Epoku bitir</button>
+          <button type="button" className="cip" aria-disabled={d.bitti} onClick={() => !d.bitti && setD(perceptronAdimi(kapi, d, eta))}>Sonraki örnek</button>
+          <button type="button" className="cip" aria-disabled={d.bitti} onClick={() => !d.bitti && epokuBitir()}>Epoku bitir</button>
           <button type="button" className="cip" onClick={() => setD(PERCEPTRON_BAS)}>Baştan</button>
         </div>
         <Kaydiricilar>

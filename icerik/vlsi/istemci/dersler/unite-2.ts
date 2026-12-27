@@ -118,7 +118,7 @@ Bit düzeyinde VEYA tek dikey çizgi, mantıksal VEYA iki dikey çizgidir: ~a | 
 
 **İndirgeme** işleci bütün bitleri tek kapıdan geçirir: ~&a~ hepsi 1 mi, ~|a~ en az biri 1 mi, ~^a~ birlerin sayısı tek mi (eşlik biti).
 
-**x ile karşılaştırma:** ~==~ işlenenlerden birinde x ya da z varsa sonucu x verebilir ve ~if~ bunu yanlış sayar. ~===~ dört değeri birebir karşılaştırır ve hep 0 ya da 1 verir; yalnız testbench'te kullanılır, sentezlenmez.
+**x ile karşılaştırma:** ~==~ işlenenlerden birinde x ya da z varsa sonucu x verebilir ve ~if~ bunu yanlış sayar. ~===~ dört değeri birebir karşılaştırır ve hep 0 ya da 1 verir; yalnız testbench'te kullanılır; tasarımda sentez aracı ya reddeder ya da ~==~ gibi yorumlar.
 
 > **Çözümlü örnek:** a = 4'b1010 ve b = 4'b0101 iken ~a & b~ ve ~a && b~ nedir?
 >

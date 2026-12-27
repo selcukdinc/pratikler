@@ -224,11 +224,13 @@ function KonuSonuTesti({ ders, sorular: hepsi, durumlar }: { ders: DersVerisi; s
 }
 
 function DersSayfasi({ ders }: { ders: DersVerisi }) {
-  // /ders/3#bolum-2 gibi bir adresle gelindiyse sayfa çizildikten sonra o bölüme kaydırılır
+  const [sorular, durumlar] = useSorular(ders);
+  // /ders/3#bolum-2 gibi bir adresle gelindiyse o bölüme kaydırılır; bölüm içi sorular gelince
+  // sayfa uzadığı için bir kez daha
+  const sorularGeldi = sorular !== null;
   useEffect(() => {
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-  }, []);
-  const [sorular, durumlar] = useSorular(ders);
+  }, [sorularGeldi]);
   const { ilerleme, isaretle, sonYer } = useDersIlerleme();
   useSonBolum(ders.hafta, sonYer);
   const biten = bitenSayisi(ilerleme, ders);
