@@ -167,7 +167,7 @@ Böylece bir seviyede görüntü **dört alt banda** ayrılır: bir yaklaşım g
 **Gürültü giderme:** Görüntüye toplamsal Gauss gürültüsü eklendiğinde gürültü daha çok küçük **detay katsayılarına** dağılır, görüntünün önemli yapıları ise az sayıda büyük katsayıda toplanır. Yöntem:
 
 1. Görüntünün dalgacık dönüşümü alınır.
-2. Detay katsayılarına **eşik** uygulanır; örneğin **sert eşiklemede** eşikten küçük katsayılar sıfırlanır.
+2. Detay katsayılarına **eşik** uygulanır: **sert eşiklemede** eşikten küçük katsayılar sıfırlanır, **yumuşak eşiklemede** eşik üstündekiler de sıfıra doğru çekilir.
 3. **Ters dönüşümle** temizlenmiş görüntü elde edilir.
 
 > **Sık hata:** LL bandını da eşiklemek. LL görüntünün ana yapısını taşır; eşik yalnızca detay bantlarına uygulanır.

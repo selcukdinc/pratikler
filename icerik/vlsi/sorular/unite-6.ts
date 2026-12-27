@@ -57,6 +57,65 @@ export const unite6 = [
       secenekler: ["7. ile 8. kenar arasında", "6. ile 7. kenar arasında", "Yalnız 7. kenar anında", "8. ile 9. kenar arasında"], dogru: 0,
       aciklama: "Kenarda durum S3 olur ve bir sonraki kenara kadar kalır: çıkış **tam bir saat** 1'dir. 6 ile 7 arasında, giriş gelirken 1 olabilen Mealy'dir.",
     },
+    {
+      id: "vl-6-otomat-mealy-yaz", tip: "yaz", zorluk: 3,
+      soru: "Bir içecek otomatında içecek 15 TL'dir. Makine her saatte ~j5~ (5 TL) ya da ~j10~ (10 TL) jeton girişlerinden en çok birini alır (~j5~ ve ~j10~ aynı anda 1 olmaz). Toplam 15 TL ya da üstüne ulaşılan saat çevriminde ~ver~ çıkışı hemen 1 olsun; toplam 20 TL olmuşsa ~para_ustu~ (5 TL iade) çıkışı da aynı anda 1 olsun ve makine bir sonraki saat kenarında başlangıç durumuna (0 TL) dönsün. Asenkron yüksek resetli bu **Mealy** makinesinin durum tablosunu çıkar ve Verilog kodunu (~otomat_mealy~) yaz.",
+      aciklama: `Durumlar o ana kadar biriken parayı tutar: S0 (0 TL), S5 (5 TL), S10 (10 TL). Çıkışlar (~ver~, ~para_ustu~) hem duruma hem o anki jeton girişine bağlı olduğu için makine **Mealy**'dir.
+
+| Durum | j5=0, j10=0 (sonraki / ver, para_ustu) | j5=1, j10=0 (5 TL) | j5=0, j10=1 (10 TL) |
+| --- | --- | --- | --- |
+| S0 (0 TL) | S0 / 0, 0 | S5 / 0, 0 | S10 / 0, 0 |
+| S5 (5 TL) | S5 / 0, 0 | S10 / 0, 0 | S0 / 1, 0 |
+| S10 (10 TL) | S10 / 0, 0 | S0 / 1, 0 | S0 / 1, 1 |
+
+${kod(`
+module otomat_mealy (
+    input      clk, rst, j5, j10,
+    output reg ver, para_ustu
+);
+    localparam S0 = 2'd0, S5 = 2'd1, S10 = 2'd2;
+    reg [1:0] durum, sonraki;
+
+    always @(posedge clk or posedge rst)
+        if (rst) durum <= S0;
+        else     durum <= sonraki;
+
+    always @(*) begin
+        sonraki   = durum;
+        ver       = 1'b0;
+        para_ustu = 1'b0;
+        case (durum)
+            S0: begin
+                if (j5)       sonraki = S5;
+                else if (j10) sonraki = S10;
+            end
+            S5: begin
+                if (j5)       sonraki = S10;
+                else if (j10) begin
+                    sonraki = S0;
+                    ver     = 1'b1;
+                end
+            end
+            S10: begin
+                if (j5) begin
+                    sonraki = S0;
+                    ver     = 1'b1;
+                end else if (j10) begin
+                    sonraki   = S0;
+                    ver       = 1'b1;
+                    para_ustu = 1'b1;
+                end
+            end
+            default: sonraki = S0;
+        endcase
+    end
+endmodule
+`)}
+
+Kombinasyonel bloğun başındaki varsayılan atamalar (~sonraki = durum; ver = 1'b0; para_ustu = 1'b0;~) hem latch oluşumunu önler hem de yalnız çıkışın 1 olduğu geçişleri yazmayı sağlar.
+
+Sınama: 5 + 5 + 5 TL → 3. jetonda ~ver = 1, para_ustu = 0~; 10 + 10 TL → 2. jetonda ~ver = 1, para_ustu = 1~; 5 + 10 TL → 2. jetonda ~ver = 1, para_ustu = 0~.`,
+    },
   ]),
   ...turet(6, "u6-kodlama", [
     {
@@ -137,6 +196,57 @@ always @(*) begin
     endcase
 end
 `)}`,
+    },
+    {
+      id: "vl-6-fsm-tb-yaz", tip: "yaz", zorluk: 3,
+      soru: "Portları ~module yakala011 (input clk, rst, x, output y);~ olan, asenkron yüksek resetli ve ~011~ dizisini yakalayan Moore makinesi için kendini sınayan bir testbench (~yakala011_tb~) yaz. Periyodu 10 zaman birimi olan saat üret, başta reset uygulayıp bırak, giriş bitlerini düşen kenarda sürerek ~x = 0, 1, 1, 0, 1, 1~ dizisini ver ve her yükselen kenardan sonra ~y~ çıkışını beklenen ~0, 0, 1, 0, 0, 1~ değerleriyle karşılaştırıp hata sayacını yazdırarak benzetimi bitir.",
+      aciklama: `${kod(`
+module yakala011_tb;
+    reg clk, rst, x;
+    wire y;
+    integer i, hata;
+    reg [0:5] giris;
+    reg [0:5] beklenen;
+
+    yakala011 uut (.clk(clk), .rst(rst), .x(x), .y(y));
+
+    always #5 clk = ~clk;
+
+    initial begin
+        clk      = 1'b0;
+        rst      = 1'b1;
+        x        = 1'b0;
+        hata     = 0;
+        giris    = 6'b011011;
+        beklenen = 6'b001001;
+
+        #12 rst = 1'b0;
+
+        for (i = 0; i < 6; i = i + 1) begin
+            @(negedge clk);
+            x = giris[i];
+            @(posedge clk);
+            #1;
+            if (y !== beklenen[i]) begin
+                $display("HATA adim %0d: x=%b y=%b beklenen=%b", i, x, y, beklenen[i]);
+                hata = hata + 1;
+            end
+        end
+
+        if (hata == 0)
+            $display("TUM TESTLER GECTI (0 hata)");
+        else
+            $display("%0d HATA", hata);
+        $finish;
+    end
+endmodule
+`)}
+
+Dikkat edilecek noktalar:
+
+- ~clk~ mutlaka 0 (ya da 1) ile başlatılır; başlatılmazsa ~¬clk~ hep ~x~ kalır.
+- Girişin düşen kenarda (~@(negedge clk)~) değiştirilmesi, yükselen kenarda kurulum/yarış sorununu önler.
+- Karşılaştırmada ~!==~ kullanılması ~y = x~ durumunu da yakalar (~!=~ ile ~x~ gözden kaçabilir).`,
     },
   ]),
   ...cikmis(6, [
@@ -305,6 +415,49 @@ Sınama: x = 1 0 1 0 1 1 0 1 → y = 0 0 1 0 1 0 0 1.
 Dikkat edilecek satır S2: 11'den sonra 1 gelirse 111 olur, sonu yine 11'dir, S2'de kalınır.
 
 110 dizisinin sonu kendi başıyla hiç eşleşmez (0 ile biter, 1 ile başlar). Bu yüzden örtüşen ve örtüşmeyen sürümler **aynıdır**.`,
+    },
+    {
+      id: "vl-6-1010-ortusmeyen-yaz", tip: "yaz", zorluk: 3,
+      soru: "Seri ~x~ girişinde **1010** dizisini **örtüşmeyen** biçimde yakalayan Moore makinesinin (~yakala1010_no~) durum tablosunu çıkar ve senkron yüksek resetli Verilog kodunu yaz. Bir 1010 yakalandıktan sonra eski bitler yeni aramada kullanılmaz; örneğin ~x = 1 0 1 0 1 0~ girişinde ~y~ yalnız 4. bitten sonra 1 olur.",
+      aciklama: `Dört bitlik dizi için Moore makinesi 5 durum ister: S0 (boş), S1 (1), S2 (10), S3 (101), S4 (1010 bulundu, ~y = 1~). Örtüşmeyen kural gereği S4'ten çıkan oklar S0'dan çıkanlarla aynıdır.
+
+| Durum | Elde olan | x = 0 | x = 1 | y |
+| --- | --- | --- | --- | --- |
+| S0 | (boş) | S0 | S1 | 0 |
+| S1 | 1 | S2 | S1 | 0 |
+| S2 | 10 | S0 | S3 | 0 |
+| S3 | 101 | S4 | S1 | 0 |
+| S4 | 1010 | S0 | S1 | 1 |
+
+${kod(`
+module yakala1010_no (
+    input  clk, rst, x,
+    output y
+);
+    localparam S0 = 3'd0, S1 = 3'd1, S2 = 3'd2, S3 = 3'd3, S4 = 3'd4;
+    reg [2:0] durum, sonraki;
+
+    always @(posedge clk)
+        if (rst) durum <= S0;
+        else     durum <= sonraki;
+
+    always @(*)
+        case (durum)
+            S0:      sonraki = x ? S1 : S0;
+            S1:      sonraki = x ? S1 : S2;
+            S2:      sonraki = x ? S3 : S0;
+            S3:      sonraki = x ? S1 : S4;
+            S4:      sonraki = x ? S1 : S0;
+            default: sonraki = S0;
+        endcase
+
+    assign y = (durum == S4);
+endmodule
+`)}
+
+Beş durum için 3 bit gerekir; kullanılmayan 5, 6, 7 kodları için ~default: sonraki = S0;~ yazılmazsa latch oluşur.
+
+Sınama: ~x = 1 0 1 0 1 0 1 0 0 1~ → ~y = 0 0 0 1 0 0 0 1 0 0~ (6. bitte 0 kalır; örtüşen olsaydı S4'te x=1 iken S3'e gidip 6. bitte de 1 verirdi).`,
     },
   ]),
   ...calisma(6, "u6-kilit", [

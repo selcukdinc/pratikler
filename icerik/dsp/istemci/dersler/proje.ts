@@ -172,9 +172,7 @@ gecikme = (M-1)/2                           % örnek cinsinden grup gecikmesi`,
     {
       baslik: "Dalgacıkla gürültü giderme",
       metin: md(`
-**Fikir.** Fourier dönüşümü sinyali sonsuz uzun sinüslere ayırır; bir bileşenin **ne zaman** olduğunu söylemez. Dalgacık dönüşümü sinyali kısa, yerel dalgacıklara ayırır: hem zaman hem frekans hakkında bilgi verir. Ani olaylar içeren sinyallerde (konuşma, kalp atışı) bu işe yarar.
-
-**Ayrıştırma.** Her seviyede sinyal bir alçak geçiren ve bir yüksek geçiren filtreden geçirilip 2'ye seyreltilir (8. haftadaki seyreltme). Alçak geçirenin çıkışı **yaklaşıklık** (A), yüksek geçireninki **ayrıntı** (D) katsayılarıdır. Yaklaşıklık bir sonraki seviyede yeniden ayrıştırılır.
+**Kavram.** Dalgacık dönüşümü sinyali kısa, yerel dalgacıklara ayırarak hem zaman hem frekans bilgisi verir; her seviyede iki kanallı filtre bankasıyla yaklaşıklık (A) ve ayrıntı (D) katsayıları çıkarılır ve yalnızca A yeniden ayrıştırılır. Kavramsal temel ve Mallat algoritması [Biyomedikal, 8. ünite](/biyomedikal/ders/8) içinde ayrıntılı işlenir.
 
 [[G-H9-03]]
 

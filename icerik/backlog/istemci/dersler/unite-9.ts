@@ -109,11 +109,9 @@ Story point bu karışıklığı önlemek için birimsizdir. Puanı yeniden saat
 Tahminin en büyük düşmanı yanlış sayılar değil, sayıların **yanlış kullanımıdır**:
 
 - **Puanı saate çevirmek:** göreli tahminin faydası kaybolur, puan bir iş taahhüdüne dönüşür.
-- **Takımları karşılaştırmak:** bir takımın 5'i ile başkasının 5'i aynı şey değildir. "Squad A 60 puan, siz 35" cümlesi anlamsızdır.
-- **Puan enflasyonu:** hız bir hedef olunca takım farkında olmadan tahminleri büyütür; grafik iyileşir, ürün değişmez. Ölçü hedef olunca iyi bir ölçü olmaktan çıkar (Goodhart yasası).
-- **Tahmini söz saymak:** tahmin bir olasılık beyanıdır. Söz gibi kullanılırsa takım kendini korumak için tampon ekler ve tahmin bilgi taşımaz olur.
+- **Tahmini söz saymak:** tahmin bir olasılık beyanıdır; söz gibi kullanılırsa takım kendini korumak için tampon ekler ve tahmin bilgi taşımaz olur.
 
-> **Sahada:** Teknik Liderlik'te hız artık yalnızca her squad'ın kendi grafiğinde görünüyor; squad'lar arası tabloda biten **değer** (Sprint Goal'ler, sonuç ölçüleri) konuşuluyor.
+Takımları puanla karşılaştırmak (her takımın ölçeği kendine özgüdür) ve hız hedefi koyarak **puan enflasyonuna** (aynı işe zamanla daha büyük puan verilmesi) yol açmak da aynı ölçü tuzağının parçasıdır; velocity tuzakları ve Goodhart yasası [Agile ve Scrum, 9. ünite](/agile/ders/9)'de ayrıntılı işlenir.
 `),
       dene: [p("kiyas"), p("enflasyon")],
     },

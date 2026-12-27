@@ -185,9 +185,7 @@ $$y = y_1 + (y_2 - y_1)\\,\\frac{t - t_1}{t_2 - t_1}$$
 
 Filtrelemenin üç amacı vardır: **gürültüyü temizlemek**, **ana eğilimi ortaya çıkarmak** ve **belirli frekans aralıklarını ayırmak**.
 
-- **Basit hareketli ortalama (SMA)**: penceredeki değerlerin aritmetik ortalaması. Gürültüyü azaltır ama ani değişimlere **geç tepki verir (gecikme, lag)**.
-
-$$y[n] = \\frac{1}{N}\\sum_{k=0}^{N-1} x[n-k]$$
+- **Basit hareketli ortalama (SMA)**: penceredeki son $N$ değerin aritmetik ortalaması, $y[n] = \\frac{1}{N}\\sum_{k=0}^{N-1} x[n-k]$. Gürültüyü azaltır ama ani değişimlere **geç tepki verir (gecikme, lag)**; dürtü yanıtı ve $\\sqrt{N}$ gürültü azalması [DSP, 4. hafta](/dsp/ders/4) içinde ayrıntılı işlenir.
 
 - **Ağırlıklı hareketli ortalama (WMA)**: güncel verilere daha çok ağırlık verir; eğilim değişimini SMA'dan hızlı yakalar.
 - **Üstel yumuşatma (EMA)**: geçmişe **üstel olarak azalan** ağırlıklar verir; en güncel veri her zaman en yüksek ağırlığa sahiptir. Finansta ve talep tahmininde yaygındır.
@@ -204,40 +202,29 @@ $$y[n] = \\frac{1}{N}\\sum_{k=0}^{N-1} x[n-k]$$
     {
       baslik: "Frekans alanı filtreleri",
       metin: md(`
-**Neden önemli?** Şebeke gürültüsü 50 Hz'de, EEG'nin alfa bandı 8–13 Hz'dedir. Frekansa göre çalışan filtreler bu tür bileşenleri cerrahi bir hassasiyetle ayırır.
+**Neden önemli?** Şebeke gürültüsü 50 Hz'de, EEG'nin alfa bandı 8–13 Hz'dedir. Frekans seçici filtreler bu bileşenleri ayırır; genel filtre kuramı (frekans yanıtı, desibel, doğrusal faz, kaskat/paralel matematik) [DSP, 6. hafta](/dsp/ders/6) içinde ayrıntılı anlatılır. Burada biyomedikal sinyallerdeki seçim kuralları ve sınavda kullanılan tanımlar özetlenir.
 
-**Frekans**, sinyalin saniyedeki değişim (salınım) hızıdır: vücut sıcaklığı yavaş değişir (**düşük frekans**), bir motor titreşimi saniyede binlerce kez yön değiştirir (**yüksek frekans**). Bu filtreler sinyali Fourier dönüşümüyle (7. ünite) frekans bileşenlerine ayırarak çalışır.
+**Kesim frekansı** ($f_c$, cutoff): yanıtın tepe değerinden **3 dB** düştüğü (gücün yarıya, genliğin $1/\\sqrt{2} \\approx 0{,}707$ katına indiği) eşik frekansıdır; örneğin tepe 20 dB ise kesim 17 dB'dedir. Geçen bölge **geçirme bandı**, bastırılan bölge **söndürme bandı**, aradaki eğimli kısım **geçiş bandıdır**.
 
-**Kesim frekansı** ($f_c$, cutoff): filtrenin sınır çizgisi; sinyalin hangi frekanstan sonra engelleneceğini ya da geçeceğini belirleyen eşik değeri.
+- **Alçak geçiren (LPF)**: $f_c$'nin **altındaki** bileşenleri geçirir, üstündeki hızlı gürültüyü söndürür.
+- **Yüksek geçiren (HPF)**: $f_c$'nin **üstünü** geçirir, yavaş eğilimleri bastırır.
+- **Bant geçiren (BPF)**: $f_L$–$f_H$ aralığını geçirir (ör. EEG'de **8–12 Hz alfa dalgalarını** ayırmak). LPF ($f_H$) ile HPF ($f_L$) **seri** bağlanarak kurulur.
+- **Bant söndüren (BSF, notch)**: dar bir aralığı söndürür (ör. EKG'de prizden karışan **50/60 Hz şebeke gürültüsünü** yok etmek). LPF ($f_L$) ile HPF ($f_H$) **paralel** bağlanıp çıkışları toplanarak kurulur.
 
-- **Alçak geçiren (LPF)**: $f_c$'nin **altındaki** frekansları geçirir, üstündeki hızlı dalgalanmaları (gürültüyü) söndürür; ana eğilimi korur.
-- **Yüksek geçiren (HPF)**: $f_c$'nin **üstünü** geçirir, yavaş eğilimleri bastırır; hızlı değişimleri tutar.
-- **Bant geçiren (BPF)**: yalnızca bir aralığı geçirir; örneğin EEG'de **8–12 Hz alfa dalgalarını** ayırmak.
-- **Bant söndüren (BSF, notch)**: yalnızca dar bir aralığı söndürür; örneğin prizden karışan **50/60 Hz şebeke gürültüsünü** yok etmek.
+İki bant filtresinde de bant genişliği $BW = f_H - f_L$'dir (8–13 Hz alfa filtresi için 5 Hz).
 
 [[G-H5-06]]
-
-**Kesim frekansı nasıl okunur?** Yanıtın tepe değerinden **3 dB** düştüğü yerdir: tepe 20 dB ise kesim 17 dB'dedir. Bu noktada güç yarıya, genlik $1/\\sqrt{2} \\approx 0{,}707$ katına iner. Geçen bölge **geçirme bandı**, bastırılan bölge **söndürme bandı**, ikisinin arasındaki eğimli kısım **geçiş bandıdır**.
-
-**Bant filtreleri iki basit filtreden kurulur.** Alt kesim $f_L$, üst kesim $f_H$ olsun:
-
-- **Bant geçiren**: LPF ($f_H$) ile HPF ($f_L$) **seri** bağlanır; ikisinin de geçirdiği aralık kalır.
-- **Bant söndüren**: LPF ($f_L$) ile HPF ($f_H$) **paralel** bağlanıp çıkışları toplanır; ikisinin de geçirmediği aralık söner.
-
-İkisinde de bant genişliği $BW = f_H - f_L$'dir. 8–13 Hz'i geçiren alfa filtresinin bant genişliği 5 Hz'dir.
 
 [[G-H5-07]]
 
 **Klasik filtre türleri:**
 
-- **Butterworth**: geçirme bandında olabildiğince **düz** (dalgalanmasız) yanıt; en sık kullanılan genel amaçlı filtre.
-- **Chebyshev**: kesimde daha **keskin** düşüş, ama geçirme bandında hafif dalgalanma (ripple).
-- **Bessel**: kesimi yumuşaktır ama dalga biçimini en iyi korur; basamak girişinde Butterworth hedefi biraz aşıp salınırken Bessel neredeyse hiç aşmaz.
+- **Butterworth**: geçirme bandında olabildiğince **düz** (dalgalanmasız) yanıt; genel amaçlı.
+- **Chebyshev**: kesimde daha **keskin** düşüş, ama geçirme bandında dalgalanma (ripple).
+- **Bessel**: kesimi yumuşaktır ama basamak yanıtında aşım yapmadan dalga biçimini en iyi korur.
 - **Savitzky-Golay**: zaman alanında yerel noktalara düşük dereceli **polinom uydurur**; gürültüyü azaltırken **tepe ve diplerin yüksekliğini ve genişliğini** iyi korur.
 
 > **Sık hata:** EKG'deki 50 Hz gürültüsü için alçak geçiren filtre seçmek. Bu, 50 Hz'in üstündeki bütün EKG bileşenlerini de atar; tek bir frekansı atmak için notch filtre kullanılır.
-
-Filtrelerin matematiği (frekans yanıtı, desibel, faz) DSP pratiğinin [6. haftasında](/dsp/ders/6) anlatılır.
 `),
       dene: ["bm-u5-notch"],
     },

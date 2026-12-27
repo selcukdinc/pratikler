@@ -8,9 +8,9 @@ describe("VLSI final hazırlığı", () => {
     expect([...finalKavramlari].sort()).toEqual(FINAL.konular.flatMap((k) => k.kavramlar).sort());
     for (const k of FINAL.konular) expect(DERSLER[k.hafta - 1]!.bolumler[k.bolum], k.baslik).toBeDefined();
   });
-  it("40-80 soru final etiketi taşır", () => {
+  it("40-90 soru final etiketi taşır", () => {
     const n = sorular.filter((s) => s.etiketler.includes("final")).length;
     expect(n).toBeGreaterThanOrEqual(40);
-    expect(n).toBeLessThanOrEqual(80);
+    expect(n).toBeLessThanOrEqual(90);
   });
 });

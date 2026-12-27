@@ -88,20 +88,13 @@ Bir hatanın nereye gideceği, **ne zaman ve nerede** bulunduğuna bağlıdır:
     {
       baslik: "Teknik borç",
       metin: md(`
-Ward Cunningham 1992'de **teknik borç** benzetmesini kullandı: bugün alınan kısayollar ileride **faiz** olarak geri ödenir: yavaşlık, hata, her değişiklikte artan çaba.
+Ward Cunningham'ın 1992'de ortaya attığı **teknik borç** benzetmesi (kısayolların ileride faiz olarak geri ödenmesi) ve Martin Fowler'ın bilinçli/fark edilmeden ile pervasız/ihtiyatlı eksenli 2×2 sınıflandırması [Agile ve Scrum, 11. ünite](/agile/ders/11)'de ayrıntılı işlenir.
 
-Martin Fowler borcu iki eksende ayırır:
-
-| | Pervasız (reckless) | İhtiyatlı (prudent) |
-|---|---|---|
-| **Bilinçli** | "Tasarıma vaktimiz yok." | "Şimdi teslim edip sonra düzelteceğiz." |
-| **Fark edilmeden** | "Katman da ne?" | "Şimdi nasıl yapmamız gerektiğini anladık." |
-
-Borcu yönetmenin ilk adımı onu **görünür** yapmaktır. Görünmeyen borç sıralanamaz:
+Backlog açısından ilk adım borcu **görünür** kılmak ve maliyetini iş diliyle yazmaktır:
 
 > **Sahada:** "Ödeme modülünde otomatik test yok; her değişiklik yarım gün elle test istiyor ve son üç Sprint'te iki hata kaçtı." Elif bu cümleyle borcun bedelini bir yeni özelliğin yanında tartabildi.
 
-Borcun en sinsi kaynağı zayıf bir **Definition of Done**'dır. Test, inceleme ya da belgeleme DoD'de yoksa her biten öğe biraz borç bırakır. Agile ve Scrum pratiğindeki Sprint Simülatörü'nde de DoD'de test maddesi yokken borç her Sprint artıyordu.
+Borcun en sinsi kaynağı zayıf bir **Definition of Done**'dır: test, inceleme ya da belgeleme DoD'de yoksa her biten öğe fark edilmeden yeni borç bırakır.
 `),
       dene: [p("koken"), p("gorunur"), p("fowler")],
     },

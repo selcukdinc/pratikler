@@ -38,15 +38,9 @@ MMF fikri Mark Denne ve Jane Cleland-Huang'ın *Software by Numbers* (2003) kita
     {
       baslik: "Burnup ile sürüm tahmini",
       metin: md(`
-**Burnup** grafiğinde iki çizgi vardır: **biten iş** ve **toplam kapsam**. İki çizginin kesişeceği yer sürüm tahminidir.
+**Burnup** grafiği biten işi ve toplam kapsamı iki ayrı çizgide göstererek kapsam değişikliğini hızdan ayırır; grafiğin burndown ile farkı ve okunuşu [Agile ve Scrum, 9. ünite](/agile/ders/9)'de ayrıntılı işlenir.
 
-Burndown'dan farkı kapsam değişikliğini göstermesidir. Burndown'da kapsam artınca çizgi yükselir ve takım geriliyormuş gibi görünür; burnup'ta kapsam çizgisi yükselir, takımın hızı ayrı görünür. "Biz yavaşlamadık, kapsam büyüdü" konuşması ancak burnup'la yapılabilir.
-
-Hesap basittir:
-
-> Kalan Sprint = kalan iş / hız
-
-Kapsam her Sprint büyüyorsa hızdan kapsam artışı düşülür: kalan 72 puan, hız 24, her Sprint 6 puan ekleniyor → 72 / (24 − 6) = 4 Sprint.
+Sürüm planında kalan Sprint sayısı **kalan iş / hız** ile bulunur; kapsam her Sprint büyüyorsa hızdan kapsam artışı düşülür: kalan 72 puan, hız 24, her Sprint 6 puan ekleniyorsa 72 / (24 − 6) = 4 Sprint.
 `),
       dene: [p("burnup-fark"), p("burnup-hesap")],
     },
@@ -62,7 +56,7 @@ Daha dürüst olan **aralık** vermektir:
 
 Kalan 90 puan, hız 18 ile 30 arasında → "3 ile 5 Sprint arası".
 
-**Monte Carlo** bir adım daha ileri gider: geçmiş Sprint'lerin hızlarından rastgele seçerek binlerce olası gelecek dener ve sonuçların dağılımını okur. Cümle şuna dönüşür: "%85 olasılıkla 5 Sprint içinde." Agile ve Scrum pratiğinde aynı hesabı günlük throughput'la yapmıştın.
+Daha ileri olasılık dağılımı için geçmiş hızlardan rastgele örnekleyip binlerce senaryo deneyen **Monte Carlo** tahmini kullanılır ([Agile ve Scrum, 9. ünite](/agile/ders/9)).
 
 [[G-S12-01]]
 `),

@@ -29,32 +29,22 @@ Rehber ayrıca hangi öğelerin Sprint'e alınmaya hazır olduğunu söyler: Scr
     {
       baslik: "Refinement: süren bir etkinlik",
       metin: md(`
-Backlog kendi kendine incelmez. Rehber bu işe **Product Backlog refinement** der:
+**Product Backlog refinement**, öğeleri daha küçük ve kesin parçalara bölüp açıklama, sıra ve büyüklük ekleyen **süren bir etkinliktir**; Scrum'un beş etkinliğinden biri değildir.
 
-> **Kaynak ne der:** Refinement, Product Backlog öğelerini daha küçük ve daha kesin parçalara bölme ve onlara açıklama, sıra, büyüklük gibi ayrıntılar ekleme işidir. **Süren** bir etkinliktir. (Scrum Rehberi 2020)
-
-Refinement, Scrum'un beş etkinliğinden biri değildir; Sprint Planning ya da Daily gibi time-box'ı yoktur. Ama "süren" kelimesi önemlidir: Sprint boyunca, işin arasında, düzenli olarak yapılır. Takımların çoğu haftada bir ya da iki kez bir iki saatlik bir oturum yapar; bazıları her gün Daily'den sonra 15 dakika ayırır.
-
-2017 Rehberi refinement'ın "genelde Developers'ın kapasitesinin %10'unu aşmadığını" söylüyordu. 2020 Rehberi bu sayıyı çıkardı; yine de sahada hâlâ iyi bir başlangıç ölçüsüdür. Çok azı Sprint Planning'i uzun ve belirsiz yapar; çok fazlası backlog'un uzak ucunu boşa ayrıntılandırır.
-
-> **Sahada:** Squad'da refinement salı ve perşembe öğleden sonraları birer saat. Elif sıranın üstündeki beş altı öğeyi getirir; Can, Deniz ve iki geliştirici sorular sorar, büyük olanları böler, kabul kriterlerini birlikte yazar, kaba tahmin verir. Toplantının çıktısı "hazır" bir avuç öğe ve birkaç yeni soru.
+2017 Rehberi'nde geçen "kapasitenin en fazla **%10'u**" ölçüsü 2020 Rehberi'nden çıkarılmıştır ama sahada hâlâ kaba bir başlangıç ölçüsü olarak kullanılır. Refinement oturumunun akışı, katılımcıları ve hazır olma koşulları [11. ünite](/backlog/ders/11)'de ayrıntılı işlenir.
 `),
       dene: [p("refinement"), p("surekli")],
     },
     {
       baslik: "Kim hesap verir, kim yazar, kim tahmin eder?",
       metin: md(`
-Rehber bu konuda üç ayrı şey söyler ve sahadaki karışıklığın çoğu bunları birbirine karıştırmaktan çıkar.
+Product Owner'ın dört backlog sorumluluğu, tek kişi (komite değil) olması ve organizasyonun kararlarına saygı göstermesi [Agile ve Scrum, 5. ünite](/agile/ders/5)'de ayrıntılı işlenir; backlog çalışmasında üç ayrımı akılda tutmak yeter:
 
-> **Kaynak ne der:** Product Owner, etkili Product Backlog yönetiminden **hesap verir**: Product Goal'ü geliştirip iletmek, öğeleri oluşturup açıkça iletmek, sıralamak ve backlog'un şeffaf, görünür ve anlaşılır olmasını sağlamak. Product Owner bunları kendisi yapabilir ya da başkalarına bırakabilir; her durumda **hesap veren o kalır**. (Scrum Rehberi 2020)
+- **Hesap veren:** Product Owner (tek kişi). İşi başkasına bırakabilir ama hesap veren o kalır; sırayı değiştirmek isteyen onu **ikna etmeye** çalışır.
+- **Yazan:** herkes olabilir (Tech Lead, test uzmanı, Teknik Liderlik); sıra ve kabul kararı Product Owner'dadır.
+- **Büyüklüğü veren:** işi yapacak **Developers**; Product Owner ödünleşimleri açıklayarak etkileyebilir, tahmini kendisi vermez.
 
-- **Hesap veren:** Product Owner. Tek kişi, komite değil.
-- **Yazan:** herkes olabilir. Bir story'yi Tech Lead, test uzmanı ya da Teknik Liderlik yazabilir. Ama sıra ve kabul kararı Product Owner'dadır.
-- **Büyüklüğü veren:** işi yapacak **Developers**. Product Owner ödünleşimleri açıklayarak onları etkileyebilir, tahmini kendisi vermez.
-
-Rehber organizasyona da bir şey söyler: Product Owner'ın kararlarına saygı gösterilmelidir; backlog'u değiştirmek isteyen, **Product Owner'ı ikna etmeye** çalışır. Yemekhane müdürü Nurten Hanım'ın bir isteği varsa doğru yol Mert'e mesaj atmak değil, Elif'le konuşmaktır.
-
-> **Sahada:** Bu pratikteki squad'da, birçok kurumda olduğu gibi, Teknik Liderlik epic ve feature yazıyor, Elif story yazıp onaya götürüyor. Rehber açısından bu mümkün; işi bölüşmek serbest. Ama onay adımı Elif'in kararını fiilen başkasına bağlarsa hesap verebilirlik bulanıklaşır. Bu gerilimi 2. ve 11. ünitelerde açıyoruz.
+> **Sahada:** Squad'da Teknik Liderlik epic ve feature yazıyor, Elif story yazıp onaya götürüyor. İşi bölüşmek Rehber'le uyumludur; ancak onay adımı Elif'in kararını fiilen başkasına bağlarsa hesap verebilirlik bulanıklaşır (2. ve 11. üniteler).
 `),
       dene: [p("hesap-veren"), p("devretme"), p("degistirmek")],
     },

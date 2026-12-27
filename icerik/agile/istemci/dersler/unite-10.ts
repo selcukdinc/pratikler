@@ -100,16 +100,15 @@ Squad'ın kendisi ikisini de yaşar: Kampüs Yemekhanesi uygulamasını Scrum'la
     {
       baslik: "Servis sınıfları ve gecikme maliyeti",
       metin: md(`
-Her işin beklemesi aynı pahalılıkta değildir. **Servis sınıfları**, işlerin **gecikme maliyetinin zamanla farklı biçimde değiştiği** fikrine dayanır. Sahada yaygın dört sınıf:
+Kanban'da **servis sınıfları**, her işin **gecikme maliyetinin zamanla farklı biçimde değiştiği** fikrine dayanır; dört gecikme maliyeti profili (acil/hızlandırılmış, sabit tarihli, standart, ertelenebilir/somut olmayan) ve WSJF hesabı [Backlog, 10. ünite](/backlog/ders/10)'de ayrıntılı işlenir.
 
-| Sınıf | Gecikme maliyeti | Örnek |
-|---|---|---|
-| **Hızlandırılmış** (expedite) | Hemen ve yüksek | Ödeme sistemi çöktü |
-| **Sabit tarihli** | Belirli bir tarihten sonra birden yükselir | Güz dönemi açılmadan yeni şubenin menüsü hazır olmalı |
-| **Standart** | Zamanla düzgün artar | Yeni bir menü filtresi |
-| **Ertelenebilir** | Uzun süre düşük | Ayar ekranının görünümünü yenilemek |
+Kanban panosunda bu profiller kuyruk ve WIP kurallarına dönüşür:
 
-Hızlandırılmış iş sıradaki her şeyin önüne geçer ve WIP sınırını aşabilir; bu yüzden sayısı **sıkı sınırlanır** (çoğu takımda aynı anda bir tane). Her iş "acil" etiketiyle gelirse sınıf anlamını yitirir. Bu sınıflar Kanban Rehberi'nin değil, Kanban yönteminin sahadaki uygulamalarıdır.
+- **Hızlandırılmış (expedite):** sıradaki her şeyin önüne geçer ve WIP sınırını aşabilir; bu yüzden sayısı **sıkı sınırlanır** (çoğu takımda aynı anda bir tane). Her iş "acil" etiketiyle gelirse sınıf anlamını yitirir.
+- **Sabit tarihli:** belli bir tarihten sonra maliyeti sıçrayan işler (ör. yönetmelik tarihi) erken başlatılır ama her gün acil gibi öne geçmez.
+- **Standart ve ertelenebilir:** normal çekme sırasıyla ve WIP sınırı içinde akar.
+
+Bu sınıflar Kanban Rehberi'nin değil, Kanban yönteminin sahadaki uygulamalarıdır.
 `),
       dene: [p("hizlandirilmis"), p("sabit-tarih")],
     },
