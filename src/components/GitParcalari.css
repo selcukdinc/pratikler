@@ -166,14 +166,19 @@ button.gs-dosya:hover { text-decoration: underline; color: var(--link); }
 @media (max-width: 900px) {
   .gs { padding: 6px; }
   .gs-gorev-govde { grid-template-columns: 1fr; gap: 6px; }
-  .gs-izgara { grid-template-columns: minmax(0, 1fr); grid-template-areas: "terminal" "alanlar" "grafik"; }
-  .gs-terminal { height: 60vh; min-height: 320px; }
+  .gs-izgara { grid-template-columns: minmax(0, 1fr); grid-template-areas: "terminal" "grafik" "alanlar"; }
+  .gs-terminal { height: 55vh; min-height: 280px; }
   .gs-grafik { height: auto; max-height: 360px; }
   .gs-alanlar { grid-template-columns: minmax(0, 1fr); }
   .gs-ok { flex-direction: row; justify-content: center; }
   .gs-alan { min-height: 0; }
   /* iOS'ta odaklanınca yakınlaştırmasın */
   .gs-girdi-satiri input { font-size: 16px; }
+}
+
+@media (max-width: 700px) {
+  .gs-terminal { height: 42vh; max-height: 45vh; min-height: 200px; }
+  .gs-grafik { height: auto; min-height: 150px; max-height: 320px; }
 }
 
 /* derslerdeki mini terminal */

@@ -91,7 +91,32 @@ export function Sinavlar() {
       </div>
       <FormHatasi hata={hata} />
       {!liste ? <Iskelet satir={4} /> : liste.length === 0 ? (
-        <p className="empty">Henüz sınavın yok. <strong>Yeni sınav</strong> ile başla.</p>
+        <div className="sinav-bos">
+          <div className="sinav-ornek-kagit" aria-hidden="true">
+            <div className="sinav-ornek-ust">
+              <span>ÜNİVERSİTE · FAKÜLTE / BÖLÜM</span>
+              <span>{PRATIK.ad} · Vize Sınavı</span>
+            </div>
+            <div className="sinav-ornek-kimlik">
+              <span>Adı Soyadı: ________</span>
+              <span>No: ______</span>
+            </div>
+            <ol className="sinav-ornek-sorular">
+              <li>
+                <span className="sinav-ornek-satir" />
+                <span className="sinav-ornek-siklar">A) …  B) …  C) …  D) …</span>
+              </li>
+              <li>
+                <span className="sinav-ornek-satir kisa" />
+                <span className="sinav-ornek-siklar">A) …  B) …  C) …  D) …</span>
+              </li>
+            </ol>
+          </div>
+          <div className="sinav-bos-metin">
+            <p>Henüz sınavın yok. Sorulardan seçip A/B grupları ve cevap anahtarıyla basıma hazır sınav kağıdı oluşturabilirsin.</p>
+            <button className="primary" onClick={() => yeni()} disabled={mesgul}>Yeni sınav oluştur</button>
+          </div>
+        </div>
       ) : (
         <ul className="sinav-listesi">
           {liste.map((s) => (

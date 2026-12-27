@@ -19,6 +19,11 @@ import type { AnswerResult, Question, SoruDurumlari } from "../../shared/api";
 
 
 function SinavListesi() {
+  const doluDonemler = DONEMLER.map((donem) => ({
+    donem,
+    liste: SINAVLAR.filter((s) => s.donem === donem),
+  })).filter((x) => x.liste.length > 0);
+
   return (
     <div className="ders-sayfa">
       <h1 className="sayfa-h1">Çıkmış sorular</h1>
@@ -27,29 +32,26 @@ function SinavListesi() {
         çöz; bitirince puanını ve hangi ünitelerde eksiğin olduğunu gör. Aynı konulardan türetilen yeni sorular{" "}
         <a href={href({ page: "sorular" })}>soru havuzunda</a>.
       </p>
-      {DONEMLER.map((donem) => {
-        const liste = SINAVLAR.filter((s) => s.donem === donem);
-        return (
+      {doluDonemler.length === 0 ? (
+        <p className="empty">Henüz çıkmış soru eklenmedi.</p>
+      ) : (
+        doluDonemler.map(({ donem, liste }) => (
           <section key={donem} aria-labelledby={`cikmis-${donem}`}>
             <h2 className="donem-baslik" id={`cikmis-${donem}`}>{DONEM_ADI[donem]}</h2>
-            {liste.length === 0 ? (
-              <p className="empty">{DONEM_ADI[donem]} sınavlarından henüz çıkmış soru eklenmedi.</p>
-            ) : (
-              <ol className="ders-listesi">
-                {liste.map((s) => (
-                  <li key={s.id} data-tur="cikmis-sinav">
-                    <a href={href({ page: "cikmis", sinav: s.id })}>
-                      <strong>{s.ad}</strong>
-                      <span className="hint">{s.aciklama}</span>
-                      <span className="ders-etiketler"><span className="tag">{s.sorular.length} soru</span></span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            )}
+            <ol className="ders-listesi">
+              {liste.map((s) => (
+                <li key={s.id} data-tur="cikmis-sinav">
+                  <a href={href({ page: "cikmis", sinav: s.id })}>
+                    <strong>{s.ad}</strong>
+                    <span className="hint">{s.aciklama}</span>
+                    <span className="ders-etiketler"><span className="tag">{s.sorular.length} soru</span></span>
+                  </a>
+                </li>
+              ))}
+            </ol>
           </section>
-        );
-      })}
+        ))
+      )}
     </div>
   );
 }
@@ -202,7 +204,7 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
             <button className="il-dugme" onClick={yenidenBasla}>Yeniden çöz</button>
           ) : (
             <>
-              <span className="hint">{isaretli} / {sorular.length} soru işaretlendi</span>
+              <span className="hint">{isaretli} / {sorular.length} işaretli</span>
               <button className="il-dugme birincil" onClick={bitir} disabled={gonderiliyor || isaretli === 0}>
                 {gonderiliyor ? "Kontrol ediliyor…" : "Sınavı bitir"}
               </button>

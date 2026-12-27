@@ -85,3 +85,15 @@
 .ms-vaka p { margin: 0 0 6px; }
 .ms-vaka ul { margin: 0 0 6px; padding-left: 18px; }
 .ms-vaka li { margin: 2px 0; }
+.ms-rehber { font-size: 13.5px; color: var(--text); }
+.ms-grup { border-top: 1px solid var(--border-soft); padding-top: 6px; }
+.ms-grup summary { cursor: pointer; font-weight: 600; font-size: 13px; list-style-position: outside; margin-left: 14px; padding: 2px 0; }
+.ms-grup-ic { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; }
+@keyframes ms-yan {
+  0% { background-color: var(--mark-warning); }
+  100% { background-color: transparent; }
+}
+.ms-balon.ms-degisti button,
+.ms-gorulen .ms-degisti button {
+  animation: ms-yan 1.1s ease-out 1;
+}

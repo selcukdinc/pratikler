@@ -28,8 +28,6 @@ const CATI_BOLUMLERI: [YonetimBolumu, string][] = [
 
 const PRATIK_BOLUMLERI: [YonetimBolumu, string][] = [
   ["genel", "Genel"],
-  ["pratikler", "Pratikler"],
-  ["claude", "Claude"],
   ["sorular", "Sorular"],
   ["oneriler", "Öneriler"],
   ["mesajlar", "Mesajlar"],
@@ -37,6 +35,8 @@ const PRATIK_BOLUMLERI: [YonetimBolumu, string][] = [
   ["gorseller", "Görseller"],
   ["kayit", "İşlem kaydı"],
 ];
+
+const sayi = (n: number) => (n === 0 ? <span className="soluk">0</span> : n);
 
 const zaman = (ms: number) =>
   new Date(ms).toLocaleString("tr-TR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -172,6 +172,13 @@ function Pratikler() {
   if (!liste) return hata ? <FormHatasi hata={hata} /> : <p className="empty">Yükleniyor…</p>;
   const toplam = (f: (p: PanelPratik) => number) => liste.reduce((a, p) => a + f(p), 0);
   const yayinda = liste.filter((p) => p.yayinda).length;
+  // Bekleyen işi olan pratikler (öneri veya taslak) üstte
+  const sirali = [...liste].sort(
+    (a, b) =>
+      Number(b.bekleyenOneri > 0 || b.taslak > 0) - Number(a.bekleyenOneri > 0 || a.taslak > 0) ||
+      b.bekleyenOneri - a.bekleyenOneri ||
+      b.taslak - a.taslak,
+  );
   return (
     <div className="panel-genel panel-genis">
       <section className="panel-durum" aria-label="Bütün pratikler" data-tur="yonetim-ozet">
@@ -185,7 +192,7 @@ function Pratikler() {
         <p className="panel-bekleyen soluk">Ayarlar ve soru düzenleme her pratiğin kendi panelindedir; pratiğin adına basınca açılır.</p>
       </section>
       <div className="panel-tablo">
-        <table>
+        <table className="tablo-kart">
           <thead>
             <tr>
               <th scope="col">Pratik</th>
@@ -199,7 +206,7 @@ function Pratikler() {
             </tr>
           </thead>
           <tbody>
-            {liste.map((p) => {
+            {sirali.map((p) => {
               const meta = pratikBul(p.id)!;
               const ad = p.id === PRATIK_YA_DA_KATALOG?.id ? <strong>{p.ad}</strong> : <a href={pratikBaglantisi(meta, "/yonetim")}>{p.ad}</a>;
               return (
@@ -213,18 +220,18 @@ function Pratikler() {
                       </span>
                     </span>
                   </th>
-                  <td>
+                  <td data-etiket="Açık ünite">
                     <span className="unite-olcer" title={`${p.acikUnite} / ${p.uniteSayisi} ünite açık`}>
                       <span style={{ width: `${p.uniteSayisi ? (100 * p.acikUnite) / p.uniteSayisi : 0}%` }} />
                     </span>
                     <span className="unite-sayi">{p.acikUnite} / {p.uniteSayisi}</span>
                   </td>
-                  <td className="sayi">{p.soru}</td>
-                  <td className="sayi">{p.taslak || <span className="soluk">0</span>}</td>
-                  <td className="sayi">{p.deneme7}</td>
-                  <td className="sayi">{p.kisi7}</td>
-                  <td className="sayi">{p.kisi}</td>
-                  <td className="sayi">{p.bekleyenOneri > 0 ? <strong>{p.bekleyenOneri}</strong> : <span className="soluk">0</span>}</td>
+                  <td className="sayi" data-etiket="Soru">{sayi(p.soru)}</td>
+                  <td className="sayi" data-etiket="Taslak">{sayi(p.taslak)}</td>
+                  <td className="sayi" data-etiket="7 günde deneme">{sayi(p.deneme7)}</td>
+                  <td className="sayi" data-etiket="7 günde kişi">{sayi(p.kisi7)}</td>
+                  <td className="sayi" data-etiket="Toplam kişi">{sayi(p.kisi)}</td>
+                  <td className="sayi" data-etiket="Öneri">{p.bekleyenOneri > 0 ? <strong>{p.bekleyenOneri}</strong> : <span className="soluk">0</span>}</td>
                 </tr>
               );
             })}
@@ -300,7 +307,7 @@ function SoruListesi() {
         <>
           <p className="hint">{liste.length} soru</p>
           <div className="tablo-kap">
-            <table className="panel-tablo">
+            <table className="panel-tablo tablo-kart">
               <thead>
                 <tr>
                   <th>Soru</th>
@@ -314,7 +321,7 @@ function SoruListesi() {
               <tbody>
                 {liste.map((s) => (
                   <tr key={s.id} className={s.status === "draft" || !s.active ? "soluk" : undefined}>
-                    <td>
+                    <td className="kart-baslik">
                       <a href={href({ page: "yonetim", bolum: "sorular", soru: s.id })} className="mono">{s.id}</a>
                       <span className={`tag tag-${s.source}`}>{s.source === "original" ? "Orijinal" : "Türetilmiş"}</span>
                       <span className="tag">{PRATIK.uniteKisa}{s.week}</span>
@@ -323,11 +330,11 @@ function SoruListesi() {
                       <div className="panel-ozet">{inline(s.prompt.replace(/```[\s\S]*?```/g, "[kod]").slice(0, 140))}</div>
                       <div className="hint">{konuAdi.get(s.topicId)}</div>
                     </td>
-                    <td>{TUR[s.type]}</td>
-                    <td className="sayi">{s.deneme}</td>
-                    <td className="sayi">{s.deneme ? `%${Math.round((s.dogru / s.deneme) * 100)}` : "-"}</td>
-                    <td>{s.status === "draft" ? "Taslak" : s.active ? "Yayında" : "Gizli"}</td>
-                    <td className="islemler">
+                    <td data-etiket="Tür">{TUR[s.type]}</td>
+                    <td className="sayi" data-etiket="Deneme">{sayi(s.deneme)}</td>
+                    <td className="sayi" data-etiket="Doğru">{s.deneme ? `%${Math.round((s.dogru / s.deneme) * 100)}` : <span className="soluk">-</span>}</td>
+                    <td data-etiket="Durum">{s.status === "draft" ? "Taslak" : s.active ? "Yayında" : "Gizli"}</td>
+                    <td className="islemler" data-etiket="İşlem">
                       {s.status === "draft" ? (
                         <button onClick={() => durum(s, { status: "published", active: true })}>Yayınla</button>
                       ) : (
@@ -389,7 +396,7 @@ function Kullanicilar() {
         <p className="empty">Yükleniyor…</p>
       ) : (
         <div className="tablo-kap">
-          <table className="panel-tablo">
+          <table className="panel-tablo tablo-kart">
             <thead>
               <tr>
                 <th>Kullanıcı</th>
@@ -404,21 +411,21 @@ function Kullanicilar() {
             <tbody>
               {liste.map((u) => (
                 <tr key={u.id}>
-                  <td>
+                  <td className="kart-baslik">
                     <a href={href({ page: "profil", ad: u.username })}>{u.username}</a>
                     {u.publicProfile && <span className="tag">açık profil</span>}
                   </td>
-                  <td>{u.email}</td>
-                  <td>{zaman(u.createdAt)}</td>
-                  <td className="sayi">{u.deneme}</td>
-                  <td>
+                  <td data-etiket="E-posta">{u.email}</td>
+                  <td data-etiket="Katıldı">{zaman(u.createdAt)}</td>
+                  <td className="sayi" data-etiket="Deneme">{sayi(u.deneme)}</td>
+                  <td data-etiket="Rol">
                     <select value={u.role} disabled={u.id === me?.id} onChange={(e) => rol(u, e.target.value)} aria-label={`${u.username} rolü`}>
                       <option value="user">Üye</option>
                       <option value="admin">Yönetici</option>
                       <option value="akademisyen">Akademisyen</option>
                     </select>
                   </td>
-                  <td className="alanlar-hucre">
+                  <td className="alanlar-hucre" data-etiket="Alanlar">
                     {u.role === "admin" ? (
                       <span className="soluk">Bütün pratikler</span>
                     ) : u.role === "akademisyen" ? (
@@ -439,7 +446,7 @@ function Kullanicilar() {
                       <span className="soluk" title="Rolü akademisyen olunca geçerli olur">{u.alanlar.map((a) => pratikBul(a)?.ad ?? a).join(", ")}</span>
                     ) : null}
                   </td>
-                  <td className="islemler">
+                  <td className="islemler" data-etiket="Öneri">
                     {u.mutedUntil && u.mutedUntil > Date.now() ? (
                       <>
                         <span className="tag durum-rejected" title={u.mutedUntil > 253402300000000 ? undefined : zaman(u.mutedUntil)}>
@@ -653,7 +660,7 @@ function IslemKaydi() {
   if (!liste.length) return <p className="empty">Henüz bir işlem yok.</p>;
   return (
     <div className="tablo-kap panel-sorular">
-      <table className="panel-tablo">
+      <table className="panel-tablo tablo-kart">
         <thead>
           <tr>
             <th>Zaman</th>
@@ -666,11 +673,11 @@ function IslemKaydi() {
         <tbody>
           {liste.map((k) => (
             <tr key={k.id}>
-              <td>{zaman(k.createdAt)}</td>
-              <td>{k.username ?? "silinmiş"}</td>
-              <td>{EYLEM[k.action] ?? k.action}</td>
-              <td className="mono">{k.target}</td>
-              <td className="mono kucuk">{k.detail}</td>
+              <td className="kart-baslik">{zaman(k.createdAt)}</td>
+              <td data-etiket="Kim">{k.username ?? "silinmiş"}</td>
+              <td data-etiket="İşlem">{EYLEM[k.action] ?? k.action}</td>
+              <td className="mono" data-etiket="Hedef">{k.target}</td>
+              <td className="mono kucuk" data-etiket="Ayrıntı">{k.detail}</td>
             </tr>
           ))}
         </tbody>
@@ -703,6 +710,7 @@ export function Yonetim({ bolum, soru, alt }: { bolum: YonetimBolumu; soru?: str
   if (me.role !== "admin") return <p className="empty">Bu sayfa için yetkin yok.</p>;
   const cati = !PRATIK_YA_DA_KATALOG;
   if (cati && !CATI_BOLUMLERI.some(([b]) => b === bolum)) bolum = "genel";
+  if (!cati && !PRATIK_BOLUMLERI.some(([b]) => b === bolum)) bolum = "genel";
 
   return (
     <div className="yonetim">

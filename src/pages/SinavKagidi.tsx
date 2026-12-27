@@ -186,8 +186,16 @@ function Baslik({ ayar, toplam, grup, ayarDegistir }: { ayar: SinavAyari; toplam
   return (
     <header className="kagit-baslik">
       {grup && <div className="kagit-grup" aria-label={`${grup} grubu`}><small>GRUP</small>{grup}</div>}
-      <div className="kagit-baslik-ust">{alan("universite", "Üniversite")}{alan("fakulte", "Fakülte / bölüm")}</div>
-      <div className="kagit-baslik-ad">{alan("ders", "Ders adı")}{alan("sinavAdi", "Sınav: ör. 2026-2027 Güz Vize")}</div>
+      <div className="kagit-baslik-ust">
+        {alan("universite", "Üniversite")}
+        <span className="kagit-baslik-ayrac" aria-hidden="true"> · </span>
+        {alan("fakulte", "Fakülte / bölüm")}
+      </div>
+      <div className="kagit-baslik-ad">
+        {alan("ders", "Ders adı")}
+        <span className="kagit-baslik-ayrac" aria-hidden="true"> · </span>
+        {alan("sinavAdi", "Sınav: ör. 2026-2027 Güz Vize")}
+      </div>
       {bilgi.length > 0 && <div className="kagit-bilgi">{bilgi.join("   ·   ")}</div>}
       {kimlik}
       {yonerge}
@@ -834,6 +842,7 @@ export function SinavKagidi({ id }: { id: string }) {
   const [hata, setHata] = useState<string | null>(null);
   const [durum, setDurum] = useState<KayitDurumu>("kayitli");
   const [sekme, setSekme] = useState<"sorular" | "kagit" | "gruplar">("sorular");
+  const [mobilSekme, setMobilSekme] = useState<"sorular" | "kagit">("sorular");
   // Önizlemede görünen: grup sırası (0 = A), cevap anahtarı ya da hepsi
   const [gorunum, setGorunum] = useState<number | "anahtar" | "hepsi">(0);
   const [olcek, setOlcek] = useState(0.8);
@@ -1048,7 +1057,15 @@ export function SinavKagidi({ id }: { id: string }) {
         </button>
       </div>
       {durum === "hata" && <FormHatasi hata={hata} />}
-      <div className="sinav-govde">
+      <div className="mobil-arac-sekmeler sinav-mobil-sekmeler" role="tablist" aria-label="Sınav görünümü">
+        <button type="button" role="tab" aria-selected={mobilSekme === "sorular"} className={mobilSekme === "sorular" ? "secili" : undefined} onClick={() => setMobilSekme("sorular")}>
+          Sorular{belge.ogeler.length > 0 ? <span className="mobil-sekme-sayac">{belge.ogeler.length}</span> : null}
+        </button>
+        <button type="button" role="tab" aria-selected={mobilSekme === "kagit"} className={mobilSekme === "kagit" ? "secili" : undefined} onClick={() => setMobilSekme("kagit")}>
+          Kağıt
+        </button>
+      </div>
+      <div className="sinav-govde" data-mobil-sekme={mobilSekme}>
         <aside className="sinav-yan">
           <div className="tabs" data-tur="sinav-sekmeler" role="tablist">
             <button role="tab" aria-selected={sekme === "sorular"} className={sekme === "sorular" ? "active" : ""} onClick={() => setSekme("sorular")}>Sorular</button>

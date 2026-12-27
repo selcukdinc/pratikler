@@ -60,3 +60,23 @@
 .sp-yazi { fill: var(--muted); font-size: 10px; }
 .sp-gorev .sp-rozet { align-self: flex-start; }
 .sp-cipler .cip { white-space: normal; text-align: left; max-width: 100%; }
+.sp-gorev-sec { display: none; width: 100%; font: inherit; font-size: 14px; padding: 8px 10px; min-height: 44px; border: 1px solid var(--border); border-radius: 6px; background: var(--input); color: var(--text); }
+.sp-yapiskan-alt { display: none; }
+@media (max-width: 700px) {
+  .sp-gorev-cipler { display: none; }
+  .sp-gorev-sec { display: block; }
+  .sp-yapiskan-alt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 -16px -32px;
+    padding: 10px 16px;
+    background: var(--window);
+    border-top: 1px solid var(--border);
+  }
+  .sp-yapiskan-alt button { min-height: 44px; }
+}

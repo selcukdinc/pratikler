@@ -7,6 +7,7 @@ import { MatlabEditor, type EditorMark } from "../components/MatlabEditor";
 import { SekilKutusu } from "../components/MatlabSekil";
 import { DuzenAlani, type PanelTanimi } from "../components/DuzenAlani";
 import { DuzenMenusu, useDuzen } from "../components/DuzenMenusu";
+import { MobilAracSekme } from "../components/MobilAracSekme";
 import { GELEN_KOD, GELEN_OLAY } from "../components/KayitKodu";
 import { BaglamMenusu, type MenuOgesi } from "../components/BaglamMenusu";
 import type { PanelId } from "../../shared/duzen";
@@ -135,8 +136,29 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
   const [diyalog, setDiyalog] = useState<null | { tur: "yeni" } | { tur: "adlandir"; ad: string }>(null);
   const [duzen, setDuzen] = useDuzen();
   const [parla, setParla] = useState(0);
+  const [mobilSekme, setMobilSekme] = useState<"kod" | "sekil" | "cikti">("kod");
   const dosyaGirdisi = useRef<HTMLInputElement>(null);
   const komutSonu = useRef<HTMLDivElement>(null);
+  const ilkCalisti = useRef(false);
+
+  // İlk açılışta hazır örnek seçiliyse Şekil paneli boş kalmasın diye bir kez çalıştır
+  useEffect(() => {
+    if (ilkCalisti.current) return;
+    ilkCalisti.current = true;
+    const aktifBetik = cal.betikler.find((b) => b.ad === cal.aktif) ?? cal.betikler[0];
+    if (!aktifBetik || !aktifBetik.kod.trim()) return;
+    if (!/\b(plot|stem|histogram|bar|subplot)\s*\(/.test(aktifBetik.kod)) return;
+    const y = yorum.current;
+    y.cizim = yeniCizim();
+    const r = y.calistir(aktifBetik.kod);
+    if (!r.hata && y.cizim.sekiller.length) {
+      y.cikti = "";
+      setCizim(structuredClone(y.cizim));
+      setSekilSekme(Math.max(0, y.cizim.aktif));
+      setDegiskenSurumu((v) => v + 1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     try {
@@ -213,6 +235,7 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
     const bas = performance.now();
     const r = y.calistir(betik.kod);
     sonucuIsle(r, betik.ad);
+    setMobilSekme(!r.hata && y.cizim.sekiller.length ? "sekil" : "cikti");
     onStatus(r.hata ? "Hata ile durdu" : `${betik.ad} çalıştı (${Math.round(performance.now() - bas)} ms)`);
   };
 
@@ -429,7 +452,7 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
   };
 
   return (
-    <div className="sandbox">
+    <div className="sandbox sandbox-matstudio" data-mobil-sekme={mobilSekme}>
       <div className="toolbar" data-tur="matstudio-araclar">
         <button className="primary" onClick={calistir} title="Ctrl+Enter ya da F5">▶ Çalıştır</button>
         <button
@@ -455,6 +478,17 @@ export function Sandbox({ onStatus, aktif = true }: Props) {
         <DuzenMenusu duzen={duzen} uygula={setDuzen} durum={onStatus} />
         <input ref={dosyaGirdisi} type="file" accept=".m,.txt" multiple hidden onChange={(e) => (yukleDosya(e.target.files), (e.target.value = ""))} />
       </div>
+
+      <MobilAracSekme
+        ad="MatStudio panelleri"
+        aktif={mobilSekme}
+        sec={setMobilSekme}
+        sekmeler={[
+          { id: "kod", etiket: "Kod" },
+          { id: "sekil", etiket: "Şekil" },
+          { id: "cikti", etiket: "Çıktı" },
+        ]}
+      />
 
       <DuzenAlani duzen={duzen} degistir={setDuzen} paneller={paneller} menuAc={(x, y, ogeler) => setMenu({ x, y, ogeler })} />
 
