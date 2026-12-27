@@ -24,6 +24,19 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 88,
+    tarih: "2026-12-27",
+    baslik: "Sınav kağıdı tasarımı, açılış ekranı ve mobil düzen",
+    maddeler: [
+      "Bütün öğrenci sayfaları **sınav kağıdı** dilinde birleşti: Literata başlıklar, optik form kabarcık şıklar, doğru cevapta fosforlu kalem, yanlışta kırmızı kalem çizgisi ve üç temada yüksek zıtlık.",
+      "İlk açılışta 2B fizikle düşen, tutulup fırlatılabilen işaretler ve karakter çözülmesiyle karşılama geldi; tek tuşla ya da **Geç** ile hemen atlanır, sekiz saat boyunca geri dönen öğrenciyi bekletmez.",
+      "Üst çubukta **konum yolu** (breadcrumb) ve sadeleştirilmiş görünüm (**Aa**) menüsü var; duyurular sığmadığında durdurulabilir kayan şeritte akar.",
+      "**Tekrar** artık tek soruluk odaklanmış akışla çalışır; **Soru havuzu** tek satırlık süzgeç ve 20'şer yüklemeyle hızlandı; **Ders** sayfalarına okuma genişliği ve yapışkan içindekiler eklendi.",
+      "**Bilgi notu**, **Simülasyon**, **MatStudio**, **Git**, **Sprint**, **Backlog**, **Sınav hazırlama** ve **Yönetim** ekranları 390 px mobil görünüm için sekmeli ve kartlı düzene geçti.",
+      "**Nasıl kullanılır** (yığılan kartlar ve canlı önizlemeler), **Terimler** (harf başlıklı sözlük), **S.S.S.** (arama ve doğrudan bağlantı), **Yenilikler** (aya göre gruplama), **Hesap** ve **404** sayfaları yenilendi.",
+    ],
+  },
+  {
     pr: 86,
     tarih: "2026-12-27",
     baslik: "İki yeni pratik ve Final çalışma sayfası",

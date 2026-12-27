@@ -2635,7 +2635,7 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
   /* 390px dokunma hedefleri: üst çubuk, çipler ve araç denetimleri */
   .tur-dugmesi,
   .duyuru-dugme,
-  .konum a,
+  .konum :is(a, .konum-logolu a),
   .konum summary,
   .gorunum-dugme,
   .gorunum-menu summary,
@@ -2650,13 +2650,15 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
   button.cip {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
-    padding: 6px 12px;
+    min-height: 44px;
+    padding: 8px 14px;
   }
   .toolbar button,
   .toolbar select,
   .toolbar input,
   .sources li > button,
+  .sources .bos button,
+  .gs-dosya,
   .betik-sekmeleri button,
   .komut-satiri input {
     min-height: 44px;
