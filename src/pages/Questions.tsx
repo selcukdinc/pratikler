@@ -303,7 +303,7 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc }: IcOzellikler) {
           {cozum !== null && (
             <div className="yaz-cozum">
               <h3>Örnek çözüm</h3>
-              <Markdown text={cozum} terim />
+              <Cozum text={cozum} />
             </div>
           )}
         </div>

@@ -1,5 +1,11 @@
 /* Üç palet: açık, koyu, kahve (varsayılan).
    Tema <html data-theme="light|dark|kahve"> ile seçilir; yoksa sistem ayarı geçerli. */
+/* Literata'da üst ve alt simge rakamları ile ⁺ ⁻ yok; Georgia'nınkiler okunmuyor (²⁻, ₂₈Ni) */
+@font-face {
+  font-family: "Ust Alt Simge";
+  src: local("Helvetica Neue"), local("Segoe UI"), local("Roboto"), local("Arial");
+  unicode-range: U+2070-209F;
+}
 :root {
   --window: #f0f0f0;
   --panel: #fff;
@@ -70,7 +76,7 @@
   --y5: 22px; /* bölüm başlığı */
   --y6: 28px; /* sayfa başlığı; telefonda 24 */
   --y7: clamp(2rem, 1.2rem + 3.4vw, 3.5rem); /* test sonucu, karşılama */
-  --serif: "Literata Variable", Literata, Georgia, serif;
+  --serif: "Literata Variable", "Ust Alt Simge", Literata, Georgia, serif;
   /* Boşluk */
   --b1: 4px; --b2: 8px; --b3: 12px; --b4: 16px; --b5: 24px; --b6: 40px; --b7: 64px;
   /* Köşe: denetim, kart, çip */

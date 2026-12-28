@@ -24,6 +24,19 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 89,
+    tarih: "2026-12-28",
+    baslik: "Kimya finali ve Tıp Elektroniği'nin EKG haftaları",
+    maddeler: [
+      "**Kimya**'ya 2025 final sınavı eklendi: 20 çıkmış soru, adım adım çözümleriyle ve molekül çizimleriyle. Her şıktan ayrı bir soru türetildi: 100 yeni soru.",
+      "Kimya'da **Final** sayfası açıldı: konular geçen yıl kaç soru geldiğine göre sıralı, her konudan derse ve testine geçebilirsin.",
+      "Kimya'ya altı ünitenin ders anlatımı geldi: kimyasal bağlar, moleküller arası etkileşimler, asitler ve bazlar, derişim, kompleks bileşikler ve organik kimyaya giriş.",
+      "**Tıp Elektroniği**'ne iki ünite eklendi (5-7. ve 8-9. hafta): biyopotansiyel ölçümü, CMRR, enstrümantasyon kuvvetlendiricisi, filtreler, örnekleme, EKG kağıdı, derivasyonlar ve ADC.",
+      "Tıp Elektroniği'nde **Çözümlü örnek** etiketi: sunumlardaki çözümlü sorular aynı metinle. Önce kendi çözümünü yaz, sonra adım adım çözümle karşılaştır; ardından başka sayılarla türetilmişlerini çöz.",
+      "İki pratiğe de konuyu akılda tutan benzetmeli çizimler eklendi: proton pası, yengeç ligand, tavana çarpan ofset asansörü ve diğerleri.",
+    ],
+  },
+  {
     pr: 88,
     tarih: "2026-12-27",
     baslik: "Sınav kağıdı tasarımı, açılış ekranı ve mobil düzen",

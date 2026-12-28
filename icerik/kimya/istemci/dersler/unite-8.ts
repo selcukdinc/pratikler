@@ -1,0 +1,72 @@
+import { md, type Ders } from "../../../../src/dersler/tipler";
+
+export const UNITE_8: Ders = {
+  hafta: 8,
+  donem: "vize",
+  baslik: "Moleküller arası etkileşimler, sıvılar ve katılar",
+  ozet: "London, dipol-dipol ve hidrojen bağı; hangi maddede hangisi var; birim hücre.",
+  bolumler: [
+    {
+      baslik: "Hangi maddede hangi etkileşim var?",
+      metin: md(`
+**Neden önemli?** "Hangisinde dipol-dipol var?" sorusu 2024 vizesinde NO, 2025 finalinde CO ile soruldu. Yöntem aynı.
+
+[[G-H8-10]]
+
+Sırayla sor:
+
+1. **İyonlardan mı oluşuyor?** (metal + ametal) → iyonik katı, moleküller arası etkileşim aranmaz.
+2. **H, doğrudan F, O ya da N'ye mi bağlı?** → hidrojen bağı.
+3. **Molekül polar mı?** → dipol-dipol.
+4. **Apolar mı?** → yalnız London kuvveti.
+
+London kuvveti **bütün** moleküllerde vardır; ötekiler onun üstüne eklenir. Elektron sayısı arttıkça London kuvveti büyür: kaynama noktası F₂ < Cl₂ < Br₂ < I₂.
+
+| Madde | Etkileşim |
+|---|---|
+| NaCl, MgCl₂, LiBr | İyonik bağ |
+| CO, NO, HCl, N₂O | Dipol-dipol (+ London) |
+| CO₂, N₂, F₂, CH₄ | London |
+| Tuzlu su (Na⁺ ile H₂O) | İyon-dipol |
+
+> **Sık hata:** Bağ ile etkileşimi karıştırmak. HCl kaynarken H–Cl **bağı** kopmaz; moleküller birbirinden ayrılır.
+`),
+      dene: ["km-t25-15b", "km-t25-17b"],
+    },
+    {
+      baslik: "Hidrojen bağı",
+      metin: md(`
+**Neden önemli?** "Moleküller arası bağ en güçlü hangisinde?" sorusunun cevabı, hidrojen bağı kurabilen maddedir (HF, H₂O, NH₃).
+
+Hidrojen bağı için H atomu **F, O ya da N'ye doğrudan bağlı** olmalıdır. H'nin elektronları iyice çekilir; açıkta kalan artı uç, komşu molekülün ortaklanmamış çiftine yaklaşır.
+
+- NH₃ hidrojen bağı kurar, PH₃ kurmaz. Bu yüzden daha hafif olan NH₃ daha yüksek sıcaklıkta kaynar.
+- F₂'de F vardır ama H yoktur: hidrojen bağı yok.
+- CH₄'te H vardır ama C'ye bağlıdır: hidrojen bağı yok.
+
+**Güç sırası** (benzer büyüklükte moleküllerde): London < dipol-dipol < hidrojen bağı. Hepsi atomları bir arada tutan kovalent bağdan çok daha zayıftır.
+`),
+      dene: ["km-t25-17e"],
+    },
+    {
+      baslik: "Birim hücre ve katının yoğunluğu",
+      metin: md(`
+**Neden önemli?** Kristalin en küçük tekrar eden parçası bilinirse yoğunluk hesaplanır.
+
+Birim hücredeki tanecik sayısı, köşedekilerin 1/8'i, yüzdekilerin 1/2'si, içeridekilerin tamamı sayılarak bulunur.
+
+| Hücre | Sayım | Tanecik | Koordinasyon sayısı |
+|---|---|---|---|
+| Basit kübik | 8 · 1/8 | 1 | 6 |
+| Hacim merkezli kübik | 8 · 1/8 + 1 | 2 | 8 |
+| Yüzey merkezli kübik | 8 · 1/8 + 6 · 1/2 | 4 | 12 |
+
+$$d = \\frac{n \\cdot M_A}{N \\cdot a^3}$$
+
+Burada n birim hücredeki tanecik sayısı, $M_A$ mol kütlesi, N Avogadro sayısı, a birim hücrenin kenar uzunluğudur.
+`),
+      dene: ["km-v24-19"],
+    },
+  ],
+  test: ["km-f25-15", "km-f25-17", "km-v24-13", "km-v24-21", "km-t25-15a", "km-t25-15d", "km-t25-17a"],
+};
