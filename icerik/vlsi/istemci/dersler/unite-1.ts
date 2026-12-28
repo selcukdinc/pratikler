@@ -47,7 +47,7 @@ NMOS 0'ı **güçlü**, 1'i zayıf (eşik gerilimi kadar eksik) geçirir; PMOS t
 
 Her CMOS kapısı iki ağdan oluşur. Üstteki **yukarı çekme ağı** PMOS'lardan, alttaki **aşağı çekme ağı** NMOS'lardan kurulur ve bunlar birbirinin eşleniğidir: biri seriyse öbürü paraleldir. VE DEĞİL kapısında çıkış ancak A **ve** B 1 iken 0 olmalıdır, bu yüzden NMOS'lar seridir.
 
-Aynı kural birleşik kapılarda da işler. **AOI21** kapısı Y = DEĞİL(A·B + C) işlevini tek katta yapar: aşağıda A ile B seri, C onlara paraleldir; yukarıda A ile B paralel, C onlara seridir. Her giriş iki transistör ister, toplam **6 transistör**. Aynı işlev ayrı VE ve VEYA DEĞİL kapılarıyla 6 + 4 = 10 transistör tutardı.
+Aynı kural **VEYA DEĞİL (NOR)** ve birleşik kapılarda da işler. 2 girişli NOR kapısında girişlerden biri 1 olunca çıkış 0'a inmelidir; bu yüzden aşağıda NMOS'lar paralel, yukarıda PMOS'lar seridir (4 transistör). **AOI21** kapısı Y = DEĞİL(A·B + C) işlevini tek katta yapar: aşağıda A ile B seri, C onlara paraleldir; yukarıda A ile B paralel, C onlara seridir. Her giriş iki transistör ister, toplam **6 transistör**. Aynı mantıkla 4 girişli **AOI22** kapısı Y = DEĞİL(A·B + C·D) işlevini tek katta **8 transistörle** (aşağıda A–B seri, C–D seri, iki kol paralel; yukarıda eşleniği) kurar. Aynı işlev ayrı VE ve VEYA DEĞİL kapılarıyla çok daha fazla transistör tutardı.
 
 **İletim kapısı** (transmission gate) paralel bağlı bir NMOS ile bir PMOS'tur: NMOS geçidine 1, PMOS geçidine 0 verilince ikisi de iletir, biri 0'ı öbürü 1'i güçlü geçirdiği için sinyal kayıpsız ulaşır. Küçük çoklayıcılar ve latch'ler bununla kurulur.
 
