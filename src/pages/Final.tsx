@@ -7,6 +7,7 @@ import { PRATIK } from "../lib/pratik";
 import { OZELLIKLER } from "../lib/icerik";
 import { href, tabanaEkle } from "../lib/router";
 import { Serit } from "../components/Serit";
+import { BosDurum } from "../components/BosDurum";
 import { bolumId } from "../dersler/bolumBul";
 import { dersBul } from "../dersler";
 import { benzerleriAyikla } from "../../shared/benzerler";
@@ -21,8 +22,24 @@ export function Final() {
     api.soruDurumlari().then(setDurumlar, () => {});
   }, []);
   const final = OZELLIKLER.final;
-  if (!final) return <p className="empty">Bu pratikte final çalışma sayfası yok.</p>;
-  if (hata) return <p className="empty">Sorular yüklenemedi: {hata}</p>;
+  if (!final) {
+    return (
+      <BosDurum
+        baslik="Bu pratikte final çalışma sayfası yok"
+        aciklama="Konu anlatımları ya da karma testle çalışmaya devam edebilirsin."
+        eylem={{ etiket: "Karma teste git", href: href({ page: "pratik" }) }}
+      />
+    );
+  }
+  if (hata) {
+    return (
+      <BosDurum
+        baslik="Sorular yüklenemedi"
+        aciklama={hata}
+        eylem={{ etiket: "Sayfayı yenile", onClick: () => location.reload() }}
+      />
+    );
+  }
 
   const cozulen = (l: Question[]) => l.filter((q) => durumlar[q.id] === "dogru").length;
   const tekil = (l: Question[]) => benzerleriAyikla(l, (id) => durumlar[id] !== undefined, PRATIK.benzerler);

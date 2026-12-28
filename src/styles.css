@@ -2941,6 +2941,18 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
   box-shadow: 0 1px 2px rgb(0 0 0 / .08);
 }
 
+/* ---- Boş ve hata durumları (Empty State: src/components/BosDurum.tsx) ---- */
+.bos-durum {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: var(--b2); margin: var(--b4) auto; padding: var(--b5) var(--b4);
+  max-width: 520px;
+  background: var(--panel); border: 1px dashed var(--border); border-radius: var(--k2);
+}
+.bos-durum-ikon { color: var(--muted); opacity: .75; }
+.bos-durum-baslik { margin: 0; font-family: var(--serif); font-size: var(--y4); font-weight: 600; color: var(--text); }
+.bos-durum-metin { margin: 0; max-width: 44ch; font-size: var(--y2); color: var(--muted); line-height: 1.5; }
+.bos-durum-eylemler { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--b2); margin-top: var(--b2); }
+
 /* Tek hareket kapısı: hareketi azaltmak isteyende bütün geçişler son durumuna hemen varır.
    JS ile yürüyen efektler aynı kapıdan hareketAzaltilmis() (Daktilo.tsx) ile geçer. Bu blok
    dosyanın sonunda kalır. */

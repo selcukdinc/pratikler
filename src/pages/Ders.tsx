@@ -12,6 +12,7 @@ import { GitIskeleti, SoruIskeleti } from "../components/Iskelet";
 import { KartYigini } from "../components/KartYigini";
 import { DersSelami } from "../components/DersSelami";
 import { Serit } from "../components/Serit";
+import { BosDurum } from "../components/BosDurum";
 import { bolumId } from "../dersler/bolumBul";
 import { DERSLER, dersBul, doneminiBul, donemliMi } from "../dersler";
 import { DONEM_ADI, DONEMLER } from "../dersler/tipler";
@@ -230,7 +231,15 @@ function KonuSonuTesti({ ders, sorular: hepsi, durumlar }: { ders: DersVerisi; s
   if (hepsi === "hata") return <p className="bad">Sorular yüklenemedi.</p>;
   if (!hepsi) return <SoruIskeleti adet={2} />;
   const sorular = ders.test.map((id) => hepsi.get(id)).filter((q): q is Question => !!q);
-  if (sorular.length === 0) return <p className="empty">Bu ünitenin soruları henüz açılmadı.</p>;
+  if (sorular.length === 0) {
+    return (
+      <BosDurum
+        baslik="Bu ünitenin konu sonu soruları henüz açılmadı"
+        aciklama="Ünitenin diğer sorularına soru havuzundan ulaşabilirsin."
+        eylem={{ etiket: "Ünite sorularına git", href: href({ page: "sorular", hafta: ders.hafta }) }}
+      />
+    );
+  }
   return (
     <>
       <p className="hint">
@@ -468,6 +477,15 @@ function useEtkinBolum(hafta: number, baslangic: string, sonYer: (hafta: number,
 export function Ders({ hafta }: { hafta?: number }) {
   if (hafta === undefined) return <DersListesi />;
   const ders = dersBul(hafta);
-  if (!ders) return <p className="empty">Bu ünitenin konu anlatımı yakında. <a href={href({ page: "sorular", hafta })}>Ünitenin sorularına git</a> · <a href={tabanaEkle("/ders")}>Tüm üniteler</a></p>;
+  if (!ders) {
+    return (
+      <BosDurum
+        baslik="Bu ünitenin konu anlatımı yakında"
+        aciklama="Şimdilik ünitenin sorularını çözebilir ya da diğer ünitelere göz atabilirsin."
+        eylem={{ etiket: "Ünitenin sorularına git", href: href({ page: "sorular", hafta }) }}
+        ikincil={{ etiket: "Tüm üniteler", href: tabanaEkle("/ders") }}
+      />
+    );
+  }
   return <DersSayfasi key={hafta} ders={ders} />;
 }

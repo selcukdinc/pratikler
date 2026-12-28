@@ -16,6 +16,7 @@ import { BUGUNLER, bugunSay, bugunSuz, useBugun, type BugunSecimi } from "../lib
 import type { Question, SoruDurumlari, Topic } from "../../shared/api";
 import { KarmaIskeleti } from "../components/Iskelet";
 import { SecimCubugu } from "../components/SecimCubugu";
+import { BosDurum } from "../components/BosDurum";
 import { DersSelami } from "../components/DersSelami";
 
 const SAYILAR = [10, 20, 30, 50, 0] as const;
@@ -190,7 +191,15 @@ export function Karma({ topics }: { topics: Topic[] }) {
     yukle();
   };
 
-  if (hata) return <p className="empty">Sorular yüklenemedi: {hata}</p>;
+  if (hata) {
+    return (
+      <BosDurum
+        baslik="Sorular yüklenemedi"
+        aciklama={hata}
+        eylem={{ etiket: "Yeniden dene", onClick: () => { setHata(null); yukle(); } }}
+      />
+    );
+  }
   if (!havuz) return <div className="karma"><KarmaIskeleti /></div>;
 
   if (!test) {
