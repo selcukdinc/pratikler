@@ -24,6 +24,17 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 95,
+    tarih: "2026-12-28",
+    baslik: "Dört pratiğe konu anlatımı geldi",
+    maddeler: [
+      "**Tıp Elektroniği**, **Programlama**, **Enerji Dağıtımı** ve **Aydınlatma** artık yalnızca soru değil: 23 ünitelik konu anlatımı eklendi. Terimler önce tanımlanıyor, sonra kural, nedeni, çözümlü örnek ve sık yapılan hata geliyor.",
+      "Bu pratiklerde soruların altındaki **Derste oku** bağlantısı, cevabın anlatıldığı bölümü açıyor.",
+      "VLSI, Yapay Sinir Ağları ve Tonal Armoni derslerine, soruda geçip derste açıklanmayan birkaç terim eklendi.",
+      "Ders metinlerinde kalın yazılmış kodlar ve örnek kutularındaki kod blokları artık düzgün görünüyor.",
+    ],
+  },
+  {
     pr: 94,
     tarih: "2026-12-28",
     baslik: "Benzer soru kartları her pratikte, daha iyi arama, Kimya'da eksik dersler",

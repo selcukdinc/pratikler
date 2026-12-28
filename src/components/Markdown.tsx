@@ -48,8 +48,8 @@ export function indisli(metin: string): ReactNode {
 // parçalarına dokunulmaz.
 // Formül ve indis yalnızca LaTeX'i açık pratiklerde (icerik/<pratik>/meta.ts latex)
 // Bağlantı yalnızca site içi bir yola verilir: [Backlog pratiği](/backlog)
-const PARCALA_MAT = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|`[^`]+`|\*\*[^*]+\*\*|\[[^\]\n]+\]\(\/[^)\s]*\))/g;
-const PARCALA_DUZ = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]\n]+\]\(\/[^)\s]*\))/g;
+const PARCALA_MAT = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|`[^`]+`|\*\*(?:`[^`]+`|[^*`])+\*\*|\[[^\]\n]+\]\(\/[^)\s]*\))/g;
+const PARCALA_DUZ = /(`[^`]+`|\*\*(?:`[^`]+`|[^*`])+\*\*|\[[^\]\n]+\]\(\/[^)\s]*\))/g;
 const BAGLANTI = /^\[([^\]\n]+)\]\((\/[^)\s]*)\)$/;
 
 export function inline(text: string, terim = false, latex = PRATIK.latex): ReactNode[] {
@@ -64,8 +64,8 @@ export function inline(text: string, terim = false, latex = PRATIK.latex): React
     if (bag && !bag[2]!.startsWith("//")) return <a key={i} href={bag[2]}>{duz(bag[1]!)}</a>;
     if (part.startsWith("**") && part.endsWith("**")) {
       const ic = part.slice(2, -2);
-      // "**$F_x$:**" gibi etiketlerde formül kalın yazının içinde de dizilsin
-      return <strong key={i}>{latex && ic.includes("$") ? inline(ic, terim, latex) : duz(ic)}</strong>;
+      // "**$F_x$:**" gibi etiketlerde formül, "**`break`:**" gibilerde kod kalın yazının içinde de dizilsin
+      return <strong key={i}>{ic.includes("`") || (latex && ic.includes("$")) ? inline(ic, terim, latex) : duz(ic)}</strong>;
     }
     return <Fragment key={i}>{duz(part)}</Fragment>;
   });
@@ -103,14 +103,14 @@ function blok(p: string, key: string, terim: boolean): ReactNode {
       return (
         <details key={key} className="not not-acilir">
           <summary>{acilir[1]}</summary>
-          {bloklar(ic.slice(acilir[0].length), key, terim)}
+          {govdeler(ic.slice(acilir[0].length), key, terim)}
         </details>
       );
     }
     const tur = NOT_TURLERI.find(([d]) => d.test(ic))?.[1] ?? "bilgi";
     return (
       <aside key={key} className={`not not-${tur}`}>
-        {bloklar(ic, key, terim)}
+        {govdeler(ic, key, terim)}
       </aside>
     );
   }
@@ -160,13 +160,15 @@ function bloklar(text: string, key: string, terim: boolean): ReactNode[] {
     .map((p, j) => blok(p, `${key}-${j}`, terim));
 }
 
-export function Markdown({ text, terim = false }: { text: string; terim?: boolean }) {
-  const blocks = satirSonlari(text).split(/```(?:vhdl)?\n?([\s\S]*?)```/g);
-  return (
-    <div className="md">
-      {blocks.map((b, i) =>
-        i % 2 === 1 ? <pre key={i} className="code">{kodMetni(b.trimEnd())}</pre> : bloklar(b, String(i), terim),
-      )}
-    </div>
+// Not kutusunun ("> ") içindeki kod bloğu burada bölünmez, kutu kendi içinde çizer
+const KOD_BLOGU = /(?<!^>[^\n]*)```(?:vhdl|c(?=\n))?\n?([\s\S]*?)```/gm;
+
+function govdeler(text: string, key: string, terim: boolean): ReactNode[] {
+  return text.split(KOD_BLOGU).map((b, i) =>
+    i % 2 === 1 ? <pre key={`${key}-k${i}`} className="code">{kodMetni(b.trimEnd())}</pre> : bloklar(b, `${key}-${i}`, terim),
   );
+}
+
+export function Markdown({ text, terim = false }: { text: string; terim?: boolean }) {
+  return <div className="md">{govdeler(satirSonlari(text), "m", terim)}</div>;
 }

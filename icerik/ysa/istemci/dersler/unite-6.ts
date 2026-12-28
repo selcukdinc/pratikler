@@ -11,7 +11,7 @@ export const UNITE_6: Ders = {
       metin: md(`
 **Neden önemli?** 2020 finalinin 40 puanı bir geri yayılım adımıydı. Bu ünite formülleri, [7. ünite](/ysa/ders/7) final kalıbını verir.
 
-**Çok katmanlı algılayıcı (ÇKA, MLP)**, giriş ile çıkış arasına en az bir **ara (gizli) katman** ekler. XOR gibi **doğrusal olmayan** problemleri bu sayede çözer. **İleri** beslemelidir ve danışmanlı öğrenir. Rumelhart ve arkadaşları geliştirdi; modele geri yayılım (backpropagation) ağı da denir.
+**Çok katmanlı algılayıcı (ÇKA, MLP)**, giriş ile çıkış arasına en az bir **ara (gizli) katman** ekler. XOR gibi **doğrusal olmayan** problemleri bu sayede çözer. **İleri** beslemelidir ve danışmanlı öğrenir. Rumelhart ve arkadaşları geliştirdi; modele geri yayılım (backpropagation, **BP**) ağı da denir.
 
 Öğrenme kuralı, delta kuralının genelleştirilmişidir: **genelleştirilmiş delta kuralı**. İki aşaması vardır:
 

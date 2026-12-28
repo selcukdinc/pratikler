@@ -62,7 +62,7 @@ Dört notalı **yedili akorlarda** dört durum vardır: kök durumu **7**, birin
 
 [[G-H1-04]]
 
-> **Dikkat:** Çevrim akorun adını değiştirmez. Sol majörde basta Si olan Sol-Si-Re akoru hâlâ I'dir; yalnızca I6 diye yazılır.
+> **Dikkat:** Çevrim akorun adını değiştirmez. Sol majörde basta Si olan Sol-Si-Re akoru hâlâ I'dir; yalnızca I6 diye yazılır. Aynı biçimde Fa majörde basta Re (üçlü) olan Si♭-Re-Fa akoru **IV6** diye yazılır.
 `),
       dene: ["ta-u1-alti"],
     },
