@@ -940,19 +940,22 @@ textarea.mono { font-family: var(--mono); font-size: 12.5px; }
 .ders-satir-sag { display: flex; align-items: center; gap: var(--b2); flex: none; }
 .ders-satir-sag .serit { width: 88px; height: 12px; }
 .ders-hafta { font-size: var(--y1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.ders-ust { max-width: 62ch; }
+.ders-ust { max-width: 68ch; }
 .ders-ust h1 { margin: 2px 0 4px; }
 .ders-ust .hint { margin: 0; }
 .ders-okuma { line-height: 1.65; }
 .ders-govde { min-width: 0; }
 .ders-yan { display: none; }
-.ders-icindekiler { background: var(--panel); border: 1px solid var(--border); border-radius: var(--k2); padding: var(--b2) var(--b4); margin: var(--b3) 0; font-size: var(--y2); }
-.ders-icindekiler-baslik { display: block; font-size: var(--y1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: var(--b2); }
-.ders-icindekiler ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.ders-icindekiler { background: var(--panel); border: 1px solid var(--border); border-radius: var(--k2); padding: var(--b2) var(--b3); margin: var(--b3) 0; font-size: var(--y2); }
+.ders-icindekiler-baslik { display: block; font-size: var(--y1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: var(--b2); padding-inline: var(--b2); }
+.ders-icindekiler ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
 .ders-icindekiler li { break-inside: avoid; }
-.ders-icindekiler li > a { color: var(--muted); text-decoration: none; }
-.ders-icindekiler li > a:hover { color: var(--link); text-decoration: underline; }
-.ders-icindekiler li.etkin > a { color: var(--text); font-weight: 600; }
+.ders-icindekiler li > a { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; align-items: baseline; gap: 0 6px; min-height: 44px; padding: 10px var(--b2); border-radius: var(--k1); color: var(--muted); text-decoration: none; transition: background-color var(--s1) var(--iv-tasi), color var(--s1) var(--iv-tasi); }
+.ders-icindekiler li > a:hover { color: var(--link); background: var(--hover); }
+.ders-icindekiler li.etkin > a { color: var(--text); font-weight: 600; background: var(--hover); }
+.ders-ic-no { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.ders-ic-ad { min-width: 0; }
+.ders-icindekiler .bitti-isareti { color: var(--green); font-weight: 700; white-space: nowrap; }
 .ders-mobil-icindekiler { position: sticky; top: 0; z-index: 5; margin: calc(-1 * var(--b3)) calc(-1 * var(--b4)) var(--b3); background: var(--window); border-bottom: 1px solid var(--border); }
 .ders-mobil-icindekiler > summary { display: flex; align-items: center; gap: var(--b2); min-height: 44px; padding: 0 var(--b4); cursor: pointer; font-size: var(--y2); list-style: none; }
 .ders-mobil-icindekiler > summary::-webkit-details-marker { display: none; }
@@ -962,15 +965,16 @@ textarea.mono { font-family: var(--mono); font-size: 12.5px; }
 .ders-mobil-baslik { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .ders-mobil-icindekiler .ders-icindekiler { margin: 0; border: 0; border-top: 1px solid var(--border-soft); border-radius: 0; max-height: 60vh; overflow-y: auto; }
 @media (min-width: 1200px) {
-  .ders-okuma.icindekiler-var { max-width: 1140px; display: grid; grid-template-columns: minmax(0, 860px) 230px; gap: 0 var(--b6); align-items: start; }
+  .ders-okuma.icindekiler-var { max-width: 1160px; margin-inline: auto; padding-inline: clamp(var(--b4), 2.5vw, var(--b5)); display: grid; grid-template-columns: minmax(0, 1fr) clamp(230px, 22vw, 270px); gap: 0 clamp(var(--b5), 3vw, var(--b6)); align-items: start; }
   .ders-mobil-icindekiler { display: none; }
   .ders-yan { display: block; position: sticky; top: var(--b4); max-height: calc(100vh - 96px); overflow-y: auto; }
-  .ders-yan .ders-icindekiler { margin: 0; padding: var(--b1) 0 var(--b1) var(--b4); background: none; border: 0; border-left: 1px solid var(--border); border-radius: 0; }
+  .ders-yan .ders-icindekiler { margin: 0; padding: var(--b1) 0 var(--b1) var(--b3); background: none; border: 0; border-left: 1px solid var(--border); border-radius: 0; }
+  .ders-yan .ders-icindekiler li > a { min-height: 32px; padding: 5px var(--b2); }
 }
 .ders-bolum { margin: var(--b5) 0; scroll-margin-top: 56px; }
 @media (min-width: 1200px) { .ders-bolum { scroll-margin-top: var(--b4); } }
-.ders-bolum > h2 { font-family: var(--serif); font-size: var(--y5); font-weight: 620; line-height: 1.25; max-width: 62ch; margin: 0 0 var(--b3); padding-bottom: var(--b1); border-bottom: 1px solid var(--border-soft); }
-.ders-bolum > .md > :not(pre, .sekil, table, .mini-sim) { max-width: 62ch; }
+.ders-bolum > h2 { font-family: var(--serif); font-size: var(--y5); font-weight: 620; line-height: 1.25; max-width: 68ch; margin: 0 0 var(--b3); padding-bottom: var(--b1); border-bottom: 1px solid var(--border-soft); }
+.ders-bolum > .md > :not(pre, .sekil, table, .mini-sim) { max-width: 68ch; }
 .ders-bolum > p, .ders-bolum li { line-height: 1.65; }
 @media (max-width: 600px) {
   .ders-satir > a { grid-template-columns: 2em minmax(0, 1fr); }

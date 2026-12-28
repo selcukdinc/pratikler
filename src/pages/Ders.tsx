@@ -265,14 +265,20 @@ function IcindekilerListe({
         const etkin = etkinId === id;
         return (
           <li key={b.baslik} className={`${bitti ? "bitti" : ""}${etkin ? " etkin" : ""}`.trim() || undefined}>
-            <a href={`#${id}`} aria-current={etkin ? "location" : undefined} onClick={onSec}>{b.baslik}</a>
-            {bitti && <span className="bitti-isareti" aria-label="bitirdin"> ✓</span>}
+            <a href={`#${id}`} aria-current={etkin ? "location" : undefined} onClick={onSec}>
+              <span className="ders-ic-no" aria-hidden="true">{i + 1}.</span>
+              <span className="ders-ic-ad">{b.baslik}</span>
+              {bitti && <span className="bitti-isareti" aria-label="bitirdin">✓</span>}
+            </a>
           </li>
         );
       })}
       {testVar && (
         <li className={etkinId === "test" ? "etkin" : undefined}>
-          <a href="#test" aria-current={etkinId === "test" ? "location" : undefined} onClick={onSec}>Konu sonu testi</a>
+          <a href="#test" aria-current={etkinId === "test" ? "location" : undefined} onClick={onSec}>
+            <span className="ders-ic-no" aria-hidden="true">{ders.bolumler.length + 1}.</span>
+            <span className="ders-ic-ad">Konu sonu testi</span>
+          </a>
         </li>
       )}
     </ol>
