@@ -1,6 +1,6 @@
 // Molekül iskelet çizimi (çizgi-bağ gösterimi). Molekül bir çizge olarak verilir;
 // aynı çizgeden kapalı formül de hesaplanır, böylece şekil ile sorudaki formül
-// birbirini tutar (gorseller.test.ts).
+// birbirini tutar (kimya.test.ts).
 import { cizgi, yazi, type Nokta } from "../../../dsp/istemci/gorseller/cizim";
 
 export interface Molekul {
@@ -27,9 +27,10 @@ export function kapaliFormul(m: Molekul): string {
 
 const B = 38; // bağ uzunluğu, px
 
-// (ox, oy): molekülün (0, 0) noktasının tuvaldeki yeri
-export function ciz(m: Molekul, ox: number, oy: number): string {
-  const p = m.atomlar.map((a): Nokta => [ox + a.x * B, oy + a.y * B]);
+// (ox, oy): molekülün (0, 0) noktasının tuvaldeki yeri. cozum: çözüm çizimi; ikili bağlar
+// renklenir, halkalar numaralanır, her karbonun yanına taşıdığı H yazılır
+export function ciz(m: Molekul, ox: number, oy: number, b = B, cozum = false): string {
+  const p = m.atomlar.map((a): Nokta => [ox + a.x * b, oy + a.y * b]);
   const orta: Nokta = [p.reduce((t, q) => t + q[0], 0) / p.length, p.reduce((t, q) => t + q[1], 0) / p.length];
   let s = "";
   for (const [a, b, d = 1] of m.baglar) {
@@ -39,11 +40,12 @@ export function ciz(m: Molekul, ox: number, oy: number): string {
     // Harfle yazılan atomun çevresinde boşluk
     const bas = m.atomlar[a]!.el ? 11 : 0;
     const son = m.atomlar[b]!.el ? 11 : 0;
+    const cls = cozum && d > 1 ? "g-cizgi g-renk-b-cizgi" : undefined;
     const hat = (kay: number, kisalt: number) =>
       cizgi([
         [u[0] + ex * (bas + kisalt) - ey * kay, u[1] + ey * (bas + kisalt) + ex * kay],
         [v[0] - ex * (son + kisalt) - ey * kay, v[1] - ey * (son + kisalt) + ex * kay],
-      ]);
+      ], cls);
     s += hat(0, 0);
     if (d === 2) {
       // İkinci çizgi bağın halkanın (yoksa molekülün) merkezine bakan yanında
@@ -60,6 +62,42 @@ export function ciz(m: Molekul, ox: number, oy: number): string {
     const solda = m.baglar.some(([x, y]) => (x === i && m.atomlar[y]!.x > a.x) || (y === i && m.atomlar[x]!.x > a.x));
     s += yazi(p[i]![0], p[i]![1], a.el, "g-kalin");
     if (h > 0) s += yazi(p[i]![0] + (solda ? -12 : 12), p[i]![1], "H", "g-kalin");
+  });
+  return cozum ? s + etiketler(m, p, b) : s;
+}
+
+const ort = (q: Nokta[]): Nokta => [q.reduce((t, k) => t + k[0], 0) / q.length, q.reduce((t, k) => t + k[1], 0) / q.length];
+
+// Bağların içinde kaldığı ayrı halkalar
+export function halkalar(m: Molekul): number[][] {
+  const bulunan = new Map<string, number[]>();
+  for (const [a, b] of m.baglar) {
+    const h = halka(m, a, b);
+    if (h) bulunan.set([...h].sort((x, y) => x - y).join(), h);
+  }
+  return [...bulunan.values()];
+}
+
+function etiketler(m: Molekul, p: Nokta[], b: number): string {
+  const merkez = halkalar(m).map((h) => ort(h.map((i) => p[i]!)));
+  const engel = [...p, ...merkez];
+  let s = merkez.map(([x, y], i) => yazi(x, y, `${i + 1}. halka`, "g-kucuk g-renk-a")).join("");
+  m.atomlar.forEach((a, i) => {
+    if (a.el) return;
+    const [x, y] = p[i]!;
+    // Etiket, komşu bağların arasındaki boşluklardan atomlara ve halka ortasına en uzak olana konur
+    const aci = m.baglar.filter(([u, v]) => u === i || v === i)
+      .map(([u, v]) => { const k = p[u === i ? v : u]!; return Math.atan2(k[1] - y, k[0] - x); })
+      .sort((u, v) => u - v);
+    const adaylar = aci.map((u, k) => {
+      const sonraki = k + 1 < aci.length ? aci[k + 1]! : aci[0]! + 2 * Math.PI;
+      const orta = (u + sonraki) / 2;
+      return [x + Math.cos(orta) * b * 0.46, y + Math.sin(orta) * b * 0.4] as Nokta;
+    });
+    const uzaklik = (q: Nokta) => Math.min(...engel.filter((e) => e !== p[i]).map((e) => Math.hypot(e[0] - q[0], e[1] - q[1])));
+    const [ex, ey] = adaylar.reduce((en, q) => (uzaklik(q) > uzaklik(en) + 0.01 ? q : en));
+    const h = hidrojen(m, i);
+    s += yazi(ex, ey, h === 0 ? "C" : `CH${h > 1 ? "₀₁₂₃₄"[h] : ""}`, "g-kucuk g-kalin");
   });
   return s;
 }

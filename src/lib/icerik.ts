@@ -44,6 +44,12 @@ export interface FinalCalisma {
   }[];
 }
 
+// Dersteki "Kendini dene" kartının üstüne binen benzer soru; fark: öncekinde olmayan ne var
+export interface BenzerSoru {
+  id: string;
+  fark: string;
+}
+
 export interface PratikIstemciIcerigi {
   dersler?: Ders[];
   // Ünite -> kavram -> soru kartındaki "Derste oku" bağlantısının bölümü (0'dan)
@@ -71,10 +77,12 @@ export interface PratikIstemciIcerigi {
   final?: FinalCalisma;
   // "Nereden başlamalıyım?" seviye testi (ders listesinin başında; uniteGruplari gerekir)
   seviyeTesti?: SeviyeTestiTanimi;
+  // "Kendini dene" sorusu -> "Benzerini çöz" ile sırayla açılan sorular (src/components/KartYigini.tsx)
+  benzerSorular?: Record<string, BenzerSoru[]>;
 }
 
 // Açık pratiğin özellikleri; menü ve sayfalar buna bakar
-export const OZELLIKLER: { matstudio: boolean; vhdl: boolean; gitSandbox: (() => Promise<Gorev[]>) | null; mesajlasma: boolean; sprint: (() => Promise<SprintIcerigi>) | null; atolye: (() => Promise<AtolyeIcerigi>) | null; bilgiNotu: (() => Promise<BilgiNotuIcerigi>) | null; seviyeTesti: SeviyeTestiTanimi | null; final: FinalCalisma | null } = {
+export const OZELLIKLER: { matstudio: boolean; vhdl: boolean; gitSandbox: (() => Promise<Gorev[]>) | null; mesajlasma: boolean; sprint: (() => Promise<SprintIcerigi>) | null; atolye: (() => Promise<AtolyeIcerigi>) | null; bilgiNotu: (() => Promise<BilgiNotuIcerigi>) | null; seviyeTesti: SeviyeTestiTanimi | null; final: FinalCalisma | null; benzerSorular: Record<string, BenzerSoru[]> } = {
   matstudio: false,
   mesajlasma: false,
   sprint: null,
@@ -84,6 +92,7 @@ export const OZELLIKLER: { matstudio: boolean; vhdl: boolean; gitSandbox: (() =>
   bilgiNotu: null,
   seviyeTesti: null,
   final: null,
+  benzerSorular: {},
 };
 
 const MODULLER = import.meta.glob<{ default: PratikIstemciIcerigi }>("../../icerik/*/istemci/index.ts");
@@ -107,6 +116,7 @@ export function icerigiKur(i: PratikIstemciIcerigi) {
   OZELLIKLER.bilgiNotu = i.bilgiNotu ?? null;
   OZELLIKLER.seviyeTesti = i.seviyeTesti ?? null;
   OZELLIKLER.final = i.final ?? null;
+  OZELLIKLER.benzerSorular = i.benzerSorular ?? {};
 }
 
 export async function icerikYukle(pratikId: string | null): Promise<void> {

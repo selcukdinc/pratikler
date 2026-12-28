@@ -980,6 +980,25 @@ textarea.mono { font-family: var(--mono); font-size: 12.5px; }
 }
 .kendini-dene { margin-top: 14px; padding: 10px 12px 2px; border: 1px dashed var(--border); border-radius: 6px; }
 .kendini-dene h3 { margin: 0 0 6px; font-size: 14px; }
+/* Benzer sorular yığını (src/components/KartYigini.tsx): öndeki kart akışta durur, alttakiler
+   arkasında kalır; her biri üstten bir basamak görünür ve üst kenarından küçülür */
+.kart-yigini { --basamak: 11px; margin: var(--b4) 0; scroll-margin-top: 64px; }
+@media (max-width: 900px) { .kart-yigini { scroll-margin-top: 165px; } }
+.kart-deste { position: relative; display: flow-root; }
+.yigin-kart { position: relative; z-index: var(--i); margin-top: calc(var(--i) * var(--basamak)); outline: none; }
+.yigin-kart:focus-visible > .yigin-ic { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--k2); }
+.yigin-ic { background: var(--panel); border: 1px solid var(--border); border-radius: var(--k2); overflow: clip; transform-origin: top; transition: transform 420ms var(--iv-tasi); }
+.yigin-ic > .question { margin: 0; border: 0; }
+.yigin-kart:not(.altta, :first-child) > .yigin-ic { box-shadow: 0 -4px 14px rgb(0 0 0 / .1); }
+.yigin-kart.altta { position: absolute; inset: 0; cursor: pointer; }
+.yigin-kart.altta > .yigin-ic { height: 100%; transform: scale(calc(1 - var(--ust) * .025)); }
+.yigin-kart.altta:hover > .yigin-ic { border-color: var(--denetim); }
+.yigin-fark { margin: 0; padding: var(--b2) var(--b4); border-bottom: 1px solid var(--border-soft); font-size: var(--y2); color: var(--muted); }
+.yigin-alt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b2) var(--b3); margin-top: var(--b3); }
+.yigin-alt > .il-dugme { min-height: 44px; }
+.yigin-no { display: flex; margin-left: auto; }
+.yigin-no button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--y2); cursor: pointer; }
+.yigin-no button[aria-current] { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 /* Ders şekilleri (src/gorseller): renkler temadan gelir */
 .sekil { margin: 14px 0; scroll-margin-top: 12px; }
 .sekil:target .sekil-kutu { outline: 2px solid var(--link); outline-offset: 2px; }

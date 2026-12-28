@@ -49,6 +49,9 @@ export const MOLEKULLER = {
   siklohekzadien: { m: halkali(6, [5, 1]), formul: "C6H8" },
   metilsiklohekzan: { m: dal(halkali(6), 0, -1), formul: "C7H14" },
   naftalin: { m: ikizHalka([[5, 0], [1, 2], [3, 4], [6, 7], [8, 9]]), formul: "C10H8" },
+  metilsiklopenten: { m: dal(halkali(5, [2]), 0, -1), formul: "C6H10" },
+  siklohekzanon: { m: dal(halkali(6), 0, -1, "O", 2), formul: "C6H10O" },
+  bukukZincir: { m: ucEkle(dal(zincir(5), 1, -1)), formul: "C7H16" },
   difenilmetan: { m: kopru([0, 2, 4]), formul: "C13H12" },
 } satisfies Record<string, { m: Molekul; formul: string }>;
 
@@ -57,19 +60,47 @@ function uclariOH(n: number): Molekul {
   return elementi(elementi(zincir(n), 0, "O"), n - 1, "O");
 }
 
-const tek = (kod: string, baslik: string, aciklama: string, m: Molekul): Gorsel => {
+// Son eklenen dalı bir karbon uzatır (yana doğru)
+function ucEkle(m: Molekul): Molekul {
+  const n = m.atomlar.length;
+  const a = m.atomlar[n - 1]!;
+  return { atomlar: [...m.atomlar, { x: a.x + Math.cos(Math.PI / 6), y: a.y - 0.5 }], baglar: [...m.baglar, [n - 1, n]] };
+}
+
+const tek = (kod: string, baslik: string, aciklama: string, m: Molekul, cozum = false): Gorsel => {
+  const b = cozum ? 54 : 38;
+  const pay = cozum ? 40 : 25;
   const xs = m.atomlar.map((a) => a.x);
   const ys = m.atomlar.map((a) => a.y);
   const [x0, y0] = [Math.min(...xs), Math.min(...ys)];
-  const en = Math.max(260, Math.round((Math.max(...xs) - x0) * 38 + 80));
-  const boy = Math.round((Math.max(...ys) - y0) * 38 + 50);
-  const sol = (en - (Math.max(...xs) - x0) * 38) / 2;
-  return { kod, baslik, aciklama, en, boy, icerik: ciz(m, sol - x0 * 38, 25 - y0 * 38) };
+  const en = Math.max(260, Math.round((Math.max(...xs) - x0) * b + 80 + (cozum ? 40 : 0)));
+  const boy = Math.round((Math.max(...ys) - y0) * b + 2 * pay);
+  const sol = (en - (Math.max(...xs) - x0) * b) / 2;
+  return { kod, baslik, aciklama, en, boy, icerik: ciz(m, sol - x0 * b, pay - y0 * b, b, cozum) };
 };
 
 const M = MOLEKULLER;
 const BES = [M.metilpentan, M.siklohekzen, M.metilsiklopentan, M.hekzahidro, M.siklohekzilmetilbenzen];
 const BES_FORMUL = ["C₆H₁₄", "C₆H₁₀", "C₆H₁₂", "C₁₀H₁₂", "C₁₃H₂₀"];
+
+export const COZUM_MOLEKULLERI: Record<string, Molekul> = {
+  "G-S18-20": M.dimetilbutan.m,
+  "G-S18-21": M.siklohekzadien.m,
+  "G-S18-22": M.metilsiklohekzan.m,
+  "G-S18-23": M.naftalin.m,
+  "G-S18-24": M.difenilmetan.m,
+  "G-S18-25": M.metilsiklopenten.m,
+  "G-S18-26": M.siklohekzanon.m,
+};
+const COZUM_ACIKLAMALARI: Record<string, string> = {
+  "G-S18-20": "Zincirdeki dört, dallardaki iki karbon: dört CH3 ve iki CH.",
+  "G-S18-21": "Tek halka. İkili bağlardaki dört karbon CH, kalan iki karbon CH2.",
+  "G-S18-22": "Tek halka. Dal CH3, dalın bağlandığı karbon CH, halkanın öteki beş karbonu CH2.",
+  "G-S18-23": "İki halka. Ortak kenardaki iki karbonda H yok, öteki sekiz karbon CH.",
+  "G-S18-24": "İki halka. Her halkada beş CH ve birer H'siz karbon, arada bir CH2.",
+  "G-S18-25": "Tek halka. Dal CH3, dalın bağlandığı karbon CH, ikili bağdaki iki karbon CH, öteki iki karbon CH2.",
+  "G-S18-26": "Tek halka. Oksijene bağlı karbonda H yok, öteki beş karbon CH2.",
+};
 
 export const SORU_SEKILLERI: Gorsel[] = [
   tek("G-S18-1", "Molekülün iskelet gösterimi", "Zikzak zincir: iki karbon, ikili bağlı oksijen taşıyan üçüncü karbon, zincirde bir oksijen ve en sonda bir karbon.", M.metilPropanoat.m),
@@ -93,4 +124,9 @@ export const SORU_SEKILLERI: Gorsel[] = [
   tek("G-S18-9", "Molekülün iskelet gösterimi", "Bir karbonunda metil dalı olan altı karbonlu halka; ikili bağ yok.", M.metilsiklohekzan.m),
   tek("G-S18-10", "Molekülün iskelet gösterimi", "Ortak kenarlı iki altılı halka; tekli ve ikili bağlar sırayla, toplam beş ikili bağ.", M.naftalin.m),
   tek("G-S18-11", "Molekülün iskelet gösterimi", "Bir CH2 köprüsünün iki yanında birer benzen halkası.", M.difenilmetan.m),
+  tek("G-S18-12", "Molekülün iskelet gösterimi", "Bir karbonunda metil dalı olan beşli halka; halkada bir ikili bağ var.", M.metilsiklopenten.m),
+  tek("G-S18-13", "Molekülün iskelet gösterimi", "Altı karbonlu halka; bir karbonuna ikili bağla oksijen bağlı.", M.siklohekzanon.m),
+  tek("G-S18-14", "Molekülün iskelet gösterimi", "Beş karbonlu zikzak; soldan ikinci karbondan yukarı iki karbonlu bir kol çıkıyor.", M.bukukZincir.m),
+  // Çözüm çizimleri: her karbonun taşıdığı H yazılı, halkalar numaralı, ikili bağlar renkli
+  ...Object.entries(COZUM_MOLEKULLERI).map(([kod, m]) => tek(kod, "Çözüm çizimi: karbonların taşıdığı H sayıları", COZUM_ACIKLAMALARI[kod]!, m, true)),
 ];

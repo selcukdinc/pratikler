@@ -4,6 +4,7 @@ import type { PratikIstemciIcerigi } from "../../../src/lib/icerik";
 import { DERSLER, KAVRAM_BOLUMU } from "./dersler/index";
 import { DENEYLER } from "./lab/index";
 import { SINAVLAR } from "./cikmis";
+import { BENZER } from "./benzer";
 import { FINAL } from "./final";
 import { CIZIMLER } from "./gorseller/cizimler";
 import { SORU_SEKILLERI } from "./gorseller/sorular";
@@ -14,6 +15,7 @@ const icerik: PratikIstemciIcerigi = {
   deneyler: DENEYLER,
   sinavlar: SINAVLAR,
   final: FINAL,
+  benzerSorular: BENZER,
   gorseller: [...SORU_SEKILLERI, ...CIZIMLER],
 };
 
