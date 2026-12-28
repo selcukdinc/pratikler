@@ -20,7 +20,8 @@ interface Oge {
   git: () => void;
 }
 
-const sade = (s: string) => s.toLocaleLowerCase("tr");
+// ı ile i aynı sayılır: "iupac" yazan "IUPAC"ı bulur
+const sade = (s: string) => s.toLocaleLowerCase("tr").replaceAll("ı", "i");
 const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
 
 function ogeleriKur(): Oge[] {
@@ -121,7 +122,8 @@ export function KomutPaleti() {
 
   useEffect(() => {
     const tus = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      // Mac'te Ctrl+K satır sonuna kadar siler, ona dokunulmaz; editörün kendi kısayolu da öne geçer
+      if (!e.defaultPrevented && (MAC ? e.metaKey : e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setAcik((a) => !a);
       }
@@ -158,16 +160,13 @@ export function KomutPaleti() {
   };
 
   const tusYonet = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      kapat();
-    } else if (e.key === "ArrowDown") {
+    if (e.key === "ArrowDown") {
       e.preventDefault();
       setSecili((i) => (sonuclar.length ? (i + 1) % sonuclar.length : 0));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setSecili((i) => (sonuclar.length ? (i - 1 + sonuclar.length) % sonuclar.length : 0));
-    } else if (e.key === "Enter") {
+    } else if (e.key === "Enter" && e.target === girdi.current) {
       e.preventDefault();
       calistir(sonuclar[secili]);
     }
@@ -196,8 +195,9 @@ export function KomutPaleti() {
       </button>
 
       {acik && (
-        <div className="kp-perde" onMouseDown={(e) => { if (e.target === e.currentTarget) kapat(); }}>
-          <div className="kp-kutu" role="dialog" aria-modal="true" aria-label="Hızlı geçiş" onKeyDown={tusYonet}>
+        // showModal odağı pencerede tutar, Esc ile kapatır
+        <dialog className="kp-perde" aria-label="Hızlı geçiş" ref={(d) => { if (d && !d.open) d.showModal(); }} onClose={kapat} onMouseDown={(e) => { if (e.target === e.currentTarget) kapat(); }}>
+          <div className="kp-kutu" onKeyDown={tusYonet}>
             <div className="kp-ust">
               <svg className="ikon" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
@@ -254,7 +254,7 @@ export function KomutPaleti() {
               <span>Esc kapat</span>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

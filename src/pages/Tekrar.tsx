@@ -367,7 +367,7 @@ export function Tekrar() {
           <div className="tekrar-detay-ic">
             <div className="tekrar-ayarlar">
               <SecimCubugu
-                etiket="Günde"
+                etiket="Günlük soru"
                 ariaLabel="Günlük tekrar sayısı"
                 data-tur="tekrar-gunluk"
                 deger={gunluk}

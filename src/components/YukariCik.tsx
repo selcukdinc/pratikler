@@ -1,5 +1,5 @@
-// Sayfa başına dön düğmesi (Back-to-Top): uzun ders anlatımları ve terim
-// listelerinde aşağı inince görünür; en az 44x44 px dokunma hedefi ve
+// Sayfa başına dön düğmesi: uzun sayfada yukarı kaydırmaya başlayınca görünür, okurken
+// (aşağı inerken) metnin ve kartların üstünü örtmez; en az 44x44 px dokunma hedefi ve
 // prefers-reduced-motion uyumlu yumuşak kaydırma sağlar.
 
 import { useEffect, useState, type RefObject } from "react";
@@ -11,8 +11,13 @@ export function YukariCik({ kap }: { kap: RefObject<HTMLDivElement | null> }) {
   useEffect(() => {
     const el = kap.current;
     if (!el) return;
-    const guncelle = () => setGorunur(el.scrollTop > 400);
-    guncelle();
+    let onceki = el.scrollTop;
+    const guncelle = () => {
+      const yukari = onceki - el.scrollTop;
+      onceki = el.scrollTop;
+      // Tek seferde büyük atlama kullanıcının kaydırması değildir (kart geçişi, bölüm bağlantısı)
+      if (yukari) setGorunur(onceki > 1200 && yukari > 0 && yukari < 300);
+    };
     el.addEventListener("scroll", guncelle, { passive: true });
     return () => el.removeEventListener("scroll", guncelle);
   }, [kap]);

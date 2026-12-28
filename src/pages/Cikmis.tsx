@@ -44,7 +44,7 @@ function SinavListesi() {
         doluDonemler.map(({ donem, liste }) => (
           <section key={donem} aria-labelledby={`cikmis-${donem}`}>
             <h2 className="donem-baslik" id={`cikmis-${donem}`}>{DONEM_ADI[donem]}</h2>
-            <ol className="ders-listesi">
+            <ol className="ders-listesi cikmis-listesi">
               {liste.map((s) => (
                 <li key={s.id} data-tur="cikmis-sinav">
                   <a href={href({ page: "cikmis", sinav: s.id })}>

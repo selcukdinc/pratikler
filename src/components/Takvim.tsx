@@ -1,6 +1,6 @@
 // Son 12 haftanın günlük çalışma ısı haritası (İlerlemem ve Profil sayfalarında ortak).
-// Dokunmatik ve klavye erişimi: her gün hücresi odaklanabilir/tıklanabilir, seçilen günün
-// ayrıntısı alttaki canlı durum satırında gösterilir.
+// Dokunulan günün ayrıntısı alttaki satırda yazar. 84 hücre Tab sırasına girmez; klavye ve
+// ekran okuyucu için aynı bilgi aşağıdaki tablodadır.
 
 import { useState } from "react";
 import { basamak } from "../lib/ilerleme";
@@ -43,7 +43,7 @@ export function Takvim({ takvim }: { takvim: Gun[] }) {
   return (
     <figure className="takvim">
       <div className="takvim-kaydir kaydirma-golge">
-        <div className="takvim-izgara" role="group" aria-label="Son 12 haftanın günlük deneme sayıları">
+        <div className="takvim-izgara" role="group" aria-label="Son 12 haftanın günlük deneme sayıları; ayrıntılar aşağıdaki tabloda">
           <div className="takvim-gunler" aria-hidden="true">
             {GUN_ADLARI.map((g, i) => <span key={i}>{g}</span>)}
           </div>
@@ -55,12 +55,12 @@ export function Takvim({ takvim }: { takvim: Gun[] }) {
                   <button
                     key={j}
                     type="button"
+                    tabIndex={-1}
                     className={`takvim-hucre b${basamak(g.deneme, enCok)} ${gunSusu(g.dogru) ?? ""}${secili?.gun === g.gun ? " secili" : ""}`}
                     aria-label={gunOzeti(g)}
                     aria-pressed={secili?.gun === g.gun}
                     title={gunOzeti(g)}
                     onClick={() => setSecili((eski) => (eski?.gun === g.gun ? null : g))}
-                    onFocus={() => setSecili(g)}
                   />
                 ) : (
                   <span key={j} className="takvim-hucre bos" aria-hidden="true" />
@@ -71,7 +71,7 @@ export function Takvim({ takvim }: { takvim: Gun[] }) {
         </div>
       </div>
       <div className="takvim-secili" aria-live="polite">
-        {secili ? <strong>{gunOzeti(secili)}</strong> : <span className="hint">Son 12 haftada {aktifGun} aktif gün · ayrıntı için bir güne dokun ya da odaklan.</span>}
+        {secili ? <strong>{gunOzeti(secili)}</strong> : <span className="hint">Son 12 haftada {aktifGun} aktif gün · ayrıntı için bir güne dokun.</span>}
       </div>
       <figcaption className="takvim-lejant">
         Az

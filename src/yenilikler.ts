@@ -26,8 +26,13 @@ export const YENILIKLER: Yenilik[] = [
   {
     pr: 92,
     tarih: "2026-12-28",
-    baslik: "Kimya'da soru ve şıklar aynı ekranda",
+    baslik: "Kimya'da soru ve şıklar aynı ekranda, bütün sitede hızlı geçiş",
     maddeler: [
+      "Bilgisayarda üst çubuktaki **Hızlı geç** (Mac'te ⌘K, diğerlerinde Ctrl+K) ile ünite, sayfa, terim ya da başka bir pratiği yazarak açabilirsin.",
+      "Ders sayfaları ekrana ortalandı: sağdaki boş şerit kalktı, satırlar biraz uzadı, **Bu ünitede** listesinde ✓ artık alt satıra düşmüyor.",
+      "Karma test, tekrar ve çıkmış sorularda tek seçimli ayarlar yan yana tek bir çubukta. Çıkmış sınavlar listesi satır satır okunuyor.",
+      "İlerlemem'deki takvimde bir güne dokununca o günün denemeleri altında yazıyor. Uzun sayfalarda yukarı kaydırınca başa dönme düğmesi çıkıyor.",
+      "Boş ya da yüklenemeyen sayfalar ne yapabileceğini söylüyor.",
       "Kimya'nın karma test, tekrar, soru havuzu, çıkmış sorular ve ders sayfalarında şekil sorunun yanında duruyor, kısa şıklar yan yana diziliyor; şıkları görmek için aşağı kaydırman gerekmiyor.",
       "Bütün pratiklerde **Bir şık seç**, **Cevabını yaz** gibi basılamayan düğmeler kalktı; **Cevabı kontrol et** sen cevap verince çıkıyor.",
       "Karma testte, tekrarda ve benzer soru kartlarında başka bir soruya geçince açık çözüm kapanıyor; geri dönünce cevabın duruyor, **Çözümü göster** ile yeniden açabilirsin.",
