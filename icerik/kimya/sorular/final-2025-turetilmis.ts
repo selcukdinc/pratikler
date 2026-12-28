@@ -473,7 +473,7 @@ export const final2025Turetilmis: Soru[] = [
       kavram: "u18-hidrokarbon", tip: "mcq", zorluk: 2,
       soru: "Siklohekzanla aynı kapalı formüle sahip olan bileşik hangisidir?",
       secenekler: ["Hekz-1-en", "Hekzan", "Benzen", "Hekz-1-in", "Siklohekzen"], dogru: 0,
-      aciklama: "Her bileşiğin H sayısını 6 karbonlu alkandan (2 · 6 + 2 = 14 H) başlayarak bul.\n---\n**Siklohekzan:** bir halka, 14 − 2 = 12 → C₆H₁₂.\n---\n**Seçenekler:**\n\n- Hekz-1-en: bir ikili bağ, 14 − 2 = 12 → **C₆H₁₂** ✓\n- Hekzan: eksilme yok → C₆H₁₄\n- Hekz-1-in: bir üçlü bağ, 14 − 4 → C₆H₁₀\n- Siklohekzen: halka + ikili bağ, 14 − 4 → C₆H₁₀\n- Benzen: halka + üç ikili bağ, 14 − 8 → C₆H₆\n---\nDemek ki aynı formül hem doymuş hem doymamış bir bileşiğe ait olabilir. \"Siklo\" sözcüğü bu yüzden önemlidir.",
+      aciklama: "Önce adı oku, sonra H say.\n---\n**Adı parçala: siklo + hekz + an.**\n\n- **siklo:** karbonlar halka kurmuş. Yazmasaydı açık zincir olurdu.\n- **hekz:** 6 karbon.\n- **-an:** karbonlar arasında yalnız tekli bağ var. **-en** olsaydı bir ikili, **-in** olsaydı bir üçlü bağ olurdu.\n---\n**Siklohekzanın H sayısı.** 6 karbonlu açık zincir en çok 2 · 6 + 2 = 14 H taşır. Halka kapanırken iki uçtaki karbonlar birbirine tutunmak için birer H bırakır: 14 − 2 = 12 → **C₆H₁₂**.\n---\n**Şıkları aynı şekilde oku.** İkili bağ 2, üçlü bağ 4 H eksiltir:\n\n- Hekz-1-en: açık zincir, bir ikili bağ (1. karbondan başlıyor), 14 − 2 = 12 → **C₆H₁₂** ✓\n- Hekzan: açık zincir, hepsi tekli, eksilme yok → C₆H₁₄\n- Hekz-1-in: açık zincir, bir üçlü bağ, 14 − 4 → C₆H₁₀\n- Siklohekzen: halka ve bir ikili bağ, 14 − 2 − 2 → C₆H₁₀\n- Benzen: özel ad; halka ve üç ikili bağ, 14 − 2 − 6 → C₆H₆\n---\nDemek ki aynı formül hem doymuş hem doymamış bir bileşiğe ait olabilir. \"Siklo\" sözcüğü bu yüzden önemlidir.",
     },
     {
       kavram: "u18-hidrokarbon", tip: "num", zorluk: 1,
@@ -491,13 +491,13 @@ export const final2025Turetilmis: Soru[] = [
       kavram: "u18-hidrokarbon", tip: "mcq", zorluk: 2,
       soru: "Aşağıdakilerden hangisi bromlu suyun rengini katılma tepkimesiyle giderir?",
       secenekler: ["Dek-1-en", "Dekan", "Siklodekan", "Siklohekzan", "Oktan"], dogru: 0,
-      aciklama: "Br₂, ikili bağa katılır ve renk kaybolur; alkenler böyle tanınır. Doymuş hidrokarbonlar bu katılmayı vermez.",
+      aciklama: "Br₂ ikili bağa katılır ve renk kaybolur. Adı **-en** ile biten tek şık dek-1-en: 10 karbon, bir ikili bağ. Ötekiler **-an** ile bitiyor, bağları hep tekli. Doymuş hidrokarbonlar bu katılmayı vermez.",
     },
     {
       kavram: "u18-hidrokarbon", tip: "mcq", zorluk: 1,
       soru: "Aşağıdakilerden hangisi doymuş bir hidrokarbondur?",
       secenekler: ["Siklobütan", "Eten", "Etin", "Benzen", "Siklohekzen"], dogru: 0,
-      aciklama: "Siklobütan C₄H₈: halkalı ama bütün bağları tekli. Halkalı olmak doymamış olmak demek değildir.",
+      aciklama: "Doymuş, yalnız tekli bağ demektir; bunu adın sonundaki **-an** söyler. Siklobütan C₄H₈: **siklo** halka, **büt** 4 karbon, **-an** hepsi tekli. Eten ve siklohekzende ikili (-en), etinde üçlü (-in) bağ vardır; benzen özel addır, üç ikili bağ taşır. Halkalı olmak doymamış olmak demek değildir.",
     },
   ]),
 
