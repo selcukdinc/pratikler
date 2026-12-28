@@ -11,7 +11,7 @@ export const UNITE_5: Ders = {
       metin: md(`
 **Neden önemli?** ADALINE yapıca perceptrona çok benzer; onu önemli yapan **delta kuralıdır**. Çok katmanlı ağların öğrenmesi bu kuralın genelleştirilmişidir.
 
-**ADALINE** (ADAptive LINear Element, uyarlanabilir doğrusal eleman) 1959'da Widrow ve Hoff tarafından geliştirildi. En küçük **kareler** yöntemini kullanır: amaç, beklenen ve gerçek çıktı farkının karesini en aza indirmektir.
+**ADALINE** (ADAptive LINear Element, uyarlanabilir doğrusal eleman) 1959'da Widrow ve Hoff tarafından geliştirildi. En küçük **kareler** (least mean square, **LMS**) yöntemini kullanır: amaç, beklenen ve gerçek çıktı farkının karesini en aza indirmektir.
 
 $$NET = \\sum_i w_ix_i + b$$
 
