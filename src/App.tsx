@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { PRATIK_YA_DA_KATALOG } from "./lib/pratik";
 import { AtlamaBagi, GorunumMenusu, HesapAlani, RolCipi, Shell } from "./components/Shell";
 import { KonumYolu, sekmeBasligi, yol } from "./components/KonumYolu";
+import { KomutPaleti } from "./components/KomutPaleti";
 import { KademeSayfasi, Katalog } from "./pages/Katalog";
 import { TurDugmesi } from "./tur/TurDugmesi";
 import { OlcekliSayfa } from "./components/Olcek";
@@ -78,6 +79,7 @@ function CatiApp() {
         <AtlamaBagi />
         <header className="topbar">
           <KonumYolu basamaklar={konum} route={route} />
+          <KomutPaleti />
           <GorunumMenusu route={route} />
           <RolCipi />
           <HesapAlani route={route} />
