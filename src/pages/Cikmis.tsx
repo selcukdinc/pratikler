@@ -11,6 +11,7 @@ import { Sik } from "../components/Sik";
 import { inline, Markdown } from "../components/Markdown";
 import { QuestionCard, SoruMetni } from "./Questions";
 import { SoruIskeleti } from "../components/Iskelet";
+import { SecimCubugu } from "../components/SecimCubugu";
 import { SINAVLAR, sinavBul, type CikmisSinav } from "../cikmis/sinavlar";
 import { dersBul } from "../dersler";
 import { DONEM_ADI, DONEMLER } from "../dersler/tipler";
@@ -176,11 +177,17 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
         <span className="ders-hafta">Çıkmış sorular · {DONEM_ADI[sinav.donem]}</span>
         <h1 className="sayfa-h1">{sinav.ad}</h1>
         <p className="hint">{sinav.aciklama}</p>
-        <div className="secici-satir" role="group" aria-label="Çözme düzeni" data-tur="cikmis-duzen">
-          <span className="secici-etiket">Düzen</span>
-          <button className="cip" aria-pressed={duzen === "deneme"} onClick={() => setDuzen("deneme")}>Deneme sınavı</button>
-          <button className="cip" aria-pressed={duzen === "tek"} onClick={() => setDuzen("tek")}>Soru soru</button>
-        </div>
+        <SecimCubugu
+          etiket="Düzen"
+          ariaLabel="Çözme düzeni"
+          dataTur="cikmis-duzen"
+          deger={duzen}
+          onDegistir={setDuzen}
+          secenekler={[
+            { deger: "deneme", etiket: "Deneme sınavı" },
+            { deger: "tek", etiket: "Soru soru" },
+          ]}
+        />
         <p className="hint">
           {duzen === "deneme"
             ? "Şıkları işaretle, en sonda Sınavı bitir'e bas. Cevaplar o zaman kontrol edilir."

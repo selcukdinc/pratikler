@@ -15,6 +15,7 @@ import { OZELLIKLER } from "../lib/icerik";
 import { BUGUNLER, bugunSay, bugunSuz, useBugun, type BugunSecimi } from "../lib/bugun";
 import type { Question, SoruDurumlari, Topic } from "../../shared/api";
 import { KarmaIskeleti } from "../components/Iskelet";
+import { SecimCubugu } from "../components/SecimCubugu";
 import { DersSelami } from "../components/DersSelami";
 
 const SAYILAR = [10, 20, 30, 50, 0] as const;
@@ -251,26 +252,27 @@ export function Karma({ topics }: { topics: Topic[] }) {
           <details className="karma-degistir" data-tur="karma-kaynak">
             <summary><strong>Testi değiştir</strong> <span className="hint">{ozet}</span></summary>
             <div className="karma-degistir-ic">
-              <div className="secici-satir" role="group" aria-label="Kaynak">
-                <span className="secici-etiket">Kaynak</span>
-                {KAYNAKLAR.map(([k, ad]) => (
-                  <button key={k} className="cip" aria-pressed={ayar.kaynak === k} onClick={() => degistir({ kaynak: k })}>{ad}</button>
-                ))}
-              </div>
+              <SecimCubugu
+                etiket="Kaynak"
+                deger={ayar.kaynak}
+                onDegistir={(kaynak) => degistir({ kaynak })}
+                secenekler={KAYNAKLAR.map(([deger, etiket]) => ({ deger, etiket }))}
+              />
               {say.toplam > 0 && (
-                <div className="secici-satir" role="group" aria-label="Bugün">
-                  <span className="secici-etiket">Bugün</span>
-                  {([["", "Fark etmez"], ...BUGUNLER] as [Ayar["bugun"], string][]).map(([b, ad]) => (
-                    <button key={b} className="cip" aria-pressed={ayar.bugun === b} onClick={() => degistir({ bugun: b })}>{ad}</button>
-                  ))}
-                </div>
+                <SecimCubugu
+                  etiket="Bugün"
+                  deger={ayar.bugun}
+                  onDegistir={(bugun) => degistir({ bugun })}
+                  secenekler={([["", "Fark etmez"], ...BUGUNLER] as [Ayar["bugun"], string][]).map(([deger, etiket]) => ({ deger, etiket }))}
+                />
               )}
-              <div className="secici-satir" role="group" aria-label="Soru sayısı">
-                <span className="secici-etiket">Soru</span>
-                {SAYILAR.map((n) => (
-                  <button key={n} className="cip" aria-pressed={ayar.sayi === n} onClick={() => degistir({ sayi: n })}>{n || "Tümü"}</button>
-                ))}
-              </div>
+              <SecimCubugu
+                etiket="Soru"
+                ariaLabel="Soru sayısı"
+                deger={ayar.sayi}
+                onDegistir={(sayi) => degistir({ sayi })}
+                secenekler={SAYILAR.map((n) => ({ deger: n, etiket: n ? String(n) : "Tümü" }))}
+              />
               <label className="karma-oncelik">
                 <input type="checkbox" checked={ayar.oncelik} onChange={(e) => degistir({ oncelik: e.target.checked })} />
                 Önce hiç çözmediğim ve yanlış yaptığım sorular gelsin
