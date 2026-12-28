@@ -24,10 +24,10 @@ export const UNITE_18: Ders = {
 Yani **siklohekzan**: halka kurmuş 6 karbon, aralarında yalnız tekli bağ. Sondaki ek sınıfın da adıdır: **alkan**, **alken**, **alkin**.
 
 - Araya giren sayı bağın yerini söyler. Hekz-**1**-en: ikili bağ 1. karbondan başlar. Yer değişince H sayısı değişmez.
-- Ekin önündeki **di** iki, **tri** üç, **tetra** dört tane demektir. Siklopenta**dien**: 5 karbonlu halka, iki ikili bağ.
+- Ekin önündeki **di** iki, **tri** üç, **tetra** dört tane demektir. Siklopenta**dien**: 5 karbonlu halka, iki ikili bağ. (**Dien**, dialken demektir.)
 - **Benzen** özel addır, ekine bakıp okunmaz: 6 karbonlu halka, **üç** ikili bağ.
 
-**Çizimi okumak.** Zikzağın her ucu ve her köşesi bir **karbondur**. H'ler yazılmaz; her karbonun dört bağı olacak kadar H vardır. O ve N harfle yazılır.
+**Çizimi okumak.** Zikzağın her ucu ve her köşesi bir **karbondur**. H'ler yazılmaz; her karbonun dört bağı olacak kadar H vardır. O ve N harfle yazılır. Çizginin ucunda **harf varsa** (OH, O, N) orası karbon **değildir**; yalnız boş uçları ve köşeleri say.
 
 [[G-S18-7]]
 
@@ -62,7 +62,7 @@ Altı karbonlu bileşiklerde (2 · 6 + 2 = 14) ad doğrudan formüle çevrilir:
 
 Siklohekzan ile hekz-1-en'in formülü aynı, yapısı farklıdır. Böyle bileşiklere birbirinin **izomeri** denir.
 
-Oksijen iki bağ yapar, iki atomun arasına girer; H sayısını değiştirmez. İkili bağın ilki **sigma**, ikincisi **pi** bağıdır; üçlü bağda bir sigma, iki pi vardır. Eksik H'nin yarısına **doymamışlık derecesi** denir: $(2C + 2 - H)/2$ = halka sayısı + pi bağı sayısı.
+Oksijen iki bağ yapar, iki atomun arasına girer; H sayısını değiştirmez. **C=O** yazıyorsa durum başka: o da bir ikili bağdır, 2 H eksiltir. İkili bağın ilki **sigma**, ikincisi **pi** bağıdır; üçlü bağda bir sigma, iki pi vardır. Eksik H'nin yarısına **doymamışlık derecesi** denir: $(2C + 2 - H)/2$ = halka sayısı + pi bağı sayısı.
 
 > **Çözümlü örnek:** Beş karbonlu, halkalı bir dialkenin (iki ikili bağlı) formülü nedir?
 >
@@ -87,7 +87,7 @@ Oksijen iki bağ yapar, iki atomun arasına girer; H sayısını değiştirmez. 
 
 1. **En uzun karbon zincirini** bul (–OH taşıyan karbonları içermeli). Zincir köşede dönebilir.
 2. –OH varsa ona en küçük numarayı verecek uçtan say; yoksa ilk dala en yakın uçtan.
-3. Dalları numarasıyla yaz: aynı dallar **di-, tri-, tetra-** ile toplanır.
+3. Dalları numarasıyla yaz: aynı dallar **di-, tri-, tetra-** ile toplanır. Numaralar virgülle ayrılır, ada tireyle bağlanır: 2,4,6-trimetil.
 4. Bileşikte –OH (alkol) varsa adın sonuna eklenir: bir tane **-ol**, iki tane **-diol**. Önüne yerleri yazılır: pentan-1,5-diol.
 
 > **Çözümlü örnek:** CH₃–CH(CH₃)–CH(OH)–CH₃ bileşiğinin adı nedir?

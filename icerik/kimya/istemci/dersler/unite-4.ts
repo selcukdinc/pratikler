@@ -44,7 +44,9 @@ Burada $h = 6{,}626 \\times 10^{-34}$ J·s **Planck sabitidir**. Dalga boyu kıs
 
 $$\\lambda = \\frac{h}{m \\cdot v}$$
 
-Yani **hızı ve kütlesi olan bir cismin dalga boyu vardır**. Bu dalga boyu kütleyle ters orantılıdır. Bir futbol topunun dalga boyu ölçülemeyecek kadar küçüktür; elektron gibi çok hafif bir taneciğin dalga boyu ise atom boyutlarındadır ve gözlenebilir. Elektronların kristallerden kırınıma uğradığının gösterilmesi (1927) bağıntıyı doğruladı; elektron mikroskobu bu dalga davranışından yararlanır.
+Yani **hızı ve kütlesi olan bir cismin dalga boyu vardır**. Bu dalga boyu kütleyle ters orantılıdır. Bir futbol topunun dalga boyu ölçülemeyecek kadar küçüktür; elektron gibi çok hafif bir taneciğin dalga boyu ise atom boyutlarındadır ve gözlenebilir. Elektronların kristallerden kırınıma uğradığının gösterilmesi (1927) bağıntıyı doğruladı; elektron mikroskobu bu dalga davranışından yararlanır. (**Kırınım:** dalganın engelin çevresinden bükülüp yayılması; yalnız dalgalarda görülür.)
+
+**Nasıl buldu?** Einstein'ın $E = mc^2$ bağıntısını fotonun enerjisiyle eşitledi: $mc^2 = hc/\\lambda$. Buradan $\\lambda = h/(mc)$ çıkar; ışık yerine v hızıyla giden bir cisim için c yerine v yazılır.
 
 Bağıntıda kütle kilogram, hız m/s cinsinden yazılır; o zaman dalga boyu metre çıkar (1 J = 1 kg·m²/s²).
 
@@ -53,7 +55,7 @@ Bağıntıda kütle kilogram, hız m/s cinsinden yazılır; o zaman dalga boyu m
 > 1. m·v = 9,11 × 10⁻³¹ × 2,0 × 10⁶ = 1,82 × 10⁻²⁴ kg·m/s
 > 2. λ = 6,626 × 10⁻³⁴ / 1,82 × 10⁻²⁴ ≈ 3,6 × 10⁻¹⁰ m = 0,36 nm
 
-**Heisenberg belirsizlik ilkesi (1927).** Bir taneciğin **konumu ve momentumu (dolayısıyla hızı) aynı anda kesin olarak belirlenemez**. Birini ne kadar hassas ölçersek ötekindeki belirsizlik o kadar büyür:
+**Heisenberg belirsizlik ilkesi (1927).** Bir taneciğin **konumu ve momentumu (dolayısıyla hızı) aynı anda kesin olarak belirlenemez**. (**Momentum:** p = m · v; Δ "belirsizlik" demektir.) Birini ne kadar hassas ölçersek ötekindeki belirsizlik o kadar büyür:
 
 $$\\Delta x \\cdot \\Delta p \\geq \\frac{h}{4\\pi}$$
 
@@ -117,14 +119,14 @@ Dikkat: 4s alt kabuğu 3d'den **önce** dolar. Sırayı hatırlamak için n + �
 > 2. Hund kuralına göre üç 2p elektronu üç ayrı orbitale aynı spinle girer: ↑ ↑ ↑.
 > 3. Azotun 3 eşleşmemiş elektronu vardır.
 
-**Kısaltılmış yazım.** Dizilimin iç kısmı bir önceki soy gazın simgesiyle yazılır: sodyum (Z = 11) 1s² 2s² 2p⁶ 3s¹ yerine **[Ne] 3s¹**.
+**Kısaltılmış yazım.** Dizilimin iç kısmı bir önceki soy gazın simgesiyle yazılır: sodyum (Z = 11) 1s² 2s² 2p⁶ 3s¹ yerine **[Ne] 3s¹**. **Soy gazlar** 8A grubundadır; kısaltmada en çok kullanılanlar: He 2, Ne 10, Ar 18, Kr 36 elektron.
 
 **İki istisna.** Krom ve bakırda yarı dolu ya da tam dolu d alt kabuğu daha kararlı olduğu için 4s'ten bir elektron 3d'ye geçer:
 
 - Krom (Z = 24): beklenen [Ar] 4s² 3d⁴ yerine **[Ar] 4s¹ 3d⁵**.
 - Bakır (Z = 29): beklenen [Ar] 4s² 3d⁹ yerine **[Ar] 4s¹ 3d¹⁰**.
 
-**İyonların dizilimi.** Katyon oluşurken elektronlar önce **en yüksek n değerli** alt kabuktan koparılır. Geçiş metallerinde bu 4s'tir: Fe [Ar] 4s² 3d⁶ iken Fe²⁺ [Ar] 3d⁶ olur.
+**İyonların dizilimi.** Katyon oluşurken elektronlar önce **en yüksek n değerli** alt kabuktan koparılır. Geçiş metallerinde bu (d alt kabuğu dolmakta olan B grubu metalleri) 4s'tir: Fe [Ar] 4s² 3d⁶ iken Fe²⁺ [Ar] 3d⁶ olur.
 
 > **Sık hata:** Geçiş metali iyonlarında önce 3d'den elektron koparmak. 4s, 3d'den önce dolar ama iyonlaşmada ondan önce boşalır.
 `),

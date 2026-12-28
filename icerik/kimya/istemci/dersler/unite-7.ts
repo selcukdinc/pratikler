@@ -11,6 +11,11 @@ export const UNITE_7: Ders = {
       metin: md(`
 **Neden önemli?** Sınavda "bağ türü farklı olan" ya da "yanlış verilen bağ" sorusu tek bakışta çözülür: atomların metal mi ametal mi olduğuna bakmak yeter.
 
+**Metal mi, ametal mi?** 1A (Li, Na, K), 2A (Be, Mg, Ca) ve Al metaldir. H, C, N, O, F, P, S, Cl, Br ve I ametaldir.
+
+- **İyonik bağ:** metal elektron verir, ametal alır; zıt yüklü iyonlar birbirini çeker.
+- **Kovalent bağ:** iki ametal elektronları **ortak** kullanır. Atomlar aynıysa eşit paylaşırlar (**apolar**), farklıysa elektronegatifliği yüksek olan daha çok çeker (**polar**: bir uç kısmen artı, öteki kısmen eksi).
+
 | Atomlar | Bağ | Örnek |
 |---|---|---|
 | Metal + ametal | İyonik | NaCl, MgCl₂, LiBr |
@@ -34,6 +39,17 @@ export const UNITE_7: Ders = {
 
 Sigma bağında orbitaller **uç uca**, pi bağında **yan yana** örtüşür. İki atom arasındaki ilk bağ hep sigmadır.
 
+**Tekli mi, ikili mi, üçlü mü?** Ametal, çevresinde 8 değerlik elektronu (H için 2) olana kadar bağ yapar; buna **oktet kuralı** denir.
+
+| Atom | Eksik elektron | Bağ sayısı | Örnek |
+|---|---|---|---|
+| H, F, Cl, Br | 1 | 1 | Cl–Cl |
+| O, S | 2 | 2 | O=O |
+| N | 3 | 3 | N≡N |
+| C | 4 | 4 | O=C=O |
+
+CO bir istisnadır: iki atom da okteti ancak üçlü bağla tamamlar.
+
 | Molekül | Yapı | σ | π |
 |---|---|---|---|
 | N₂ | N≡N | 1 | 2 |
@@ -55,6 +71,12 @@ Sigma bağında orbitaller **uç uca**, pi bağında **yan yana** örtüşür. �
       metin: md(`
 **Neden önemli?** Hibritleşme de şekil de aynı sayımdan çıkar.
 
+**Üç sözcük**
+
+- **Değerlik elektronu:** en dış katmandaki elektron. A grubunda grup numarasına eşittir: 3A (B, Al) 3, 4A (C, Si) 4, 5A (N, P, As) 5, 6A (O, S) 6, 7A (F, Cl) 7.
+- **Ortaklanmamış elektron çifti:** değerlik elektronlarından bağa girmeyen ikili.
+- **Hibritleşme:** atomun s, p (gerekirse d) orbitallerinin karışıp birbirine eş yeni orbitaller kurması. Kaç bölge varsa o kadar orbital karışır.
+
 **Elektron bölgesi** = merkez atomun sigma bağı sayısı + ortaklanmamış elektron çifti sayısı. İkili ve üçlü bağ **tek** bölge sayılır.
 
 | Bölge | Hibritleşme | Bölgelerin dizilişi | Açı |
@@ -62,7 +84,7 @@ Sigma bağında orbitaller **uç uca**, pi bağında **yan yana** örtüşür. �
 | 2 | sp | Doğrusal | 180° |
 | 3 | sp² | Düzlem üçgen | 120° |
 | 4 | sp³ | Dörtyüzlü | 109,5° |
-| 5 | sp³d | Üçgen çift piramit | 90°, 120° |
+| 5 | sp³d (dsp³ de yazılır) | Üçgen çift piramit | 90°, 120° |
 | 6 | sp³d² | Oktahedral | 90° |
 
 > **Çözümlü örnek:** NH₃'te azotun hibritleşmesi nedir?
@@ -91,9 +113,17 @@ Sigma bağında orbitaller **uç uca**, pi bağında **yan yana** örtüşür. �
 | 3 + 1 | Üçgen piramit | NH₃, PCl₃, AsF₃ | yaklaşık 107° |
 | 2 + 2 | Açısal | H₂O, H₂S | yaklaşık 104,5° |
 
+Soldaki sayılar yalnız **merkez atom** içindir: ilki bağlı atom, ikincisi ortaklanmamış çift. Harfle de yazılır: **A** merkez, **X** bağlı atom, **E** çift; NH₃ → AX₃E. Dörtyüzlüye **tetrahedral**, açısala **kırık doğru** da denir.
+
+**Uçlardaki atomların da çifti olabilir.** CO₂'nin karbonunda çift yoktur ama oksijenlerin her birinde ikişer çift vardır. Moleküldeki **toplam** çift sayısı:
+
+1. Bütün değerlik elektronlarını topla: 4 + 2 · 6 = 16
+2. Bağlardakileri çıkar (her çizgi 2 elektron): O=C=O'da 4 çizgi, 16 − 8 = 8
+3. İkiye böl: **4 çift**
+
 > **İpucu:** AX₃ görünce grubuna bak. **3A (B, Al)** → düzlem üçgen. **5A (N, P, As)** → üçgen piramit.
 
-**Polarlık.** Bağların polar olması yetmez; dipoller birbirini götürüyorsa molekül apolardır.
+**Polarlık.** Bağların polar olması yetmez. Her polar bağ, elektronun kaydığı yöne bakan bir ok (**dipol**) gibidir; oklar birbirini götürüyorsa molekül apolardır.
 
 [[G-H7-11]]
 

@@ -31,7 +31,7 @@ Karışımlar da görünüşlerine göre ikiye ayrılır:
 - Bileşenler **herhangi bir oranda** karışabilir; bileşiklerde olduğu gibi belirli bir oran yoktur.
 - Karışım oluşurken ve bileşenlerine ayrılırken **enerji değişimi azdır**, çünkü kimyasal bağ kurulmaz ya da kırılmaz.
 - Bileşenler **fiziksel yöntemlerle** (süzme, damıtma, mıknatıs) ayrılır.
-- Karışımların erime ve kaynama noktaları **sabit değildir**; bileşime göre değişir ve hâl değişimi boyunca sıcaklık kayar. Saf suyun kaynama noktası 1 atm'de 100 °C'tir, tuzlu su ise daha yüksek sıcaklıkta kaynamaya başlar ve kaynarken sıcaklığı yükselir.
+- Karışımların erime ve kaynama noktaları **sabit değildir**; bileşime göre değişir ve hâl değişimi boyunca sıcaklık kayar. Saf suyun kaynama noktası 1 atm'de 100 °C'tir, tuzlu su ise daha yüksek sıcaklıkta kaynamaya başlar ve kaynarken sıcaklığı yükselir. Nedeni: su buharlaştıkça kapta aynı tuza daha az su kalır, yani çözeltideki tuz oranı (**derişim**) artar.
 
 > **Sık hata:** "İki elementten oluşuyorsa bileşiktir" demek. Demir tozu ile kükürt tozunu karıştırırsan elde ettiğin şey bir karışımdır; mıknatısla demiri geri alabilirsin. Isıtıp tepkimeye sokarsan demir(II) sülfür (FeS) bileşiği oluşur ve demir artık mıknatısa yapışmaz.
 `),
@@ -55,7 +55,7 @@ Karışımlar da görünüşlerine göre ikiye ayrılır:
 - Çürüme, mayalanma, sütün ekşimesi, yemeğin pişmesi.
 - Asit ile bazın tepkimesi, fotosentez, solunum.
 
-Bir olayın kimyasal olduğunu gösteren ipuçları: **renk değişimi**, **gaz çıkışı** (kabarcık), **çökelek oluşması**, **ısı ya da ışık yayılması** ve kokunun değişmesi. Bunlar tek başına kesin kanıt değildir (suyun kaynaması da gaz çıkışıdır), ama yeni bir madde oluştuğunu düşündürür.
+Bir olayın kimyasal olduğunu gösteren ipuçları: **renk değişimi**, **gaz çıkışı** (kabarcık), **çökelek oluşması** (iki çözelti karışınca suda çözünmeyen yeni bir katının dibe çökmesi), **ısı ya da ışık yayılması** ve kokunun değişmesi. Bunlar tek başına kesin kanıt değildir (suyun kaynaması da gaz çıkışıdır), ama yeni bir madde oluştuğunu düşündürür.
 
 > **Sık hata:** Çözünmeyi kimyasal sanmak. Şeker suda çözündüğünde şeker molekülleri suyun arasına dağılır ama şeker olarak kalır; suyu buharlaştırınca şekeri geri alırsın. Bu yüzden çözünme fiziksel bir olaydır.
 
@@ -74,7 +74,7 @@ Karışımlar fiziksel yöntemlerle ayrılır. Her yöntem bileşenler arasında
 |---|---|---|
 | **Süzme** | Tanecik boyutu, çözünürlük | Kum ve su, tebeşir tozu ve su |
 | **Mıknatısla ayırma** | Manyetik özellik | Demir tozu ve kükürt |
-| **Ayırma hunisi** (dekantasyon) | Yoğunluk, birbirinde çözünmeme | Zeytinyağı ve su |
+| **Ayırma hunisi** (musluklu cam huni) | Yoğunluk, birbirinde çözünmeme | Zeytinyağı ve su |
 | **Buharlaştırma** | Uçuculuk | Tuzlu sudan tuzu almak |
 | **Basit damıtma** | Kaynama noktası | Tuzlu sudan saf su almak |
 | **Ayrımsal damıtma** | Yakın kaynama noktaları | Su ve etil alkol, ham petrol |
@@ -83,7 +83,7 @@ Karışımlar fiziksel yöntemlerle ayrılır. Her yöntem bileşenler arasında
 
 **Heterojen karışımlar** genellikle süzme, mıknatıs, ayırma hunisi ya da çöktürme gibi basit yöntemlerle ayrılır, çünkü bileşenler zaten ayrı fazlardadır.
 
-**Homojen karışımlar** (çözeltiler) süzmeyle ayrılamaz: çözünen tanecikler süzgeç kâğıdının gözeneklerinden kolayca geçer. Bunlar için **kaynama noktası farkından** yararlanan damıtma ya da çözücünün buharlaştırılması kullanılır.
+**Homojen karışımlar** (çözeltiler) süzmeyle ayrılamaz: çözünen tanecikler süzgeç kâğıdının gözeneklerinden kolayca geçer. Bunlar için **kaynama noktası farkından** yararlanan damıtma ya da çözücünün buharlaştırılması kullanılır. Seçim çözünene bağlıdır: iki **sıvı** karışmışsa kaynama noktası farkı (damıtma), suda **katı** çözünmüşse buharlaştırma ya da kristallendirme işe yarar.
 
 **Damıtma** düzeneğinde karışım bir balonda ısıtılır; kaynama noktası düşük olan bileşen önce buharlaşır, **soğutucudan** (kondenser) geçerken yoğunlaşır ve toplama kabına damlar. Tuzlu su damıtılınca kapta saf su toplanır, tuz balonda kalır. Kaynama noktaları birbirine yakın sıvılar (su 100 °C, etil alkol 78 °C) için soğutucudan önce bir **ayrımsal damıtma kolonu** eklenir; kolondaki tekrarlı buharlaşma ve yoğunlaşma ayırmayı keskinleştirir.
 
@@ -98,6 +98,8 @@ Karışımlar fiziksel yöntemlerle ayrılır. Her yöntem bileşenler arasında
 **Neden önemli?** İlaç ve kimya endüstrisinde katı ürünler çoğunlukla kristallendirmeyle arıtılır. Basit ama yöntemin her adımının bir amacı vardır.
 
 **Kristallendirme**, bir katının çözünürlüğünün sıcaklıkla değişmesinden yararlanarak onu safsızlıklarından ayırma yöntemidir. Çoğu katının çözünürlüğü sıcaklık arttıkça artar: sıcak suda çok, soğuk suda az çözünür.
+
+**Çözünürlük**, belirli sıcaklıkta 100 g çözücüde çözünebilen en çok madde miktarıdır. Bu sınıra ulaşmış çözeltiye **doymuş çözelti** denir. Su iki katına çıkarsa çözünebilen miktar da iki katına çıkar: 100 g suda 40 g çözünüyorsa 200 g suda 80 g çözünür.
 
 Adımlar şunlardır:
 

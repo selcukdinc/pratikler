@@ -21,14 +21,18 @@ export const UNITE_11: Ders = {
 | Lux-Flood | Oksit iyonu (O²⁻) alır | Oksit iyonu verir | **oksit** |
 | Usanoviç | Katyon verir; anyon ya da elektron alır | Tersi | **hepsi** |
 
-Liste aşağı indikçe genişler: her Arrhenius asidi Brønsted asididir; Usanoviç redoks tepkimelerini bile içine alır.
+Liste aşağı indikçe genişler: her Arrhenius asidi Brønsted asididir; Usanoviç redoks tepkimelerini (elektron alışverişi olan tepkimeleri) bile içine alır.
 
 > **Çözümlü örnek:** NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ tepkimesinde asit hangisi?
 >
 > 1. H₂O bir proton kaybedip OH⁻ oldu → **asit**.
 > 2. NH₃ protonu alıp NH₄⁺ oldu → **baz**.
 
-> **Sık hata:** Lewis'te yönü karıştırmak. Asit elektron çiftini **alır**: BF₃ ve metal katyonları Lewis asididir. NH₃, F⁻ ve CN⁻ çift verdiği için Lewis bazıdır; kompleks bileşiklerde ligand olmalarının nedeni de budur.
+**Proton = H⁺.** Hidrojen atomu tek elektronunu verince geriye yalnız çekirdeğindeki proton kalır.
+
+**Su iki yüzlüdür** (amfoter): NH₃'ün yanında proton verip asit olur; HCl'nin yanında proton alıp H₃O⁺'ya dönüşür ve **baz** olur.
+
+> **Sık hata:** Lewis'te yönü karıştırmak. Asit elektron çiftini **alır**: BF₃ (borun boş orbitali vardır) ve metal katyonları Lewis asididir. NH₃, F⁻ ve CN⁻ çift verdiği için Lewis bazıdır; kompleks bileşiklerde ligand olmalarının nedeni de budur.
 `),
       dene: ["km-t25-10b", "km-t25-10c"],
     },

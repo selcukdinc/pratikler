@@ -4,15 +4,18 @@
 //
 // İçeriği henüz yazılmamış ünitelerin bolumler listesi boştur; listede
 // "Hazırlanıyor" diye görünürler. Bir ünite yazılınca kendi dosyasına
-// (ör. unite-5.ts) taşınır ve buradaki iskeletin yerini alır.
+// (ör. unite-10.ts) taşınır ve buradaki iskeletin yerini alır.
 
 import type { Ders, Donem } from "../../../../src/dersler/tipler";
 import { UNITE_1 } from "./unite-1";
 import { UNITE_2 } from "./unite-2";
 import { UNITE_3 } from "./unite-3";
 import { UNITE_4 } from "./unite-4";
+import { UNITE_5 } from "./unite-5";
+import { UNITE_6 } from "./unite-6";
 import { UNITE_7 } from "./unite-7";
 import { UNITE_8 } from "./unite-8";
+import { UNITE_9 } from "./unite-9";
 import { UNITE_11 } from "./unite-11";
 import { UNITE_14 } from "./unite-14";
 import { UNITE_17 } from "./unite-17";
@@ -27,11 +30,11 @@ export const DERSLER: Ders[] = [
   UNITE_2,
   UNITE_3,
   UNITE_4,
-  iskelet(5, "vize", "Periyodik tablo ve periyodik özellikler", "Periyot ve grup; atom yarıçapı, iyonlaşma enerjisi, elektron ilgisi ve elektronegatiflik."),
-  iskelet(6, "vize", "Mol kavramı ve kimyasal bileşikler", "Mol, Avogadro sayısı, mol kütlesi; basit ve molekül formülü; bileşiklerin adlandırılması."),
+  UNITE_5,
+  UNITE_6,
   UNITE_7,
   UNITE_8,
-  iskelet(9, "vize", "Metaller, yarı iletkenler ve korozyon", "Metal ve ametallerin özellikleri; n ve p tipi yarı iletkenler; korozyon türleri ve korunma."),
+  UNITE_9,
   iskelet(10, "final", "Kimyasal tepkimeler ve stokiyometri", "Denklem denkleştirme, sınırlayıcı bileşen, verim ve gaz hacimleriyle hesaplar."),
   UNITE_11,
   iskelet(12, "final", "Gazlar", "Basınç, gaz kanunları, ideal gaz denklemi, kısmi basınç ve difüzyon."),
@@ -49,8 +52,11 @@ export const KAVRAM_BOLUMU: Record<number, Record<string, number>> = {
   2: { "u2-birim-donusum": 0, "u2-anlamli-rakam": 0, "u2-sicaklik-olcegi": 1, "u2-yogunluk": 2, "u2-kimya-kanunlari": 3 },
   3: { "u3-dalton-modeli": 0, "u3-rutherford-modeli": 1, "u3-atom-tanecikleri": 2, "u3-bohr-modeli": 3 },
   4: { "u4-foton-enerjisi": 0, "u4-de-broglie": 1, "u4-kuantum-sayilari": 2, "u4-dizilim-kurallari": 3 },
+  5: { "u5-periyot-grup": 0, "u5-elektronegatiflik": 1 },
+  6: { "u6-mol-kutle": 0 },
   7: { "u7-bag-turu": 0, "u7-kovalent-bag-kosul": 0, "u7-sigma-pi": 1, "u7-hibritlesme": 2, "u7-vsepr": 3 },
   8: { "u8-etkilesim-turu": 0, "u8-hidrojen-bagi": 1, "u8-birim-hucre": 2 },
+  9: { "u9-ametal-ozellik": 0, "u9-yari-iletken": 1, "u9-korozyon-turu": 2, "u9-korozyon-koruma": 2 },
   11: { "u11-asit-baz-tanim": 0, "u11-sert-yumusak": 1 },
   14: { "u14-molarite": 0 },
   17: { "u17-yapi": 0, "u17-adlandirma": 1, "u17-geometri": 2 },

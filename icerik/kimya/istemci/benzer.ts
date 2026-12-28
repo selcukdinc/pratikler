@@ -4,6 +4,10 @@
 import type { BenzerSoru } from "../../../src/lib/icerik";
 
 export const BENZER: Record<string, BenzerSoru[]> = {
+  // 5, 6 ve 9. ünite
+  "km-t25-03d": [{ id: "km-v24-03", fark: "Bu kez element değil, kavramın adı soruluyor." }],
+  "km-vd-11": [{ id: "km-vd-12", fark: "Gram değil, tanecik sayısı isteniyor: bir geçiş daha var." }],
+  "km-vd-22": [{ id: "km-vd-23", fark: "Etken değil, korozyonun türü soruluyor." }],
   // 1. ünite
   "km-u1-homojen-ornek": [
     { id: "km-u1-cozelti-fill", fark: "Şık yok, adı sen yazacaksın." },
