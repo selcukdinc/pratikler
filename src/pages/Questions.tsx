@@ -34,13 +34,16 @@ interface KartOzellikleri {
   durum?: "dogru" | "yanlis";
   // Cevap kontrol edilince (karma testte puanlamak için)
   onSonuc?: (dogru: boolean) => void;
-  // Benzer sorular yığınındaki sıkı kart: bilgi satırı üstte, şekil yanda, kısa şıklar ızgarada
+  // Benzer sorular yığınındaki kart: hep sıkı düzendedir, `fark` bilgi satırının üstünde yazar
   sikisik?: { fark?: string };
+  // Başka soruya geçilince (true) açık çözüm kapanır, geri dönünce kapalı kalır;
+  // undefined: sıra yok (test sonucu, soru listesi), çözüm açık gelir
+  arkada?: boolean;
 }
 
-export function QuestionCard({ q, n, dersBagi = true, durum, onSonuc, sikisik }: KartOzellikleri) {
+export function QuestionCard({ q, n, dersBagi = true, durum, onSonuc, sikisik, arkada }: KartOzellikleri) {
   if (q.type === "code" && q.payload.kod) return <KodKarti q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} />;
-  return <KapaliKart q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} sikisik={sikisik} />;
+  return <KapaliKart q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} sikisik={sikisik} arkada={arkada} />;
 }
 
 function DersBagi({ q }: { q: Question }) {
@@ -50,7 +53,7 @@ function DersBagi({ q }: { q: Question }) {
   return <a href={adres} title="Bu sorunun konusunu derste oku">Derste oku: {b.baslik}</a>;
 }
 
-type IcOzellikler = Required<Omit<KartOzellikleri, "durum" | "onSonuc" | "sikisik">> & Pick<KartOzellikleri, "durum" | "onSonuc" | "sikisik">;
+type IcOzellikler = Required<Omit<KartOzellikleri, "durum" | "onSonuc" | "sikisik" | "arkada">> & Pick<KartOzellikleri, "durum" | "onSonuc" | "sikisik" | "arkada">;
 
 // Sorunun kimliği (kaynak, ünite, zorluk, ders bağlantısı) kartın sonunda sessiz tek satırdır:
 // öğrencinin ilk okuyacağı şey sorunun kendisidir
@@ -127,7 +130,7 @@ export function sikIzgarasi(siklar: string[]): string | undefined {
   return boy <= KISA_SIK ? `calc(${boy * 0.9}ch + 76px)` : undefined;
 }
 
-function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik }: IcOzellikler) {
+function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik, arkada }: IcOzellikler) {
   const [tf, setTf] = useState<boolean | null>(null);
   // choice: şıkkın asıl sırası (sunucuya giden). sira: ekranda gösterilen sıra,
   // soru her açıldığında ve "Tekrar dene"de karışır; şıkkın yeri ezberlenmesin
@@ -138,6 +141,7 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik }: IcOzellikler) {
   const [result, setResult] = useState<AnswerResult | null>(null);
   // Açılan çözüm "Tekrar dene" demeden kapatılıp açılır; açılmış adımlar unutulmaz
   const [cozumGizli, setCozumGizli] = useState(false);
+  useEffect(() => { if (arkada !== false) setCozumGizli(!!arkada); }, [arkada]);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const girdiler = useRef<(HTMLInputElement | null)[]>([]);
@@ -251,15 +255,17 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik }: IcOzellikler) {
       {cozumGizli ? "Çözümü göster" : "Çözümü gizle"}
     </button>
   );
-  const izgara = !sikisik ? undefined : q.type === "tf" ? sikIzgarasi(["Yanlış"]) : q.type === "mcq" ? sikIzgarasi(q.payload.choices ?? []) : undefined;
+  // Sıkı kart: bilgi satırı üstte, şekil yanda, kısa şıklar ızgarada
+  const siki = !!sikisik || !!PRATIK.sikiKart;
+  const izgara = !siki ? undefined : q.type === "tf" ? sikIzgarasi(["Yanlış"]) : q.type === "mcq" ? sikIzgarasi(q.payload.choices ?? []) : undefined;
   const sikListesi = { className: `sik-listesi${izgara ? " kisa" : ""}`, style: izgara ? ({ "--sik-en": izgara } as React.CSSProperties) : undefined };
 
   return (
-    <article className={`question${sikisik ? " sikisik" : ""}${kodlu ? " kodlu" : ""}${result ? (result.correct ? " correct" : " wrong") : ""}`} data-soru={q.id} id={`soru-${q.id}`}>
+    <article className={`question${siki ? " sikisik" : ""}${kodlu ? " kodlu" : ""}${result ? (result.correct ? " correct" : " wrong") : ""}`} data-soru={q.id} id={`soru-${q.id}`}>
       <header>
         {sikisik?.fark && <p className="q-fark"><strong>Farkı:</strong> {sikisik.fark}</p>}
         <span className="q-num">Soru {n}</span>
-        {sikisik && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
+        {siki && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
       </header>
       <SoruMetni metin={metin} />
 
@@ -374,15 +380,14 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik }: IcOzellikler) {
               ))}
             </div>
           )
-        ) : (!sikisik || answer) && (
-          <button className="il-dugme birincil cevap-dugmesi" onClick={() => submit()} disabled={!answer || sending}>
-            {sending ? "Gönderiliyor…" : answer ? "Cevabı kontrol et"
-              : bosluklu ? (blanks.length > 1 ? "Bütün boşlukları doldur" : "Cevabını yaz") : "Bir şık seç"}
+        ) : answer && (
+          <button className="il-dugme birincil" onClick={() => submit()} disabled={sending}>
+            {sending ? "Gönderiliyor…" : "Cevabı kontrol et"}
           </button>
         )}
         {error && <span className="bad" role="alert">{error}</span>}
       </footer>
-      {!sikisik && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
+      {!siki && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
     </article>
   );
 }

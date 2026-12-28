@@ -7,13 +7,15 @@ import { PRATIK } from "../lib/pratik";
 import { OZELLIKLER } from "../lib/icerik";
 import { href, tabanaEkle } from "../lib/router";
 import { Serit } from "../components/Serit";
+import { BosDurum } from "../components/BosDurum";
+import { IlerlemeIskeleti } from "../components/Iskelet";
 import { bolumId } from "../dersler/bolumBul";
 import { dersBul } from "../dersler";
 import { benzerleriAyikla } from "../../shared/benzerler";
 import type { Question, SoruDurumlari } from "../../shared/api";
 
 export function Final() {
-  const [sorular, setSorular] = useState<Question[]>([]);
+  const [sorular, setSorular] = useState<Question[] | null>(null);
   const [durumlar, setDurumlar] = useState<SoruDurumlari>({});
   const [hata, setHata] = useState<string | null>(null);
   useEffect(() => {
@@ -21,8 +23,25 @@ export function Final() {
     api.soruDurumlari().then(setDurumlar, () => {});
   }, []);
   const final = OZELLIKLER.final;
-  if (!final) return <p className="empty">Bu pratikte final çalışma sayfası yok.</p>;
-  if (hata) return <p className="empty">Sorular yüklenemedi: {hata}</p>;
+  if (!final) {
+    return (
+      <BosDurum
+        baslik="Bu pratikte final çalışma sayfası yok"
+        aciklama="Konu anlatımları ya da karma testle çalışmaya devam edebilirsin."
+        eylem={{ etiket: "Karma teste git", href: href({ page: "pratik" }) }}
+      />
+    );
+  }
+  if (hata) {
+    return (
+      <BosDurum
+        baslik="Sorular yüklenemedi"
+        aciklama={hata}
+        eylem={{ etiket: "Sayfayı yenile", onClick: () => location.reload() }}
+      />
+    );
+  }
+  if (!sorular) return <div className="karma"><h1 className="sayfa-h1">Finale {final.konular.length} konuda hazırlan</h1><IlerlemeIskeleti satir={Math.min(5, final.konular.length)} /></div>;
 
   const cozulen = (l: Question[]) => l.filter((q) => durumlar[q.id] === "dogru").length;
   const tekil = (l: Question[]) => benzerleriAyikla(l, (id) => durumlar[id] !== undefined, PRATIK.benzerler);
