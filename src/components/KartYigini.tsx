@@ -19,36 +19,61 @@ export function KartYigini({ kartlar, n, durumlar }: { kartlar: YiginKarti[]; n:
   const [sonuclar, setSonuclar] = useState<Record<string, boolean>>({});
   const kok = useRef<HTMLDivElement>(null);
   const deste = useRef<HTMLDivElement>(null);
-  const eskiBoy = useRef<number | null>(null);
+  // Geçişten önceki görünüm: destenin boyu, ekrandaki yeri ve öndeki kart
+  const once = useRef<{ boy: number; ust: number; on: number } | null>(null);
+  const bitir = useRef<(() => void) | null>(null);
 
   const git = (i: number) => {
     if (i === on) return;
-    eskiBoy.current = deste.current!.offsetHeight;
+    bitir.current?.();
+    const d = deste.current!;
+    once.current = { boy: d.offsetHeight, ust: d.getBoundingClientRect().top, on };
     setAcilan((a) => Math.max(a, i + 1));
     setOn(i);
   };
 
+  // Sayfa hemen yeni yerine kaydırılır, ama eski kart aynı miktarda ters yöne çekildiği için
+  // yerinde duruyor görünür; yeni kart onun üstüne biner. Uzun çözümden geçerken görüntü sıçramaz.
   useLayoutEffect(() => {
+    if (!once.current) return;
+    const { boy, ust, on: eskiSira } = once.current;
+    once.current = null;
     const d = deste.current!;
-    if (eskiBoy.current === null) return;
-    const eski = eskiBoy.current;
-    eskiBoy.current = null;
     const kart = d.children[on] as HTMLElement;
+    const eski = d.children[eskiSira] as HTMLElement;
     kart.focus({ preventScroll: true });
-    if (!hareketAzaltilmis()) {
-      const sure = { duration: 420, easing: "cubic-bezier(.4, 0, .2, 1)" };
-      // Boy da birlikte geçer: kısa kart uzun kartın üstüne binerken alttaki birden kesilmez
-      d.animate([{ height: `${eski}px`, overflow: "clip" }, { height: `${d.offsetHeight}px`, overflow: "clip" }], sure);
-      // Öne dönülen kartın kendisi kaymaz, üstündekiler kalkar
-      if (kart.dataset.yon === "ileri") kart.animate([{ transform: `translateY(${eski}px)` }, { transform: "none" }], sure);
+    if (kok.current!.getBoundingClientRect().top < parseFloat(getComputedStyle(kok.current!).scrollMarginTop)) kok.current!.scrollIntoView({ block: "start", behavior: "instant" });
+    if (hareketAzaltilmis()) return;
+    const kayma = d.getBoundingClientRect().top - ust;
+    const ilkBoy = Math.max(0, boy - kayma);
+    const sonBoy = d.offsetHeight;
+    const sure = { duration: 460, easing: "cubic-bezier(.4, 0, .2, 1)" };
+    const geri = on < eskiSira;
+    // Geri dönerken kalkan kart, inene kadar üstte görünür kalır
+    if (geri) {
+      eski.hidden = false;
+      eski.classList.add("kalkan");
     }
-    // Sayfanın sabit başlığının altında kalmasın (pay styles.css'te)
-    if (kok.current!.getBoundingClientRect().top < parseFloat(getComputedStyle(kok.current!).scrollMarginTop)) kok.current!.scrollIntoView({ block: "start", behavior: hareketAzaltilmis() ? "auto" : "smooth" });
+    const icerik = eski.querySelector<HTMLElement>(".question")!;
+    const hareketler = [
+      d.animate([{ height: `${ilkBoy}px`, overflow: "clip" }, { height: `${sonBoy}px`, overflow: "clip" }], sure),
+      icerik.animate([{ transform: `translateY(${-kayma}px)` }, { transform: `translateY(${-kayma}px)` }], sure),
+      geri
+        ? eski.animate([{ transform: "none" }, { transform: `translateY(${Math.max(ilkBoy, sonBoy)}px)` }], sure)
+        : kart.animate([{ transform: `translateY(${ilkBoy}px)` }, { transform: "none" }], sure),
+    ];
+    const son = () => {
+      if (bitir.current !== son) return;
+      bitir.current = null;
+      hareketler.forEach((h) => h.cancel());
+      if (geri) {
+        eski.hidden = true;
+        eski.classList.remove("kalkan");
+      }
+    };
+    bitir.current = son;
+    hareketler[0]!.onfinish = son;
   }, [on]);
-
-  const onceki = useRef(0);
-  const ileri = on > onceki.current;
-  useLayoutEffect(() => { onceki.current = on; }, [on]);
 
   const siradaki = kartlar[on + 1];
   const sonuc = sonuclar[kartlar[on]!.q.id];
@@ -64,13 +89,11 @@ export function KartYigini({ kartlar, n, durumlar }: { kartlar: YiginKarti[]; n:
             tabIndex={-1}
             role="group"
             aria-label={i ? `Benzer soru ${i}` : `Soru ${n}`}
-            data-yon={i === on && ileri ? "ileri" : undefined}
             onClick={i < on ? () => git(i) : undefined}
             title={i < on ? "Bu karta dön" : undefined}
           >
             <div className="yigin-ic" inert={i < on}>
-              {fark && <p className="yigin-fark"><strong>Farkı:</strong> {fark}</p>}
-              <QuestionCard q={q} n={i ? `${n}.${i}` : n} dersBagi={false} durum={durumlar[q.id]} onSonuc={(dogru) => setSonuclar((s) => ({ ...s, [q.id]: dogru }))} />
+              <QuestionCard q={q} n={i ? `${n}.${i}` : n} dersBagi={false} durum={durumlar[q.id]} sikisik={{ fark }} onSonuc={(dogru) => setSonuclar((s) => ({ ...s, [q.id]: dogru }))} />
             </div>
           </div>
         ))}

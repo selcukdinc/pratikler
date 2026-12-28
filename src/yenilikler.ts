@@ -24,6 +24,16 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 91,
+    tarih: "2026-12-28",
+    baslik: "Benzer soru kartları küçüldü, çözüm kapatılabiliyor",
+    maddeler: [
+      "Kimya derslerindeki soru kartları artık ekranı kaplamıyor: şekil yanda, kısa şıklar yan yana, sorunun bilgisi kartın üstünde tek satırda.",
+      "Bütün pratiklerde, cevaptan sonra açılan çözümü **Çözümü gizle** ile kapatıp yeniden açabilirsin; tekrar denemen gerekmez, açtığın adımlar unutulmaz.",
+      "Uzun bir çözüm açıkken **Benzerini çöz** deyince sayfa artık yukarı sıçramıyor; yeni kart, baktığın yerin üstüne biniyor.",
+    ],
+  },
+  {
     pr: 90,
     tarih: "2026-12-28",
     baslik: "Kimya derslerinde benzer sorular üst üste",

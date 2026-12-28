@@ -414,9 +414,9 @@ a.topbar-status:hover { text-decoration: underline; text-underline-offset: 3px; 
 .question footer .md { flex-basis: 100%; }
 .question footer .cozum .md > :first-child { margin-top: 0; }
 .question footer .cozum .md > :last-child { margin-bottom: 0; }
-.sonuc-satiri { flex-basis: 100%; font-size: var(--y4); line-height: 1.35; animation: konum-son var(--s2) var(--iv-gir); }
+.sonuc-satiri { flex: 1 1 0; font-size: var(--y4); line-height: 1.35; animation: konum-son var(--s2) var(--iv-gir); }
 .sonuc-satiri.kismen { color: var(--uyari-yazi); }
-.sonuc-satiri ~ .cozum { padding-top: var(--b3); border-top: 1px solid var(--border-soft); animation: konum-son var(--s2) var(--iv-gir); }
+.sonuc-satiri ~ .cozum-kap > .cozum { padding-top: var(--b3); border-top: 1px solid var(--border-soft); animation: konum-son var(--s2) var(--iv-gir); }
 .question footer > .bagli-dugme { min-height: 44px; }
 /* Şık seçilmeden düğme bir yönergedir, basılacak bir şey gibi durmaz */
 .il-dugme.cevap-dugmesi:disabled { padding: 0; border-color: transparent; background: none; color: var(--muted); font-weight: 400; opacity: 1; }
@@ -990,10 +990,37 @@ textarea.mono { font-family: var(--mono); font-size: 12.5px; }
 .yigin-ic { background: var(--panel); border: 1px solid var(--border); border-radius: var(--k2); overflow: clip; transform-origin: top; transition: transform 420ms var(--iv-tasi); }
 .yigin-ic > .question { margin: 0; border: 0; }
 .yigin-kart:not(.altta, :first-child) > .yigin-ic { box-shadow: 0 -4px 14px rgb(0 0 0 / .1); }
-.yigin-kart.altta { position: absolute; inset: 0; cursor: pointer; }
+.yigin-kart:is(.altta, .kalkan) { position: absolute; inset: 0; cursor: pointer; }
+.yigin-kart.kalkan > .yigin-ic { height: 100%; }
 .yigin-kart.altta > .yigin-ic { height: 100%; transform: scale(calc(1 - var(--ust) * .025)); }
 .yigin-kart.altta:hover > .yigin-ic { border-color: var(--denetim); }
-.yigin-fark { margin: 0; padding: var(--b2) var(--b4); border-bottom: 1px solid var(--border-soft); font-size: var(--y2); color: var(--muted); }
+/* Sıkı kart (Questions.tsx sikisik): bilgi üstte, şekil solda, kısa şıklar ızgarada */
+.yigin-ic { container-type: inline-size; }
+.question.sikisik { padding: 0 var(--b4) var(--b3); }
+.question.sikisik > header { gap: 0 var(--b3); margin: 0 calc(-1 * var(--b4)) var(--b3); padding: 6px var(--b4); border-bottom: 1px solid var(--border-soft); }
+.question.sikisik .q-fark { flex: 0 0 calc(100% + 2 * var(--b4)); box-sizing: border-box; margin: 0 calc(-1 * var(--b4)) 6px; padding: 2px var(--b4) 8px; border-bottom: 1px solid var(--border-soft); font-size: var(--y2); color: var(--muted); }
+.question.sikisik .q-bilgi { margin: 0; }
+.question.sikisik > .md > p { margin: 0 0 var(--b2); }
+.question.sikisik > .md > .sekil { margin: 0 0 var(--b3); }
+.question.sikisik > .md > .sekil svg { min-width: 0; max-height: 150px; }
+.question.sikisik > .md > .sekil figcaption { display: none; }
+.question.sikisik > .md > .sekil .sekil-kutu { border-color: var(--border-soft); }
+.sik-listesi.kisa { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sik-en)), 1fr)); gap: var(--b2); margin: var(--b2) 0; }
+.sik-listesi.kisa .sik { padding: 6px var(--b2); border: 1px solid var(--border); }
+.sik-listesi.kisa .sik:has(:checked) { border-color: var(--text); }
+.sik-listesi.kisa .sik-not { display: block; }
+.question.sikisik > footer { margin-top: 0; }
+.cozum-ust:empty { display: none; }
+.cozum-ust .bagli-dugme { min-height: 44px; }
+.cozum-kap { flex-basis: 100%; min-width: 0; }
+.cozum-kap[hidden] { display: none; }
+@container (min-width: 560px) {
+  .question.sikisik:has(> .md > .sekil:first-child) { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--b4); }
+  .question.sikisik:has(> .md > .sekil:first-child) > :is(header, footer) { grid-column: 1 / -1; }
+  .question.sikisik:has(> .md > .sekil:first-child) > .md { display: contents; }
+  .question.sikisik:has(> .md > .sekil:first-child) > .md > .sekil { grid-column: 1; grid-row: 2 / span 2; }
+  .question.sikisik:has(> .md > .sekil:first-child) > .md > p, .question.sikisik:has(> .md > .sekil:first-child) > :is(.sik-listesi, .choices) { grid-column: 2; }
+}
 .yigin-alt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b2) var(--b3); margin-top: var(--b3); }
 .yigin-alt > .il-dugme { min-height: 44px; }
 .yigin-no { display: flex; margin-left: auto; }
