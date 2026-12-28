@@ -42,10 +42,10 @@ C'de ayrı bir metin tipi yoktur; **string**, sonunda **~'\\0'~** (null, sayısa
 
 **~strlen~ ile ~sizeof~ farkı:** ~char s[20] = "Konya";~ için ~strlen(s)~ yalnızca harfleri sayar (**5**), ~sizeof(s)~ ise diziye ayrılan toplam byte'ı verir (**20**).
 
-**Güvenli metin okuma:** ~fgets(str1, 100, stdin);~ boşluklu satırları okur ama sonuna ~\\n~ karakterini de katar. Bunu temizlemek için standart kalıp kullanılır:
+**Güvenli metin okuma:** ~fgets(str1, 100, stdin);~ boşluklu satırları okur ama sonuna ~\\\\n~ karakterini de katar. Bunu temizlemek için standart kalıp kullanılır:
 
 ~~~c
-str1[strcspn(str1, "\\n")] = '\\0'; // (veya = 0) ilk \\n yerine bitiş koyar
+str1[strcspn(str1, "\\\\n")] = '\\0'; // (veya = 0) ilk \\\\n yerine bitiş koyar
 ~~~
 
 **Temel ~#include <string.h>~ fonksiyonları:**
@@ -78,7 +78,7 @@ Harfleri küçük harfe çevirmek için ~#include <ctype.h>~ içindeki ~tolower(
 >         strcpy(result, str1);
 >         strcat(result, str2);
 >     }
->     printf("%s\\n", result);
+>     printf("%s\\\\n", result);
 >     return 0;
 > }
 > ~~~

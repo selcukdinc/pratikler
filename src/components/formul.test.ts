@@ -17,6 +17,11 @@ describe("formüller", () => {
     expect(h).toContain("katex");
     expect(gorunur(h)).not.toContain("$");
   });
+  it("hiçbir şıkta kod işareti (~) açıkta kalmaz", () => {
+    const acik = Object.values(SORULAR).flatMap((p) => p.sorular)
+      .flatMap((q) => [q.aciklama, ...(q.tip === "mcq" ? q.secenekler : [])].filter((m) => (m.match(/~/g)?.length ?? 0) % 2).map((m) => `${q.id}: ${m}`));
+    expect(acik).toEqual([]);
+  });
   it("hiçbir soruda, şıkta ya da çözümde dolar işareti açıkta kalmaz", () => {
     for (const [id, p] of Object.entries(SORULAR)) for (const s of p.sorular) {
       // Verilog'da $ düz metindir ($display, $finish)

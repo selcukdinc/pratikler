@@ -29,7 +29,7 @@ Dönüş tipi **~void~** olan fonksiyon çağırana değer döndürmez (yalnızc
 > float ortalama(float a, float b);          // 1. Prototip
 >
 > int main() {
->     printf("%.2f\\n", ortalama(6.0, 9.0)); // 2. Çağrı -> 7.50
+>     printf("%.2f\\\\n", ortalama(6.0, 9.0)); // 2. Çağrı -> 7.50
 >     return 0;
 > }
 >
@@ -66,7 +66,7 @@ Dönüş tipi **~void~** olan fonksiyon çağırana değer döndürmez (yalnızc
 > int main() {
 >     int x = 5;
 >     arttir(x);
->     printf("%d %d\\n", x, g(5));   // Çıktı: 5 9
+>     printf("%d %d\\\\n", x, g(5));   // Çıktı: 5 9
 >     return 0;
 > }
 > ~~~
@@ -111,7 +111,7 @@ Dizi parametreleri ~float notlar[]~ biçiminde yazılır.
 > }
 >
 > void sonucYaz(int n, int toplam) {
->     printf(toplam > n ? "%d zengin\\n" : "%d zengin degil\\n", n);
+>     printf(toplam > n ? "%d zengin\\\\n" : "%d zengin degil\\\\n", n);
 > }
 > ~~~
 
@@ -127,11 +127,7 @@ Dizi parametreleri ~float notlar[]~ biçiminde yazılır.
 **Rastgele sayı üretme (~<stdlib.h>~ ve ~<time.h>~):**
 
 - **Tohum (seed):** Programın başında **bir kez** ~srand(time(NULL));~ çağrılır. Yazılmazsa ~rand()~ her çalışmada **aynı sayı dizisini** üretir.
-- **Tam sayı aralığı [alt, ust] (ikisi de dahil):** Arada ~ust - alt + 1~ tane sayı vardır:
-  ~~~c
-  alt + rand() % (ust - alt + 1)
-  ~~~
-  Örneğin 10 ile 90 arası: ~10 + rand() % 81~ (çünkü 90 − 10 + 1 = 81).
+- **Tam sayı aralığı [alt, ust] (ikisi de dahil):** Arada ~ust - alt + 1~ tane sayı vardır: ~alt + rand() % (ust - alt + 1)~. Örneğin 10 ile 90 arası: ~10 + rand() % 81~ (çünkü 90 − 10 + 1 = 81).
 - **Ondalıklı aralık [0, ust]:** ~ust * (double) rand() / RAND_MAX~.
 
 **~#include <math.h>~ fonksiyonları:** ~sin~, ~cos~, ~asin~, ~sqrt~ (karekök), ~fabs~ (ondalıklı mutlak değer).
@@ -154,7 +150,7 @@ Dizi parametreleri ~float notlar[]~ biçiminde yazılır.
 >     srand(time(NULL));
 >     int aci = rand() % 91;                  // 0..90 dahil
 >     double s = sin(aci * PI / 180.0);       // radyana çevir
->     printf("sin(%d) = %.2f\\n", aci, s);
+>     printf("sin(%d) = %.2f\\\\n", aci, s);
 >     return 0;
 > }
 > ~~~

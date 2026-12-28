@@ -93,7 +93,7 @@ $R_G$ hesaplanırken $G$'den 1 çıkarılır ($R_G = 2R / (G - 1)$). Pratikte E1
 
 Çözüm **kazanç yerleşimidir**:
 
-$$\\text{Düşük kazançlı INA } (G_1) \\longrightarrow \\text{HPF (DC ofseti keser)} \\longrightarrow \\text{Yüksek kazançlı 2. kademe } (G_2)$$
+Düşük kazançlı INA ($G_1$) → HPF (DC ofseti keser) → Yüksek kazançlı 2. kademe ($G_2$)
 
 Toplam kazanç yine $G = G_1 \\cdot G_2$'dir (ör. $10 \\times 100 = 1000$), ancak ofset yalnız $G_1$ ile büyütülüp HPF'de kesildiği için doyum önlenir.
 

@@ -71,7 +71,7 @@ Kesin boyutu öğrenmek için ~sizeof(int)~ gibi ~sizeof~ operatörü kullanıl�
 > int main() {
 >     int x = 7.9;         // kesir atılır, x = 7
 >     char h = 'A' + 2;    // 65 + 2 = 67 -> 'C'
->     printf("%d %c %d\\n", x, h, h); // Çıktı: 7 C 67
+>     printf("%d %c %d\\\\n", x, h, h); // Çıktı: 7 C 67
 >     return 0;
 > }
 > ~~~
@@ -98,9 +98,9 @@ Kesin boyutu öğrenmek için ~sizeof(int)~ gibi ~sizeof~ operatörü kullanıl�
 | ~%s~ | string (metin) | ~printf("%s", ad);~ |
 
 - **Ondalık basamak sınırı:** ~%.2f~ virgülden sonra **2 basamak** yazdırır (~3.14159~ → ~3.14~).
-- **Satır sonu:** ~\\n~ alt satıra geçer (ters eğik çizgi ~\\~, düz eğik çizgi ~/n~ değil!).
+- **Satır sonu:** ~\\\\n~ alt satıra geçer (ters eğik çizgi ~\\~, düz eğik çizgi ~/n~ değil!).
 - **~scanf~'te ~&~ (adres operatörü):** ~scanf~, klavyeden okuduğu değeri değişkenin bellekteki yerine yazmak için adresini ister: ~scanf("%d", &yas);~.
-- **~scanf(" %c", &ch);~ içindeki boşluk:** Önceki bir ~scanf~ sonrası giriş tamponunda kalan **Enter** (~\\n~) karakterini atlar; boşluk olmasaydı ~%c~ o Enter'ı okurdu.
+- **~scanf(" %c", &ch);~ içindeki boşluk:** Önceki bir ~scanf~ sonrası giriş tamponunda kalan **Enter** (~\\\\n~) karakterini atlar; boşluk olmasaydı ~%c~ o Enter'ı okurdu.
 
 > **Çözümlü örnek:**
 >
@@ -112,7 +112,7 @@ Kesin boyutu öğrenmek için ~sizeof(int)~ gibi ~sizeof~ operatörü kullanıl�
 >     char harf;
 >     scanf("%d %f", &yas, &boy);
 >     scanf(" %c", &harf); // önceki Enter'ı atlar
->     printf("Yas: %d, Boy: %.2f, Harf: %c\\n", yas, boy, harf);
+>     printf("Yas: %d, Boy: %.2f, Harf: %c\\\\n", yas, boy, harf);
 >     return 0;
 > }
 > ~~~
@@ -133,7 +133,7 @@ Hatalı bir kodu rastgele okumak yerine **yukarıdan aşağı 6 maddelik bir kon
 3. **Değişken tanımları ve tipler:** Sabit sayı tırnak içinde mi yazılmış (~"3.14"~ yerine ~3.14~)? Ondalıklı sayı ~int~'e mi atanmış (~int PI = 3.14~ → ~float PI = 3.14~)? Türkçe karakter ya da tanımsız değişken adı var mı?
 4. **~scanf~ satırı:** Biçim belirteci değişkenin tipiyle uyumlu mu (~%d~ / ~%f~ / ~%c~)? Değişken adının önünde ~&~ var mı?
 5. **Formül (mantık hatası):** Doğru değişkenler mi çarpılmış? İki formül (ör. alan ve çevre) yer mi değiştirmiş? ~4 / 3~ yerine ~4.0 / 3.0~ mı yazılmış?
-6. **~printf~ satırı:** Tırnaktan sonra noktalı virgül değil **virgül** (~,~) var mı? ~%.2~ yerine ~%.2f~, ~/n~ yerine ~\\n~ yazılmış mı?
+6. **~printf~ satırı:** Tırnaktan sonra noktalı virgül değil **virgül** (~,~) var mı? ~%.2~ yerine ~%.2f~, ~/n~ yerine ~\\\\n~ yazılmış mı?
 
 > **Çözümlü örnek:** Aşağıdaki 3 hatalı satırı düzeltelim:
 >
@@ -146,7 +146,7 @@ Hatalı bir kodu rastgele okumak yerine **yukarıdan aşağı 6 maddelik bir kon
 > // Düzeltilmiş:
 > float PI = 3.14;
 > scanf("%f", &r);
-> printf("Sonuc = %.2f\\n", PI * r);
+> printf("Sonuc = %.2f\\\\n", PI * r);
 > ~~~
 
 > **Sık hata:** Sadece eksik noktalı virgülleri bulup formüldeki mantık hatasını (örneğin ~PI * PI * PI~ ya da yer değiştirmiş alan/çevre formülünü) gözden kaçırmak.

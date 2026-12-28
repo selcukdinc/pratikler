@@ -63,12 +63,9 @@ Eşkenar dörtgenin özel bir kuralı vardır: içindeki sorunun cevabı ya **Ev
 >
 > 1. **Oval:** Başla
 > 2. **Paralelkenar:** ~a, b~ gir
-> 3. **Eşkenar dörtgen:** ~a == b~ mi?
->    - **Evet** → **Paralelkenar:** "Eşit" yaz → Bitir
->    - **Hayır** → **Eşkenar dörtgen:** ~a > b~ mi?
->      - **Evet** → **Paralelkenar:** ~a~ yaz → Bitir
->      - **Hayır** → **Paralelkenar:** ~b~ yaz → Bitir
-> 4. **Oval:** Bitir
+> 3. **Eşkenar dörtgen:** ~a == b~ mi? **Evet** → "Eşit" yaz ve 5. adıma git. **Hayır** → 4. adıma geç.
+> 4. **Eşkenar dörtgen:** ~a > b~ mi? **Evet** → ~a~ yaz. **Hayır** → ~b~ yaz. (Yazma adımları paralelkenardır.)
+> 5. **Oval:** Bitir
 
 Üç sayıdan **ortanca** olanı bulmak için, bir sayının diğer ikisinin arasında kalıp kalmadığını sınarsın: ~(a >= b ve a <= c) veya (a <= b ve a >= c)~ ise ortanca ~a~'dır; değilse aynı kontrolü ~b~ için yaparsın; o da değilse geriye ~c~ kalır.
 
@@ -97,12 +94,12 @@ Derleyici yalnızca yazım kurallarını ve veri tiplerini denetler; senin aklı
 > ~~~c
 > // 1. Sözdizimi hatası: noktalı virgül eksik, derlenmez
 > int x = 5
-> printf("%d\\n", x);
+> printf("%d\\\\n", x);
 >
 > // 2. Mantık hatası: derlenir ama (4 + 8) / 2 = 6 yerine 8.0 yazar
 > float a = 4, b = 8, ort;
 > ort = a + b / 2;
-> printf("%.1f\\n", ort);
+> printf("%.1f\\\\n", ort);
 > ~~~
 >
 > İkinci kodda bölme toplamadan önce yapıldığı için ~b / 2 = 4~, ardından ~4 + 4 = 8.0~ hesaplanır. Doğrusu ~ort = (a + b) / 2;~ olmalıdır.

@@ -230,7 +230,7 @@ export const unite2: Soru[] = [
         "0,01–15 Hz ve 1–10 mV",
       ],
       dogru: 0,
-      aciklama: "3. hafta notu EEG için **0,5–70 Hz** ve **5–400 µV** verir. (1-2. hafta notundaki özet tabloda tipik değer ~10–100 µV ve ~0,5–100 Hz'dir.)",
+      aciklama: "3. hafta notu EEG için **0,5–70 Hz** ve **5–400 µV** verir. (1-2. hafta notundaki özet tabloda tipik değer 10–100 µV ve 0,5–100 Hz'dir.)",
     },
     {
       id: "te-u2-eeg-empedans", tip: "mcq", zorluk: 2,

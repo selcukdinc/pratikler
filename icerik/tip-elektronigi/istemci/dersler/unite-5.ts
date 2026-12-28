@@ -16,7 +16,7 @@ export const UNITE_5: Ders = {
 
 **İletim sistemi sırası.** Elektriksel uyarı kalpte beş aşamada yayılır:
 
-$$\\text{SA düğüm} \\longrightarrow \\text{AV düğüm} \\longrightarrow \\text{His demeti} \\longrightarrow \\text{Sağ ve sol dallar} \\longrightarrow \\text{Purkinje lifleri}$$
+**SA düğüm → AV düğüm → His demeti → Sağ ve sol dallar → Purkinje lifleri**
 
 [[G-S5-10]]
 
@@ -150,7 +150,7 @@ $$RR = \\frac{n_2 - n_1}{f_s}, \\qquad HR = \\frac{60}{RR}$$
 
 **Pan–Tompkins QRS tespit zinciri.** En yaygın R tepesi bulma algoritması beş sırayla çalışır:
 
-$$\\text{Bant geçiren filtre} \\longrightarrow \\text{Türev} \\longrightarrow \\text{Kare alma} \\longrightarrow \\text{Pencere integrasyonu} \\longrightarrow \\text{Uyarlamalı eşik}$$
+**Bant geçiren filtre → Türev → Kare alma → Pencere integrasyonu → Uyarlamalı eşik**
 
 Bant geçiren filtre QRS'i öne çıkarır, türev dik eğimleri yakalar, kare alma tüm tepeleri pozitif yapıp büyükleri vurgular, pencere integrasyonu enerjiyi toplar ve uyarlamalı eşik R tepesi kararını verir.
 

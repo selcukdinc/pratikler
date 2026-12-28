@@ -33,7 +33,7 @@ export const UNITE_8: Ders = {
 > *p = *q;   // a = 7 (b hâlâ 7)
 > q = p;     // q artık a'yı gösterir
 > *q = 1;    // a = 1 (b hâlâ 7)
-> printf("a=%d b=%d\\n", a, b); // Çıktı: a=1 b=7
+> printf("a=%d b=%d\\\\n", a, b); // Çıktı: a=1 b=7
 > ~~~
 
 > **Sık hata:** ~p = 9;~ yazarak ~x~'in değerini 9 yaptığını sanmak. ~p~ bir adrestir; değeri değiştirmek için ~*p = 9;~ yazılır.
@@ -62,7 +62,7 @@ C'de bir **dizinin adı**, ilk elemanının adresidir: ~int *p = a;~ yazmak ~int
 > int *p = a;
 > int x = *p++;   // x = 10, p artık a[1]'i (20) gösterir
 > int y = *++p;   // p önce a[2]'ye (30) geçer, y = 30
-> printf("x=%d y=%d a[3]=%d\\n", x, y, *(a + 3)); // Çıktı: x=10 y=30 a[3]=40
+> printf("x=%d y=%d a[3]=%d\\\\n", x, y, *(a + 3)); // Çıktı: x=10 y=30 a[3]=40
 > ~~~
 
 > **Sık hata:** ~*(p + 3)~ ile ~*p + 3~ ifadelerini aynı sanmak ya da dizi yerinde güncellenirken sonraki adımlarda eski değerleri kullanmaya devam etmek.
@@ -95,7 +95,7 @@ C'de bir **dizinin adı**, ilk elemanının adresidir: ~int *p = a;~ yazmak ~int
 >     int *p = malloc(n * sizeof(int));
 >     if (p == NULL) return 1;      // bellek ayrılamadıysa çık
 >     p[0] = 42;
->     printf("%d\\n", p[0]);
+>     printf("%d\\\\n", p[0]);
 >     free(p);                      // bellek sızıntısını önle
 >     return 0;
 > }
@@ -130,10 +130,10 @@ Dosyalarla **üç temel modda** işlem yapılır (bunlara ~+~ okuma+yazma veya ~
 > int main() {
 >     FILE *f = fopen("veri.txt", "w");
 >     if (f == NULL) {
->         printf("Dosya acilamadi\\n");
+>         printf("Dosya acilamadi\\\\n");
 >         return 1;
 >     }
->     fprintf(f, "Merhaba %d\\n", 2026);
+>     fprintf(f, "Merhaba %d\\\\n", 2026);
 >     fclose(f);
 >     return 0;
 > }

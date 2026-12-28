@@ -64,7 +64,7 @@ export const UNITE_1: Ders = {
 
 **Ölçüm zinciri ve AFE.** Bir EKG cihazında sinyalin izlediği yol şudur:
 
-$$\\text{Elektrot} \\longrightarrow \\text{Analog işlemler (AFE)} \\longrightarrow \\text{ADC} \\longrightarrow \\text{Sayısal bölüm}$$
+**Elektrot → Analog işlemler (AFE) → ADC → Sayısal bölüm**
 
 Elektrottan gelen sinyal mV/$\\mu$V düzeyinde, gürültülü ve DC ofsetli olduğu için ADC'ye doğrudan uygulanamaz. **Analog ön uç (AFE)**, bu sinyali ADC'ye uygun hale getiren bölümdür. Burada yapılan **sinyal koşullamanın** iki temel işlemi **kuvvetlendirme** ve analog **filtreleme**dir.
 

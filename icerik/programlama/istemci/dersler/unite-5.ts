@@ -28,7 +28,7 @@ export const UNITE_5: Ders = {
 > do {
 >     x -= 7;           // koşula bakılmadan 1 kez çalışır: x = 13
 > } while (x > 100);    // 13 > 100 yanlış, döngü biter
-> printf("%d\\n", x);   // Çıktı: 13
+> printf("%d\\\\n", x);   // Çıktı: 13
 > ~~~
 
 > **Sık hata:** ~do { ... } while (kosul);~ yapısının sonundaki noktalı virgülü unutmak ya da ~for (i = 0; i < 5; i++);~ yazıp gövdeyi boş bırakmak.
@@ -86,7 +86,7 @@ Döngüyü kafadan izleme; her değişken için bir sütun açıp **tur tablosu*
 >     t += n % 10;   // son basamağı ekle
 >     n /= 10;       // son basamağı at
 > }
-> printf("%d\\n", t);
+> printf("%d\\\\n", t);
 > ~~~
 >
 > | Tur | ~n~ (başta) | ~n % 10~ | ~t~ (yeni) | ~n~ (yeni) |
@@ -124,7 +124,7 @@ Döngülü kod yazma soruları neredeyse her zaman şu **dört temel kalıptan**
 >     for (i = 1; i <= n / 2; i++)
 >         if (n % i == 0)
 >             toplam += i;
->     printf("Bolen toplami: %d\\n", toplam);
+>     printf("Bolen toplami: %d\\\\n", toplam);
 >     return 0;
 > }
 > ~~~

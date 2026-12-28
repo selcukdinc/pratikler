@@ -60,7 +60,7 @@ export const UNITE_3: Ders = {
 > int n = 472;
 > int son = n % 10;   // 2
 > int kalan = n / 10; // 47
-> printf("Son: %d, Kalan: %d\\n", son, kalan);
+> printf("Son: %d, Kalan: %d\\\\n", son, kalan);
 > ~~~
 
 > **Sık hata:** ~float h = 4 / 3 * 3.0;~ satırında ~h~'nin ~float~ olmasının ~4 / 3~ işlemini ondalıklı yapacağını sanmak. C önce sağdaki ~4 / 3~ işlemini ~int~ olarak yapar (1), sonra ~3.0~ ile çarpar.
@@ -94,7 +94,7 @@ Aynı kural ~--a~ ve ~a--~ için de geçerlidir.
 > int a = 5, b, c;
 > b = a++;   // önce b = 5 olur, sonra a = 6
 > c = ++a;   // önce a = 7 olur, sonra c = 7
-> printf("a=%d b=%d c=%d\\n", a, b, c); // Çıktı: a=7 b=5 c=7
+> printf("a=%d b=%d c=%d\\\\n", a, b, c); // Çıktı: a=7 b=5 c=7
 > ~~~
 
 > **Sık hata:** ~b = a++;~ satırında ~b~'nin de 6 olduğunu düşünmek. Artırma değişkenin **sağındaysa** eski değer kullanılır, artış hemen ardından gerçekleşir.
@@ -125,7 +125,7 @@ C'de mantıksal doğru-yanlış tam sayılarla temsil edilir: **0 yanlış**, **
 > int a = 0, b = 5;
 > if (a && b++)   // a = 0 (yanlış), sağ taraf (b++) hiç çalışmaz!
 >     b = 100;
-> printf("%d\\n", b); // Çıktı: 5
+> printf("%d\\\\n", b); // Çıktı: 5
 > ~~~
 
 > **Sık hata:** Eşitlik sınarken ~==~ yerine tek ~=~ yazmak. ~if (x = 5)~ ifadesi karşılaştırma yapmaz, ~x~'e 5 atar ve 5 sıfır olmadığı için koşul her zaman doğru çıkar.

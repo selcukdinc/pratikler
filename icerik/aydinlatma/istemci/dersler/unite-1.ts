@@ -36,9 +36,7 @@ export const UNITE_1: Ders = {
 **Neden önemli?** Şebekeden binaya enerjinin girdiği bu iki ardışık parça sık karıştırılır; aralarındaki sınır doğrudan binanın dış yüzeyidir.
 
 - **Yapı bağlantı hattı:** Dağıtım şebekesi ile yapı giriş hattı arasındaki bağlantıdır; dağıtım direğinden ya da yer altı şebeke kablosundan binaya kadar gelen dış bölümdür. Yönetmelikte ve sınavlarda **besleme hattı**, **irtibat hattı** ya da **rakordman hattı** adlarıyla da geçer.
-- **Yapı giriş hattı:** Enerjinin binaya temas ettiği noktadan yapı bağlantı kutusuna kadar olan parçadır:
-  - Havai hatla beslenen yapıda: yapının dışındaki **izolatörler** ile **yapı bağlantı kutusu** arasındaki hat.
-  - Yer altından girişte: kablonun **yapıya girdiği nokta** ile **yapı bağlantı kutusu** arasındaki hat.
+- **Yapı giriş hattı:** Enerjinin binaya temas ettiği noktadan yapı bağlantı kutusuna kadar olan parçadır. Havai hatla beslenen yapıda dış duvardaki **izolatörlerden**, yer altından girişte kablonun **yapıya girdiği noktadan** başlar; ikisinde de yapı bağlantı kutusunda biter.
 
 **Neden ayrılırlar?** İkisinin sınırı yapının kendisidir: yapı bağlantı hattı binanın **dışında** kalır, yapı giriş hattı ise yapıya giriş noktasından bağlantı kutusuna kadar uzanır.
 

@@ -65,7 +65,7 @@ kosul ? dogruDeger : yanlisDeger
 >
 > int a = 5, b = 3;
 > int s = a > b + 2 ? a - b : b - a;       // 5 > 5 yanlış -> 3 - 5 = -2
-> printf("%d %d\\n", mutlak, s);           // Çıktı: 6 -2
+> printf("%d %d\\\\n", mutlak, s);           // Çıktı: 6 -2
 > ~~~
 
 > **Sık hata:** ~?~ ile ~:~ arasındaki iki dalı ters yazmak (örneğin mutlak değer için ~x < 0 ? x : -x~ yazmak). Her zaman "~koşul doğruysa sol, yanlışsa sağ~" sırasını kontrol et.
