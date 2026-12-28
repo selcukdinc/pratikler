@@ -33,6 +33,8 @@ export const git: PratikMeta = {
   alt: "git",
   yol: "git",
   ad: "Git ve GitHub",
+  digerAdlar: ["Sürüm kontrolü", "Versiyon kontrol", "Version control", "GitLab"],
+  renk: "#37474f",
   alan: "Yazılım",
   aciklama:
     "Git'i hiç duymamış olandan profesyonele, beş kademede 18 ünite: commit, dal, çakışma, pull request, rebase, takım akışları, dal korumaları, gizli anahtar güvenliği, GitHub ve GitLab, Git'in iç yapısı ve kurtarma. Etkileşimli dersler, 500'ü aşkın soru ve tarayıcıda çalışan bir Git sandbox'ı.",

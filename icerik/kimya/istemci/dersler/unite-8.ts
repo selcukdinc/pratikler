@@ -11,6 +11,14 @@ export const UNITE_8: Ders = {
       metin: md(`
 **Neden önemli?** "Hangisinde dipol-dipol var?" sorusu 2024 vizesinde NO, 2025 finalinde CO ile soruldu. Yöntem aynı.
 
+**Etkileşimler ne demek?**
+
+- **London kuvveti:** elektronlar bir an bir yana toplanır, molekül kısa süreliğine kutuplanır ve komşusunu çeker.
+- **Dipol-dipol:** polar moleküllerin artı ucu, komşunun eksi ucunu çeker.
+- **İyon-dipol:** bir iyon, polar bir molekülün zıt yüklü ucunu çeker. Tuz suda böyle çözünür: Na⁺ suyun O ucuna, Cl⁻ H ucuna yönelir.
+
+Dipol-dipol ve London kuvvetlerinin ortak adı **Van der Waals kuvvetleridir**.
+
 [[G-H8-10]]
 
 Sırayla sor:
@@ -29,7 +37,7 @@ London kuvveti **bütün** moleküllerde vardır; ötekiler onun üstüne ekleni
 | CO₂, N₂, F₂, CH₄ | London |
 | Tuzlu su (Na⁺ ile H₂O) | İyon-dipol |
 
-> **Sık hata:** Bağ ile etkileşimi karıştırmak. HCl kaynarken H–Cl **bağı** kopmaz; moleküller birbirinden ayrılır.
+> **Sık hata:** Bağ ile etkileşimi karıştırmak. HCl kaynarken H–Cl **bağı** kopmaz; moleküller birbirinden ayrılır. NaCl erirken ise iyonik **bağın** kendisi yenilir; bu yüzden erime noktası (801 °C) çok yüksek, HCl'nin kaynama noktası (−85 °C) çok düşüktür.
 `),
       dene: ["km-t25-15b", "km-t25-17b"],
     },
@@ -44,7 +52,7 @@ Hidrojen bağı için H atomu **F, O ya da N'ye doğrudan bağlı** olmalıdır.
 - F₂'de F vardır ama H yoktur: hidrojen bağı yok.
 - CH₄'te H vardır ama C'ye bağlıdır: hidrojen bağı yok.
 
-**Güç sırası** (benzer büyüklükte moleküllerde): London < dipol-dipol < hidrojen bağı. Hepsi atomları bir arada tutan kovalent bağdan çok daha zayıftır.
+**Güç sırası** (benzer büyüklükte moleküllerde): London < dipol-dipol < hidrojen bağı. Hepsi atomları bir arada tutan kovalent bağdan çok daha zayıftır. **Güçlü** etkileşimler atomları ya da iyonları bir arada tutan bağlardır: iyonik, kovalent, metalik.
 `),
       dene: ["km-t25-17e"],
     },
@@ -53,13 +61,15 @@ Hidrojen bağı için H atomu **F, O ya da N'ye doğrudan bağlı** olmalıdır.
       metin: md(`
 **Neden önemli?** Kristalin en küçük tekrar eden parçası bilinirse yoğunluk hesaplanır.
 
-Birim hücredeki tanecik sayısı, köşedekilerin 1/8'i, yüzdekilerin 1/2'si, içeridekilerin tamamı sayılarak bulunur.
+Birim hücredeki tanecik sayısı, köşedekilerin 1/8'i, yüzdekilerin 1/2'si, içeridekilerin tamamı sayılarak bulunur. Çünkü köşedeki tanecik 8, yüzdeki 2 komşu hücreyle paylaşılır. **Koordinasyon sayısı**, bir taneciğe değen en yakın komşuların sayısıdır.
 
 | Hücre | Sayım | Tanecik | Koordinasyon sayısı |
 |---|---|---|---|
 | Basit kübik | 8 · 1/8 | 1 | 6 |
 | Hacim merkezli kübik | 8 · 1/8 + 1 | 2 | 8 |
 | Yüzey merkezli kübik | 8 · 1/8 + 6 · 1/2 | 4 | 12 |
+
+**CsCl yapısı.** Köşelerde bir tür iyon (Cl⁻), küpün tam ortasında öteki tür iyon (Cs⁺) vardır; koordinasyon sayısı 8'dir. Hacim merkezli kübiğe benzer ama aynı sayılmaz: hacim merkezlide köşe ve merkez **aynı** taneciktir.
 
 $$d = \\frac{n \\cdot M_A}{N \\cdot a^3}$$
 

@@ -10,6 +10,8 @@ export const tipElektronigi: PratikMeta = {
   yol: "tipelektronigi",
   eskiAlan: true,
   ad: "Tıp Elektroniği",
+  digerAdlar: ["Biyomedikal elektronik", "Medikal elektronik", "Medical electronics", "EKG"],
+  renk: "#ad1457",
   alan: "Mühendislik",
   aciklama:
     "Fizyolojik sinyaller, biyomedikal ölçüm zinciri, EKG, EEG, EMG, biyomedikal sensörler, enstrümantasyon kuvvetlendiricisi, filtreler ve EKG ölçüm sistemleri üzerine sunumdaki çözümlü örnekler ile ders notlarından ve iki kaynak kitaptan türetilmiş sorular.",

@@ -15,6 +15,10 @@ Molarite, bir litre **çözeltideki** çözünenin mol sayısıdır:
 
 $$M = \\frac{n}{V} \\qquad n = \\frac{m}{M_A}$$
 
+M molarite (mol/L), n mol sayısı, V çözeltinin hacmi (**litre**), m kütle (gram), $M_A$ mol kütlesidir (g/mol).
+
+**Mol kütlesi**, formüldeki her atomun kütlesini sayısıyla çarpıp toplayarak bulunur: H₂SO₄ → 2 · 1 + 32 + 4 · 16 = 98 g/mol.
+
 [[G-H14-10]]
 
 > **Çözümlü örnek:** 0,2 M'lık 500 mL NaOH çözeltisi için kaç gram NaOH gerekir? (40 g/mol)
@@ -33,6 +37,13 @@ $$M_1 V_1 = M_2 V_2$$
 > 2. M₂ = 2 M
 
 > **Sık hata:** mL'yi litreye çevirmemek (sonuç 1000 kat şaşar) ve $V_2$ yerine **eklenen** suyu yazmak. $V_2$ son toplam hacimdir.
+
+**İyon derişimi.** İyonik tuz suda iyonlarına ayrışır. Bir iyonun derişimi, tuzun derişimi ile formüldeki iyon sayısının çarpımıdır.
+
+> **Çözümlü örnek:** 0,2 M'lık MgCl₂ çözeltisinde Cl⁻ derişimi kaçtır?
+>
+> 1. MgCl₂ → Mg²⁺ + 2 Cl⁻: her birimden **2** Cl⁻ çıkar.
+> 2. 2 · 0,2 = 0,4 M (Mg²⁺ ise 0,2 M)
 
 > **İpucu:** NaOH'nin mol kütlesi 40 g/mol'dür (23 + 16 + 1). Şıklar 10'un katlarıyla değişiyorsa önce mol sayısını yaz, sonra çarp.
 `),

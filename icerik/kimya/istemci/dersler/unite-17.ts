@@ -13,11 +13,11 @@ export const UNITE_17: Ders = {
 
 Örnek: **K₄[Fe(CN)₆]**
 
-- **İç küre** (köşeli parantez): metal ve ona bağlı **ligandlar**. Suda bütün kalır: [Fe(CN)₆]⁴⁻
+- **İç küre** (köşeli parantez): metal ve ona bağlı **ligandlar** (metale elektron çifti vererek bağlanan molekül ya da iyonlar). Suda bütün kalır: [Fe(CN)₆]⁴⁻
 - **Dış küre**: yükü dengeleyen iyonlar, burada 4 K⁺
 - **Koordinasyon sayısı**: metale bağlanan **atom** sayısı, burada 6
 
-**Yükseltgenme basamağı** yük toplamından bulunur. Ligand yükleri: Cl⁻, CN⁻, Br⁻ → −1; H₂O, NH₃, CO, en → 0.
+**Yükseltgenme basamağı** yük toplamından bulunur. Ligand yükleri: Cl⁻, CN⁻, Br⁻ → −1; H₂O, NH₃, CO, en → 0. Dış küredeki K⁺ +1'dir. Bileşik yüksüzse bütün yüklerin toplamı **0**, iyonsa iyonun yüküdür.
 
 > **Çözümlü örnek:** K₄[Fe(CN)₆]'da demirin yükü nedir?
 >
@@ -28,7 +28,7 @@ export const UNITE_17: Ders = {
 
 [[G-H17-10]]
 
-**Dişlilik.** Ligand metale kaç atomundan tutunuyorsa o kadar dişlidir. Cl⁻, CN⁻, H₂O ve NH₃ **tek dişli**, etilendiamin (en) **çift dişlidir**. [Cu(en)₂]²⁺'da iki ligand vardır ama koordinasyon sayısı 4'tür.
+**Dişlilik.** Ligand metale kaç atomundan tutunuyorsa o kadar dişlidir. Cl⁻, CN⁻, H₂O ve NH₃ **tek dişli**, etilendiamin (en) **çift dişlidir** (iki azotundan tutunur). [Cu(en)₂]²⁺'da iki ligand vardır ama koordinasyon sayısı 4'tür.
 
 **Kompleks olmayanlar**
 
@@ -48,7 +48,7 @@ export const UNITE_17: Ders = {
 **Neden önemli?** Addan formüle, formülden ada geçmek üç adımdır.
 
 1. Önce **katyon**, sonra anyon söylenir (sıradan tuzlardaki gibi).
-2. İç kürede önce **ligandlar** (sayı ekiyle), sonra **metal** ve parantez içinde yükü.
+2. İç kürede önce **ligandlar** (sayı ekiyle), sonra **metal** ve parantez içinde yükü (Romen rakamıyla: II, III).
 3. İç küre **anyonsa** metal "-at" eki alır; katyon ya da nötrse almaz.
 
 | Ligand | Adı | | Metal | Anyonda |
@@ -69,6 +69,9 @@ Sayılar: di 2, tri 3, tetra 4, penta 5, hekza 6.
 
 - [Cu(NH₃)₄]²⁺ → tetraaminbakır(II), katyon olduğu için "kuprat" değil
 - [Ni(CN)₄]²⁻ → tetrasiyanonikelat(II)
+- [Co(NH₃)₄Cl₂]Cl → tetraamindiklorokobalt(III) **klorür**
+
+Son örnekte Cl iki yerde geçer: köşeli parantezin **içindeki** liganddır, **kloro** denir; **dışındaki** anyondur, sona **klorür** diye eklenir.
 
 > **Sık hata:** Potasyumu P sanmak (P fosfordur, potasyum **K**) ve dış küredeki K sayısını ada yazmak. "Tripotasyum" denmez; sayı yükten bulunur.
 `),
@@ -88,6 +91,8 @@ Sayılar: di 2, tri 3, tetra 4, penta 5, hekza 6.
 | 6 | d²sp³ ya da sp³d² | Oktahedral | [Fe(CN)₆]⁴⁻, [CoF₆]³⁻ |
 
 **Kuvvetli ligand** (CN⁻, CO) d elektronlarını çiftleşmeye zorlar ve d orbitali boşaltır. **Zayıf ligand** (Cl⁻, F⁻, Br⁻) zorlamaz.
+
+Ligandların verdiği elektron çiftleri metalin **boş** orbitallerine yerleşir. İçteki 3d boşsa d²sp³ (d önce yazılır), dolu olduğu için dıştaki 4d kullanılırsa sp³d² olur.
 
 - Bütün elektronlar çift → **diamanyetik**
 - Eşleşmemiş elektron var → **paramanyetik**

@@ -10,6 +10,8 @@ export const ayrik: PratikMeta = {
   yol: "ayrik",
   eskiAlan: true,
   ad: "Ayrık",
+  digerAdlar: ["Ayrık matematik", "Discrete mathematics"],
+  renk: "#5e35b1",
   alan: "Mühendislik",
   aciklama:
     "Rosen'ın Ayrık Matematik kitabından bölüm sonu alıştırmaları, çıkmış sorular ve türetilmiş sorular: mantık, ispat, kümeler, fonksiyonlar ve finaldeki dil, liste fonksiyonu ve tümevarımlı tanım soruları.",

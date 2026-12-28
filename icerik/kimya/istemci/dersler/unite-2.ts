@@ -22,6 +22,8 @@ export const UNITE_2: Ders = {
 | Madde miktarı | mol | mol |
 | Elektrik akımı | amper | A |
 
+Yedincisi ışık şiddetinin birimi kandeladır (cd).
+
 Hacim gibi birimler temel birimlerden türetilir: 1 m³ = 1000 L, 1 L = 1 dm³ = 1000 mL ve **1 mL = 1 cm³**.
 
 **Ön ekler.** Çok büyük ya da çok küçük değerler ön eklerle yazılır:
@@ -29,6 +31,7 @@ Hacim gibi birimler temel birimlerden türetilir: 1 m³ = 1000 L, 1 L = 1 dm³ =
 | Ön ek | Simge | Çarpan |
 |---|---|---|
 | kilo | k | $10^{3}$ |
+| desi | d | $10^{-1}$ |
 | santi | c | $10^{-2}$ |
 | mili | m | $10^{-3}$ |
 | mikro | µ | $10^{-6}$ |
@@ -51,6 +54,8 @@ Hacim gibi birimler temel birimlerden türetilir: 1 m³ = 1000 L, 1 L = 1 dm³ =
 
 Çarpma ve bölmede sonuç, **en az anlamlı rakamı olan** değer kadar anlamlı rakamla yazılır. Toplama ve çıkarmada ise sonuç, **en az ondalık basamağı olan** değer kadar ondalık basamakla yazılır.
 
+**Yuvarlama:** atılan ilk rakam 5 ya da daha büyükse kalan son rakam 1 artar (8,55 → 8,6), küçükse aynı kalır (8,54 → 8,5).
+
 > **Sık hata:** Hesap makinesinin gösterdiği bütün basamakları yazmak. 2,5 cm × 3,42 cm = 8,55 cm² çıkar ama 2,5 iki anlamlı rakam taşıdığı için sonuç 8,6 cm² yazılır.
 `),
       dene: ["km-u2-birim-ml"],
@@ -71,6 +76,8 @@ Dönüşüm bağıntıları:
 $$T(\\text{K}) = t(°\\text{C}) + 273{,}15$$
 
 $$t(°\\text{F}) = 1{,}8 \\cdot t(°\\text{C}) + 32 \\qquad t(°\\text{C}) = \\frac{t(°\\text{F}) - 32}{1{,}8}$$
+
+1,8 = 9/5 olduğundan 1,8'e bölmek, 5/9 ile çarpmakla aynıdır; çözümlerde ikisini de görebilirsin.
 
 > **Çözümlü örnek:** 68 °F kaç °C ve kaç K'dir?
 >
@@ -116,7 +123,9 @@ Birbirinde çözünmeyen iki sıvıdan **yoğunluğu az olan üstte** kalır. Ze
 
 **Sabit oranlar kanunu** (Proust): Bir bileşiği oluşturan elementlerin kütleleri arasında her zaman **sabit bir oran** vardır; bileşik nereden ve nasıl elde edilirse edilsin bu oran değişmez. Saf suda hidrojenin oksijene kütle oranı her zaman yaklaşık 1 : 8'dir.
 
-**Katlı oranlar kanunu** (Dalton): İki element birden fazla bileşik oluşturuyorsa, elementlerden birinin sabit kütlesiyle birleşen öteki elementin kütleleri arasında **küçük tam sayılı** bir oran vardır. Örneğin azot ile oksijen NO ve NO₂ bileşiklerini oluşturur; aynı miktar azotla birleşen oksijen kütleleri 1 : 2 oranındadır.
+**Katlı oranlar kanunu** (Dalton): İki element birden fazla bileşik oluşturuyorsa, elementlerden birinin sabit kütlesiyle birleşen öteki elementin kütleleri arasında **küçük tam sayılı** bir oran vardır. Örneğin azot ile oksijen NO ve NO₂ bileşiklerini oluşturur; aynı miktar azotla birleşen oksijen kütleleri 1 : 2 oranındadır. 
+
+**Oran formülden okunur.** Formüldeki küçük sayı (alt indis) atom sayısıdır. CO'da 1 karbona 1 oksijen, CO₂'de 1 karbona 2 oksijen düşer; aynı miktar karbonla birleşen oksijenin oranı 1 : 2'dir. Kütleyle hesaplarken atom kütleleri periyodik tablodan alınır: C 12, O 16, S 32.
 
 > **Çözümlü örnek:** Kükürt ile oksijen SO₂ ve SO₃ bileşiklerini oluşturur. 32 g kükürtle birleşen oksijen kütleleri nedir, oranları kaçtır?
 >

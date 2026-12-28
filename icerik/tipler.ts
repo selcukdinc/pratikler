@@ -58,6 +58,10 @@ export interface PratikMeta {
   eskiAlan?: boolean;
   // "Tıp Elektroniği"; site adı "<ad> Pratik" olur
   ad: string;
+  // Aramada bu adlarla da bulunur: açılımı, İngilizcesi, öğrencinin kullandığı başka adlar
+  digerAdlar: string[];
+  // Logonun ana rengi; aramada pratiğin rozeti bu renkle ayırt edilir
+  renk: string;
   // Katalogdaki grup: Mühendislik, Temel bilimler, İşletme, Sağlık...
   alan: string;
   // Katalog kartında ve tanıtım sayfasında bir iki cümle
@@ -99,8 +103,8 @@ export interface PratikMeta {
   // Yazma (yaz) sorularının cevap kutusunun altında mantık ve küme sembol klavyesi
   // çıkar (Ayrık); belirtilmezse çıkmaz
   yazSembolleri?: boolean;
-  // Bütün soru kartları sıkı düzende: bilgi satırı üstte, şekil yanda, kısa şıklar ızgarada
-  sikiKart?: boolean;
+  // Soru şekilleri küçükken de okunur (molekül çizimi): geniş kartta metnin yanında küçük durur
+  kucukSekil?: boolean;
   // Sekme simgesi ve menüdeki logo (public/ altındaki yol); yoksa /favicon.svg
   logo?: string;
   etiketler: EtiketTanim[];

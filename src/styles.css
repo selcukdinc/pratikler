@@ -1001,18 +1001,18 @@ textarea.mono { font-family: var(--mono); font-size: 12.5px; }
 .yigin-kart.kalkan > .yigin-ic { height: 100%; }
 .yigin-kart.altta > .yigin-ic { height: 100%; transform: scale(calc(1 - var(--ust) * .025)); }
 .yigin-kart.altta:hover > .yigin-ic { border-color: var(--denetim); }
-/* Sıkı kart (Questions.tsx sikisik): bilgi üstte, şekil solda, kısa şıklar ızgarada */
+/* Soru kartı (Questions.tsx): bilgi üstte, kısa şıklar ızgarada; meta.kucukSekil ise şekil solda */
 .yigin-ic, :has(> .question.sikisik) { container-type: inline-size; }
 .question.sikisik { padding: 0 var(--b4) var(--b3); }
 .question.sikisik > header { gap: 0 var(--b3); margin: 0 calc(-1 * var(--b4)) var(--b3); padding: 6px var(--b4); border-bottom: 1px solid var(--border-soft); }
 .question.sikisik .q-fark { flex: 0 0 calc(100% + 2 * var(--b4)); box-sizing: border-box; margin: 0 calc(-1 * var(--b4)) 6px; padding: 2px var(--b4) 8px; border-bottom: 1px solid var(--border-soft); font-size: var(--y2); color: var(--muted); }
 .question.sikisik .q-bilgi { margin: 0; }
 .question.sikisik > .md > p { margin: 0 0 var(--b2); }
-.question.sikisik > .md > .sekil { margin: 0 0 var(--b3); }
-.question.sikisik > .md > .sekil svg { min-width: 0; max-height: 150px; }
-.question.sikisik > .md > .sekil.dik svg { max-height: 42vh; }
-.question.sikisik > .md > .sekil figcaption { display: none; }
-.question.sikisik > .md > .sekil .sekil-kutu { border-color: var(--border-soft); }
+.question.sikisik.sekil-yan > .md > .sekil { margin: 0 0 var(--b3); }
+.question.sikisik.sekil-yan > .md > .sekil svg { min-width: 0; max-height: 150px; }
+.question.sikisik.sekil-yan > .md > .sekil.dik svg { max-height: 42vh; }
+.question.sikisik.sekil-yan > .md > .sekil figcaption { display: none; }
+.question.sikisik.sekil-yan > .md > .sekil .sekil-kutu { border-color: var(--border-soft); }
 .sik-listesi.kisa { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(130px, var(--sik-en))), 1fr)); align-self: start; gap: var(--b2); margin: var(--b2) 0; }
 .sik-listesi.kisa .sik { padding: 6px var(--b2); border: 1px solid var(--border); }
 .sik-listesi.kisa .sik:has(:checked) { border-color: var(--text); }
@@ -1023,17 +1023,17 @@ textarea.mono { font-family: var(--mono); font-size: 12.5px; }
 .cozum-kap { flex-basis: 100%; min-width: 0; }
 .cozum-kap[hidden] { display: none; }
 @container (min-width: 560px) {
-  .question.sikisik:has(> .md > .sekil) { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: var(--b4); }
-  .question.sikisik:has(> .md > .sekil.dik) { grid-template-columns: min(340px, 45%) minmax(0, 1fr); }
-  .question.sikisik > .md > .sekil.dik svg { max-height: min(420px, 60vh); }
-  .question.sikisik:has(> .md > .sekil) > .md { display: contents; }
-  .question.sikisik:has(> .md > .sekil) > .md > .sekil { grid-column: 1; grid-row: 2 / span 4; }
-  .question.sikisik:has(> .md > .sekil) > :not(header, .md), .question.sikisik:has(> .md > .sekil) > .md > :not(.sekil) { grid-column: 2; }
-  .question.sikisik:has(> .md > .sekil) > header { grid-column: 1 / -1; }
+  .question.sikisik.sekil-yan:has(> .md > .sekil) { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: var(--b4); }
+  .question.sikisik.sekil-yan:has(> .md > .sekil.dik) { grid-template-columns: min(340px, 45%) minmax(0, 1fr); }
+  .question.sikisik.sekil-yan > .md > .sekil.dik svg { max-height: min(420px, 60vh); }
+  .question.sikisik.sekil-yan:has(> .md > .sekil) > .md { display: contents; }
+  .question.sikisik.sekil-yan:has(> .md > .sekil) > .md > .sekil { grid-column: 1; grid-row: 2 / span 4; }
+  .question.sikisik.sekil-yan:has(> .md > .sekil) > :not(header, .md), .question.sikisik.sekil-yan:has(> .md > .sekil) > .md > :not(.sekil) { grid-column: 2; }
+  .question.sikisik.sekil-yan:has(> .md > .sekil) > header { grid-column: 1 / -1; }
   /* Cevaptan sonra sonuç ve çözüm kartın bütün genişliğini kullanır */
-  .question.sikisik:is(.correct, .wrong):has(> .md > .sekil) { grid-template-rows: auto auto 1fr; }
-  .question.sikisik:is(.correct, .wrong):has(> .md > .sekil) > .md > .sekil { grid-row: 2 / span 2; }
-  .question.sikisik:is(.correct, .wrong):has(> .md > .sekil) > footer { grid-column: 1 / -1; }
+  .question.sikisik.sekil-yan:is(.correct, .wrong):has(> .md > .sekil) { grid-template-rows: auto auto 1fr; }
+  .question.sikisik.sekil-yan:is(.correct, .wrong):has(> .md > .sekil) > .md > .sekil { grid-row: 2 / span 2; }
+  .question.sikisik.sekil-yan:is(.correct, .wrong):has(> .md > .sekil) > footer { grid-column: 1 / -1; }
 }
 .yigin-alt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b2) var(--b3); margin-top: var(--b3); }
 .yigin-alt > .il-dugme { min-height: 44px; }
@@ -1647,7 +1647,7 @@ body.boyutlaniyor-dikey { cursor: ns-resize; user-select: none; }
 .karma-soru[data-yon="-1"] { --kayma: -16px; }
 @keyframes soru-gel { from { opacity: 0; transform: translateX(var(--kayma, 16px)); } }
 .karma-soru .question { margin: 0; }
-.karma-soru .question:not(.sikisik) > header, .karma-soru .q-num { display: none; } /* sıra numarası üst satırda yazar */
+.karma-soru .q-num { display: none; } /* sıra numarası üst satırda yazar */
 /* Yapışkan düğmeler odaklanan ya da kaydırılan öğeyi örtmesin */
 .workspace-body:has(.karma-gezinti) { scroll-padding-bottom: 80px; }
 .karma-gezinti { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; background: var(--window); }
@@ -2917,9 +2917,17 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
 .kp-oge-alt { font-size: var(--y1); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kp-oge-grup {
   flex: none; font-size: var(--y1); color: var(--muted);
+  max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   padding: 2px 7px; border-radius: var(--k3);
-  background: var(--tag-bg); border: 1px solid var(--border-soft);
+  color: color-mix(in srgb, var(--pratik) 45%, var(--text));
+  background: color-mix(in srgb, var(--pratik) 14%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--pratik) 45%, var(--panel));
 }
+.kp-oge-metin { flex: 1; }
+.kp-logo { flex: none; border-radius: var(--k1); }
+.kp-oge mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.kp-kapsam { padding: var(--b2) var(--b3) 0; }
+.kp-kapsam .secici-satir { margin: 0; }
 .kp-bos { margin: 0; padding: var(--b5) var(--b4); text-align: center; color: var(--muted); font-size: var(--y2); }
 .kp-alt {
   display: flex; gap: var(--b4); padding: var(--b2) var(--b3);

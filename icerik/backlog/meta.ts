@@ -35,6 +35,8 @@ export const backlog: PratikMeta = {
   alt: "backlog",
   yol: "backlog",
   ad: "Backlog: Epic, Feature, User Story",
+  digerAdlar: ["Ürün iş listesi", "Kullanıcı hikâyesi", "Product backlog"],
+  renk: "#2f7d6d",
   alan: "Yazılım",
   aciklama:
     "Belirsiz bir istekten Sprint'e hazır story'lere: iş hiyerarşisi, user story yazımı, INVEST, kabul kriterleri, story bölme, tahmin ve sıralama 12 ünitede. Okuduğunu sanal squad'ın Product Owner'ı olarak Backlog Atölyesi'nde dene.",

@@ -8,6 +8,8 @@ export const aydinlatma: PratikMeta = {
   alt: "aydinlatma",
   yol: "aydinlatma",
   ad: "Aydınlatma ve İç Tesisat",
+  digerAdlar: ["İç tesisat", "Elektrik tesisatı", "Lighting"],
+  renk: "#7a5aa6",
   alan: "Mühendislik",
   aciklama:
     "İç tesisat tarifleri, anahtar bağlantı şemaları, kaçak akım rölesi ve gerilim düşümü üzerine 2025 finalinde çıkan yerler ve türetilmiş sorular.",

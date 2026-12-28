@@ -24,7 +24,7 @@ Dalton atomu içi dolu, bölünmez bir küre gibi düşündü. Bu yüzden modele
 **Sonradan çürütülen görüşler.**
 
 - **Atom bölünemez değildir.** Elektronun (1897), çekirdeğin (1911) ve nötronun (1932) keşfi atomun daha küçük taneciklerden oluştuğunu gösterdi. Çekirdek tepkimelerinde atomlar parçalanabilir de.
-- **Bir elementin bütün atomları özdeş değildir.** İzotopların keşfi, aynı elementin atomlarının farklı kütlede olabileceğini gösterdi: hidrojenin ¹H, ²H ve ³H izotopları vardır.
+- **Bir elementin bütün atomları özdeş değildir.** İzotopların keşfi, aynı elementin atomlarının farklı kütlede olabileceğini gösterdi: hidrojenin ¹H, ²H ve ³H izotopları vardır. (**İzotop:** proton sayısı aynı, nötron sayısı farklı atomlar; üstteki sayı proton + nötron toplamıdır.)
 
 Farklı elementlerin atomlarının farklı olduğu, tepkimelerde atomların korunduğu ve bileşiklerde tam sayılı oranların bulunduğu görüşleri ise bugün de geçerlidir.
 
@@ -64,7 +64,7 @@ Böylece "artı ve eksi yüklerin üzümlü kek gibi eşit dağıldığı" gör�
       metin: md(`
 **Neden önemli?** Bir atomun ya da iyonun kaç proton, nötron ve elektronu olduğunu bulmak, sonraki bütün ünitelerde (elektron dizilimi, bağlar, tepkimeler) kullanılan temel bir beceridir.
 
-Atom üç temel tanecikten oluşur:
+Atom üç temel tanecikten oluşur. Kütleleri **akb** (atomik kütle birimi: ¹²C atomunun kütlesinin on ikide biri) ile yazılır:
 
 | Tanecik | Yük | Kütle (akb) | Yeri |
 |---|---|---|---|
@@ -97,7 +97,7 @@ $$\\bar{M} = \\sum_i (\\text{kesirsel bolluk})_i \\times (\\text{izotop kütlesi
     {
       baslik: "Bohr atom modeli",
       metin: md(`
-**Neden önemli?** Bohr modeli enerjinin **kuantlı** olduğu fikrini atoma taşıdı. Hidrojenin çizgi spektrumunu açıkladı ve kuantum mekaniğine giden yolu açtı.
+**Neden önemli?** Bohr modeli enerjinin **kuantlı** olduğu (sürekli değil, belirli basamaklar hâlinde bulunduğu) fikrini atoma taşıdı. Hidrojenin çizgi spektrumunu açıkladı ve kuantum mekaniğine giden yolu açtı.
 
 Elementler ısıtıldığında ya da elektrikle uyarıldığında yalnızca belirli dalga boylarında ışık yayar. Bu ışık bir prizmadan geçirilince sürekli bir gökkuşağı yerine birkaç renkli çizgi görülür: buna **çizgi spektrumu** denir. Her elementin çizgi spektrumu kendine özgüdür.
 
@@ -115,14 +115,21 @@ En düşük enerjili durum n = 1'dir ve **temel hâl** adını alır; daha yüks
 
 $$\\Delta E = 2{,}18 \\times 10^{-18}\\ \\text{J} \\left( \\frac{1}{n_{\\text{alt}}^2} - \\frac{1}{n_{\\text{üst}}^2} \\right)$$
 
+**Enerjiden dalga boyuna.** Fotonun enerjisi büyüdükçe dalga boyu kısalır:
+
+$$\\lambda = \\frac{h \\cdot c}{\\Delta E}$$
+
+Burada $h = 6{,}626 \\times 10^{-34}$ J·s (Planck sabiti), $c = 3{,}00 \\times 10^{8}$ m/s (ışık hızı). Ayrıntısı 4. ünitede.
+
 Görünür bölgedeki hidrojen çizgileri (Balmer serisi) n_alt = 2'ye inişlerden gelir.
 
 > **Çözümlü örnek:** Hidrojende elektron n = 4'ten n = 2'ye iniyor. Yayılan fotonun enerjisi nedir?
 >
 > 1. 1/2² − 1/4² = 0,25 − 0,0625 = 0,1875
-> 2. ΔE = 2,18 × 10⁻¹⁸ J × 0,1875 ≈ 4,09 × 10⁻¹⁹ J. Bu, mavi-yeşil renkli 486 nm'lik çizgidir.
+> 2. ΔE = 2,18 × 10⁻¹⁸ J × 0,1875 ≈ 4,09 × 10⁻¹⁹ J. Bu, görünür bölgede mavi-yeşil bir çizgidir.
+> 3. Dalga boyu: λ = hc/ΔE = 1,99 × 10⁻²⁵ / 4,09 × 10⁻¹⁹ ≈ 4,86 × 10⁻⁷ m = 486 nm.
 
-**Bohr modelinin sınırları.** Model yalnızca tek elektronlu taneciklerde (H, He⁺, Li²⁺) doğru sonuç verir. Elektronun belirli bir **dairesel yörüngede** dolandığı fikri, kuantum mekaniğiyle çürütüldü: elektronun yeri ve hızı aynı anda kesin bilinemez, bu yüzden yörünge yerine elektronun bulunma olasılığının yüksek olduğu **orbitallerden** söz edilir. Enerji düzeylerinin kuantlı olması ve geçişlerde foton yayılması ise geçerliliğini korur.
+**Bohr modelinin sınırları.** Model yalnızca tek elektronlu taneciklerde (H, He⁺, Li²⁺) doğru sonuç verir. Elektronun belirli bir **dairesel yörüngede** dolandığı fikri, kuantum mekaniğiyle çürütüldü: elektronun yeri ve hızı aynı anda kesin bilinemez, bu yüzden yörünge yerine elektronun bulunma olasılığının yüksek olduğu **orbitallerden** söz edilir. Enerji düzeylerinin kuantlı olması ve geçişlerde foton yayılması ise geçerliliğini korur. Elektronun tam yeri bilinmese de bulunduğu düzeyin belirli bir enerjisi (ve belirli bir **ortalama potansiyel enerjisi**) vardır; bu görüş çürütülmemiştir.
 `),
       dene: ["km-u3-bohr-temel-hal"],
     },

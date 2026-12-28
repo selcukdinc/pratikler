@@ -8,6 +8,8 @@ export const vlsi: PratikMeta = {
   alt: "vlsi",
   yol: "vlsi",
   ad: "VLSI",
+  digerAdlar: ["Verilog", "Çok büyük ölçekli tümleşim", "Very large scale integration", "Tümdevre tasarımı"],
+  renk: "#5e35b1",
   alan: "Mühendislik",
   aciklama:
     "VLSI Devre Tasarımı: Verilog ile sayısal tasarım, sayıcılar, testbench, sonlu durum makineleri, FIFO; ASIC akışı, yerleşim planı ve test edilebilirlik üzerine şekilli anlatımlar ve sorular.",

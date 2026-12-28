@@ -13,7 +13,9 @@ export interface YiginKarti {
   fark?: string;
 }
 
-export function KartYigini({ kartlar, n, durumlar }: { kartlar: YiginKarti[]; n: number; durumlar: SoruDurumlari }) {
+export function KartYigini({ kartlar: ilkKartlar, n, durumlar, dersBagi = false }: { kartlar: YiginKarti[]; n: number; durumlar: SoruDurumlari; dersBagi?: boolean }) {
+  // Liste değişse de açılmış yığının kartları yerinde kalır
+  const [kartlar] = useState(ilkKartlar);
   const [acilan, setAcilan] = useState(1);
   const [on, setOn] = useState(0);
   // Geçişi bitmiş ön kart: eski kartın çözümü ancak geçiş bitince kapanır, yoksa gözün önünde kaybolur
@@ -96,7 +98,7 @@ export function KartYigini({ kartlar, n, durumlar }: { kartlar: YiginKarti[]; n:
             title={i < on ? "Bu karta dön" : undefined}
           >
             <div className="yigin-ic" inert={i < on}>
-              <QuestionCard q={q} n={i ? `${n}.${i}` : n} dersBagi={false} durum={durumlar[q.id]} sikisik={{ fark }} arkada={i !== on && i !== duran} onSonuc={(dogru) => setSonuclar((s) => ({ ...s, [q.id]: dogru }))} />
+              <QuestionCard q={q} n={i ? `${n}.${i}` : n} dersBagi={dersBagi} durum={durumlar[q.id]} fark={fark} arkada={i !== on && i !== duran} onSonuc={(dogru) => setSonuclar((s) => ({ ...s, [q.id]: dogru }))} />
             </div>
           </div>
         ))}

@@ -11,6 +11,8 @@ export const armoni: PratikMeta = {
   alt: "armoni",
   yol: "armoni",
   ad: "Tonal Armoni",
+  digerAdlar: ["Müzik teorisi", "Müzik nazariyatı", "Tonal harmony"],
+  renk: "#2f7f7a",
   alan: "Sanat ve müzik",
   aciklama:
     "Batı müziği nazariyatı: roman rakamıyla analiz, melodi yazma, dört sesli yazımda ses aralıkları, yakın ve açık yapı, paralel 5'li ve 8'liler. Nota yazdığın, yazdığını dinlediğin ve kuralları anında denetleyen senaryolar.",

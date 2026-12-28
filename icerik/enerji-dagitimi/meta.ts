@@ -9,6 +9,8 @@ export const enerjiDagitimi: PratikMeta = {
   alt: "enerjidagitimi",
   yol: "enerjidagitimi",
   ad: "Elektrik Enerjisi Dağıtımı",
+  digerAdlar: ["Enerji dağıtımı", "Power distribution"],
+  renk: "#a8562e",
   alan: "Mühendislik",
   aciklama:
     "Dağıtım şebekeleri, iletken ve direkler, kompanzasyon, gerilim düşümü, kesit seçimi, iki taraftan beslenen hatlar ve güç kaybı üzerine çıkmış ve türetilmiş sorular.",

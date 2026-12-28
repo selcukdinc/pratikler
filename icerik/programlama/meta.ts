@@ -9,6 +9,8 @@ export const programlama: PratikMeta = {
   alt: "programlama",
   yol: "programlama",
   ad: "Programlama (C)",
+  digerAdlar: ["C dili", "C programlama", "Programming"],
+  renk: "#3b5ba9",
   alan: "Yazılım",
   aciklama:
     "C ile programlama dersi: algoritma, değişkenler, operatörler, koşullar, döngüler, diziler, fonksiyonlar ve işaretçiler üzerine çıkmış ve türetilmiş sorular.",

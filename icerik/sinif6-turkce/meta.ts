@@ -11,6 +11,8 @@ export const sinif6Turkce: PratikMeta = {
   alt: "sinif6turkce",
   yol: "sinif6/turkce",
   ad: "6. Sınıf Türkçe",
+  digerAdlar: ["Altıncı sınıf Türkçe", "Ortaokul Türkçe"],
+  renk: "#b23a48",
   alan: "6. Sınıf",
   aciklama:
     "Ortaokul 6. sınıf Türkçe: MEB öğretim programının temalarına ve ortak yazılı sınavların kapsamına göre okuma, söz varlığı, yazım ve noktalama soruları.",

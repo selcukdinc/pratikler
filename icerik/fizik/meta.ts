@@ -9,6 +9,8 @@ export const fizik: PratikMeta = {
   yol: "fizik",
   eskiAlan: true,
   ad: "Fizik",
+  digerAdlar: ["Physics"],
+  renk: "#3949ab",
   alan: "Temel bilimler",
   aciklama:
     "Fizik I ders sunularındaki çözümlü örnekler ve aynı kalıptan türetilmiş sorular; her sorunun çözümü adım adım.",

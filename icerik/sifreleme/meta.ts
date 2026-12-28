@@ -27,6 +27,8 @@ export const sifreleme: PratikMeta = {
   alt: "sifreleme",
   yol: "sifreleme",
   ad: "Şifreleme",
+  digerAdlar: ["Kriptografi", "Kriptoloji", "Cryptography"],
+  renk: "#1f5e5b",
   alan: "Yazılım",
   aciklama:
     "Kriptografiyi kara kutu olmaktan çıkar: Sezar'dan AES'e, hash'ten parola saklamaya, RSA ve eliptik eğrilerden TLS'e, uçtan uca şifreli mesajlaşmadan post-kuantum kriptografiye 19 ünite. Her kavram önce görsel bir deneyle, sonra matematiğiyle, en son gerçek bir üründe nasıl kullanıldığıyla.",
