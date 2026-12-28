@@ -38,6 +38,7 @@ export const kimya: PratikMeta = {
   etiketler: [
     { id: "cikmis", ad: "Çıkmış", renk: "cikmis", gercek: true, aciklama: "Önceki yılların vize ya da final sınavında çıkmış soru" },
     { id: "turetilmis", ad: "Türetilmiş", renk: "turetilmis", aciklama: "Aynı konudan kendi cümlelerimizle yazılmış yeni soru" },
+    { id: "final", ad: "Final Hazırlık", renk: "ders", hazirTest: true, aciklama: "2025 finalinde sorulan konulardan çıkmış ve türetilmiş sorular" },
   ],
   uniteler: [
     { no: 1, baslik: "Madde, karışımlar ve ayırma yöntemleri" },
@@ -56,6 +57,8 @@ export const kimya: PratikMeta = {
     { no: 14, baslik: "Çözeltiler ve derişim" },
     { no: 15, baslik: "Kimyasal kinetik" },
     { no: 16, baslik: "Elektrokimya" },
+    { no: 17, baslik: "Koordinasyon (kompleks) bileşikleri" },
+    { no: 18, baslik: "Organik kimyaya giriş" },
   ],
   // Kimlik biçimi: u<ünite>-<kısa ad>. Aralıklı tekrarda bir soruyu yanlış yapan
   // kişiye aynı kavramdan henüz çözmediği sorular da eklenir.
@@ -90,6 +93,7 @@ export const kimya: PratikMeta = {
     // 7. ünite
     "u7-bag-turu": { ad: "İyonik ve kovalent bağ" },
     "u7-kovalent-bag-kosul": { ad: "Kovalent bağ oluşumunun koşulları" },
+    "u7-sigma-pi": { ad: "Sigma ve pi bağları" },
     "u7-hibritlesme": { ad: "Hibritleşme" },
     "u7-vsepr": { ad: "Molekül geometrisi ve polarlık" },
     // 8. ünite
@@ -101,6 +105,20 @@ export const kimya: PratikMeta = {
     "u9-yari-iletken": { ad: "n ve p tipi yarı iletkenler" },
     "u9-korozyon-turu": { ad: "Korozyon türleri ve etkenleri" },
     "u9-korozyon-koruma": { ad: "Korozyondan korunma" },
+    // 11. ünite
+    "u11-asit-baz-tanim": { ad: "Asit-baz tanımları" },
+    "u11-sert-yumusak": { ad: "Sert ve yumuşak asitler, bazlar" },
+    // 14. ünite
+    "u14-molarite": { ad: "Molarite, çözelti hazırlama ve seyreltme" },
+    // 17. ünite
+    "u17-yapi": { ad: "Ligand, koordinasyon sayısı ve yükseltgenme basamağı" },
+    "u17-adlandirma": { ad: "Kompleks bileşiklerin adlandırılması" },
+    "u17-geometri": { ad: "Komplekslerde hibritleşme, şekil ve manyetiklik" },
+    // 18. ünite
+    "u18-hidrokarbon": { ad: "Hidrokarbonlar, kapalı formül ve doymuşluk" },
+    "u18-adlandirma": { ad: "Organik bileşiklerin adlandırılması" },
+    "u18-fonksiyonel": { ad: "Fonksiyonel gruplar" },
+    "u18-aromatik": { ad: "Aromatiklik" },
   },
   // Sık geçen genel sözcükler (madde, atom, molekül) bilerek listede yok: her
   // kullanımda İngilizcesi yazılırsa metin okunmaz olur.
@@ -146,10 +164,19 @@ export const kimya: PratikMeta = {
   { tr: "entalpi", en: "enthalpy" },
   { tr: "molarite", en: "molarity", aciklama: "Bir litre çözeltideki çözünenin mol sayısı" },
   { tr: "molalite", en: "molality", aciklama: "Bir kilogram çözücüdeki çözünenin mol sayısı" },
+  { tr: "koordinasyon bileşiği", en: "coordination compound", aciklama: "Bir metal atomu ya da iyonuna ligandların bağlandığı bileşik; kompleks" },
+  { tr: "ligand", en: "ligand", aciklama: "Metale elektron çifti vererek bağlanan molekül ya da iyon" },
+  { tr: "çift tuz", en: "double salt", aciklama: "Suda bütün iyonlarına ayrışan, iki farklı katyonlu (ya da anyonlu) tuz" },
+  { tr: "doymamışlık derecesi", en: "degree of unsaturation", aciklama: "Halka sayısı ile pi bağı sayısının toplamı" },
+  { tr: "fonksiyonel grup", en: "functional group", aciklama: "Molekülün sınıfını ve kimyasal davranışını belirleyen atom grubu" },
+  { tr: "aromatik", en: "aromatic", aciklama: "Halkalı, düzlemsel, konjuge ve 4n + 2 π elektronlu" },
   { tr: "elektroliz", en: "electrolysis" },
   { tr: "VSEPR", en: "valence shell electron pair repulsion", buyuk: true },
   ],
   benzerler: [
     ["km-v24-15", "km-v24-18"],
+    ["km-v24-09", "km-f25-20"],
+    ["km-v24-12", "km-f25-15"],
+    ["km-v24-14", "km-f25-17"],
   ],
 };

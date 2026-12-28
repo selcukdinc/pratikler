@@ -1,5 +1,5 @@
 // Tıp Elektroniği Pratik (tipelektronigi.selcukdinc.dev): Doç. Dr. Güzin Özmen'in
-// Tıp Elektroniği ders notları (1-4. hafta) ve dersin kaynakçasındaki iki kitap
+// Tıp Elektroniği ders notları (1-9. hafta) ve dersin kaynakçasındaki iki kitap
 // (Semmlow, Biosignal and Biomedical Image Processing; Subasi, Practical Guide for
 // Biomedical Signals Analysis Using Machine Learning Techniques).
 import type { PratikMeta } from "../tipler.ts";
@@ -12,10 +12,11 @@ export const tipElektronigi: PratikMeta = {
   ad: "Tıp Elektroniği",
   alan: "Mühendislik",
   aciklama:
-    "Fizyolojik sinyaller, biyomedikal ölçüm zinciri, EKG, EEG, EMG ve biyomedikal sensörler üzerine ders notlarından ve iki kaynak kitaptan türetilmiş sorular.",
+    "Fizyolojik sinyaller, biyomedikal ölçüm zinciri, EKG, EEG, EMG, biyomedikal sensörler, enstrümantasyon kuvvetlendiricisi, filtreler ve EKG ölçüm sistemleri üzerine sunumdaki çözümlü örnekler ile ders notlarından ve iki kaynak kitaptan türetilmiş sorular.",
   kaynakAdi: "Tıp Elektroniği ders notları ve kaynak kitaplar",
   kaynakAciklamasi:
     "Sorular dersin kendi notlarına ve kaynakçasındaki iki kitaba dayanır; her soru etiketlidir:\n" +
+    "- **Çözümlü örnek**: Sunumlardaki çözümlü sorular ve sınıf uygulamaları, sunumdaki metniyle. Önce kendi çözümünü yazar, sonra adım adım çözümle karşılaştırırsın. Sunumda çözümü olmayanlarda çözüm bizimdir ve bu belirtilir.\n" +
     "- **Ders notu**: Tıp Elektroniği ders notlarındaki (Doç. Dr. Güzin Özmen) bilgiden kendi cümlelerimizle yazılan sorular. Sayısal değerler notlardaki gibidir.\n" +
     "- **Kitap**: J. L. Semmlow, *Biosignal and Biomedical Image Processing* ve A. Subasi, *Practical Guide for Biomedical Signals Analysis Using Machine Learning Techniques* kitaplarının ilgili bölümlerinden türetilen, notları tamamlayan sorular.\n\n" +
     "Notlarda iki farklı hafta aynı büyüklük için farklı aralık verdiğinde (ör. EEG genliği) soru hangi haftanın notuna dayandığını söyler.",
@@ -36,6 +37,7 @@ export const tipElektronigi: PratikMeta = {
   latex: true,
   logo: "/logolar/tip-elektronigi.svg",
   etiketler: [
+    { id: "cozumlu", ad: "Çözümlü örnek", renk: "cikmis", gercek: true, hazirTest: true, aciklama: "Sunumlardaki çözümlü sorular ve sınıf uygulamaları, sunumdaki metniyle" },
     { id: "ders", ad: "Ders notu", renk: "ders", aciklama: "Tıp Elektroniği ders notlarındaki bilgiden türetilmiş soru" },
     { id: "kitap", ad: "Kitap", renk: "kitap", aciklama: "Dersin kaynak kitaplarından (Semmlow, Subasi) türetilmiş soru" },
   ],
@@ -43,6 +45,8 @@ export const tipElektronigi: PratikMeta = {
     { no: 1, baslik: "Fizyolojik Sinyaller ve Biyomedikal Ölçüm Sistemleri" },
     { no: 2, baslik: "Biyosinyaller: EKG, EEG ve EMG" },
     { no: 3, baslik: "Biyomedikal Sensörler ve Dönüştürücüler" },
+    { no: 4, baslik: "Biyopotansiyel Ölçümü, Filtreleme ve Sayısallaştırma" },
+    { no: 5, baslik: "Kalbin Elektriksel Davranışı ve EKG Ölçüm Sistemleri" },
   ],
   kavramlar: {
     // 1. ünite (1-2. hafta): Tıp elektroniğine giriş, fizyolojik sinyaller, insan–enstrümantasyon sistemi
@@ -83,6 +87,30 @@ export const tipElektronigi: PratikMeta = {
     "u3-kapasitif": { ad: "Kapasitif sensörler" },
     "u3-optik": { ad: "Optik sensörler: PPG ve pulse oksimetre" },
     "u3-secim": { ad: "Sensör seçimi, hata kaynakları ve giyilebilir sensörler" },
+
+    // 4. ünite (5-7. hafta): Biyopotansiyel ölçümü, filtreleme ve sayısallaştırma
+    "u4-yukleme": { ad: "Elektrot yüklemesi ve giriş empedansı" },
+    "u4-dengesizlik": { ad: "Elektrot empedans dengesizliği" },
+    "u4-cmrr": { ad: "Ortak mod baskılama (CMRR) ve DRL" },
+    "u4-ina": { ad: "Enstrümantasyon kuvvetlendiricisi kazancı" },
+    "u4-ofset": { ad: "DC ofset, doyum ve kazanç yerleşimi" },
+    "u4-gurultu": { ad: "Isıl gürültü ve artefakt" },
+    "u4-filtre": { ad: "RC, bant geçiren ve çentik filtreler" },
+    "u4-ornekleme": { ad: "Örnekleme teoremi ve aliasing" },
+    "u4-adc": { ad: "Kuantalama ve kodlama" },
+    "u4-izolasyon": { ad: "Hasta tarafı ve izolasyon sınırı" },
+
+    // 5. ünite (8-9. hafta): Kalbin elektriksel davranışı ve EKG ölçüm sistemleri
+    "u5-hucre": { ad: "Kardiyak aksiyon potansiyeli ve iletim sistemi" },
+    "u5-dalga": { ad: "EKG aralıkları ve bandı" },
+    "u5-kalibrasyon": { ad: "EKG kağıdı, kalibrasyon ve kalp hızı" },
+    "u5-derivasyon": { ad: "Elektrot, derivasyon ve Einthoven üçgeni" },
+    "u5-vektor": { ad: "Kalbin elektriksel vektörü" },
+    "u5-ornekleme": { ad: "EKG'de örnekleme hızı ve analog filtre" },
+    "u5-adc": { ad: "ADC çözünürlüğü, kazanç ve ENOB" },
+    "u5-onuc": { ad: "EKG ön ucu, ofset ve hasta güvenliği" },
+    "u5-isleme": { ad: "Artefaktlar, QRS tespiti ve HRV" },
+    "u5-sistem": { ad: "Klinik EKG, Holter ve akıllı saat" },
   },
   terimler: [
     { tr: "ölçülen büyüklük", en: "measurand", aciklama: "Ölçüm sisteminin belirlemeyi amaçladığı fiziksel, kimyasal ya da biyolojik büyüklük" },
@@ -109,6 +137,12 @@ export const tipElektronigi: PratikMeta = {
     { tr: "kalibrasyon", en: "calibration", aciklama: "Sistem çıkışı ile bilinen referans değerler arasındaki ilişkinin belirlenmesi" },
     { tr: "bant genişliği", en: "bandwidth", aciklama: "Sistemin sinyali yeterli kazançla geçirdiği frekans aralığı" },
     { tr: "uzama ölçer", en: "strain gauge", aciklama: "Mekanik deformasyonla direnci değişen sensör" },
+    { tr: "enstrümantasyon kuvvetlendiricisi", en: "instrumentation amplifier (INA)", aciklama: "Yüksek giriş empedanslı ve yüksek CMRR'li, kazancı tek dirençle ayarlanan fark kuvvetlendiricisi" },
+    { tr: "ortak mod baskılama oranı", en: "common-mode rejection ratio (CMRR)", aciklama: "Diferansiyel kazancın ortak mod kazancına oranı" },
+    { tr: "çentik filtre", en: "notch filter", aciklama: "Dar bir frekans çevresini (ör. 50 Hz) bastıran filtre" },
+    { tr: "örtüşme", en: "aliasing", aciklama: "Yetersiz örneklemede yüksek frekansın daha düşük bir frekans gibi görünmesi" },
+    { tr: "etkin bit sayısı", en: "effective number of bits (ENOB)", aciklama: "ADC'nin gürültü ve bozunum hesaba katıldığında sağladığı bit sayısı" },
+    { tr: "derivasyon", en: "lead", aciklama: "Tanımlı polarite ve yönle gözlenen potansiyel farkı" },
   ],
   benzerler: [],
 };

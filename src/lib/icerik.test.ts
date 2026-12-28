@@ -123,9 +123,10 @@ describe.each(PRATIKLER)("istemci içeriği: %s", (id, icerik) => {
     expect(sorular.filter((s) => s.kaynak === "original" && !hepsi.includes(s.id)).map((s) => s.id)).toEqual([]);
   });
 
-  it("sınavın dönemi sorularının ünitesiyle uyuşur", () => {
+  // Final bütün dönemi kapsar; vizede ise final ünitesinden soru olamaz
+  it("vize sınavlarında yalnız vize ünitelerinin soruları var", () => {
     icerigiKur(icerik);
-    for (const s of sinavlar)
+    for (const s of sinavlar.filter((x) => x.donem === "vize"))
       for (const sid of s.sorular) expect(doneminiBul(kimlikler.get(sid)!.hafta), sid).toBe(s.donem);
   });
 });

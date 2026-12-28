@@ -4,8 +4,9 @@
 // parantez denetiminin dışında. Soru havuzu testi ve soru formları kullanır.
 
 const kodlu = (s: string) => /[`~]/.test(s);
-// Formüllerdeki parantezler sayılmaz: içinde en az 3 harflik bir kelime olan, işlem işareti olmayan parantez
-const parantezli = (s: string) => /\((?=[^)]*[a-zçğıöşü]{3})[^)·+'=<]*\)/i.test(s);
+// Formüllerdeki parantezler sayılmaz: içinde en az 3 harflik bir kelime olan, işlem işareti olmayan parantez.
+// Kompleks adlarındaki yük, ör. ferrat(III), kelime değildir
+const parantezli = (s: string) => /\((?![IVX]+\))(?=[^)]*[a-zçğıöşü]{3})[^)·+'=<]*\)/i.test(s);
 
 export function sikUyarilari(secenekler: string[], dogru: number): string[] {
   const uyarilar: string[] = [];
