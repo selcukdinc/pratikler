@@ -10,6 +10,8 @@ export const dsp: PratikMeta = {
   yol: "dsp",
   eskiAlan: true,
   ad: "DSP",
+  digerAdlar: ["Dijital sinyal işleme", "Sayısal sinyal işleme", "Sayısal işaret işleme", "Digital signal processing"],
+  renk: "#d6332b",
   alan: "Mühendislik",
   aciklama:
     "Sayısal sinyal işleme için etkileşimli şekilli haftalık dersler, haftalara ayrılmış soru havuzu ve tarayıcıda çalışan MatStudio.",

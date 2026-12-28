@@ -24,6 +24,17 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 94,
+    tarih: "2026-12-28",
+    baslik: "Benzer soru kartları her pratikte, daha iyi hızlı arama",
+    maddeler: [
+      "**Benzerini çöz** artık her pratikte var: derslerdeki \"Kendini dene\" sorularında ve soru havuzunda, aynı konudan sıradaki soru kartın üstüne biniyor.",
+      "Kimya'daki derli toplu soru kartı bütün pratiklere geldi: bilgi satırı üstte, kısa şıklar yan yana.",
+      "Hızlı arama dersleri öteki adlarıyla da buluyor: \"dijital sinyal işleme\" ya da \"digital signal processing\" yazınca DSP çıkıyor.",
+      "Aramada her pratiğin rozeti kendi renginde. **Yalnız pratikler** seçilince yalnızca pratikler aranıyor; öteki pratiklerin üniteleri de bulunuyor.",
+    ],
+  },
+  {
     pr: 93,
     tarih: "2026-12-28",
     baslik: "Kimya 18. ünite: bileşik adları artık baştan anlatılıyor",

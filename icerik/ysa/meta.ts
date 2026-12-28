@@ -8,6 +8,8 @@ export const ysa: PratikMeta = {
   alt: "ysa",
   yol: "ysa",
   ad: "Yapay Sinir Ağları",
+  digerAdlar: ["YSA", "Artificial neural networks", "ANN", "Neural network", "Derin öğrenme"],
+  renk: "#6a4fb3",
   alan: "Mühendislik",
   aciklama:
     "Perceptron ve ADALINE'dan geri yayılıma, SOM, LVQ, ART, Elman ve Hopfield ağlarına şekilli anlatımlar, adım adım çözülen hesap soruları ve çıkmış sorular.",

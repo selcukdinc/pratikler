@@ -9,6 +9,8 @@ export const girisimcilik: PratikMeta = {
   yol: "girisimcilik",
   eskiAlan: true,
   ad: "Girişimcilik",
+  digerAdlar: ["Entrepreneurship"],
+  renk: "#1e88e5",
   alan: "İşletme",
   aciklama: "KOSGEB Girişimcilik El Kitabı'nın bölüm sonu soruları, çıkmış sorular ve türetilmiş sorular.",
   kaynakAdi: "KOSGEB Girişimcilik El Kitabı",

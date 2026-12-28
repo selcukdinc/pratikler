@@ -207,7 +207,7 @@ export function Katalog() {
 
   const araniyor = sorgu.trim() !== "";
   const bulunan = araniyor
-    ? dersAra(hepsi.map((p) => ({ ...p, uniteler: meta(p.id).uniteler.map((u) => u.baslik) })), sorgu)
+    ? dersAra(hepsi.map((p) => ({ ...p, digerAdlar: meta(p.id).digerAdlar, uniteler: meta(p.id).uniteler.map((u) => u.baslik) })), sorgu)
     : [];
 
   const dersKarti = (k: KatalogPratik, unite?: string) => (

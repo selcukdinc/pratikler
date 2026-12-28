@@ -12,6 +12,8 @@ export const isletme: PratikMeta = {
   yol: "isletme",
   eskiAlan: true,
   ad: "İşletme",
+  digerAdlar: ["İşletme bilimine giriş", "Business administration"],
+  renk: "#8d6e63",
   alan: "İşletme",
   aciklama:
     "İşletme Bilimine Giriş: ihtiyaçlar, üretim faktörleri, verimlilik ve rantabilite, işletmenin çevresi, sınıflandırma, şirket türleri, büyüme, kartel-tröst-holding, kapasite, başabaş noktası ve kuruluş yeri üzerine çoktan seçmeli sorular.",

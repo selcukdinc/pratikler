@@ -10,6 +10,8 @@ export const kimya: PratikMeta = {
   yol: "kimya",
   eskiAlan: true,
   ad: "Kimya",
+  digerAdlar: ["Genel kimya", "Chemistry"],
+  renk: "#1f7a5a",
   alan: "Temel bilimler",
   aciklama:
     "Genel Kimya için vize ve final konularına ayrılmış ünite anlatımları, tarayıcıda çalışan Sanal Lab deneyleri, çıkmış sorular ve onlardan türetilen soru havuzu.",
@@ -33,7 +35,7 @@ export const kimya: PratikMeta = {
   uniteKisa: "Ü",
   yayinda: true,
   latex: true,
-  sikiKart: true,
+  kucukSekil: true,
   anaSayfa: "lab",
   logo: "/logolar/kimya.svg",
   etiketler: [

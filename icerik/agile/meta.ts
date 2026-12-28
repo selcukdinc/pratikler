@@ -31,6 +31,8 @@ export const agile: PratikMeta = {
   alt: "agile",
   yol: "agile",
   ad: "Agile ve Scrum",
+  digerAdlar: ["Çevik", "Çevik yazılım geliştirme"],
+  renk: "#c2572b",
   alan: "Yazılım",
   aciklama:
     "Agile'ın neden doğduğundan Scrum'un her etkinliğine, Kanban ve XP'den sahadaki zor durumlara 13 ünite. Okuduğunu sanal bir squad'la sprint yöneterek ve \"Scrum Master şimdi ne yapmalı?\" senaryolarıyla dene.",

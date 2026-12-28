@@ -11,6 +11,8 @@ export const biyomedikal: PratikMeta = {
   yol: "biyomedikal",
   eskiAlan: true,
   ad: "Biyomedikal",
+  digerAdlar: ["Biyomedikal mühendisliği", "Biomedical engineering"],
+  renk: "#00897b",
   alan: "Mühendislik",
   aciklama:
     "Biyomedikal Veri İşleme Teknikleri: EKG, EEG, EMG, tıbbi görüntüleme, sinyal ve görüntü ön işleme, Fourier ve dalgacık dönüşümü üzerine şekilli konu anlatımları ve sorular.",

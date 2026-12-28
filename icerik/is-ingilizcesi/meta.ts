@@ -11,6 +11,8 @@ export const isIngilizcesi: PratikMeta = {
   yol: "isingilizcesi",
   eskiAlan: true,
   ad: "İş İngilizcesi",
+  digerAdlar: ["Business English", "İngilizce", "Mesleki İngilizce"],
+  renk: "#26a69a",
   alan: "Dil",
   aciklama:
     "Elektrik-elektronik için İş İngilizcesi: elektrik motorları, elektrikli araçlar, gömülü sistemler ve IoT, güneş enerjisi, iş ilanları ve final konuları (güç elektroniğinden yapay zekâya 6-14. haftalar) üzerine quiz formatında sorular.",

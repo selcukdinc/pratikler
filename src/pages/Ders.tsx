@@ -10,6 +10,7 @@ import { PRATIK, uniteBul, uniteYazi as uniteNo } from "../lib/pratik";
 import { QuestionCard } from "./Questions";
 import { GitIskeleti, Iskelet, SoruIskeleti } from "../components/Iskelet";
 import { KartYigini } from "../components/KartYigini";
+import { benzerleriBul } from "../lib/benzer";
 import { DersSelami } from "../components/DersSelami";
 import { Serit } from "../components/Serit";
 import { BosDurum } from "../components/BosDurum";
@@ -207,18 +208,25 @@ function useSorular(ders: DersVerisi): [SoruDurumu, SoruDurumlari] {
   return [sorular, durumlar];
 }
 
+// Derslerde duran sorular (bölüm içi ve konu sonu); benzer soru olarak bir daha çıkmaz
+const derstekiler = () => new Set(DERSLER.flatMap((d) => [...d.test, ...d.bolumler.flatMap((b) => b.dene ?? [])]));
+
 function KendiniDene({ ids, sorular, durumlar }: { ids: string[]; sorular: SoruDurumu; durumlar: SoruDurumlari }) {
   if (!(sorular instanceof Map)) return null;
   const liste = ids.map((id) => sorular.get(id)).filter((q): q is Question => !!q);
   if (!liste.length) return null;
+  const haric = derstekiler();
   return (
     <div className="kendini-dene">
       <h3>Kendini dene</h3>
       {liste.map((q, i) => {
-        const benzer = (OZELLIKLER.benzerSorular[q.id] ?? []).flatMap(({ id, fark }) => {
-          const b = sorular.get(id);
-          return b ? [{ q: b, fark }] : [];
-        });
+        const hazir = OZELLIKLER.benzerSorular[q.id];
+        const benzer = hazir
+          ? hazir.flatMap(({ id, fark }) => {
+              const b = sorular.get(id);
+              return b ? [{ q: b, fark }] : [];
+            })
+          : benzerleriBul(q, sorular.values(), haric, PRATIK.benzerler);
         return benzer.length
           ? <KartYigini key={q.id} kartlar={[{ q }, ...benzer]} n={i + 1} durumlar={durumlar} />
           : <QuestionCard key={q.id} q={q} n={i + 1} dersBagi={false} durum={durumlar[q.id]} />;

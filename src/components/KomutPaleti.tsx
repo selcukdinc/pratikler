@@ -3,7 +3,9 @@
 // deneyler, çıkmış sınavlar ve terimler arasında klavye/tıklamayla anında geçiş sağlar.
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PRATIKLER } from "../../icerik/index";
+import { PRATIKLER, type PratikMeta } from "../../icerik/index";
+import { dersAra, vurguParcalari } from "../lib/ders-arama";
+import { SecimCubugu } from "./SecimCubugu";
 import { PRATIK, PRATIK_YA_DA_KATALOG, pratikBaglantisi, uniteYazi } from "../lib/pratik";
 import { OZELLIKLER } from "../lib/icerik";
 import { DERSLER } from "../dersler";
@@ -13,92 +15,87 @@ import { href, navigate, type Route } from "../lib/router";
 
 interface Oge {
   id: string;
-  grup: string;
-  baslik: string;
+  tur: "Pratik" | "Sayfa" | "Ünite" | "Sınav" | "Deney" | "Terim";
+  // Hangi pratiğe ait: rozetin adı ve rengi
+  p: PratikMeta;
+  ad: string;
   alt?: string;
-  anahtar: string;
+  digerAdlar?: string[];
   git: () => void;
 }
 
-// ı ile i aynı sayılır: "iupac" yazan "IUPAC"ı bulur
-const sade = (s: string) => s.toLocaleLowerCase("tr").replaceAll("ı", "i");
+type Kapsam = "hepsi" | "pratikler" | "bu";
+
 const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
 
 function ogeleriKur(): Oge[] {
-  const liste: Oge[] = [];
-  const ekleRota = (id: string, grup: string, baslik: string, to: Route, alt?: string) => {
-    liste.push({
-      id,
-      grup,
-      baslik,
-      alt,
-      anahtar: sade(`${baslik} ${alt ?? ""} ${grup}`),
-      git: () => navigate(to),
-    });
-  };
+  const acik = PRATIK_YA_DA_KATALOG ? PRATIK : null;
+  const yayinda = PRATIKLER.filter((p) => p.yayinda !== false);
+  const liste: Oge[] = yayinda.map((p) => ({
+    id: `pratik-${p.id}`,
+    tur: "Pratik",
+    p,
+    ad: p.ad,
+    alt: p.digerAdlar.join(", "),
+    digerAdlar: p.digerAdlar,
+    git: () => (p.id === acik?.id ? navigate({ page: "pratik" }) : location.assign(pratikBaglantisi(p))),
+  }));
 
-  if (PRATIK_YA_DA_KATALOG) {
-    ekleRota("sayfa-pratik", "Sayfalar", "Karma test", { page: "pratik" }, "Karışık alıştırma");
-    ekleRota("sayfa-ders", "Sayfalar", "Konu anlatımları", { page: "ders" }, "Ünite listesi");
-    ekleRota("sayfa-sorular", "Sayfalar", "Soru havuzu", { page: "sorular" }, "Tüm sorular");
-    if (OZELLIKLER.final) ekleRota("sayfa-final", "Sayfalar", "Final çalışma", { page: "final" }, "Öncelik sırası");
-    if (DENEYLER.length) ekleRota("sayfa-lab", "Sayfalar", "Sanal Lab", { page: "lab" }, `${DENEYLER.length} deney`);
-    if (SINAVLAR.length) ekleRota("sayfa-cikmis", "Sayfalar", "Çıkmış sorular", { page: "cikmis" }, `${SINAVLAR.length} sınav`);
-    if (OZELLIKLER.bilgiNotu) ekleRota("sayfa-bilgi", "Sayfalar", "Bilgi notu", { page: "bilgi-notu" }, "Özet kağıt");
-    if (OZELLIKLER.matstudio) ekleRota("sayfa-matstudio", "Sayfalar", "MatStudio", { page: "matstudio" }, "Betik ortamı");
-    if (OZELLIKLER.vhdl) ekleRota("sayfa-sim", "Sayfalar", "Simülasyon alanı", { page: "simulasyon" }, "VHDL");
-    if (OZELLIKLER.gitSandbox) ekleRota("sayfa-git", "Sayfalar", "Git sandbox", { page: "sandbox" }, "Sanal Git");
-    if (OZELLIKLER.mesajlasma) ekleRota("sayfa-mesajlasma", "Sayfalar", "Mesajlaşma simülatörü", { page: "mesajlasma" });
-    if (OZELLIKLER.sprint) ekleRota("sayfa-sprint", "Sayfalar", "Sprint simülatörü", { page: "sprint" });
-    if (OZELLIKLER.atolye) ekleRota("sayfa-atolye", "Sayfalar", "Backlog Atölyesi", { page: "atolye" });
-    ekleRota("sayfa-tekrar", "Sayfalar", "Tekrar", { page: "tekrar" }, "Aralıklı tekrar");
-    ekleRota("sayfa-ilerleme", "Sayfalar", "İlerlemem", { page: "ilerleme" }, "İstatistikler ve takvim");
-    ekleRota("sayfa-terimler", "Sayfalar", "Terimler", { page: "terimler" }, `${PRATIK.terimler.length} kavram`);
+  if (acik) {
+    const ekle = (id: string, tur: Oge["tur"], ad: string, to: Route, alt?: string, digerAdlar?: string[]) =>
+      liste.push({ id, tur, p: acik, ad, alt, digerAdlar, git: () => navigate(to) });
 
-    for (const d of DERSLER) {
-      if (!d.bolumler.length) continue;
-      ekleRota(`ders-${d.hafta}`, "Üniteler", `${uniteYazi(d.hafta)}: ${d.baslik}`, { page: "ders", hafta: d.hafta }, d.ozet);
-    }
-    for (const s of SINAVLAR) {
-      ekleRota(`cikmis-${s.id}`, "Çıkmış sınavlar", s.ad, { page: "cikmis", sinav: s.id }, `${s.sorular.length} soru`);
-    }
-    for (const d of DENEYLER) {
-      ekleRota(`lab-${d.id}`, "Sanal Lab", d.ad, { page: "lab", deney: d.id }, d.ozet);
-    }
-    for (const t of PRATIK.terimler) {
+    ekle("sayfa-pratik", "Sayfa", "Karma test", { page: "pratik" }, "Karışık alıştırma");
+    ekle("sayfa-ders", "Sayfa", "Konu anlatımları", { page: "ders" }, "Ünite listesi");
+    ekle("sayfa-sorular", "Sayfa", "Soru havuzu", { page: "sorular" }, "Tüm sorular");
+    if (OZELLIKLER.final) ekle("sayfa-final", "Sayfa", "Final çalışma", { page: "final" }, "Öncelik sırası");
+    if (DENEYLER.length) ekle("sayfa-lab", "Sayfa", "Sanal Lab", { page: "lab" }, `${DENEYLER.length} deney`);
+    if (SINAVLAR.length) ekle("sayfa-cikmis", "Sayfa", "Çıkmış sorular", { page: "cikmis" }, `${SINAVLAR.length} sınav`);
+    if (OZELLIKLER.bilgiNotu) ekle("sayfa-bilgi", "Sayfa", "Bilgi notu", { page: "bilgi-notu" }, "Özet kağıt");
+    if (OZELLIKLER.matstudio) ekle("sayfa-matstudio", "Sayfa", "MatStudio", { page: "matstudio" }, "Betik ortamı");
+    if (OZELLIKLER.vhdl) ekle("sayfa-sim", "Sayfa", "Simülasyon alanı", { page: "simulasyon" }, "VHDL");
+    if (OZELLIKLER.gitSandbox) ekle("sayfa-git", "Sayfa", "Git sandbox", { page: "sandbox" }, "Sanal Git");
+    if (OZELLIKLER.mesajlasma) ekle("sayfa-mesajlasma", "Sayfa", "Mesajlaşma simülatörü", { page: "mesajlasma" });
+    if (OZELLIKLER.sprint) ekle("sayfa-sprint", "Sayfa", "Sprint simülatörü", { page: "sprint" });
+    if (OZELLIKLER.atolye) ekle("sayfa-atolye", "Sayfa", "Backlog Atölyesi", { page: "atolye" });
+    ekle("sayfa-tekrar", "Sayfa", "Tekrar", { page: "tekrar" }, "Aralıklı tekrar");
+    ekle("sayfa-ilerleme", "Sayfa", "İlerlemem", { page: "ilerleme" }, "İstatistikler ve takvim");
+    ekle("sayfa-terimler", "Sayfa", "Terimler", { page: "terimler" }, `${acik.terimler.length} kavram`);
+    for (const d of DERSLER) if (d.bolumler.length) ekle(`ders-${d.hafta}`, "Ünite", `${uniteYazi(d.hafta)}: ${d.baslik}`, { page: "ders", hafta: d.hafta }, d.ozet, d.bolumler.map((b) => b.baslik));
+    for (const s of SINAVLAR) ekle(`cikmis-${s.id}`, "Sınav", s.ad, { page: "cikmis", sinav: s.id }, `${s.sorular.length} soru`);
+    for (const d of DENEYLER) ekle(`lab-${d.id}`, "Deney", d.ad, { page: "lab", deney: d.id }, d.ozet);
+    for (const t of acik.terimler) ekle(`terim-${t.tr}`, "Terim", t.tr, { page: "terimler" }, [t.en, t.aciklama].filter(Boolean).join(" · "));
+  }
+
+  // Dersi yüklü olmayan üniteler (öteki pratikler, anlatımı yazılmamış ünite) soru havuzunda açılır
+  for (const p of yayinda)
+    for (const u of p.uniteler) {
+      if (p.id === acik?.id && DERSLER.some((d) => d.hafta === u.no && d.bolumler.length)) continue;
       liste.push({
-        id: `terim-${t.tr}`,
-        grup: "Terimler",
-        baslik: t.tr,
-        alt: t.en || t.aciklama,
-        anahtar: sade(`${t.tr} ${t.en} ${t.aciklama ?? ""}`),
-        git: () => navigate({ page: "terimler" }),
+        id: `unite-${p.id}-${u.no}`,
+        tur: "Ünite",
+        p,
+        ad: u.baslik,
+        alt: `${u.no}. ${p.uniteAdi} soruları`,
+        git: () => (p.id === acik?.id ? navigate({ page: "sorular", hafta: u.no }) : location.assign(uniteAdresi(p, u.no))),
       });
     }
-  }
-
-  for (const p of PRATIKLER) {
-    if (p.yayinda === false) continue;
-    const url = pratikBaglantisi(p);
-    liste.push({
-      id: `pratik-${p.id}`,
-      grup: "Pratikler",
-      baslik: p.ad,
-      alt: p.alt,
-      anahtar: sade(`${p.ad} ${p.alt ?? ""} ${p.id} pratik ders`),
-      git: () => {
-        if (PRATIK_YA_DA_KATALOG && p.id === PRATIK.id) navigate({ page: "pratik" });
-        else location.assign(url);
-      },
-    });
-  }
-
   return liste;
+}
+
+function uniteAdresi(p: PratikMeta, no: number) {
+  const a = pratikBaglantisi(p, "/sorular");
+  return `${a}${a.includes("?") ? "&" : "?"}hafta=${no}`;
+}
+
+function Vurgulu({ metin, sorgu }: { metin: string; sorgu: string }) {
+  return <>{vurguParcalari(metin, sorgu).map((p, i) => (p.vurgu ? <mark key={i}>{p.metin}</mark> : p.metin))}</>;
 }
 
 export function KomutPaleti() {
   const [acik, setAcik] = useState(false);
   const [sorgu, setSorgu] = useState("");
+  const [kapsam, setKapsam] = useState<Kapsam>("hepsi");
   const [secili, setSecili] = useState(0);
   const tetik = useRef<HTMLButtonElement>(null);
   const girdi = useRef<HTMLInputElement>(null);
@@ -107,18 +104,13 @@ export function KomutPaleti() {
   const tumOgeler = useMemo(ogeleriKur, []);
 
   const sonuclar = useMemo(() => {
-    const q = sade(sorgu.trim());
-    if (!q) {
-      // Boş aramada: önce bu pratiğin ana sayfaları, sonra ilk birkaç pratik
-      const oncelik = tumOgeler.filter((o) => o.grup === "Sayfalar" || o.grup === "Üniteler").slice(0, 8);
-      const pratikler = tumOgeler.filter((o) => o.grup === "Pratikler").slice(0, 6);
-      return [...oncelik, ...pratikler];
-    }
-    const parcalar = q.split(/\s+/).filter(Boolean);
-    return tumOgeler
-      .filter((o) => parcalar.every((p) => o.anahtar.includes(p)))
-      .slice(0, 20);
-  }, [sorgu, tumOgeler]);
+    const havuz = tumOgeler.filter((o) => kapsam === "hepsi" || (kapsam === "pratikler" ? o.tur === "Pratik" : o.p.id === PRATIK.id && o.tur !== "Pratik"));
+    if (sorgu.trim()) return dersAra(havuz.map((o) => ({ o, ad: o.ad, digerAdlar: o.digerAdlar, alan: `${o.p.ad} ${o.tur}`, aciklama: o.alt ?? "", uniteler: [] })), sorgu).slice(0, 30).map((x) => x.ders.o);
+    if (kapsam !== "hepsi") return havuz;
+    // Boş aramada: önce bu pratiğin sayfaları ve dersleri, sonra pratikler
+    const burasi = havuz.filter((o) => PRATIK_YA_DA_KATALOG && o.p.id === PRATIK.id && (o.tur === "Sayfa" || o.tur === "Ünite")).slice(0, 8);
+    return [...burasi, ...havuz.filter((o) => o.tur === "Pratik")];
+  }, [sorgu, kapsam, tumOgeler]);
 
   useEffect(() => {
     const tus = (e: KeyboardEvent) => {
@@ -135,6 +127,7 @@ export function KomutPaleti() {
   useEffect(() => {
     if (!acik) return;
     setSorgu("");
+    setKapsam("hepsi");
     setSecili(0);
     requestAnimationFrame(() => girdi.current?.focus());
     return () => {
@@ -144,7 +137,7 @@ export function KomutPaleti() {
 
   useEffect(() => {
     setSecili(0);
-  }, [sorgu]);
+  }, [sorgu, kapsam]);
 
   useEffect(() => {
     if (!acik) return;
@@ -212,11 +205,25 @@ export function KomutPaleti() {
                 aria-controls="kp-liste"
                 aria-activedescendant={etkinId}
                 aria-autocomplete="list"
-                placeholder="Ünite, sayfa, terim ya da pratik ara…"
+                placeholder={kapsam === "pratikler" ? "Pratik ara…" : "Ünite, sayfa, terim ya da pratik ara…"}
                 value={sorgu}
                 onChange={(e) => setSorgu(e.target.value)}
               />
               <button type="button" className="kp-kapat" onClick={kapat} aria-label="Kapat">Esc</button>
+            </div>
+
+            <div className="kp-kapsam">
+              <SecimCubugu
+                etiket="Ara"
+                ariaLabel="Nerede aransın"
+                secenekler={[
+                  { deger: "hepsi", etiket: "Her yerde" },
+                  { deger: "pratikler", etiket: "Yalnız pratikler" },
+                  ...(PRATIK_YA_DA_KATALOG ? [{ deger: "bu" as const, etiket: PRATIK.ad }] : []),
+                ]}
+                deger={kapsam}
+                onDegistir={setKapsam}
+              />
             </div>
 
             {sonuclar.length > 0 ? (
@@ -228,14 +235,16 @@ export function KomutPaleti() {
                     role="option"
                     aria-selected={i === secili}
                     className={`kp-oge${i === secili ? " secili" : ""}`}
+                    style={{ "--pratik": o.p.renk } as React.CSSProperties}
                     onMouseEnter={() => setSecili(i)}
                     onClick={() => calistir(o)}
                   >
+                    {o.tur === "Pratik" && <img className="kp-logo" src={o.p.logo ?? "/favicon.svg"} alt="" width={28} height={28} />}
                     <span className="kp-oge-metin">
-                      <span className="kp-oge-baslik">{o.baslik}</span>
-                      {o.alt && <span className="kp-oge-alt">{o.alt}</span>}
+                      <span className="kp-oge-baslik"><Vurgulu metin={o.ad} sorgu={sorgu} /></span>
+                      {o.alt && <span className="kp-oge-alt"><Vurgulu metin={o.alt} sorgu={sorgu} /></span>}
                     </span>
-                    <span className="kp-oge-grup">{o.grup}</span>
+                    <span className="kp-oge-grup">{o.tur === "Pratik" ? "Pratik" : `${o.p.ad} · ${o.tur}`}</span>
                   </li>
                 ))}
               </ul>

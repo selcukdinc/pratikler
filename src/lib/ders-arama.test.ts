@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { PRATIKLER } from "../../icerik/index";
 import { dersAra, duzlestir, vurguParcalari } from "./ders-arama";
 
 const DERSLER = [
@@ -15,6 +17,14 @@ describe("ders araması", () => {
     expect(adlar("isletme")).toEqual(["İşletme"]);
     expect(adlar("FIZIK")).toEqual(["Fizik"]);
     expect(adlar("turkce")).toEqual(["6. Sınıf Türkçe"]);
+  });
+  it("her pratik öteki adlarıyla da bulunur, ilk sırada", () => {
+    const ara = (s: string) => dersAra(PRATIKLER.map((p) => ({ ...p, uniteler: p.uniteler.map((u) => u.baslik) })), s)[0]?.ders.id;
+    for (const s of ["dijital sinyal işleme", "digital signal processing", "sayısal işaret"]) expect(ara(s), s).toBe("dsp");
+    for (const p of PRATIKLER) for (const ad of [p.ad, ...p.digerAdlar]) expect(ara(ad), ad).toBe(p.id);
+  });
+  it("pratiğin rengi logosunun rengidir", () => {
+    for (const p of PRATIKLER) expect(readFileSync(`public${p.logo}`, "utf8").toLowerCase(), p.id).toContain(p.renk);
   });
   it("boş sorgu bütün dersleri sırasıyla verir", () => {
     expect(adlar("  ")).toHaveLength(4);

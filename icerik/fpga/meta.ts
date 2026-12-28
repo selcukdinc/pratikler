@@ -10,6 +10,8 @@ export const fpga: PratikMeta = {
   yol: "fpga",
   eskiAlan: true,
   ad: "FPGA",
+  digerAdlar: ["VHDL", "Field programmable gate array", "Sayısal tasarım"],
+  renk: "#e53935",
   alan: "Mühendislik",
   aciklama:
     "VHDL'i tarayıcında yazarak öğren: şekilli haftalık dersler, otomatik sınanan kod soruları ve tarayıcıda çalışan bir VHDL simülatörü.",

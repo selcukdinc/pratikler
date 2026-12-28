@@ -18,6 +18,8 @@ import { bugunDurumlar } from "../lib/kuyruk";
 import type { AnswerResult, Etiket, Question, SoruDurumlari, SoruIstatistigi, Topic } from "../../shared/api";
 import type { Answer, OzDegerlendirme } from "../../shared/grade";
 import { SembolKlavyesi, sembolEkle } from "../components/SembolKlavyesi";
+import { KartYigini } from "../components/KartYigini";
+import { benzerleriBul } from "../lib/benzer";
 import { HavuzIskeleti, SoruIskeleti } from "../components/Iskelet";
 
 // Kod soruları (FPGA) editörü ve simülatörüyle ayrı parça olarak yalnızca gerektiğinde indirilir
@@ -34,16 +36,16 @@ interface KartOzellikleri {
   durum?: "dogru" | "yanlis";
   // Cevap kontrol edilince (karma testte puanlamak için)
   onSonuc?: (dogru: boolean) => void;
-  // Benzer sorular yığınındaki kart: hep sıkı düzendedir, `fark` bilgi satırının üstünde yazar
-  sikisik?: { fark?: string };
+  // Benzer sorular yığınındaki kart: öncekinden farkı bilgi satırının üstünde yazar
+  fark?: string;
   // Başka soruya geçilince (true) açık çözüm kapanır, geri dönünce kapalı kalır;
   // undefined: sıra yok (test sonucu, soru listesi), çözüm açık gelir
   arkada?: boolean;
 }
 
-export function QuestionCard({ q, n, dersBagi = true, durum, onSonuc, sikisik, arkada }: KartOzellikleri) {
+export function QuestionCard({ q, n, dersBagi = true, durum, onSonuc, fark, arkada }: KartOzellikleri) {
   if (q.type === "code" && q.payload.kod) return <KodKarti q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} />;
-  return <KapaliKart q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} sikisik={sikisik} arkada={arkada} />;
+  return <KapaliKart q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} fark={fark} arkada={arkada} />;
 }
 
 function DersBagi({ q }: { q: Question }) {
@@ -53,10 +55,9 @@ function DersBagi({ q }: { q: Question }) {
   return <a href={adres} title="Bu sorunun konusunu derste oku">Derste oku: {b.baslik}</a>;
 }
 
-type IcOzellikler = Required<Omit<KartOzellikleri, "durum" | "onSonuc" | "sikisik" | "arkada">> & Pick<KartOzellikleri, "durum" | "onSonuc" | "sikisik" | "arkada">;
+type IcOzellikler = Required<Omit<KartOzellikleri, "durum" | "onSonuc" | "fark" | "arkada">> & Pick<KartOzellikleri, "durum" | "onSonuc" | "fark" | "arkada">;
 
-// Sorunun kimliği (kaynak, ünite, zorluk, ders bağlantısı) kartın sonunda sessiz tek satırdır:
-// öğrencinin ilk okuyacağı şey sorunun kendisidir
+// Sorunun kimliği (kaynak, ünite, zorluk, ders bağlantısı): kartın üstünde sessiz tek satır
 function Bilgi({ q, dersBagi, durum }: Pick<IcOzellikler, "q" | "dersBagi" | "durum">) {
   return (
     <p className="q-bilgi" data-tur="soru-ust">
@@ -130,7 +131,7 @@ export function sikIzgarasi(siklar: string[]): string | undefined {
   return boy <= KISA_SIK ? `calc(${boy * 0.9}ch + 76px)` : undefined;
 }
 
-function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik, arkada }: IcOzellikler) {
+function KapaliKart({ q, n, dersBagi, durum, onSonuc, fark, arkada }: IcOzellikler) {
   const [tf, setTf] = useState<boolean | null>(null);
   // choice: şıkkın asıl sırası (sunucuya giden). sira: ekranda gösterilen sıra,
   // soru her açıldığında ve "Tekrar dene"de karışır; şıkkın yeri ezberlenmesin
@@ -255,17 +256,16 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik, arkada }: IcOzell
       {cozumGizli ? "Çözümü göster" : "Çözümü gizle"}
     </button>
   );
-  // Sıkı kart: bilgi satırı üstte, şekil yanda, kısa şıklar ızgarada
-  const siki = !!sikisik || !!PRATIK.sikiKart;
-  const izgara = !siki ? undefined : q.type === "tf" ? sikIzgarasi(["Yanlış"]) : q.type === "mcq" ? sikIzgarasi(q.payload.choices ?? []) : undefined;
+  // Bilgi satırı üstte, kısa şıklar ızgarada; küçükken de okunan şekiller (meta.kucukSekil) yanda
+  const izgara = q.type === "tf" ? sikIzgarasi(["Yanlış"]) : q.type === "mcq" ? sikIzgarasi(q.payload.choices ?? []) : undefined;
   const sikListesi = { className: `sik-listesi${izgara ? " kisa" : ""}`, style: izgara ? ({ "--sik-en": izgara } as React.CSSProperties) : undefined };
 
   return (
-    <article className={`question${siki ? " sikisik" : ""}${kodlu ? " kodlu" : ""}${result ? (result.correct ? " correct" : " wrong") : ""}`} data-soru={q.id} id={`soru-${q.id}`}>
+    <article className={`question sikisik${PRATIK.kucukSekil ? " sekil-yan" : ""}${kodlu ? " kodlu" : ""}${result ? (result.correct ? " correct" : " wrong") : ""}`} data-soru={q.id} id={`soru-${q.id}`}>
       <header>
-        {sikisik?.fark && <p className="q-fark"><strong>Farkı:</strong> {sikisik.fark}</p>}
+        {fark && <p className="q-fark"><strong>Farkı:</strong> {fark}</p>}
         <span className="q-num">Soru {n}</span>
-        {siki && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
+        <Bilgi q={q} dersBagi={dersBagi} durum={durum} />
       </header>
       <SoruMetni metin={metin} />
 
@@ -387,7 +387,6 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik, arkada }: IcOzell
         )}
         {error && <span className="bad" role="alert">{error}</span>}
       </footer>
-      {!siki && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
     </article>
   );
 }
@@ -650,6 +649,7 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
   const cozulen = tekil && durumlar ? tekil.filter((q) => durumlar[q.id] === "dogru").length : 0;
   const gosterilen = gorunen ? gorunen.slice(0, adet) : null;
   const kalanSoru = gorunen ? gorunen.length - adet : 0;
+  const sayfadakiler = new Set(gosterilen?.map((q) => q.id));
 
   return (
     <div className="questions">
@@ -758,9 +758,12 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
                 {suzgec.durum === "cozulmemis" ? "Burada çözmediğin soru kalmamış." : suzgec.durum === "yanlis" ? "Burada yanlış yaptığın soru yok." : suzgec.durum === "bugun-yanlis" ? "Burada bugün çözemediğin soru yok." : suzgec.durum === "bugun-dogru" ? "Burada bugün çözdüğün soru yok." : "Bu süzgeçlere uyan soru yok."}
               </p>
             )}
-            {gosterilen.map((q, i) => (
-              <QuestionCard key={q.id} q={q} n={i + 1} durum={durumlar?.[q.id]} />
-            ))}
+            {gosterilen.map((q, i) => {
+              const benzer = benzerleriBul(q, questions, sayfadakiler, PRATIK.benzerler);
+              return benzer.length
+                ? <KartYigini key={q.id} kartlar={[{ q }, ...benzer]} n={i + 1} durumlar={durumlar ?? {}} dersBagi />
+                : <QuestionCard key={q.id} q={q} n={i + 1} durum={durumlar?.[q.id]} />;
+            })}
             {kalanSoru > 0 && (
               <div className="soru-daha">
                 <button type="button" className="il-dugme" onClick={() => setAdet((n) => n + SAYFA_BOYUTU)}>
