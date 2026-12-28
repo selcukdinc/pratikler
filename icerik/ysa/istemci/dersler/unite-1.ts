@@ -53,7 +53,7 @@ Uygulama alanlarından bazıları: optik karakter okuma, görüntü tanıma, tı
 | 1940'lar | McCulloch ve Pitts | Biyolojik nöronun temel işlevi basit bir eşik cihazıyla modellenebilir |
 | 1949 | Hebb | Hücre düzeyinde öğrenme: birlikte çalışan hücrelerin bağı güçlenir |
 | 1958 | Rosenblatt | Tek katmanlı ilk model: perceptron |
-| 1960'lar | Widrow ve Hoff | Beklenen ve gerçek çıkış farkını kullanan **delta** kuralı |
+| 1960'lar | Widrow ve Hoff | ADALINE modeli ve beklenen/gerçek çıkış farkını kullanan **delta** kuralı |
 | 1969 | Minsky ve Papert | Basit perceptron XOR'u çözemez; çalışmalar yıllarca yavaşlar |
 | 1982 | Hopfield | Geri beslemeli model; **çağdaş YSA dönemi** başlar |
 | 1986 | Rumelhart ve arkadaşları | Hatanın geriye yayılması; çok katmanlı ağlar XOR'u çözer |
