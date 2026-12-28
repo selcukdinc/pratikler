@@ -35,13 +35,15 @@ interface KartOzellikleri {
   // Cevap kontrol edilince (karma testte puanlamak için)
   onSonuc?: (dogru: boolean) => void;
   // Benzer sorular yığınındaki kart: hep sıkı düzendedir, `fark` bilgi satırının üstünde yazar
-  // ve yığında arkada kalınca çözümü kapanır
-  sikisik?: { fark?: string; arkada?: boolean };
+  sikisik?: { fark?: string };
+  // Başka soruya geçilince (true) açık çözüm kapanır, geri dönünce kapalı kalır;
+  // undefined: sıra yok (test sonucu, soru listesi), çözüm açık gelir
+  arkada?: boolean;
 }
 
-export function QuestionCard({ q, n, dersBagi = true, durum, onSonuc, sikisik }: KartOzellikleri) {
+export function QuestionCard({ q, n, dersBagi = true, durum, onSonuc, sikisik, arkada }: KartOzellikleri) {
   if (q.type === "code" && q.payload.kod) return <KodKarti q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} />;
-  return <KapaliKart q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} sikisik={sikisik} />;
+  return <KapaliKart q={q} n={n} dersBagi={dersBagi} durum={durum} onSonuc={onSonuc} sikisik={sikisik} arkada={arkada} />;
 }
 
 function DersBagi({ q }: { q: Question }) {
@@ -51,7 +53,7 @@ function DersBagi({ q }: { q: Question }) {
   return <a href={adres} title="Bu sorunun konusunu derste oku">Derste oku: {b.baslik}</a>;
 }
 
-type IcOzellikler = Required<Omit<KartOzellikleri, "durum" | "onSonuc" | "sikisik">> & Pick<KartOzellikleri, "durum" | "onSonuc" | "sikisik">;
+type IcOzellikler = Required<Omit<KartOzellikleri, "durum" | "onSonuc" | "sikisik" | "arkada">> & Pick<KartOzellikleri, "durum" | "onSonuc" | "sikisik" | "arkada">;
 
 // Sorunun kimliği (kaynak, ünite, zorluk, ders bağlantısı) kartın sonunda sessiz tek satırdır:
 // öğrencinin ilk okuyacağı şey sorunun kendisidir
@@ -128,7 +130,7 @@ export function sikIzgarasi(siklar: string[]): string | undefined {
   return boy <= KISA_SIK ? `calc(${boy * 0.9}ch + 76px)` : undefined;
 }
 
-function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik }: IcOzellikler) {
+function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik, arkada }: IcOzellikler) {
   const [tf, setTf] = useState<boolean | null>(null);
   // choice: şıkkın asıl sırası (sunucuya giden). sira: ekranda gösterilen sıra,
   // soru her açıldığında ve "Tekrar dene"de karışır; şıkkın yeri ezberlenmesin
@@ -139,8 +141,7 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik }: IcOzellikler) {
   const [result, setResult] = useState<AnswerResult | null>(null);
   // Açılan çözüm "Tekrar dene" demeden kapatılıp açılır; açılmış adımlar unutulmaz
   const [cozumGizli, setCozumGizli] = useState(false);
-  const arkada = !!sikisik?.arkada;
-  useEffect(() => { if (arkada) setCozumGizli(true); }, [arkada]);
+  useEffect(() => { if (arkada !== false) setCozumGizli(!!arkada); }, [arkada]);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const girdiler = useRef<(HTMLInputElement | null)[]>([]);

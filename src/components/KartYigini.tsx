@@ -96,7 +96,7 @@ export function KartYigini({ kartlar, n, durumlar }: { kartlar: YiginKarti[]; n:
             title={i < on ? "Bu karta dön" : undefined}
           >
             <div className="yigin-ic" inert={i < on}>
-              <QuestionCard q={q} n={i ? `${n}.${i}` : n} dersBagi={false} durum={durumlar[q.id]} sikisik={{ fark, arkada: i !== on && i !== duran }} onSonuc={(dogru) => setSonuclar((s) => ({ ...s, [q.id]: dogru }))} />
+              <QuestionCard q={q} n={i ? `${n}.${i}` : n} dersBagi={false} durum={durumlar[q.id]} sikisik={{ fark }} arkada={i !== on && i !== duran} onSonuc={(dogru) => setSonuclar((s) => ({ ...s, [q.id]: dogru }))} />
             </div>
           </div>
         ))}

@@ -392,6 +392,7 @@ export function Karma({ topics }: { topics: Topic[] }) {
               q={x}
               n={i + 1}
               durum={durumlar[x.id]}
+              arkada={bitti ? undefined : i !== sira}
               onSonuc={(d) => {
                 setSonuclar((m) => (m.has(x.id) ? m : new Map(m).set(x.id, d)));
                 // Kod sorusunda öğrenci düzeltmeye devam eder; öbürlerinde Enter sıradaki soruya geçirir

@@ -239,6 +239,7 @@ export function Tekrar() {
               <QuestionCard
                 q={x}
                 n={i + 1}
+                arkada={i !== sira}
                 onSonuc={(dogruMu) => {
                   setSonuclar((m) => (m.has(x.id) ? m : new Map(m).set(x.id, dogruMu)));
                   if (x.type !== "code") sonraki.current?.focus({ preventScroll: true });
