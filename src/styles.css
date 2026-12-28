@@ -2966,6 +2966,35 @@ button.takvim-hucre:focus-visible { outline: 2px solid var(--link); outline-offs
   font-size: var(--y2); color: var(--text);
 }
 
+/* ---- Sayfa başına dön (Back-to-Top) ve Yatay kaydırma gölgesi (Scroll-Edge Fade) ---- */
+.yukari-cik {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--k3);
+  background: var(--panel); color: var(--text);
+  box-shadow: 0 4px 14px rgb(0 0 0 / .16);
+  cursor: pointer;
+  transition: background-color var(--s1) var(--iv-tasi), border-color var(--s1) var(--iv-tasi), transform var(--s1) var(--iv-tasi);
+}
+.yukari-cik:hover { background: var(--hover); border-color: var(--denetim); }
+.yukari-cik:active { transform: scale(.96); }
+.workspace:has(.karma-gezinti) .yukari-cik,
+.workspace:has(.deneme-alt) .yukari-cik { bottom: calc(84px + env(safe-area-inset-bottom)); }
+.kaydirma-golge {
+  background:
+    linear-gradient(90deg, var(--panel) 30%, transparent) left center,
+    linear-gradient(270deg, var(--panel) 30%, transparent) right center,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / .16), transparent) left center,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / .16), transparent) right center;
+  background-repeat: no-repeat;
+  background-size: 24px 100%, 24px 100%, 10px 100%, 10px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
 /* Tek hareket kapısı: hareketi azaltmak isteyende bütün geçişler son durumuna hemen varır.
    JS ile yürüyen efektler aynı kapıdan hareketAzaltilmis() (Daktilo.tsx) ile geçer. Bu blok
    dosyanın sonunda kalır. */

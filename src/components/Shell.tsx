@@ -15,6 +15,7 @@ import { Avatar } from "./Avatar";
 import { Duyuru } from "./Duyuru";
 import { KonumYolu, type Basamak } from "./KonumYolu";
 import { KomutPaleti } from "./KomutPaleti";
+import { YukariCik } from "./YukariCik";
 import { Odometre } from "./Sayilar";
 import { KutlamaBildirimi } from "./Kutlama";
 import { OlcekDugmeleri } from "./Olcek";
@@ -447,6 +448,7 @@ export function Shell({ route, currentWeek, konum, status, duyuru, children }: P
         >
           {children}
         </div>
+        <YukariCik kap={govde} />
       </main>
       <KutlamaBildirimi />
     </div>
