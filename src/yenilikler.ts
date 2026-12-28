@@ -30,6 +30,7 @@ export const YENILIKLER: Yenilik[] = [
     maddeler: [
       "Kimya'nın karma test, tekrar, soru havuzu, çıkmış sorular ve ders sayfalarında şekil sorunun yanında duruyor, kısa şıklar yan yana diziliyor; şıkları görmek için aşağı kaydırman gerekmiyor.",
       "Bütün pratiklerde **Bir şık seç**, **Cevabını yaz** gibi basılamayan düğmeler kalktı; **Cevabı kontrol et** sen cevap verince çıkıyor.",
+      "Benzer soru kartlarında başka bir soruya geçince önceki sorunun çözümü kapanıyor ve geçişte ekranın üst kısmı artık atlamıyor.",
     ],
   },
   {

@@ -980,8 +980,9 @@ textarea.mono { font-family: var(--mono); font-size: 12.5px; }
 .kendini-dene h3 { margin: 0 0 6px; font-size: 14px; }
 /* Benzer sorular yığını (src/components/KartYigini.tsx): öndeki kart akışta durur, alttakiler
    arkasında kalır; her biri üstten bir basamak görünür ve üst kenarından küçülür */
-.kart-yigini { --basamak: 11px; margin: var(--b4) 0; scroll-margin-top: 64px; }
-@media (max-width: 900px) { .kart-yigini { scroll-margin-top: 165px; } }
+.kart-yigini { --basamak: 11px; margin: var(--b4) 0; scroll-margin-top: 8px; }
+/* Dar ekranda yapışkan içindekiler satırının altında kalmasın. Pay küçük tutulur: kartın üstünde kalan şerit geçişte bir anda değişir */
+@media (max-width: 1199px) { .kart-yigini { scroll-margin-top: 53px; } }
 .kart-deste { position: relative; display: flow-root; }
 .yigin-kart { position: relative; z-index: var(--i); margin-top: calc(var(--i) * var(--basamak)); outline: none; }
 .yigin-kart:focus-visible > .yigin-ic { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--k2); }

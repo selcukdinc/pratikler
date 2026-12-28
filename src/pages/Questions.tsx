@@ -35,7 +35,8 @@ interface KartOzellikleri {
   // Cevap kontrol edilince (karma testte puanlamak için)
   onSonuc?: (dogru: boolean) => void;
   // Benzer sorular yığınındaki kart: hep sıkı düzendedir, `fark` bilgi satırının üstünde yazar
-  sikisik?: { fark?: string };
+  // ve yığında arkada kalınca çözümü kapanır
+  sikisik?: { fark?: string; arkada?: boolean };
 }
 
 export function QuestionCard({ q, n, dersBagi = true, durum, onSonuc, sikisik }: KartOzellikleri) {
@@ -138,6 +139,8 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik }: IcOzellikler) {
   const [result, setResult] = useState<AnswerResult | null>(null);
   // Açılan çözüm "Tekrar dene" demeden kapatılıp açılır; açılmış adımlar unutulmaz
   const [cozumGizli, setCozumGizli] = useState(false);
+  const arkada = !!sikisik?.arkada;
+  useEffect(() => { if (arkada) setCozumGizli(true); }, [arkada]);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const girdiler = useRef<(HTMLInputElement | null)[]>([]);

@@ -1,7 +1,7 @@
 // "Benzerini çöz" yığını: düğmeye basınca aynı mantıktaki sıradaki soru, çözülen kartın
 // üstüne aşağıdan biner; alttakiler üst kenarlarından hafifçe küçülür ve ince birer
 // basamak olarak görünür kalır. Basamağa ya da numaraya basınca o karta dönülür;
-// kartlar yerinde kaldığı için verilen cevaplar kaybolmaz.
+// kartlar yerinde kaldığı için verilen cevaplar kaybolmaz, yalnızca açık çözüm kapanır.
 import { useLayoutEffect, useRef, useState } from "react";
 import { QuestionCard } from "../pages/Questions";
 import type { Question, SoruDurumlari } from "../../shared/api";
@@ -16,6 +16,8 @@ export interface YiginKarti {
 export function KartYigini({ kartlar, n, durumlar }: { kartlar: YiginKarti[]; n: number; durumlar: SoruDurumlari }) {
   const [acilan, setAcilan] = useState(1);
   const [on, setOn] = useState(0);
+  // Geçişi bitmiş ön kart: eski kartın çözümü ancak geçiş bitince kapanır, yoksa gözün önünde kaybolur
+  const [duran, setDuran] = useState(0);
   const [sonuclar, setSonuclar] = useState<Record<string, boolean>>({});
   const kok = useRef<HTMLDivElement>(null);
   const deste = useRef<HTMLDivElement>(null);
@@ -43,7 +45,7 @@ export function KartYigini({ kartlar, n, durumlar }: { kartlar: YiginKarti[]; n:
     const eski = d.children[eskiSira] as HTMLElement;
     kart.focus({ preventScroll: true });
     if (kok.current!.getBoundingClientRect().top < parseFloat(getComputedStyle(kok.current!).scrollMarginTop)) kok.current!.scrollIntoView({ block: "start", behavior: "instant" });
-    if (hareketAzaltilmis()) return;
+    if (hareketAzaltilmis()) return setDuran(on);
     const kayma = d.getBoundingClientRect().top - ust;
     const ilkBoy = Math.max(0, boy - kayma);
     const sonBoy = d.offsetHeight;
@@ -66,6 +68,7 @@ export function KartYigini({ kartlar, n, durumlar }: { kartlar: YiginKarti[]; n:
       if (bitir.current !== son) return;
       bitir.current = null;
       hareketler.forEach((h) => h.cancel());
+      setDuran(on);
       if (geri) {
         eski.hidden = true;
         eski.classList.remove("kalkan");
@@ -93,7 +96,7 @@ export function KartYigini({ kartlar, n, durumlar }: { kartlar: YiginKarti[]; n:
             title={i < on ? "Bu karta dön" : undefined}
           >
             <div className="yigin-ic" inert={i < on}>
-              <QuestionCard q={q} n={i ? `${n}.${i}` : n} dersBagi={false} durum={durumlar[q.id]} sikisik={{ fark }} onSonuc={(dogru) => setSonuclar((s) => ({ ...s, [q.id]: dogru }))} />
+              <QuestionCard q={q} n={i ? `${n}.${i}` : n} dersBagi={false} durum={durumlar[q.id]} sikisik={{ fark, arkada: i !== on && i !== duran }} onSonuc={(dogru) => setSonuclar((s) => ({ ...s, [q.id]: dogru }))} />
             </div>
           </div>
         ))}
