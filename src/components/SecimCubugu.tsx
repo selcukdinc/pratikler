@@ -14,7 +14,7 @@ interface Props<T extends string | number> {
   deger: T;
   onDegistir: (yeni: T) => void;
   ariaLabel?: string;
-  dataTur?: string;
+  "data-tur"?: string;
 }
 
 export function SecimCubugu<T extends string | number>({
@@ -23,7 +23,7 @@ export function SecimCubugu<T extends string | number>({
   deger,
   onDegistir,
   ariaLabel,
-  dataTur,
+  "data-tur": dataTur,
 }: Props<T>) {
   const grupRef = useRef<HTMLDivElement>(null);
 

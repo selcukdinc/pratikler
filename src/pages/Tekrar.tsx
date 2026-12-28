@@ -368,7 +368,7 @@ export function Tekrar() {
               <SecimCubugu
                 etiket="Günde"
                 ariaLabel="Günlük tekrar sayısı"
-                dataTur="tekrar-gunluk"
+                data-tur="tekrar-gunluk"
                 deger={gunluk}
                 onDegistir={(n) => (setEk(0), gunlukSec(n))}
                 secenekler={GUNLUK_SECENEKLERI.map((n) => ({ deger: n, etiket: gunlukAdi(n) }))}

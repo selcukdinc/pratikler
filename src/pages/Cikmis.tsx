@@ -193,7 +193,7 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
         <SecimCubugu
           etiket="Düzen"
           ariaLabel="Çözme düzeni"
-          dataTur="cikmis-duzen"
+          data-tur="cikmis-duzen"
           deger={duzen}
           onDegistir={setDuzen}
           secenekler={[
