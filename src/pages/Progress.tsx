@@ -6,6 +6,7 @@ import { rozetler } from "../../shared/motivasyon";
 import { benzerleriAyikla } from "../../shared/benzerler";
 import type { IlerlemeAyrintisi, TopicProgress } from "../../shared/api";
 import { IlerlemeIskeleti } from "../components/Iskelet";
+import { BosDurum } from "../components/BosDurum";
 import { hareketAzaltilmis } from "../components/Daktilo";
 import { Sayac } from "../components/Sayilar";
 import { Takvim } from "../components/Takvim";
@@ -131,7 +132,15 @@ export function Progress() {
     api.ilerlemeAyrintisi().then(setAyrinti, () => setAyrinti({ takvim: [], yanlislar: [], hedef: 0, seri: { simdi: 0, enUzun: 0 }, alevGunleri: 0, hedefGunleri: 0 }));
   }, []);
 
-  if (error) return <p className="empty">İlerleme yüklenemedi: {error}</p>;
+  if (error) {
+    return (
+      <BosDurum
+        baslik="İlerleme yüklenemedi"
+        aciklama={error}
+        eylem={{ etiket: "Sayfayı yenile", onClick: () => location.reload() }}
+      />
+    );
+  }
   if (!rows || !ayrinti) return <IlerlemeIskeleti />;
 
   const toplam = rows.reduce((s, r) => s + r.total, 0);

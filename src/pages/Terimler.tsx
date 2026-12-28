@@ -1,6 +1,7 @@
 // /terimler: pratiğin kaynaklarında geçen kavramlar, İngilizceleri ve kısa anlamları
 import { useState } from "react";
 import { PRATIK } from "../lib/pratik";
+import { BosDurum } from "../components/BosDurum";
 
 const sade = (s: string) => s.toLocaleLowerCase("tr");
 const basHarf = (s: string) => {
@@ -56,7 +57,14 @@ export function Terimler() {
           </dl>
         </section>
       ))}
-      {!liste.length && <p className="empty">Bu aramaya uyan terim yok.</p>}
+      {!liste.length && (
+        <BosDurum
+          canli
+          baslik="Bu aramaya uyan terim yok"
+          aciklama="Farklı bir Türkçe ya da İngilizce anahtar sözcük dene."
+          eylem={ara ? { etiket: "Aramayı temizle", onClick: () => setAra("") } : undefined}
+        />
+      )}
     </div>
   );
 }

@@ -15,6 +15,7 @@ import {
 } from "../../shared/tekrar";
 import type { Question } from "../../shared/api";
 import { TekrarIskeleti } from "../components/Iskelet";
+import { SecimCubugu } from "../components/SecimCubugu";
 
 const GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
 const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -365,15 +366,14 @@ export function Tekrar() {
           </summary>
           <div className="tekrar-detay-ic">
             <div className="tekrar-ayarlar">
-              <div className="secici-satir" role="group" aria-label="Günlük tekrar sayısı" data-tur="tekrar-gunluk">
-                <span className="secici-etiket">Günde</span>
-                {GUNLUK_SECENEKLERI.map((n) => (
-                  <button key={n} type="button" className="cip" aria-pressed={gunluk === n} onClick={() => (setEk(0), gunlukSec(n))}>
-                    {gunlukAdi(n)}
-                  </button>
-                ))}
-                <span className="hint">soru{gunluk === GUNLUK_TEKRAR ? " (varsayılan)" : ""}</span>
-              </div>
+              <SecimCubugu
+                etiket="Günde"
+                ariaLabel="Günlük tekrar sayısı"
+                data-tur="tekrar-gunluk"
+                deger={gunluk}
+                onDegistir={(n) => (setEk(0), gunlukSec(n))}
+                secenekler={GUNLUK_SECENEKLERI.map((n) => ({ deger: n, etiket: gunlukAdi(n) }))}
+              />
               {(kutudaki > 0 || suzgecli) && (
                 <div className="secici-satir">
                   {(d.haftalar.length > 1 || hafta !== null) && (

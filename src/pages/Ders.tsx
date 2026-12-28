@@ -8,10 +8,11 @@ import { href, tabanaEkle } from "../lib/router";
 import { Markdown, inline } from "../components/Markdown";
 import { PRATIK, uniteBul, uniteYazi as uniteNo } from "../lib/pratik";
 import { QuestionCard } from "./Questions";
-import { GitIskeleti, SoruIskeleti } from "../components/Iskelet";
+import { GitIskeleti, Iskelet, SoruIskeleti } from "../components/Iskelet";
 import { KartYigini } from "../components/KartYigini";
 import { DersSelami } from "../components/DersSelami";
 import { Serit } from "../components/Serit";
+import { BosDurum } from "../components/BosDurum";
 import { bolumId } from "../dersler/bolumBul";
 import { DERSLER, dersBul, doneminiBul, donemliMi } from "../dersler";
 import { DONEM_ADI, DONEMLER } from "../dersler/tipler";
@@ -230,7 +231,15 @@ function KonuSonuTesti({ ders, sorular: hepsi, durumlar }: { ders: DersVerisi; s
   if (hepsi === "hata") return <p className="bad">Sorular yüklenemedi.</p>;
   if (!hepsi) return <SoruIskeleti adet={2} />;
   const sorular = ders.test.map((id) => hepsi.get(id)).filter((q): q is Question => !!q);
-  if (sorular.length === 0) return <p className="empty">Bu ünitenin soruları henüz açılmadı.</p>;
+  if (sorular.length === 0) {
+    return (
+      <BosDurum
+        baslik="Bu ünitenin konu sonu soruları henüz açılmadı"
+        aciklama="Ünitenin diğer sorularına soru havuzundan ulaşabilirsin."
+        eylem={{ etiket: "Ünite sorularına git", href: href({ page: "sorular", hafta: ders.hafta }) }}
+      />
+    );
+  }
   return (
     <>
       <p className="hint">
@@ -265,14 +274,20 @@ function IcindekilerListe({
         const etkin = etkinId === id;
         return (
           <li key={b.baslik} className={`${bitti ? "bitti" : ""}${etkin ? " etkin" : ""}`.trim() || undefined}>
-            <a href={`#${id}`} aria-current={etkin ? "location" : undefined} onClick={onSec}>{b.baslik}</a>
-            {bitti && <span className="bitti-isareti" aria-label="bitirdin"> ✓</span>}
+            <a href={`#${id}`} aria-current={etkin ? "location" : undefined} onClick={onSec}>
+              <span className="ders-ic-no" aria-hidden="true">{i + 1}.</span>
+              <span className="ders-ic-ad">{b.baslik}</span>
+              {bitti && <span className="bitti-isareti" aria-label="bitirdin">✓</span>}
+            </a>
           </li>
         );
       })}
       {testVar && (
         <li className={etkinId === "test" ? "etkin" : undefined}>
-          <a href="#test" aria-current={etkinId === "test" ? "location" : undefined} onClick={onSec}>Konu sonu testi</a>
+          <a href="#test" aria-current={etkinId === "test" ? "location" : undefined} onClick={onSec}>
+            <span className="ders-ic-no" aria-hidden="true">{ders.bolumler.length + 1}.</span>
+            <span className="ders-ic-ad">Konu sonu testi</span>
+          </a>
         </li>
       )}
     </ol>
@@ -342,12 +357,12 @@ function DersSayfasi({ ders }: { ders: DersVerisi }) {
             <h2>{inline(b.baslik, true)}</h2>
             <Markdown text={b.metin} terim />
             {b.matlab && (
-              <Suspense fallback={<p className="hint">MatStudio örneği yükleniyor…</p>}>
+              <Suspense fallback={<Iskelet satir={3} />}>
                 <MiniMatlab key={`${ders.hafta}-${i}`} veri={b.matlab} />
               </Suspense>
             )}
             {b.sim && (
-              <Suspense fallback={<p className="hint">Simülasyon yükleniyor…</p>}>
+              <Suspense fallback={<Iskelet satir={3} />}>
                 <MiniSim key={`${ders.hafta}-${i}`} sim={b.sim} />
               </Suspense>
             )}
@@ -462,6 +477,15 @@ function useEtkinBolum(hafta: number, baslangic: string, sonYer: (hafta: number,
 export function Ders({ hafta }: { hafta?: number }) {
   if (hafta === undefined) return <DersListesi />;
   const ders = dersBul(hafta);
-  if (!ders) return <p className="empty">Bu ünitenin konu anlatımı yakında. <a href={href({ page: "sorular", hafta })}>Ünitenin sorularına git</a> · <a href={tabanaEkle("/ders")}>Tüm üniteler</a></p>;
+  if (!ders) {
+    return (
+      <BosDurum
+        baslik="Bu ünitenin konu anlatımı yakında"
+        aciklama="Şimdilik ünitenin sorularını çözebilir ya da diğer ünitelere göz atabilirsin."
+        eylem={{ etiket: "Ünitenin sorularına git", href: href({ page: "sorular", hafta }) }}
+        ikincil={{ etiket: "Tüm üniteler", href: tabanaEkle("/ders") }}
+      />
+    );
+  }
   return <DersSayfasi key={hafta} ders={ders} />;
 }

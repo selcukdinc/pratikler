@@ -11,6 +11,8 @@ import { Sik } from "../components/Sik";
 import { inline, Markdown } from "../components/Markdown";
 import { QuestionCard, SoruMetni } from "./Questions";
 import { SoruIskeleti } from "../components/Iskelet";
+import { SecimCubugu } from "../components/SecimCubugu";
+import { BosDurum } from "../components/BosDurum";
 import { SINAVLAR, sinavBul, type CikmisSinav } from "../cikmis/sinavlar";
 import { dersBul } from "../dersler";
 import { DONEM_ADI, DONEMLER } from "../dersler/tipler";
@@ -33,7 +35,11 @@ function SinavListesi() {
         <a href={href({ page: "sorular" })}>soru havuzunda</a>.
       </p>
       {doluDonemler.length === 0 ? (
-        <p className="empty">Henüz çıkmış soru eklenmedi.</p>
+        <BosDurum
+          baslik="Henüz çıkmış soru eklenmedi"
+          aciklama="Şimdilik aynı konulardan türetilen sorularla çalışabilirsin."
+          eylem={{ etiket: "Soru havuzuna git", href: href({ page: "sorular" }) }}
+        />
       ) : (
         doluDonemler.map(({ donem, liste }) => (
           <section key={donem} aria-labelledby={`cikmis-${donem}`}>
@@ -143,7 +149,15 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
 
   if (hepsi === "hata") return <p className="bad">Sorular yüklenemedi.</p>;
   if (!hepsi) return <SoruIskeleti adet={2} />;
-  if (sorular.length === 0) return <p className="empty">Bu sınavın soruları henüz açılmadı.</p>;
+  if (sorular.length === 0) {
+    return (
+      <BosDurum
+        baslik="Bu sınavın soruları henüz açılmadı"
+        aciklama="Diğer çıkmış sınavlara ya da soru havuzuna geçebilirsin."
+        eylem={{ etiket: "Tüm çıkmış sınavlar", href: href({ page: "cikmis" }) }}
+      />
+    );
+  }
 
   const isaretli = Object.keys(secimler).length;
   const bitir = async () => {
@@ -176,11 +190,17 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
         <span className="ders-hafta">Çıkmış sorular · {DONEM_ADI[sinav.donem]}</span>
         <h1 className="sayfa-h1">{sinav.ad}</h1>
         <p className="hint">{sinav.aciklama}</p>
-        <div className="secici-satir" role="group" aria-label="Çözme düzeni" data-tur="cikmis-duzen">
-          <span className="secici-etiket">Düzen</span>
-          <button className="cip" aria-pressed={duzen === "deneme"} onClick={() => setDuzen("deneme")}>Deneme sınavı</button>
-          <button className="cip" aria-pressed={duzen === "tek"} onClick={() => setDuzen("tek")}>Soru soru</button>
-        </div>
+        <SecimCubugu
+          etiket="Düzen"
+          ariaLabel="Çözme düzeni"
+          data-tur="cikmis-duzen"
+          deger={duzen}
+          onDegistir={setDuzen}
+          secenekler={[
+            { deger: "deneme", etiket: "Deneme sınavı" },
+            { deger: "tek", etiket: "Soru soru" },
+          ]}
+        />
         <p className="hint">
           {duzen === "deneme"
             ? "Şıkları işaretle, en sonda Sınavı bitir'e bas. Cevaplar o zaman kontrol edilir."
@@ -223,6 +243,14 @@ function SinavSayfasi({ sinav }: { sinav: CikmisSinav }) {
 export function Cikmis({ sinav }: { sinav?: string }) {
   if (!sinav) return <SinavListesi />;
   const s = sinavBul(sinav);
-  if (!s) return <p className="empty">Böyle bir sınav yok. <a href={tabanaEkle("/cikmis")}>Tüm çıkmış sınavlar</a></p>;
+  if (!s) {
+    return (
+      <BosDurum
+        baslik="Böyle bir sınav yok"
+        aciklama="Aradığın çıkmış sınav bulunamadı."
+        eylem={{ etiket: "Tüm çıkmış sınavlar", href: tabanaEkle("/cikmis") }}
+      />
+    );
+  }
   return <SinavSayfasi key={s.id} sinav={s} />;
 }
