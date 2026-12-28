@@ -21,7 +21,7 @@ import { Sss, Tanitim } from "./pages/Tanitim";
 import { Questions } from "./pages/Questions";
 import { OZELLIKLER } from "./lib/icerik";
 
-import { GitIskeleti } from "./components/Iskelet";
+import { GitIskeleti, Iskelet } from "./components/Iskelet";
 
 // MatStudio yalnızca açan pratikte ayrı parça olarak indirilir (editör ve yorumlayıcı)
 const MatStudio = lazy(() => import("./pages/MatStudio").then((m) => ({ default: m.Sandbox })));
@@ -153,14 +153,14 @@ function PratikApp() {
         {arac && <h1 className="sr-only">{konum.at(-1)!.ad}</h1>}
         {matstudioVar && matstudioAcildi && (
           <div className="sayfa-tut" hidden={route.page !== "matstudio"}>
-            <Suspense fallback={<p className="empty">MatStudio yükleniyor…</p>}>
+            <Suspense fallback={<div className="ders-sayfa"><Iskelet satir={4} /></div>}>
               <MatStudio onStatus={setStatus} aktif={route.page === "matstudio"} />
             </Suspense>
           </div>
         )}
         {vhdlVar && simAcildi && (
           <div className="sayfa-tut" hidden={route.page !== "simulasyon"}>
-            <Suspense fallback={<p className="empty">Simülasyon alanı yükleniyor…</p>}>
+            <Suspense fallback={<div className="ders-sayfa"><Iskelet satir={4} /></div>}>
               <Simulasyon onStatus={setStatus} aktif={route.page === "simulasyon"} />
             </Suspense>
           </div>
@@ -173,17 +173,17 @@ function PratikApp() {
           </div>
         )}
         {route.page === "mesajlasma" && (OZELLIKLER.mesajlasma ? (
-          <Suspense fallback={<p className="empty">Simülatör yükleniyor…</p>}>
+          <Suspense fallback={<div className="ders-sayfa"><Iskelet satir={4} /></div>}>
             <Mesajlasma />
           </Suspense>
         ) : <p className="empty">Bu pratikte mesajlaşma simülatörü yok.</p>)}
         {route.page === "sprint" && (OZELLIKLER.sprint ? (
-          <Suspense fallback={<p className="empty">Simülatör yükleniyor…</p>}>
+          <Suspense fallback={<div className="ders-sayfa"><Iskelet satir={4} /></div>}>
             <SprintSimulatoru yukle={OZELLIKLER.sprint} />
           </Suspense>
         ) : <p className="empty">Bu pratikte Sprint simülatörü yok.</p>)}
         {route.page === "atolye" && (OZELLIKLER.atolye ? (
-          <Suspense fallback={<p className="empty">Atölye yükleniyor…</p>}>
+          <Suspense fallback={<div className="ders-sayfa"><Iskelet satir={4} /></div>}>
             <BacklogAtolyesi yukle={OZELLIKLER.atolye} />
           </Suspense>
         ) : <p className="empty">Bu pratikte Backlog Atölyesi yok.</p>)}
@@ -196,7 +196,7 @@ function PratikApp() {
           )}
           {route.page === "ders" && <Ders hafta={route.hafta} />}
           {route.page === "bilgi-notu" && (
-            <Suspense fallback={<p className="empty">Yükleniyor…</p>}>
+            <Suspense fallback={<div className="ders-sayfa"><Iskelet satir={4} /></div>}>
               <BilgiNotu />
             </Suspense>
           )}
@@ -220,12 +220,12 @@ function PratikApp() {
           {route.page === "mesajlar" && <Mesajlar id={route.id} />}
           {route.page === "yonetim" && <Yonetim bolum={route.bolum} soru={route.soru} alt={route.alt} />}
           {route.page === "sinavlar" && (
-            <Suspense fallback={<p className="empty">Yükleniyor…</p>}>
+            <Suspense fallback={<div className="ders-sayfa"><Iskelet satir={4} /></div>}>
               {route.id ? <SinavKagidi id={route.id} /> : <Sinavlar />}
             </Suspense>
           )}
           {route.page === "havuz" && (
-            <Suspense fallback={<p className="empty">Yükleniyor…</p>}>
+            <Suspense fallback={<div className="ders-sayfa"><Iskelet satir={4} /></div>}>
               <HavuzGiris kod={route.kod} />
             </Suspense>
           )}

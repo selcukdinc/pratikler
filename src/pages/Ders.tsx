@@ -8,7 +8,7 @@ import { href, tabanaEkle } from "../lib/router";
 import { Markdown, inline } from "../components/Markdown";
 import { PRATIK, uniteBul, uniteYazi as uniteNo } from "../lib/pratik";
 import { QuestionCard } from "./Questions";
-import { GitIskeleti, SoruIskeleti } from "../components/Iskelet";
+import { GitIskeleti, Iskelet, SoruIskeleti } from "../components/Iskelet";
 import { KartYigini } from "../components/KartYigini";
 import { DersSelami } from "../components/DersSelami";
 import { Serit } from "../components/Serit";
@@ -357,12 +357,12 @@ function DersSayfasi({ ders }: { ders: DersVerisi }) {
             <h2>{inline(b.baslik, true)}</h2>
             <Markdown text={b.metin} terim />
             {b.matlab && (
-              <Suspense fallback={<p className="hint">MatStudio örneği yükleniyor…</p>}>
+              <Suspense fallback={<Iskelet satir={3} />}>
                 <MiniMatlab key={`${ders.hafta}-${i}`} veri={b.matlab} />
               </Suspense>
             )}
             {b.sim && (
-              <Suspense fallback={<p className="hint">Simülasyon yükleniyor…</p>}>
+              <Suspense fallback={<Iskelet satir={3} />}>
                 <MiniSim key={`${ders.hafta}-${i}`} sim={b.sim} />
               </Suspense>
             )}

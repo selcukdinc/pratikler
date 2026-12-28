@@ -8,13 +8,14 @@ import { OZELLIKLER } from "../lib/icerik";
 import { href, tabanaEkle } from "../lib/router";
 import { Serit } from "../components/Serit";
 import { BosDurum } from "../components/BosDurum";
+import { IlerlemeIskeleti } from "../components/Iskelet";
 import { bolumId } from "../dersler/bolumBul";
 import { dersBul } from "../dersler";
 import { benzerleriAyikla } from "../../shared/benzerler";
 import type { Question, SoruDurumlari } from "../../shared/api";
 
 export function Final() {
-  const [sorular, setSorular] = useState<Question[]>([]);
+  const [sorular, setSorular] = useState<Question[] | null>(null);
   const [durumlar, setDurumlar] = useState<SoruDurumlari>({});
   const [hata, setHata] = useState<string | null>(null);
   useEffect(() => {
@@ -40,6 +41,7 @@ export function Final() {
       />
     );
   }
+  if (!sorular) return <div className="karma"><h1 className="sayfa-h1">Finale {final.konular.length} konuda hazırlan</h1><IlerlemeIskeleti satir={Math.min(5, final.konular.length)} /></div>;
 
   const cozulen = (l: Question[]) => l.filter((q) => durumlar[q.id] === "dogru").length;
   const tekil = (l: Question[]) => benzerleriAyikla(l, (id) => durumlar[id] !== undefined, PRATIK.benzerler);
