@@ -99,6 +99,8 @@ export interface PratikMeta {
   // Yazma (yaz) sorularının cevap kutusunun altında mantık ve küme sembol klavyesi
   // çıkar (Ayrık); belirtilmezse çıkmaz
   yazSembolleri?: boolean;
+  // Bütün soru kartları sıkı düzende: bilgi satırı üstte, şekil yanda, kısa şıklar ızgarada
+  sikiKart?: boolean;
   // Sekme simgesi ve menüdeki logo (public/ altındaki yol); yoksa /favicon.svg
   logo?: string;
   etiketler: EtiketTanim[];

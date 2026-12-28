@@ -34,7 +34,7 @@ interface KartOzellikleri {
   durum?: "dogru" | "yanlis";
   // Cevap kontrol edilince (karma testte puanlamak için)
   onSonuc?: (dogru: boolean) => void;
-  // Benzer sorular yığınındaki sıkı kart: bilgi satırı üstte, şekil yanda, kısa şıklar ızgarada
+  // Benzer sorular yığınındaki kart: hep sıkı düzendedir, `fark` bilgi satırının üstünde yazar
   sikisik?: { fark?: string };
 }
 
@@ -251,15 +251,17 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik }: IcOzellikler) {
       {cozumGizli ? "Çözümü göster" : "Çözümü gizle"}
     </button>
   );
-  const izgara = !sikisik ? undefined : q.type === "tf" ? sikIzgarasi(["Yanlış"]) : q.type === "mcq" ? sikIzgarasi(q.payload.choices ?? []) : undefined;
+  // Sıkı kart: bilgi satırı üstte, şekil yanda, kısa şıklar ızgarada
+  const siki = !!sikisik || !!PRATIK.sikiKart;
+  const izgara = !siki ? undefined : q.type === "tf" ? sikIzgarasi(["Yanlış"]) : q.type === "mcq" ? sikIzgarasi(q.payload.choices ?? []) : undefined;
   const sikListesi = { className: `sik-listesi${izgara ? " kisa" : ""}`, style: izgara ? ({ "--sik-en": izgara } as React.CSSProperties) : undefined };
 
   return (
-    <article className={`question${sikisik ? " sikisik" : ""}${kodlu ? " kodlu" : ""}${result ? (result.correct ? " correct" : " wrong") : ""}`} data-soru={q.id} id={`soru-${q.id}`}>
+    <article className={`question${siki ? " sikisik" : ""}${kodlu ? " kodlu" : ""}${result ? (result.correct ? " correct" : " wrong") : ""}`} data-soru={q.id} id={`soru-${q.id}`}>
       <header>
         {sikisik?.fark && <p className="q-fark"><strong>Farkı:</strong> {sikisik.fark}</p>}
         <span className="q-num">Soru {n}</span>
-        {sikisik && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
+        {siki && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
       </header>
       <SoruMetni metin={metin} />
 
@@ -374,15 +376,14 @@ function KapaliKart({ q, n, dersBagi, durum, onSonuc, sikisik }: IcOzellikler) {
               ))}
             </div>
           )
-        ) : (!sikisik || answer) && (
-          <button className="il-dugme birincil cevap-dugmesi" onClick={() => submit()} disabled={!answer || sending}>
-            {sending ? "Gönderiliyor…" : answer ? "Cevabı kontrol et"
-              : bosluklu ? (blanks.length > 1 ? "Bütün boşlukları doldur" : "Cevabını yaz") : "Bir şık seç"}
+        ) : answer && (
+          <button className="il-dugme birincil" onClick={() => submit()} disabled={sending}>
+            {sending ? "Gönderiliyor…" : "Cevabı kontrol et"}
           </button>
         )}
         {error && <span className="bad" role="alert">{error}</span>}
       </footer>
-      {!sikisik && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
+      {!siki && <Bilgi q={q} dersBagi={dersBagi} durum={durum} />}
     </article>
   );
 }

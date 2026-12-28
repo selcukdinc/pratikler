@@ -24,6 +24,15 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 92,
+    tarih: "2026-12-28",
+    baslik: "Kimya'da soru ve şıklar aynı ekranda",
+    maddeler: [
+      "Kimya'nın karma test, tekrar, soru havuzu, çıkmış sorular ve ders sayfalarında şekil sorunun yanında duruyor, kısa şıklar yan yana diziliyor; şıkları görmek için aşağı kaydırman gerekmiyor.",
+      "Bütün pratiklerde **Bir şık seç**, **Cevabını yaz** gibi basılamayan düğmeler kalktı; **Cevabı kontrol et** sen cevap verince çıkıyor.",
+    ],
+  },
+  {
     pr: 91,
     tarih: "2026-12-28",
     baslik: "Benzer soru kartları küçüldü, çözüm kapatılabiliyor",

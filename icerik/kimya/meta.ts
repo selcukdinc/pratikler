@@ -33,6 +33,7 @@ export const kimya: PratikMeta = {
   uniteKisa: "Ü",
   yayinda: true,
   latex: true,
+  sikiKart: true,
   anaSayfa: "lab",
   logo: "/logolar/kimya.svg",
   etiketler: [
