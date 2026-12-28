@@ -1,5 +1,8 @@
 // Son 12 haftanın günlük çalışma ısı haritası (İlerlemem ve Profil sayfalarında ortak).
+// Dokunmatik ve klavye erişimi: her gün hücresi odaklanabilir/tıklanabilir, seçilen günün
+// ayrıntısı alttaki canlı durum satırında gösterilir.
 
+import { useState } from "react";
 import { basamak } from "../lib/ilerleme";
 import { ALEV, KIVILCIM, PARILTI, gunSusu } from "../../shared/motivasyon";
 import type { IlerlemeAyrintisi } from "../../shared/api";
@@ -15,9 +18,15 @@ function tarihYaz(gun: string) {
   return `${g} ${AYLAR[a! - 1]} ${y}`;
 }
 
+function gunOzeti(g: Gun) {
+  return `${tarihYaz(g.gun)}: ${g.deneme ? `${g.deneme} deneme, ${g.dogru} doğru` : "deneme yok"}${SUS_ADI[gunSusu(g.dogru) ?? ""] ?? ""}`;
+}
+
 export function Takvim({ takvim }: { takvim: Gun[] }) {
+  const [secili, setSecili] = useState<Gun | null>(null);
   if (!takvim.length) return null;
   const enCok = Math.max(1, ...takvim.map((g) => g.deneme));
+  const aktifGun = takvim.filter((g) => g.deneme > 0).length;
   // Sütunlar haftalar, satırlar Pazartesi-Pazar; ilk günün haftadaki yeri kadar boşluk bırakılır
   const ilk = (new Date(`${takvim[0]!.gun}T12:00:00Z`).getUTCDay() + 6) % 7;
   const hucreler: (Gun | null)[] = [...Array(ilk).fill(null), ...takvim];
@@ -33,26 +42,36 @@ export function Takvim({ takvim }: { takvim: Gun[] }) {
 
   return (
     <figure className="takvim">
-      <div className="takvim-izgara" role="img" aria-label="Son 12 haftanın günlük deneme sayıları; ayrıntılar aşağıdaki tabloda">
-        <div className="takvim-gunler" aria-hidden="true">
-          {GUN_ADLARI.map((g, i) => <span key={i}>{g}</span>)}
-        </div>
-        {sutunlar.map((s, i) => (
-          <div className="takvim-sutun" key={i}>
-            <span className="takvim-ay" aria-hidden="true">{ayEtiketi(s, i)}</span>
-            {s.map((g, j) =>
-              g ? (
-                <span
-                  key={j}
-                  className={`takvim-hucre b${basamak(g.deneme, enCok)} ${gunSusu(g.dogru) ?? ""}`}
-                  title={`${tarihYaz(g.gun)}: ${g.deneme ? `${g.deneme} deneme, ${g.dogru} doğru` : "deneme yok"}${SUS_ADI[gunSusu(g.dogru) ?? ""] ?? ""}`}
-                />
-              ) : (
-                <span key={j} className="takvim-hucre bos" />
-              ),
-            )}
+      <div className="takvim-kaydir kaydirma-golge">
+        <div className="takvim-izgara" role="group" aria-label="Son 12 haftanın günlük deneme sayıları">
+          <div className="takvim-gunler" aria-hidden="true">
+            {GUN_ADLARI.map((g, i) => <span key={i}>{g}</span>)}
           </div>
-        ))}
+          {sutunlar.map((s, i) => (
+            <div className="takvim-sutun" key={i}>
+              <span className="takvim-ay" aria-hidden="true">{ayEtiketi(s, i)}</span>
+              {s.map((g, j) =>
+                g ? (
+                  <button
+                    key={j}
+                    type="button"
+                    className={`takvim-hucre b${basamak(g.deneme, enCok)} ${gunSusu(g.dogru) ?? ""}${secili?.gun === g.gun ? " secili" : ""}`}
+                    aria-label={gunOzeti(g)}
+                    aria-pressed={secili?.gun === g.gun}
+                    title={gunOzeti(g)}
+                    onClick={() => setSecili((eski) => (eski?.gun === g.gun ? null : g))}
+                    onFocus={() => setSecili(g)}
+                  />
+                ) : (
+                  <span key={j} className="takvim-hucre bos" aria-hidden="true" />
+                ),
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="takvim-secili" aria-live="polite">
+        {secili ? <strong>{gunOzeti(secili)}</strong> : <span className="hint">Son 12 haftada {aktifGun} aktif gün · ayrıntı için bir güne dokun ya da odaklan.</span>}
       </div>
       <figcaption className="takvim-lejant">
         Az

@@ -2953,6 +2953,19 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
 .bos-durum-metin { margin: 0; max-width: 44ch; font-size: var(--y2); color: var(--muted); line-height: 1.5; }
 .bos-durum-eylemler { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--b2); margin-top: var(--b2); }
 
+/* ---- Takvim ısı haritası etkileşim ve erişilebilirlik iyileştirmesi ---- */
+.takvim-kaydir { overflow-x: auto; padding: 2px 0 4px; }
+button.takvim-hucre {
+  border: 0; padding: 0; margin: 0; min-width: 14px; min-height: 14px;
+  cursor: pointer; appearance: none;
+}
+button.takvim-hucre.secili,
+button.takvim-hucre:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; z-index: 2; }
+.takvim-secili {
+  margin-top: var(--b2); min-height: 20px;
+  font-size: var(--y2); color: var(--text);
+}
+
 /* Tek hareket kapısı: hareketi azaltmak isteyende bütün geçişler son durumuna hemen varır.
    JS ile yürüyen efektler aynı kapıdan hareketAzaltilmis() (Daktilo.tsx) ile geçer. Bu blok
    dosyanın sonunda kalır. */
