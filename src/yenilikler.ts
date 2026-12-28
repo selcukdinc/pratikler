@@ -24,6 +24,17 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 90,
+    tarih: "2026-12-28",
+    baslik: "Kimya derslerinde benzer sorular üst üste",
+    maddeler: [
+      "Kimya derslerindeki **Kendini dene** kartlarında **Benzerini çöz** düğmesi var: aynı mantıktaki sıradaki soru, çözdüğün kartın üstüne biner. Yanlış yaptıysan konuyu oturtursun, doğru yaptıysan o soruda olmayan bir tuzağı görürsün.",
+      "Her benzer sorunun başında öncekinden **farkı** yazar. Alttaki kartlar ince birer basamak olarak görünür; basınca o karta ve cevabına dönersin.",
+      "\"Şekildeki bileşiğin kapalı formülü nedir?\" sorularının çözümü baştan yazıldı: karbon, halka ve ikili bağ şekilden nasıl okunur, ilk H sayısı nereden gelir, neden çıkarılır. Çizimde her karbonun taşıdığı H da yazılı.",
+      "Kimya'daki hesaplı ve adlandırmalı soruların kısa çözümleri adım adım açıldı; tuzaklı 12 yeni soru eklendi.",
+    ],
+  },
+  {
     pr: 89,
     tarih: "2026-12-28",
     baslik: "Kimya finali ve Tıp Elektroniği'nin EKG haftaları",

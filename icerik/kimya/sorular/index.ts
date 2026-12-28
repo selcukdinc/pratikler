@@ -3,6 +3,7 @@ import { vize2024 } from "./cikmis-vize-2024.ts";
 import { vizeDerleme } from "./cikmis-vize-derleme.ts";
 import { final2025 } from "./cikmis-final-2025.ts";
 import { final2025Turetilmis } from "./final-2025-turetilmis.ts";
+import { benzer } from "./benzer.ts";
 import { unite1 } from "./unite-1.ts";
 import { unite2 } from "./unite-2.ts";
 import { unite3 } from "./unite-3.ts";
@@ -42,6 +43,6 @@ export const finalKavramlari = new Set([
 ]);
 
 // Türetilmiş soruların yedek olanları havuzda görünmez, tekrarda gelir
-export const sorular: Soru[] = [...vize2024, ...vizeDerleme, ...final2025, ...unite1, ...unite2, ...unite3, ...unite4, ...final2025Turetilmis].map((s) =>
+export const sorular: Soru[] = [...vize2024, ...vizeDerleme, ...final2025, ...unite1, ...unite2, ...unite3, ...unite4, ...final2025Turetilmis, ...benzer].map((s) =>
   finalKavramlari.has(s.kavram) ? { ...s, etiketler: [...s.etiketler, "final"] } : s,
 );

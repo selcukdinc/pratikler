@@ -47,6 +47,24 @@ describe.each(PRATIKLER)("istemci içeriği: %s", (id, icerik) => {
     }
   });
 
+  it("benzer sorular havuzda, aynı ünitede ve derste başka yerde geçmiyor", () => {
+    const benzer = icerik.benzerSorular ?? {};
+    const ustler = new Set(dersler.flatMap((d) => d.bolumler.flatMap((b) => b.dene ?? [])));
+    const goruldu = new Set([...ustler, ...dersler.flatMap((d) => d.test)]);
+    for (const [ust, liste] of Object.entries(benzer)) {
+      expect(ustler.has(ust), `${ust} bir "Kendini dene" sorusu değil`).toBe(true);
+      expect(liste.length, ust).toBeGreaterThan(0);
+      for (const { id: sid } of liste) {
+        const s = kimlikler.get(sid);
+        expect(s, sid).toBeDefined();
+        expect(s!.yedek ?? false, sid).toBe(false);
+        expect(s!.hafta, sid).toBe(kimlikler.get(ust)!.hafta);
+        expect(goruldu.has(sid), `${sid} iki kez`).toBe(false);
+        goruldu.add(sid);
+      }
+    }
+  });
+
   it("üniteler sıralı ve tekil; vize üniteleri finalden önce", () => {
     const no = dersler.map((d) => d.hafta);
     expect(no).toEqual([...new Set(no)].sort((a, b) => a - b));

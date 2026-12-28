@@ -1,13 +1,32 @@
 // Molekül şekilleri sorudaki formülle, Final sayfası soru etiketleriyle tutarlı mı
 import { describe, expect, it } from "vitest";
+import { BENZER } from "./istemci/benzer";
 import { FINAL } from "./istemci/final";
-import { kapaliFormul } from "./istemci/gorseller/molekul";
-import { MOLEKULLER } from "./istemci/gorseller/sorular";
+import { halkalar, kapaliFormul } from "./istemci/gorseller/molekul";
+import { COZUM_MOLEKULLERI, MOLEKULLER } from "./istemci/gorseller/sorular";
 import icerik from "./istemci/index";
 import { finalKavramlari, sorular } from "./sorular";
 
 it.each(Object.entries(MOLEKULLER))("%s şeklinin kapalı formülü", (_, { m, formul }) => {
   expect(kapaliFormul(m)).toBe(formul);
+});
+
+const simge = (f: string) => f.replace(/\d/g, (r) => "₀₁₂₃₄₅₆₇₈₉"[Number(r)]!);
+
+// Çözümün hesapladığı formül, çözüm çiziminin gösterdiği molekülden sayılanla aynı mı
+it("adım adım H çözümleri çizimle tutarlı", () => {
+  const cozumler = sorular.filter((s) => /G-S18-2\d/.test(s.aciklama));
+  expect(cozumler).toHaveLength(Object.keys(COZUM_MOLEKULLERI).length);
+  for (const s of cozumler) {
+    const m = COZUM_MOLEKULLERI[s.aciklama.match(/G-S18-2\d/)![0]]!;
+    expect(s.aciklama, s.id).toContain(`→ **${simge(kapaliFormul(m))}**`);
+    expect(s.aciklama, s.id).toContain(`**${halkalar(m).length} halka**`);
+    expect(s.aciklama, s.id).toContain(`**${m.baglar.filter(([, , d]) => d === 2).length} ikili bağ**`);
+  }
+});
+
+it("derslerdeki her Kendini dene sorusunun benzeri var", () => {
+  for (const id of icerik.dersler!.flatMap((d) => d.bolumler.flatMap((b) => b.dene ?? []))) expect(BENZER[id], id).toBeDefined();
 });
 
 describe("2025 finali", () => {

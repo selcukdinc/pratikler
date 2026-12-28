@@ -9,6 +9,7 @@ import { Markdown, inline } from "../components/Markdown";
 import { PRATIK, uniteBul, uniteYazi as uniteNo } from "../lib/pratik";
 import { QuestionCard } from "./Questions";
 import { GitIskeleti, SoruIskeleti } from "../components/Iskelet";
+import { KartYigini } from "../components/KartYigini";
 import { DersSelami } from "../components/DersSelami";
 import { Serit } from "../components/Serit";
 import { bolumId } from "../dersler/bolumBul";
@@ -212,9 +213,15 @@ function KendiniDene({ ids, sorular, durumlar }: { ids: string[]; sorular: SoruD
   return (
     <div className="kendini-dene">
       <h3>Kendini dene</h3>
-      {liste.map((q, i) => (
-        <QuestionCard key={q.id} q={q} n={i + 1} dersBagi={false} durum={durumlar[q.id]} />
-      ))}
+      {liste.map((q, i) => {
+        const benzer = (OZELLIKLER.benzerSorular[q.id] ?? []).flatMap(({ id, fark }) => {
+          const b = sorular.get(id);
+          return b ? [{ q: b, fark }] : [];
+        });
+        return benzer.length
+          ? <KartYigini key={q.id} kartlar={[{ q }, ...benzer]} n={i + 1} durumlar={durumlar} />
+          : <QuestionCard key={q.id} q={q} n={i + 1} dersBagi={false} durum={durumlar[q.id]} />;
+      })}
     </div>
   );
 }

@@ -28,7 +28,8 @@ const KodSorusu = lazy(() => import("../components/KodSorusu").then((m) => ({ de
 // durum: kişinin bu soruyu daha önce (havuzda, derste ya da tekrarda) çözüp çözmediği
 interface KartOzellikleri {
   q: Question;
-  n: number;
+  // Yığındaki benzer sorular "2.1" gibi numaralanır
+  n: number | string;
   dersBagi?: boolean;
   durum?: "dogru" | "yanlis";
   // Cevap kontrol edilince (karma testte puanlamak için)
