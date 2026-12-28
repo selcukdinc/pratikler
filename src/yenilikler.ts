@@ -24,6 +24,16 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 93,
+    tarih: "2026-12-28",
+    baslik: "Kimya 18. ünite: bileşik adları artık baştan anlatılıyor",
+    maddeler: [
+      "**Siklo**, **-an**, **-en**, **-in**, **metil**, **-diol** gibi ad parçalarının ne dediği dersin en başında, örnek tablosuyla anlatılıyor. Halka ve ikili bağın neden H eksilttiği de yazıyor.",
+      "Fonksiyonel gruplarda adların sonları, aromatiklikte **π elektronu**, **p orbitali** ve **konjuge** sözcükleri açıklandı.",
+      "Siklohekzan sorusunun çözümü önce adı okuyor, sonra H sayıyor.",
+    ],
+  },
+  {
     pr: 92,
     tarih: "2026-12-28",
     baslik: "Kimya'da soru ve şıklar aynı ekranda, bütün sitede hızlı geçiş",
