@@ -19,7 +19,7 @@ export const tipElektronigi: PratikMeta = {
   kaynakAciklamasi:
     "Sorular dersin kendi notlarına ve kaynakçasındaki iki kitaba dayanır; her soru etiketlidir:\n" +
     "- **Çözümlü örnek**: Sunumlardaki çözümlü sorular ve sınıf uygulamaları, sunumdaki metniyle. Önce kendi çözümünü yazar, sonra adım adım çözümle karşılaştırırsın. Sunumda çözümü olmayanlarda çözüm bizimdir ve bu belirtilir.\n" +
-    "- **Ders notu**: Tıp Elektroniği ders notlarındaki (Doç. Dr. Güzin Özmen) bilgiden kendi cümlelerimizle yazılan sorular. Sayısal değerler notlardaki gibidir.\n" +
+    "- **Ders notu**: Tıp Elektroniği ders notlarındaki (Doç. Dr. Güzin Özmen) ve final çalışma notundaki bilgiden kendi cümlelerimizle yazılan sorular. Sayısal değerler notlardaki gibidir.\n" +
     "- **Kitap**: J. L. Semmlow, *Biosignal and Biomedical Image Processing* ve A. Subasi, *Practical Guide for Biomedical Signals Analysis Using Machine Learning Techniques* kitaplarının ilgili bölümlerinden türetilen, notları tamamlayan sorular.\n\n" +
     "Notlarda iki farklı hafta aynı büyüklük için farklı aralık verdiğinde (ör. EEG genliği) soru hangi haftanın notuna dayandığını söyler.",
   tanitim: {
@@ -40,7 +40,7 @@ export const tipElektronigi: PratikMeta = {
   logo: "/logolar/tip-elektronigi.svg",
   etiketler: [
     { id: "cozumlu", ad: "Çözümlü örnek", renk: "cikmis", gercek: true, hazirTest: true, aciklama: "Sunumlardaki çözümlü sorular ve sınıf uygulamaları, sunumdaki metniyle" },
-    { id: "ders", ad: "Ders notu", renk: "ders", aciklama: "Tıp Elektroniği ders notlarındaki bilgiden türetilmiş soru" },
+    { id: "ders", ad: "Ders notu", renk: "ders", aciklama: "Tıp Elektroniği ders notlarındaki ya da final çalışma notundaki bilgiden türetilmiş soru" },
     { id: "kitap", ad: "Kitap", renk: "kitap", aciklama: "Dersin kaynak kitaplarından (Semmlow, Subasi) türetilmiş soru" },
   ],
   uniteler: [
@@ -87,6 +87,7 @@ export const tipElektronigi: PratikMeta = {
     "u3-sicaklik": { ad: "Sıcaklık sensörleri: termistör ve RTD" },
     "u3-piezo": { ad: "Piezoelektrik sensörler" },
     "u3-kapasitif": { ad: "Kapasitif sensörler" },
+    "u3-kimyasal": { ad: "Elektrokimyasal biyosensörler" },
     "u3-optik": { ad: "Optik sensörler: PPG ve pulse oksimetre" },
     "u3-secim": { ad: "Sensör seçimi, hata kaynakları ve giyilebilir sensörler" },
 

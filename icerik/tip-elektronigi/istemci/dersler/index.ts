@@ -52,6 +52,7 @@ export const KAVRAM_BOLUMU: Record<number, Record<string, number>> = {
     "u3-sicaklik": 2,
     "u3-piezo": 2,
     "u3-kapasitif": 2,
+    "u3-kimyasal": 2,
     "u3-optik": 3,
     "u3-secim": 3,
   },

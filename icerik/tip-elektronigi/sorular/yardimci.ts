@@ -16,6 +16,12 @@ export function ders(unite: number, kavram: string, liste: TuretilmisGovde[]): S
     .map((s) => ({ ...s, etiketler: ["ders"] }));
 }
 
+// Final çalışma notundaki bilgiden türetilir; bolum notun bölüm numarasıdır
+export function finalNotu(unite: number, kavram: string, bolum: string, liste: TuretilmisGovde[]): Soru[] {
+  return turet(unite, `te-u${unite}`, kavram, liste, `Final çalışma notu, bölüm ${bolum} · ${kavramAdi(kavram)}`)
+    .map((s) => ({ ...s, etiketler: ["ders"] }));
+}
+
 // Çözümlü soru: öğrenci kendi çözümünü yazar, sunumun adım adım çözümüyle karşılaştırır
 type CozumluGovde = Pick<Extract<SinavGovde, { tip: "yaz" }>, "id" | "kavram" | "zorluk" | "soru" | "aciklama">;
 export function cozumlu(unite: number, yer: string, liste: CozumluGovde[]): Soru[] {

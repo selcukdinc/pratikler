@@ -20,6 +20,7 @@ $$V_{\\text{giriş}} = V_s \\frac{R_{in}}{Z_e + R_{in}}, \\qquad \\varepsilon = 
 
 Hatanın $\\varepsilon_{\\max}$ sınırını aşmaması için $R_{in} \\ge Z_e (1/\\varepsilon_{\\max} - 1)$ gerekir (ör. %1 hata için $R_{in} \\ge 99\\,Z_e$). Payda $Z_e$'yi de içerdiğinden $R_{in}$ 10 katına çıktığında hata tam 10 kat değil, $R_{in} \\gg Z_e$ oldukça 10'a yaklaşan oranda azalır. İletken jel kurudukça $Z_e$ hızla büyüdüğü için tasarımda geniş pay bırakılır:
 - **Tipik hedefler:** **EKG** için $R_{in} \\ge 10\\text{ M}\\Omega$, **EEG** için $R_{in} \\ge 100\\text{ M}\\Omega$ (JFET/CMOS girişli op-amp veya bootstrap devresiyle sağlanır).
+- **10 MΩ mu, 100 MΩ mu?** İkisi farklı şeydir. $Z_e = 50\\text{ k}\\Omega$ olan bir EEG kaydında hatanın %0,5'i geçmemesi için hesaplanan **en küçük** değer $R_{in} > 9950\\text{ k}\\Omega \\approx 10\\text{ M}\\Omega$'dur. 100 MΩ ise elektrot kuruyup $Z_e$ büyüdüğünde de yetecek **tasarım hedefidir**. Soruda sayılar verilmişse hesapla.
 
 **Elektrot empedans dengesizliği.** Şebeke hatları vücuda kapasitif kuplajla ortak mod akımı ($I_{cm}$) indükler. İki elektrotun empedansları farklıysa ($Z_{e1} \\ne Z_{e2}$), her elektrotta farklı parazit gerilimleri ($V_1 = I_{cm} Z_{e1}$, $V_2 = I_{cm} Z_{e2}$) oluşur ve girişte **diferansiyel bir hata** doğar:
 
@@ -58,6 +59,8 @@ $$V_{d,\\text{eşd}} = \\frac{A_{cm} V_{cm}}{A_d} = \\frac{V_{cm}}{\\text{CMRR}_
 
 Standart hedefler **EKG için $\\ge 80\\text{ dB}$**, çok daha küçük sinyalli **EEG için $\\ge 100\\text{ dB}$**'dir. Op-amp açık çevrim kazancının yüksek frekansta düşmesi ve parazitik kapasiteler nedeniyle **CMRR frekansla düşer** (ör. 100 dB'den 80 dB'e inerse çıkış hatası 10 kat büyür).
 
+**EEG'de ne kadar CMRR gerekir?** 50 $\\mu$V'luk EEG'de $V_{cm} = 1{,}5\\text{ V}$ olsun ve 50 Hz kalıntısının EEG'nin %1'ini geçmesi istenmesin. İzin verilen girişe indirgenmiş hata $0{,}5\\ \\mu\\text{V}$, gereken oran $1{,}5\\text{ V} / 0{,}5\\ \\mu\\text{V} = 3 \\times 10^6$, yani yaklaşık **130 dB**'dir. DRL bu yüzden önemlidir: $V_{cm}$ küçülürse gereken CMRR de düşer. $A_{cm}$'yi bulmak için CMRR tek başına yetmez, $A_d$ de bilinmelidir.
+
 **Efektif CMRR ve DRL devresi.** Elektrot empedans dengesizliği girişte $V_{d,\\text{hata}}$ oluşturduğunda toplam sistemin dışarıdan görünen **efektif CMRR**'si $\\text{CMRR}_{\\text{ef}} = 20\\log_{10}(V_{cm} / V_{d,\\text{hata}})$ ile sınırlanır; INA'nın kendi CMRR'si ne kadar yüksek olursa olsun sistem bu sınırı aşamaz. **DRL (sağ bacak sürücü)** devresi ise $(V_1 + V_2)/2$ ortak mod gerilimini algılar, tersleyip akım sınırlamasından geçirerek vücuda geri sürer; böylece $V_{cm}$'yi kaynağında azaltır (hasta akımı ve çevrim kararlılığı birlikte denetlenir).
 
 > **Çözümlü örnek:** $A_d = 1000$, $\\text{CMRR} = 80\\text{ dB}$ ve $V_{cm} = 20\\text{ mV}$ iken çıkıştaki ortak mod hatası ve girişe indirgenmiş hata nedir?
@@ -86,6 +89,15 @@ Burada $V_{\\text{REF}}$ çıkışın etrafında salınacağı referans gerilimi
 - **AD620:** $G = 1 + \\dfrac{49{,}4\\text{ k}\\Omega}{R_G}$ (aynı $R_G$'de kazanç INA128'e göre biraz daha küçüktür)
 
 $R_G$ hesaplanırken $G$'den 1 çıkarılır ($R_G = 2R / (G - 1)$). Pratikte E12/E24 gibi standart direnç dizilerinden değer seçildiği için **seçilen standart direncin verdiği gerçek kazanç** her zaman yeniden hesaplanmalıdır.
+
+**24 Ω mu, 27 Ω mu?** 1 mV tepeyi ±2 V'luk ADC'ye taşımak için $G = 2000$ ve $R_G = 50\\,000/1999 \\approx 25{,}01\\ \\Omega$ gerekir. E24'te iki komşu değer vardır:
+
+| $R_G$ | Gerçek kazanç | Sapma | 1 mV için çıkış |
+|---|---|---|---|
+| 24 Ω | 2084 | +%4,2 | 2,084 V: **±2 V aşılır** |
+| 27 Ω | 1853 | −%7,4 | 1,853 V: sınır içinde |
+
+24 Ω hedefe daha yakındır ama tepeyi kırpar; bu yüzden **27 Ω** seçilir.
 
 **DC ofset, doyum ve kazanç yerleşimi.** Elektrot yarı hücre potansiyellerinin farkı, 1 mV'luk EKG'nin altına 100–200 mV'luk **diferansiyel DC ofset** ekleyebilir. Buna doğrudan $G = 1000$ uygulanırsa çıkış $(100 + 1)\\text{ mV} \\times 1000 = 101\\text{ V}$ olmak ister, besleme tavanına çarpıp **doyuma** girer ve EKG kırpılır.
 
@@ -122,6 +134,10 @@ $$f_c = \\frac{1}{2\\pi RC}$$
 
 - **LPF'de** $H(jf) = 1 / (1 + jf/f_c)$: tam $f = f_c$'de genlik $|H| = 1/\\sqrt{2} \\approx 0{,}707$ (**$-3\\text{ dB}$**), faz **$-45^\\circ$**'dir. $f \\gg f_c$ için eğim **$-20\\text{ dB/dekad}$** (her 10 kat frekansta 20 dB düşüş; 100 katta 2 dekad = 40 dB) ve faz $-90^\\circ$'ye yaklaşır.
 - **HPF'de** genlik yanıtı $|H(f)| = \\dfrac{f/f_c}{\\sqrt{1 + (f/f_c)^2}}$ olur. Örneğin tanısal EKG için $f_c = 0{,}048\\text{ Hz}$ seçildiğinde $0{,}2\\text{ Hz}$'lik solunum artefaktında $f/f_c \\approx 4{,}15 \\Rightarrow |H| \\approx 0{,}972$ çıkar; yani solunumun %97'si geçer. Ancak $f_c$'yi yükseltmek yavaş değişen ST bölümünü bozabilir.
+
+**Bant geçiren filtre (BPF).** Bir HPF ile bir LPF **seri** bağlanınca iki kesim frekansının arası geçer; tanısal EKG'de $0{,}05\\text{ Hz}$ HPF ve $150\\text{ Hz}$ LPF kullanılır. Bu LPF **50 Hz'i bastırmaz**: 50 Hz geçirme bandının içindedir ve yaklaşık %95'i geçer. Şebeke girişimi için çentik filtre ve DRL gerekir.
+
+**Analog mu, dijital mi?** Analog filtre ADC'den **önce** çalışır ve aliasing'i önleyen odur; değiştirmek için devreyi değiştirmek gerekir ve fazı bozar. Dijital filtre ADC'den **sonra** çalışır, yazılımla değiştirilir; **FIR** yapısı **tam doğrusal faz** verebilir, yani bütün frekansları aynı süre geciktirip dalga biçimini korur.
 
 **Çentik (notch) filtre.** $f_0$ (ör. $50\\text{ Hz}$) merkezli dar bir bandı bastırır; keskinliği **kalite faktörü $Q$** ile ölçülür ve $-3\\text{ dB}$ bant genişliği:
 
@@ -192,5 +208,8 @@ Yalnız veri hattına dijital izolatör/optokuplör koymak tek başına yetmez; 
     "te-u4-rc-kesim",
     "te-u4-alias-80",
     "te-u4-izolasyon-ref",
+    "te-u4-f-ina-e24",
+    "te-u4-f-cmrr-eeg",
+    "te-u4-f-lpf50",
   ],
 };

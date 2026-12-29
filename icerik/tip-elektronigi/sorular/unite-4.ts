@@ -55,7 +55,7 @@ export const unite4: Soru[] = [
       id: "te-u4-yukleme-hedef", tip: "mcq", zorluk: 1,
       soru: "Ders notuna göre kuvvetlendirici giriş empedansı için tipik hedefler hangisidir?",
       secenekler: ["EKG ≥ 10 MΩ, EEG ≥ 100 MΩ", "EKG ≥ 100 MΩ, EEG ≥ 10 MΩ", "EKG ≥ 10 kΩ, EEG ≥ 100 kΩ", "EKG ≥ 1 MΩ, EEG ≥ 1 MΩ"], dogru: 0,
-      aciklama: "EEG işareti EKG'den çok daha küçüktür ve elektrot empedansı yüksek olabilir; bu yüzden hedef 10 kat daha yüksektir.",
+      aciklama: "EEG işareti EKG'den çok daha küçüktür ve elektrot empedansı yüksek olabilir; bu yüzden hedef 10 kat daha yüksektir. Bu, genel tasarım hedefidir; Ze = 50 kΩ ve %0,5 hata gibi sayılar verildiğinde hesaplanan alt sınır yaklaşık 10 MΩ çıkar.",
     },
     {
       id: "te-u4-yukleme-ters", tip: "tf", zorluk: 2,

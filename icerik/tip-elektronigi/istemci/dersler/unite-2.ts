@@ -111,6 +111,8 @@ R tepeleri bulunduktan sonra ardışık RR aralıklarındaki doğal değişimden
 - **Yüzey (sEMG) elektrotları:** Genellikle **Ag/AgCl** malzemeden disk ya da çubuk biçiminde yapılır; girişimsizdir, hastayı **daha az rahatsız eder** ve geniş kas aktivitesini ölçer.
 - **İğne (ve tel) elektrotlar:** Kas içine batırılır; derin kasları ve tekil motor birimleri incelemeye olanak verir ancak hastaya rahatsızlık verir.
 
+**Kullanım alanları.** EMG kasın kasılmasıyla büyüdüğü için **protez kontrolünde** ve **rehabilitasyon robotlarında** denetim sinyali olarak kullanılır.
+
 **Örnekleme hızı.** Nyquist ölçütü gereği EMG kaydında örnekleme frekansı, kullanılan bant geçiren filtrenin üst kesim frekansının **en az iki katı** olmalıdır ($f_s \\ge 2 f_{\\text{üst}}$).
 
 > **Çözümlü örnek:** Bir EMG kaydında $10\\text{–}350\\text{ Hz}$ bant geçiren filtre kullanılıyor. Aliasing olmadan örnekleme yapmak için en düşük örnekleme hızı kaç Hz olmalıdır?
@@ -135,5 +137,6 @@ R tepeleri bulunduktan sonra ardışık RR aralıklarındaki doğal değişimden
     "te-u2-eeg-empedans",
     "te-u2-beta",
     "te-u2-emg-ozellik",
+    "te-u2-f-protez",
   ],
 };
