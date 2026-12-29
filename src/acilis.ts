@@ -56,12 +56,13 @@ const SIMGELER: Record<string, string[]> = {
   "sinif6-turkce": ["ç", "ğ", "ı", ",", "?"],
   vlsi: ["W/L", "nMOS", "λ"],
   ysa: ["w", "b", "σ", "∑"],
+  kalite: ["PUKÖ", "ISO", "5S"],
 };
 
 const KATALOG_LOGOLAR = [
   "agile", "armoni", "aydinlatma", "ayrik", "backlog", "biyomedikal", "dsp",
   "enerji-dagitimi", "fizik", "fpga", "girisimcilik", "git", "is-ingilizcesi",
-  "isletme", "kimya", "programlama", "sifreleme", "sinif6-turkce",
+  "isletme", "kalite", "kimya", "programlama", "sifreleme", "sinif6-turkce",
   "tip-elektronigi", "vlsi", "ysa",
 ];
 
