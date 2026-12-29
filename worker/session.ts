@@ -1,5 +1,7 @@
 // Oturum: tek bir zorunlu, HttpOnly çerez. Takip ya da analitik çerezi yok.
 
+import { PRATIKLER } from "../icerik/index";
+import { favoriDuzelt } from "../shared/favori";
 import type { Context } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Me } from "../shared/api";
@@ -49,7 +51,7 @@ function randomToken(): string {
 
 const ME_SQL = `SELECT u.id, u.kind, u.display_name, u.username, u.email, u.avatar, u.avatar_bg, u.role,
                        u.public_profile, u.username_changed_at, u.notify_email, u.muted_until, u.gunluk_hedef, u.gunluk_hedefler,
-                       u.yazi_olcek, u.gunluk_tekrar, u.yenilik_goruldu,
+                       u.yazi_olcek, u.gunluk_tekrar, u.yenilik_goruldu, u.favoriler,
                        (SELECT group_concat(practice_id) FROM akademisyen_alanlari aa WHERE aa.user_id = u.id) AS alanlar
                 FROM users u`;
 
@@ -58,7 +60,7 @@ type MeRow = {
   email: string | null; avatar: string | null; avatar_bg: string | null; role: string;
   public_profile: number; username_changed_at: number | null; notify_email: number; muted_until: number | null;
   gunluk_hedef: number; gunluk_hedefler: string | null; yazi_olcek: number | null; gunluk_tekrar: number | null;
-  alanlar: string | null; yenilik_goruldu: number | null;
+  alanlar: string | null; yenilik_goruldu: number | null; favoriler: string | null;
 };
 
 // Günlük hedef pratik başınadır: gunluk_hedefler {"<pratik>": n}; bir pratikte
@@ -70,6 +72,16 @@ export function pratikHedefi(r: { gunluk_hedef: number; gunluk_hedefler: string 
     return typeof n === "number" ? n : r.gunluk_hedef;
   } catch {
     return r.gunluk_hedef;
+  }
+}
+
+const yayinda = (id: string) => PRATIKLER.some((p) => p.id === id && p.yayinda);
+export const favoriDenetle = (v: unknown) => favoriDuzelt(v, yayinda);
+function favorileriOku(kayit: string | null) {
+  try {
+    return favoriDenetle(JSON.parse(kayit ?? "null"));
+  } catch {
+    return favoriDenetle(null);
   }
 }
 
@@ -91,6 +103,7 @@ const meFromRow = (r: MeRow, pratik?: string | null): Me => ({
   gunlukTekrar: r.gunluk_tekrar,
   alanlar: r.alanlar ? r.alanlar.split(",").sort() : [],
   yenilikGoruldu: r.yenilik_goruldu,
+  favoriler: favorileriOku(r.favoriler),
 });
 
 export async function loadUser(db: D1Database, id: string, pratik?: string | null): Promise<Me | null> {

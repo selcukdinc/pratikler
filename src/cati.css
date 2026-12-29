@@ -272,6 +272,42 @@
 .devam-birincil .il-dugme { margin-left: auto; flex: none; }
 .devam-tekrar { align-self: flex-start; margin-top: 4px; padding: 0 6px; font-size: 0.88rem; font-weight: 600; background: linear-gradient(transparent 50%, var(--c-fosfor) 50%); }
 
+/* Favoriler: iğne ve tutamaç kartın sağında üst üste durur */
+.favoriler { margin: 0 0 22px; border-radius: var(--k2); }
+.favori-ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-bottom: 6px; }
+.favori-ust h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.favori-gizle { min-height: 44px; padding: 0; background: none; border: 0; font: inherit; font-weight: 600; color: var(--c-bag); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.favori-bos { margin: 0; padding: 14px 16px; border: 1.5px dashed var(--c-cizgi); border-radius: var(--k2); color: var(--c-soluk); }
+.favori-hata { margin: 10px 0 0; color: var(--error); }
+.favoriler.birakilabilir { outline: 1.5px dashed var(--c-cizgi); outline-offset: 8px; }
+.favoriler.birakilabilir.ustunde { outline-color: var(--c-murekkep); }
+.kisisel, .sabitlenir { position: relative; }
+.kisisel > a:first-child { height: auto; min-height: 88px; }
+.kisisel:has(.kart-dugmeleri) > a:first-child, .sabitlenir > a { padding-right: 52px; }
+.devam-liste .kisisel > .devam-tekrar {
+  display: inline-block; height: auto; margin: -10px 0 16px 60px; padding: 0 6px; border-radius: 0;
+  background: linear-gradient(transparent 50%, var(--c-fosfor) 50%);
+}
+.kisisel > .devam-tekrar:hover { text-decoration: underline; text-underline-offset: 3px; }
+.kart-dugmeleri { display: flex; flex-direction: column; }
+.kisisel > .kart-dugmeleri { position: absolute; top: 8px; right: -6px; }
+.sabitlenir > .sabitle { position: absolute; top: 8px; right: -6px; }
+.sabitle, .tutamac { display: grid; place-items: center; width: 44px; height: 40px; padding: 0; background: none; border: 0; border-radius: 6px; color: var(--c-soluk); cursor: pointer; }
+.sabitle:hover, .tutamac:hover { color: var(--c-murekkep); background: color-mix(in srgb, var(--c-murekkep) 8%, transparent); }
+.sabitle[aria-pressed="true"], .tutamac[aria-pressed="true"] { color: var(--c-murekkep); }
+.tutamac { cursor: grab; touch-action: none; }
+.tutamac:active { cursor: grabbing; }
+.tasinan > :not(.kart-dugmeleri) { opacity: 0.4; }
+.birak-once::before, .birak-sonra::after { content: ""; position: absolute; top: 8px; bottom: 8px; width: 4px; border-radius: 2px; background: var(--c-murekkep); }
+.birak-once::before { left: -18px; }
+.birak-sonra::after { right: -18px; }
+.tasima-onizleme {
+  position: fixed; z-index: 50; display: flex; align-items: center; gap: 12px; max-width: 300px; padding: 10px 16px 10px 10px;
+  translate: calc(-100% + 20px) -50%; pointer-events: none;
+  background: var(--c-kagit); border: 1.5px solid var(--c-murekkep); border-radius: var(--k2); box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+}
+.tasima-onizleme strong { font-family: var(--c-serif); font-size: 1.1rem; font-weight: 600; }
+
 /* Kademe sayfasında tek ders varsa tam genişlik kart + birincil Çöz düğmesi */
 .kademe-tek {
   display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px;
@@ -299,6 +335,9 @@
 @media (max-width: 680px) {
   .katalog { padding: 0 16px 40px; }
   .raf-liste, .devam-liste { grid-template-columns: 1fr; }
+  .birak-once::before, .birak-sonra::after { left: 0; right: 0; width: auto; height: 4px; top: auto; bottom: auto; }
+  .birak-once::before { top: -2px; }
+  .birak-sonra::after { bottom: -2px; }
   .vitrin-kart { padding: 20px 18px; box-shadow: 5px 5px 0 -1px var(--c-zemin), 5px 5px 0 0 var(--c-cizgi); }
   .vitrin-soru { font-size: 1.15rem; }
   .vitrin-dosyalar { margin-left: 0; }

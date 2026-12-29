@@ -24,6 +24,17 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 98,
+    tarih: "2026-12-29",
+    baslik: "Favori derslerini kendin diz",
+    maddeler: [
+      "Giriş yaptıysan ana sayfada bir dersin iğnesine basıp onu **Favorilerim**'e sabitleyebilirsin.",
+      "Favorilerini noktalı tutamacından tutup istediğin sıraya sürüklersin. Klavyede tutamaca gelip boşluk, ok tuşları ve yine boşluk aynı işi görür.",
+      "\"Diğer dersleri gizle\" dersen ana sayfada yalnızca favorilerin kalır; arama yine bütün dersleri bulur.",
+      "Seçimlerin hesabında durur, her cihazda aynı görünür.",
+    ],
+  },
+  {
     pr: 97,
     tarih: "2026-12-29",
     baslik: "Tıp Elektroniği final notuna göre tamamlandı",
