@@ -12,6 +12,7 @@ import { useOturum } from "../lib/oturum";
 import { Daktilo, hareketAzaltilmis, useDaktilo } from "../components/Daktilo";
 import { KartIskeleti } from "../components/Iskelet";
 import { Sayac } from "../components/Sayilar";
+import { SabitleDugmesi, Tutamac, useFavoriler, useTasima } from "../components/Favoriler";
 import { KITLELER, Vitrin } from "../components/Vitrin";
 import { dersAra, vurguParcalari } from "../lib/ders-arama";
 import "../cati.css";
@@ -27,6 +28,8 @@ function KartLogosu({ id }: { id: string }) {
 
 const tarih = (ms: number) => new Date(ms).toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
 const sayi = (n: number) => n.toLocaleString("tr-TR");
+const ilerlemeMetni = (r: PratikIlerlemesi) =>
+  `${r.denenen} soru denedin, %${r.denenen ? Math.round((100 * r.dogru) / r.denenen) : 0} doğru. Son çalışma ${tarih(r.son)}.`;
 
 // Sorguyla eşleşen harfleri fosforlu kalemle işaretler
 function Vurgulu({ metin, sorgu }: { metin: string; sorgu: string }) {
@@ -175,7 +178,7 @@ function useAramaOrnekleri(aktif: boolean): { metin: string; gorunur: boolean } 
 }
 
 export function Katalog() {
-  const { me } = useOturum();
+  const { me, yuklendi } = useOturum();
   const [liste, setListe] = useState<KatalogPratik[] | null>(null);
   const [ilerleme, setIlerleme] = useState<PratikIlerlemesi[]>([]);
   const [sorgu, setSorgu] = useState("");
@@ -210,8 +213,30 @@ export function Katalog() {
     ? dersAra(hepsi.map((p) => ({ ...p, digerAdlar: meta(p.id).digerAdlar, uniteler: meta(p.id).uniteler.map((u) => u.baslik) })), sorgu)
     : [];
 
+  // Favoriler yalnızca hesapta tutulur; girişsiz ziyaretçide düğmeler çıkmaz
+  const { acik, favoriler: { sabit, gizli: gizliSecili }, degistir, hata } = useFavoriler();
+  // Favori kalmayınca gizleme de anlamsızdır, sayfa boş kalmasın
+  const gizli = gizliSecili && sabit.length > 0;
+  const { alan, tasima, duyuru, tutamac, cizgi } = useTasima({
+    liste: sabit, ad: (id) => meta(id).ad, birak: (yeni) => degistir({ sabit: yeni, gizli }),
+  });
+  const sabitle = (id: string) => {
+    degistir({ sabit: sabit.includes(id) ? sabit.filter((x) => x !== id) : [...sabit, id], gizli });
+    // Kart bölüm değiştirince odak kaybolmasın
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) document.querySelector<HTMLElement>(`[data-ders="${id}"] .sabitle`)?.focus({ preventScroll: true });
+    });
+  };
+  const sabitleDugmesi = (id: string) => acik && <SabitleDugmesi ad={meta(id).ad} sabit={sabit.includes(id)} degistir={() => sabitle(id)} />;
+  const kartDugmeleri = (id: string) => acik && (
+    <span className="kart-dugmeleri">
+      {sabitleDugmesi(id)}
+      <Tutamac ad={meta(id).ad} alindi={tasima?.id === id} {...tutamac(id)} />
+    </span>
+  );
+
   const dersKarti = (k: KatalogPratik, unite?: string) => (
-    <li key={k.id}>
+    <li key={k.id} data-ders={k.id} className={acik ? "sabitlenir" : undefined}>
       <a href={pratikBaglantisi(meta(k.id))}>
         <KartLogosu id={k.id} />
         <span className="raf-govde">
@@ -228,6 +253,7 @@ export function Katalog() {
           </span>
         </span>
       </a>
+      {sabitleDugmesi(k.id)}
     </li>
   );
   const kademeKartlari = (
@@ -256,8 +282,33 @@ export function Katalog() {
     </p>
   );
 
-  const tekrarBekleyen = ilerleme.find((r) => r.bekleyen > 0) ?? null;
-  const digerIlerleme = tekrarBekleyen ? ilerleme.filter((r) => r.id !== tekrarBekleyen.id) : ilerleme;
+  const sabitOlmayan = ilerleme.filter((r) => !sabit.includes(r.id));
+  const tekrarBekleyen = sabitOlmayan.find((r) => r.bekleyen > 0) ?? null;
+  const digerIlerleme = sabitOlmayan.filter((r) => r !== tekrarBekleyen);
+
+  // Favorilerdeki ve "Kaldığın yerden devam et"teki kart
+  const kisiselKart = (id: string, sinif: string) => {
+    const p = meta(id);
+    const r = ilerleme.find((x) => x.id === id);
+    const k = hepsi.find((x) => x.id === id);
+    return (
+      <li key={id} data-ders={id} className={`kisisel${sinif}`}>
+        <a href={pratikBaglantisi(p)}>
+          <KartLogosu id={id} />
+          <span className="raf-govde">
+            <strong>{p.ad}</strong>
+            <span className="raf-sayilar">
+              {r ? ilerlemeMetni(r) : `${p.uniteler.length} ${p.uniteAdi}${k?.soru ? `, ${sayi(k.soru)} soru` : ""}`}
+            </span>
+          </span>
+        </a>
+        {r && r.bekleyen > 0 && (
+          <a className="devam-tekrar" href={pratikBaglantisi(p, "/tekrar")}>Bugün {r.bekleyen} soru tekrarını bekliyor</a>
+        )}
+        {kartDugmeleri(id)}
+      </li>
+    );
+  };
 
   return (
     <div className="katalog">
@@ -292,47 +343,60 @@ export function Katalog() {
         <div className="acilis-icerik">
           <h1 id="acilis-baslik">Bugün hangi dersi çalışacaksın?</h1>
 
-          {ilerleme.length > 0 && (
+          {acik && liste && (
+            <section className={`favoriler${tasima ? " birakilabilir" : ""}${tasima && tasima.yer !== null ? " ustunde" : ""}`} ref={alan} aria-labelledby="favoriler">
+              <div className="favori-ust">
+                <h2 id="favoriler">Favorilerim</h2>
+                {sabit.length > 0 && (
+                  <button type="button" className="favori-gizle" aria-pressed={gizli} onClick={() => degistir({ sabit, gizli: !gizli })}>
+                    {gizli ? "Diğer dersleri göster" : "Diğer dersleri gizle"}
+                  </button>
+                )}
+              </div>
+              {sabit.length > 0 ? (
+                <ul className="devam-liste">
+                  {sabit.map((id, i) => kisiselKart(id, `${tasima?.id === id ? " tasinan" : ""}${cizgi(i)}`))}
+                </ul>
+              ) : (
+                <p className="favori-bos">Bir dersin iğnesine bas ya da dersi noktalı tutamacından buraya sürükle.</p>
+              )}
+              {hata && <p className="favori-hata" role="alert">{hata}</p>}
+            </section>
+          )}
+          <p className="sr-only" role="status" aria-live="assertive">{duyuru}</p>
+
+          {!gizli && digerIlerleme.length + (tekrarBekleyen ? 1 : 0) > 0 && (
             <section className="devam" aria-labelledby="devam">
               <h2 id="devam">Kaldığın yerden devam et</h2>
               {tekrarBekleyen && (() => {
                 const p = meta(tekrarBekleyen.id);
-                const oran = tekrarBekleyen.denenen ? Math.round((100 * tekrarBekleyen.dogru) / tekrarBekleyen.denenen) : 0;
                 return (
-                  <div className="devam-birincil">
+                  <div className={`devam-birincil${tasima?.id === p.id ? " tasinan" : ""}`} data-ders={p.id}>
                     <a className="devam-birincil-bilgi" href={pratikBaglantisi(p)}>
-                      <KartLogosu id={tekrarBekleyen.id} />
+                      <KartLogosu id={p.id} />
                       <span className="raf-govde">
                         <strong>{p.ad}</strong>
-                        <span className="raf-sayilar">{tekrarBekleyen.denenen} soru denedin, %{oran} doğru. Son çalışma {tarih(tekrarBekleyen.son)}.</span>
+                        <span className="raf-sayilar">{ilerlemeMetni(tekrarBekleyen)}</span>
                         <span className="devam-tekrar">Bugün {tekrarBekleyen.bekleyen} soru tekrarını bekliyor</span>
                       </span>
                     </a>
                     <a className="il-dugme birincil" href={pratikBaglantisi(p, "/tekrar")}>Tekrara başla</a>
+                    {kartDugmeleri(p.id)}
                   </div>
                 );
               })()}
               {digerIlerleme.length > 0 && (
                 <ul className="devam-liste">
-                  {digerIlerleme.map((r) => {
-                    const p = meta(r.id);
-                    const oran = r.denenen ? Math.round((100 * r.dogru) / r.denenen) : 0;
-                    return (
-                      <li key={r.id}>
-                        <a href={pratikBaglantisi(p)}>
-                          <KartLogosu id={r.id} />
-                          <span className="raf-govde">
-                            <strong>{p.ad}</strong>
-                            <span className="raf-sayilar">{r.denenen} soru denedin, %{oran} doğru. Son çalışma {tarih(r.son)}.</span>
-                            {r.bekleyen > 0 && <span className="devam-tekrar">Bugün {r.bekleyen} soru tekrarını bekliyor</span>}
-                          </span>
-                        </a>
-                      </li>
-                    );
-                  })}
+                  {digerIlerleme.map((r) => kisiselKart(r.id, tasima?.id === r.id ? " tasinan" : ""))}
                 </ul>
               )}
             </section>
+          )}
+          {tasima && !tasima.klavye && (
+            <div className="tasima-onizleme" aria-hidden="true" style={{ left: tasima.x, top: tasima.y }}>
+              <KartLogosu id={tasima.id} />
+              <strong>{meta(tasima.id).ad}</strong>
+            </div>
           )}
 
           <form
@@ -378,7 +442,7 @@ export function Katalog() {
       <section id="pratikler" className="raf" aria-labelledby="raf-baslik">
         <div className="raf-ust">
           <h2 id="raf-baslik">{araniyor ? "Arama sonuçları" : "Dersler"}</h2>
-          {!araniyor && suzgecler.length > 2 && (
+          {!araniyor && !gizli && suzgecler.length > 2 && (
             <div className="raf-suzgec" data-tur="ders-suzgec" role="group" aria-label="Alana göre göster">
               {suzgecler.map((s) => (
                 <button key={s} type="button" aria-pressed={s === suzgec} onClick={() => setSuzgec(s)}>{s}</button>
@@ -389,7 +453,7 @@ export function Katalog() {
         <p className="sr-only" role="status">
           {araniyor && liste ? (bulunan.length > 0 ? `${bulunan.length} ders bulundu` : "Ders bulunamadı") : ""}
         </p>
-        {liste === null ? (
+        {liste === null || !yuklendi ? (
           <KartIskeleti />
         ) : araniyor ? (
           bulunan.length > 0 ? (
@@ -400,6 +464,11 @@ export function Katalog() {
               <button type="button" className="cati-dugme" onClick={() => { setSorgu(""); kutu.current?.focus(); }}>Bütün dersleri göster</button>
             </div>
           )
+        ) : gizli ? (
+          <div className="raf-bos">
+            <p>Yalnızca favorilerin görünüyor. Aradığın ders yine de aramada çıkar.</p>
+            <button type="button" className="cati-dugme" onClick={() => degistir({ sabit, gizli: false })}>Diğer dersleri göster</button>
+          </div>
         ) : (
           <>
             {(suzgec === TUMU ? alanlar : alanlar.filter((a) => a === suzgec)).map((alan) => (

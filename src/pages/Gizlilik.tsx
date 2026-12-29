@@ -28,7 +28,7 @@ export function Gizlilik() {
         </li>
         <li>
           <strong>Hesap açarsan:</strong> kullanıcı adın, e-posta adresin, parolanın geri çevrilemez özeti (parolanın
-          kendisi saklanmaz), seçtiğin avatar ve gizlilik ayarın.
+          kendisi saklanmaz), seçtiğin avatar, gizlilik ayarın ve favori derslerin.
         </li>
         <li>
           <strong>Soru önerirsen ya da yöneticiye yazarsan:</strong> önerdiğin sorunun metni, cevabı ve açıklaması;

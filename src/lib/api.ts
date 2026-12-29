@@ -1,3 +1,4 @@
+import type { Favoriler } from "../../shared/favori";
 import type { AnswerResult, ApiHata, Baslangic, IlerlemeAyrintisi, KuyrukCevabi, Me, Profil, Question, SoruDurumlari, Topic, TopicProgress, TopluCevapSonucu } from "../../shared/api";
 import type { DersIlerleme } from "../../shared/dersIlerleme";
 import type { DuzenAlaniAdi, KayitliDuzen } from "../../shared/duzen";
@@ -308,6 +309,7 @@ export const api = {
     gorunum: (yaziOlcek: number | null) => post<Me>("/hesap/ayarlar/gorunum", { yaziOlcek }, "PUT"),
     gunlukTekrar: (gunlukTekrar: number | null) => post<Me>("/hesap/ayarlar/gunluk-tekrar", { gunlukTekrar }, "PUT"),
     yenilik: (pr: number) => post<{ yenilikGoruldu: number }>("/hesap/ayarlar/yenilik", { pr }, "PUT"),
+    favoriler: (f: Favoriler) => post<Favoriler>("/hesap/ayarlar/favoriler", f, "PUT"),
     duzenler: (alan: DuzenAlaniAdi = "matstudio") => get<KayitliDuzen[]>(`/hesap/ayarlar/duzenler?alan=${alan}`),
     duzenleriKaydet: (duzenler: KayitliDuzen[], alan: DuzenAlaniAdi = "matstudio") =>
       post<KayitliDuzen[]>(`/hesap/ayarlar/duzenler?alan=${alan}`, { duzenler }, "PUT"),

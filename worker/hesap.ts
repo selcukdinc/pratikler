@@ -13,7 +13,7 @@ import { olcekGecerli } from "../shared/gorunum";
 import type { ApiHata } from "../shared/api";
 import { dortHaneliKod, epostaAcik, kodGonder } from "./eposta";
 import { parolaDogru, parolaOzeti, yinelemeSayisi } from "./parola";
-import { COOKIE, cerezAlani, endSession, loadUser, otherSessionsQuery, sha256, startSession, type Env } from "./session";
+import { COOKIE, cerezAlani, endSession, favoriDenetle, loadUser, otherSessionsQuery, sha256, startSession, type Env } from "./session";
 import { DAKIKA, SAAT, sinirAsildi, sinirDolu, sinirSifirla } from "./sinir";
 import { HEDEF_SECENEKLERI } from "../shared/motivasyon";
 import { duzenleriDenetle } from "../shared/duzen";
@@ -354,6 +354,13 @@ ayarlar.put("/yenilik", async (c) => {
   const r = await c.env.DB.prepare("UPDATE users SET yenilik_goruldu = MAX(COALESCE(yenilik_goruldu, 0), ?) WHERE id = ? RETURNING yenilik_goruldu")
     .bind(pr, me.id).first<{ yenilik_goruldu: number }>();
   return c.json({ yenilikGoruldu: r?.yenilik_goruldu ?? pr });
+});
+
+// Çatı sayfasının favori dersleri: sabitlenenler, sıraları ve ötekilerin gizlenmesi
+ayarlar.put("/favoriler", async (c) => {
+  const f = favoriDenetle(await govde<unknown>(c));
+  await c.env.DB.prepare("UPDATE users SET favoriler = ? WHERE id = ?").bind(JSON.stringify(f), c.get("me")!.id).run();
+  return c.json(f);
 });
 
 ayarlar.put("/gunluk-tekrar", async (c) => {

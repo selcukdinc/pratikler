@@ -1,3 +1,4 @@
+import type { Favoriler } from "./favori";
 import type { KodBilgisi } from "./kod";
 // İstemci ile Worker arasındaki veri tipleri
 
@@ -32,6 +33,8 @@ export interface Me {
   alanlar: string[];
   // Yenilikler sayfasında en son görülen kayıt (PR numarası); bütün pratiklerde ortak
   yenilikGoruldu?: number | null;
+  // Çatı sayfasında sabitlenen dersler ve sıraları
+  favoriler?: Favoriler;
 }
 
 export interface Topic {
