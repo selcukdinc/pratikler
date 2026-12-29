@@ -12,7 +12,7 @@ export const UNITE_5: Ders = {
 
 **Elektriksel uyarıdan kasılmaya.** Kalp kasında olaylar kesin bir sırayla ilerler: **elektriksel uyarı → hücre içi $\\text{Ca}^{2+}$ artışı → mekanik kasılma**. Kasılma her zaman elektriksel olayın ardından gelir; EKG kasılmayı değil, onu tetikleyen elektriksel aktiviteyi kaydeder.
 
-**Membran gerilimi ve iki hücre tipi.** Hücre zarı gerilimi $V_m = V_{\\text{iç}} - V_{\\text{dış}}$ olarak tanımlanır. Ventrikül hücresi dinlenimde yaklaşık $-90\\text{ mV}$'tur; hızlı $\\text{Na}^+$ girişiyle depolarize olur, uzun bir **plato** evresinde kalır ve $\\text{K}^+$ çıkışıyla repolarize olur. **SA düğüm hücresinin** ise sabit dinlenim gerilimi yoktur; kendiliğinden yavaşça eşiğe yükselip ($\\text{Ca}^{2+}$ girişiyle) ateşlenir ve kalbin doğal ritmini belirler.
+**Membran gerilimi ve iki hücre tipi.** Hücre zarı gerilimi $V_m = V_{\\text{iç}} - V_{\\text{dış}}$ olarak tanımlanır. Ventrikül hücresi dinlenimde yaklaşık $-90\\text{ mV}$'tur; hızlı $\\text{Na}^+$ girişiyle depolarize olur, $\\text{Ca}^{2+}$ akımlarıyla uzun bir **plato** evresinde kalır ve $\\text{K}^+$ çıkışıyla repolarize olur. **SA düğüm hücresinin** ise sabit dinlenim gerilimi yoktur; yaklaşık $-60\\text{ mV}$'tan kendiliğinden yavaşça eşiğe yükselip ($\\text{Ca}^{2+}$ girişiyle) ateşlenir ve kalbin doğal ritmini belirler.
 
 **İletim sistemi sırası.** Elektriksel uyarı kalpte beş aşamada yayılır:
 
@@ -25,6 +25,16 @@ export const UNITE_5: Ders = {
 **QT aralığı, ST bölümü ve ölçüm bantları.**
 - **QT aralığı:** QRS başlangıcından T dalgasının sonuna kadar ölçülür; ventrikülün aktivasyonunu ve repolarizasyonunu birlikte kapsar.
 - **ST bölümü:** QRS'nin bittiği **J noktasından** T başlangıcına kadar uzanır. Bu sırada ventrikül hücreleri **bütünüyle depolarizedir** (aksiyon potansiyeli platosunda); hücreler arası potansiyel farkı çok az olduğundan iz neredeyse düzdür.
+- **Normal süreler (final çalışma notu):**
+
+| Süre | Normal sınır | Neyi gösterir? |
+|---|---|---|
+| PR aralığı | 120–200 ms | Atriyal depolarizasyon ve ventriküle iletim |
+| QRS süresi | < 120 ms | Ventrikülün aktivasyonu |
+| ST segmenti | 80–120 ms | Miyokard iskemisi (kalp kasının kansız kalması) izlenir |
+| QT aralığı | 350–440 ms | Ventrikülün depolarizasyonu ve repolarizasyonu |
+| RR aralığı | 600–1000 ms | Kalp hızı: 100–60 atım/dk |
+
 - **Örnek ölçüm bantları (8–9. hafta notu):** Erişkin **tanısal EKG** için **$0{,}05\\text{–}150\\text{ Hz}$** (yavaş ST ayrıntısı ve keskin QRS korunur); **ritim izleme** için **$0{,}5\\text{–}40\\text{ Hz}$** (R tepelerini görmek yeter, artefakt azalır).
 
 > **Çözümlü örnek:** Bir hastanın ritim monitöründe $0{,}5\\text{–}40\\text{ Hz}$ bandı kullanılıyor. Bu kayıtla ST yükselmesi/çökmesi güvenle değerlendirilebilir mi?
@@ -115,7 +125,25 @@ $$\\text{Geçiş alanı} = \\frac{f_s}{2} - f_{\\text{üst}}$$
 
 Örneğin $0{,}05\\text{–}150\\text{ Hz}$ tanısal bantta $f_s = 300\\text{ örnek/s}$ seçilirse $f_s/2 = 150\\text{ Hz}$ olur ve geçiş alanı **sıfır** kalır (fiziksel olarak kurulamayan sonsuz dik filtre gerekir); bu yüzden $500$ veya $1000\\text{ örnek/s}$ seçilir. Benzer biçimde $0{,}5\\text{–}40\\text{ Hz}$ ritim bandında $80\\text{ örnek/s}$ sınırda kalır.
 
+**Hız QRS'i nasıl değiştirir?** QRS'in keskin kenarları yüksek frekans içerir; hız düşükse kenarlar kaybolur:
+
+| Örnekleme hızı | QRS'in görünüşü | Kullanım |
+|---|---|---|
+| 50 örnek/s | Çok kötü, kenarlar kaybolur | Yetersiz |
+| 100 örnek/s | Ritim görülür | Sınırlı |
+| 250 örnek/s | İyi | Genel izleme |
+| 500 örnek/s | Ayrıntılı | Tanısal kayıt örneği |
+
 **ADC adımı, kodlama, RMS hata ve ENOB.** Tam ölçek aralığı $V_{FS}$ olan $N$ bitlik ADC'de adım büyüklüğü $q = V_{FS} / 2^N$ (ör. $12\\text{ bit}, 3{,}3\\text{ V} \\Rightarrow q = 3{,}3/4096 = 0{,}806\\text{ mV}$; $10\\text{ bit} \\Rightarrow 2^{10} = 1024$). Her seviye $N$ bitlik ikili koda çevrilir (ör. $V_{FS} = 8\\text{ V}, 3\\text{ bit} \\Rightarrow q = 1\\text{ V}$; $5{,}3\\text{ V}$ seviye 5'e düşer $\\to 101_2$). Kazanç $G$ olduğunda **girişe indirgenmiş adım** $q_{\\text{in}} = q / G$ olur.
+
+Kazanç hiç verilmezse 1 mV'luk EKG, 3,3 V aralıklı ADC'de şu kadar adımla görünür:
+
+| Bit | Adım $q$ | 1 mV kaç adım? |
+|---|---|---|
+| 8 | 12,9 mV | 0,078 (kaybolur) |
+| 12 | 806 µV | 1,24 |
+| 16 | 50,4 µV | 19,9 |
+| 24 | 0,197 µV | 5084 |
 
 İdeal ADC'de yuvarlama hatası $\\pm q/2$ aralığında düzgün dağıldığından **kuantalama hatasının RMS değeri**:
 
@@ -125,7 +153,7 @@ Gerçek ADC'de devre gürültüsü ve bozunum **SINAD** (dB) ile ölçülür ve 
 
 $$\\text{ENOB} = \\frac{\\text{SINAD} - 1{,}76}{6{,}02}$$
 
-**EKG ön ucu, bütünleşik AFE ve güvenlik.** Bütünleşik EKG ölçüm zinciri: **elektrot → koruma → INA/PGA → analog filtre → ADC → sayısal işleme → kayıt** (PGA: programlanabilir kazançlı yükselteç). **Diferansiyel DC ofset** ortak mod gibi değil iki girişin farkına eklendiğinden **CMRR ile bastırılamaz**; düşük ilk kazanç + HPF + ikinci kazanç gerekir. Modern **ADS1298** yongası **8 eşzamanlı kanal**, PGA, **24 bit $\\Delta\\Sigma$ ADC**, WCT ve RLD'yi tek pakette birleştirir. Son olarak, cihazın **pille çalışması hasta güvenliğini tek başına garanti etmez**; şarj, USB bağlantısı ve izolasyon bariyerinin kapasitansı kaçak akım yolu oluşturabilir.
+**EKG ön ucu, bütünleşik AFE ve güvenlik.** Bütünleşik EKG ölçüm zinciri: **elektrot → koruma → INA/PGA → analog filtre → ADC → sayısal işleme → kayıt** (PGA: programlanabilir kazançlı yükselteç). **Diferansiyel DC ofset** ortak mod gibi değil iki girişin farkına eklendiğinden **CMRR ile bastırılamaz**; düşük ilk kazanç + HPF + ikinci kazanç gerekir. Modern **ADS1298** yongası **8 eşzamanlı kanal**, PGA, **24 bit $\\Delta\\Sigma$ ADC**, WCT ve RLD'yi tek pakette birleştirir; mikrodenetleyiciyle **SPI** üzerinden haberleşir. Her kanalın **kendi ADC'si** vardır: içindeki MUX yalnızca kanalın giriş kaynağını seçer, kanalları sırayla tek ADC'ye bağlamaz. Yonga **galvanik izolasyon içermez**; veri izolatörü ve izole DC/DC dışarıdan eklenir. Son olarak, cihazın **pille çalışması hasta güvenliğini tek başına garanti etmez**; şarj, USB bağlantısı ve izolasyon bariyerinin kapasitansı kaçak akım yolu oluşturabilir.
 
 > **Çözümlü örnek:** $1\\text{ mV}$ EKG tepesi $G = 100$ kazançtan geçip $12\\text{ bit}$, $0\\text{–}3{,}3\\text{ V}$ ADC'ye giriyor. ADC adımı $q$, çıkış tepesinin adım sayısı ve girişe indirgenmiş adım nedir?
 >
@@ -162,10 +190,13 @@ Bant geçiren filtre QRS'i öne çıkarır, türev dik eğimleri yakalar, kare a
 
 $$\\text{RMSSD} = \\sqrt{\\frac{1}{N - 1}\\sum_{i=1}^{N-1}(NN_{i+1} - NN_i)^2}$$
 
+**Makine öğrenmesi.** Aritmileri otomatik sınıflandırmak için **CNN, RNN ve Transformer** gibi derin öğrenme mimarileri kullanılır; yöntemler çoğunlukla MIT-BIH veri setinde karşılaştırılır.
+
 **EKG sistem mimarileri.**
 - **Klinik 12 derivasyonlu EKG:** Çok yönlü uzamsal bilgi verir ama birkaç saniyeliktir; günde bir iki kez olan seyrek çarpıntıları kaçırabilir.
 - **Holter:** Saatler/günler boyunca kaydeder; seyrek çarpıntı ve ritim bozukluklarını yakalamaya uygundur.
-- **Akıllı saat:** Arka elektrot bir bilekte, karşı elin parmağı kurma koluna konduğunda **iki kol arasındaki farkı** ($D_I$ benzeri tek derivasyon) ölçer. Tek eksen ritim hakkında bilgi verir ama **12 derivasyonun uzamsal bilgisinin yerini tutmaz**. Ayrıca saatin **PPG sensörü** ışıkla periferik kan hacmini, EKG ise elektriksel gerilim farkını ölçer — ikisi farklı fiziksel büyüklüklerdir.
+- **Yama (patch) EKG:** Göğse yapışan az kanallı kayıt cihazıdır; **günler ya da haftalar** boyunca kaydeder. Temasın, enerjinin ve kaydın sürekliliği kritiktir.
+- **Akıllı saat:** Yaklaşık **30 saniyelik** kayıt alır. Arka elektrot bir bilekte, karşı elin parmağı kurma koluna konduğunda **iki kol arasındaki farkı** ($D_I$ benzeri tek derivasyon) ölçer. Tek eksen ritim hakkında bilgi verir ama **12 derivasyonun uzamsal bilgisinin yerini tutmaz**. Ayrıca saatin **PPG sensörü** ışıkla periferik kan hacmini, EKG ise elektriksel gerilim farkını ölçer — ikisi farklı fiziksel büyüklüklerdir.
 
 > **Çözümlü örnek:** Ardışık NN aralıkları $800, 830, 790\\text{ ms}$ ise RMSSD kaç ms'dir?
 >
@@ -189,5 +220,8 @@ $$\\text{RMSSD} = \\sqrt{\\frac{1}{N - 1}\\sum_{i=1}^{N-1}(NN_{i+1} - NN_i)^2}$$
     "te-u5-onuc-ads",
     "te-u5-rmssd",
     "te-u5-sis-saat",
+    "te-u5-f-anormal",
+    "te-u5-f-adim16",
+    "te-u5-f-ads-izolasyon",
   ],
 };

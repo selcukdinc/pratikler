@@ -53,6 +53,12 @@ $$Y = S X + b$$
 - **Histerezis:** Mekanik esneklik, sürtünme veya malzeme belleği nedeniyle aynı giriş değerinde, girişe **artan ya da azalan yönden** ulaşılmasına göre farklı çıkış alınmasıdır.
 - **Kayma (drift):** Giriş büyüklüğü **sabitken** sensör çıkışının zamanla değişmesidir. Sıcaklık, sensörün yaşlanması, elektronik bileşenler ve çevresel koşullar drift yaratır; uzun süreli hasta izleme ve giyilebilir sistemlerde gerçek fizyolojik değişimle karışabildiği için çok önemlidir.
 
+**Gerçek sensör modeli.** İdeal doğruya bu bozucu etkiler eklenir:
+
+$$y = Sx + b + n + \\delta_L + \\delta_T + \\delta_H + \\delta_D$$
+
+Burada $n$ gürültü, $\\delta_L$ doğrusalsızlık hatası, $\\delta_T$ sıcaklık etkisi, $\\delta_H$ nem etkisi, $\\delta_D$ ise drifttir. Yüksek hassasiyet ($S$) bu terimleri yok etmez; bu yüzden tek başına iyi ölçüm anlamına gelmez.
+
 **Kalibrasyon**, sistem çıkışı ile **bilinen referans değerler** arasındaki ilişkinin ($V = SP + b$) belirlenmesidir. Gerçek ölçüm yapılırken bu bağıntı ters çevrilerek bilinmeyen giriş hesaplanır:
 
 $$P = \\frac{V - b}{S}$$
@@ -80,9 +86,15 @@ Burada $GF$ ayar (ölçüm) faktörüdür. **Piezorezistif basınç sensöründe
 
 **Wheatstone köprüsü.** Strain gauge'deki $\\Delta R$ çok küçük olduğundan doğrudan ölçülemez. Dört dirençli Wheatstone köprüsünde $R_1 / R_2 = R_3 / R_4$ iken köprü **dengededir** ve çıkış sıfırdır. Sensör direnci değişince denge bozulur ve küçük direnç değişimi **diferansiyel bir gerilime** dönüşür; eşlenik kollar sayesinde **sıcaklık etkileri** de azaltılabilir (köprü sensörün ölçüm aralığını değiştirmez).
 
+Tek kolunda sensör bulunan ve $V_{exc}$ ile beslenen köprünün çıkışı, küçük $\\Delta R$ için yaklaşık olarak şudur:
+
+$$V_o \\approx \\frac{V_{exc}}{4} \\cdot \\frac{\\Delta R}{R}$$
+
+**Tam köprüde** dört kol da aktif sensördür ve hassasiyet **4 katına** çıkar. Bunun için iki kol **gerilmeli**, iki kol **sıkışmalı** ve doğru yerlerde olmalıdır. Dört kol da aynı yönde değişirse etkiler birbirini götürür; yani dört sensör takmak tek başına yetmez.
+
 **Sıcaklık sensörleri: Termistör ve RTD.**
 - **Termistör:** Metal oksit yarı iletkendir; **yüksek hassasiyetlidir** ama karakteristiği doğrusal değildir. **NTC** (negatif sıcaklık katsayılı) tipte sıcaklık arttıkça direnç **azalır**; PTC'de artar.
-- **RTD (Resistance Temperature Detector):** Platin gibi metallerin direnç değişimine dayanır; **kararlılık ve doğrulukta** öne çıkar.
+- **RTD (Resistance Temperature Detector):** Platin gibi metallerin direnç değişimine dayanır; **kararlılık ve doğrulukta** öne çıkar. Direnci sıcaklıkla doğrusal artar: $R(T) = R_0(1 + \\alpha T)$. $R_0$, 0 °C'deki dirençtir; **Pt100** için $R_0 = 100\\ \\Omega$ ve $\\alpha \\approx 3{,}85 \\times 10^{-3}$ /°C'dir (40 °C'de $100 \\cdot 1{,}154 = 115{,}4\\ \\Omega$).
 
 **Piezoelektrik sensörler.** Mekanik zorlanma altında elektriksel **yük** üretir (kalp sesleri, titreşim, solunum hareketleri, ultrasonik dönüştürücüler). Ancak sabit (statik) bir kuvvette oluşan yük, iç ve giriş direnci üzerinden zamanla boşaldığı için **statik büyüklüklerin uzun süreli ölçümüne uygun değildir**; yalnız dinamik olaylar içindir.
 
@@ -91,6 +103,8 @@ Burada $GF$ ayar (ölçüm) faktörüdür. **Piezorezistif basınç sensöründe
 $$C = \\frac{\\varepsilon A}{d}$$
 
 Burada $\\varepsilon$ dielektrik geçirgenliği, $A$ plaka alanı, $d$ plakalar arası uzaklıktır. Uzaklık $d$ yarıya inerse kapasite **iki katına** çıkar; deplasman bu yolla kapasite değişimine çevrilir.
+
+**Elektrokimyasal biyosensör: glukoz.** Glukoz sensöründe **glukoz oksidaz (GOD)** enzimi bulunur. Enzim yalnız glukozun oksidasyonunu hızlandırır; tepkime sonunda elektrotta oluşan **akım glukoz konsantrasyonuyla orantılıdır**. İmplante ve giyilebilir türleri vardır.
 
 > **Çözümlü örnek:** $GF = 2$ olan $120\\ \\Omega$'luk bir strain gauge $\\varepsilon = 0{,}001$ uzamaya uğrarsa direnç değişimi $\\Delta R$ kaç $\\Omega$ olur?
 >
@@ -108,7 +122,7 @@ Burada $\\varepsilon$ dielektrik geçirgenliği, $A$ plaka alanı, $d$ plakalar 
 **Neden önemli?** Giyilebilir cihazların kalbi optik PPG sensörleridir; ancak sensör çıkışındaki her değişimin fizyolojik bir değişim olmadığını bilmek hata analizi için zorunludur.
 
 **PPG sinyali: AC ve DC bileşenler.** Fotopletismografi (PPG), dokuya ışık gönderip iletilen ya da yansıyan ışığı fotodedektörle ölçer. Sinyalin iki bileşeni vardır:
-- **Pulsatif (AC) bileşen:** Her kalp atımıyla damarlardaki **kan hacminin eşzamanlı değişimini** yansıtır.
+- **Pulsatif (AC) bileşen:** Her kalp atımıyla damarlardaki **kan hacminin eşzamanlı değişimini** yansıtır. Bandı yaklaşık **0,5–4 Hz**'dir (dakikada 30–240 atım).
 - **Yavaş (DC) taban çizgisi:** Doku, venöz kan, solunum, sempatik sinir sistemi ve ısı düzenlemesine bağlı yavaş değişimleri taşır.
 
 Deri kan akışını izlemek için iyi bir ışık kaynağı **600–700 nm** (kırmızı ışık) aralığındadır; dokuya yeterli derinlikte nüfuz eder ve özellikle parmak ucunda güçlü bir AC sinyali verir. PPG, EKG'den farklı olarak çevresel bölgelerden alınabilir ve **iletken jel gerektirmez**; bu nedenle akıllı saatlerde yaygınlaşmıştır. Buna karşılık egzersizde **hareket artefaktı** PPG'yi ciddi biçimde bozar.
@@ -137,5 +151,8 @@ Sensör seçimi uygulamaya göre yapılır: ölçüm aralığı, hassasiyet, do�
     "te-u3-rtd-termistor",
     "te-u3-piezo-statik",
     "te-u3-k-ppg-dalga",
+    "te-u3-f-kopru",
+    "te-u3-f-pt100",
+    "te-u3-f-god",
   ],
 };

@@ -24,6 +24,16 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 97,
+    tarih: "2026-12-29",
+    baslik: "Tıp Elektroniği final notuna göre tamamlandı",
+    maddeler: [
+      "Final çalışma notunda olup sitede olmayan konular derslere eklendi: EKG'nin normal süreleri, Pt100, Wheatstone köprüsünün çıkış formülü, INA128'de direnç seçimi, bit sayısına göre EKG'nin kaç adım ettiği ve daha fazlası.",
+      "Bu konulardan **32 yeni soru** geldi. Kaynak satırında \"Final çalışma notu\" ve bölüm numarası yazıyor.",
+      "EEG'de giriş empedansının ne zaman 10 MΩ, ne zaman 100 MΩ alınacağı derste açıklandı.",
+    ],
+  },
+  {
     pr: 96,
     tarih: "2026-12-29",
     baslik: "Yeni pratik: Kalite ve Güvence Sistemleri",
