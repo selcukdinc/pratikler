@@ -19,6 +19,7 @@ Ders, kitap ve beceriler için açık kaynaklı, ücretsiz çalışma siteleri: 
 | Programlama (C) | [/programlama](https://pratikler.selcukdinc.dev/programlama) | C dersinin çıkmış sınav soruları: kod okuma, boşluk doldurma ve kod yazma |
 | Elektrik Enerjisi Dağıtımı | [/enerjidagitimi](https://pratikler.selcukdinc.dev/enerjidagitimi) | Kompanzasyon, gerilim düşümü, kesit seçimi ve güç kaybı hesapları |
 | Aydınlatma ve İç Tesisat | [/aydinlatma](https://pratikler.selcukdinc.dev/aydinlatma) | Tesisat tarifleri, anahtar bağlantı şemaları, kaçak akım rölesi |
+| Kalite ve Güvence Sistemleri | [/kalite](https://pratikler.selcukdinc.dev/kalite) | 75 final çalışma sorusu ve çözümü: kalite araçları, PUKÖ, TKY, Kaizen, ISO 9000 |
 | Tonal Armoni | [/armoni](https://pratikler.selcukdinc.dev/armoni) | Batı müziği nazariyatı (Kostka & Payne): roman rakamıyla analiz, dört sesli yazım; porteye nota yazılan, kurallarla denetlenen senaryolar |
 | İş İngilizcesi | [/isingilizcesi](https://pratikler.selcukdinc.dev/isingilizcesi) | Elektrik-elektronik için iş İngilizcesi quizleri |
 | İşletme | [/isletme](https://pratikler.selcukdinc.dev/isletme) | İşletme Bilimine Giriş |

@@ -24,6 +24,15 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 96,
+    tarih: "2026-12-29",
+    baslik: "Yeni pratik: Kalite ve Güvence Sistemleri",
+    maddeler: [
+      "Finale hazırlık için **75 çalışma sorusu** eklendi: 50 test ve 25 açık uçlu soru, 8-12. haftalar.",
+      "Her test sorusunda doğru cevabın nedeni, her açık uçlu soruda örnek cevap var. Karma testin başındaki kartla hepsini tek testte çözebilirsin.",
+    ],
+  },
+  {
     pr: 95,
     tarih: "2026-12-28",
     baslik: "Dört pratiğe konu anlatımı geldi",

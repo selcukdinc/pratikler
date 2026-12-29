@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B8841C"/>
+      <stop offset="1" stop-color="#6B4807"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <!-- kalite rozeti: kurdele, madalya, onay -->
+  <path d="M400 590 L352 806 L512 726 L672 806 L624 590 Z" fill="#F6DFA6"/>
+  <circle cx="512" cy="440" r="222" fill="#FFFFFF"/>
+  <path d="M408 446 L484 522 L620 372" fill="none" stroke="#96690F" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
