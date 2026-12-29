@@ -24,6 +24,16 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 99,
+    tarih: "2026-12-29",
+    baslik: "Tıp Elektroniği'nde final hazırlığı",
+    maddeler: [
+      "Soldaki menüde **Final çalışma** sayfası açıldı: final çalışma notunun konuları 21 başlıkta, çalışma sırasıyla. Her başlıkta ilgili ders bölümü ve o konunun testi var.",
+      "Karma testin başındaki **Final Hazırlık** kartı 121 soruyu tek tıkla başlatır.",
+      "Final çalışma sayfası olan her pratikte Konu anlatımları sayfasından da oraya geçebilirsin.",
+    ],
+  },
+  {
     pr: 98,
     tarih: "2026-12-29",
     baslik: "Favori derslerini kendin diz",

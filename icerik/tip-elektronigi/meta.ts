@@ -39,6 +39,7 @@ export const tipElektronigi: PratikMeta = {
   latex: true,
   logo: "/logolar/tip-elektronigi.svg",
   etiketler: [
+    { id: "final", ad: "Final Hazırlık", renk: "ders", hazirTest: true, aciklama: "Final çalışma notunun 11 bölümünden sorular ve sunumlardaki çözümlü örnekler" },
     { id: "cozumlu", ad: "Çözümlü örnek", renk: "cikmis", gercek: true, hazirTest: true, aciklama: "Sunumlardaki çözümlü sorular ve sınıf uygulamaları, sunumdaki metniyle" },
     { id: "ders", ad: "Ders notu", renk: "ders", aciklama: "Tıp Elektroniği ders notlarındaki ya da final çalışma notundaki bilgiden türetilmiş soru" },
     { id: "kitap", ad: "Kitap", renk: "kitap", aciklama: "Dersin kaynak kitaplarından (Semmlow, Subasi) türetilmiş soru" },

@@ -152,6 +152,11 @@ function DersListesi() {
           </div>
         </section>
       )}
+      {OZELLIKLER.final && (
+        <p className="hint">
+          Finale mi hazırlanıyorsun? <a href={href({ page: "final" })}>Final çalışma</a> sayfasında {OZELLIKLER.final.konular.length} konu çalışma sırasıyla duruyor.
+        </p>
+      )}
       {seviyeTesti && <SeviyeKarti tanim={seviyeTesti} seviye={onerilen} ac={() => (location.hash = SEVIYE_PARCASI)} />}
       {PRATIK.uniteGruplari ? (
         PRATIK.uniteGruplari.map((g, i) => {
