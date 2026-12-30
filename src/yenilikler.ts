@@ -24,6 +24,18 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 100,
+    tarih: "2026-12-30",
+    baslik: "Kimya'nın final konuları artık resimle anlatılıyor",
+    maddeler: [
+      "**Adlandırma** baştan yazıldı: en uzun zincir çizimde boyalı, karbonlar numaralı, dallar işaretli. Doğru ve yanlış seçim yan yana duruyor.",
+      "**Altı molekülü adım adım adlandır:** önce kendin dene, sonra zinciri, numaraları, dalları ve adı sırayla aç.",
+      "Final çalışma sayfasındaki 14 konunun anlatımına 29 yeni şekil eklendi: orbital kutuları, molekül şekilleri, hidrojen bağı, seyreltme, kuantum sayıları ve diğerleri.",
+      "Açıklanmadan geçen terimler ve atlanan adımlar tamamlandı; molarite için derişim ve hacim bulma örnekleri de var.",
+      "Lux-Flood tanımının kapsam sırasındaki yeri düzeltildi.",
+    ],
+  },
+  {
     pr: 99,
     tarih: "2026-12-29",
     baslik: "Tıp Elektroniği'nde final hazırlığı",

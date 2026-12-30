@@ -7,7 +7,7 @@ export function Sekil({ kod }: { kod: string }) {
   if (!g) return null;
   const Etkilesim = g.etkilesim ? ETKILESIMLER[g.etkilesim] : undefined;
   return (
-    <figure className={`sekil${kod.startsWith("G-S") ? " soru-sekli" : ""}${g.boy > g.en ? " dik" : ""}`} id={`sekil-${kod}`}>
+    <figure className={`sekil${kod.startsWith("G-S") ? " soru-sekli" : ""}${g.boy > g.en ? " dik" : ""}${g.dar ? " dar" : ""}`} id={`sekil-${kod}`}>
       <div className="sekil-kutu">
         {Etkilesim ? (
           <Etkilesim g={g} />

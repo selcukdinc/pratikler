@@ -2047,8 +2047,9 @@ polygon.g-ok-7 { fill: var(--ok-7); stroke: none; }
 .cozum-adim .md p { margin: 4px 0; }
 .cozum-no { display: inline-block; font-size: var(--y2); font-weight: 650; color: var(--muted); }
 .cozum-dugmeler { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
-.sekil.soru-sekli svg { min-width: 0; max-width: 460px; }
-.sekil.soru-sekli figcaption::after { content: none; }
+.sekil:is(.soru-sekli, .dar) svg { min-width: 0; max-width: 460px; }
+.sekil.dar .etkilesim-denetim [role="group"] { display: flex; flex-wrap: wrap; gap: 6px; }
+.sekil:is(.soru-sekli, .dar) figcaption::after { content: none; }
 .sk-c { stroke: var(--sk-cizgi); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .sk-ince { stroke-width: 1.2; }
 .sk-kesik { stroke-dasharray: 5 4; stroke: var(--sk-soluk); stroke-width: 1.4; fill: none; }

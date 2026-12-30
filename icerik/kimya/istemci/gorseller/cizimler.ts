@@ -407,7 +407,7 @@ export const CIZIMLER: Gorsel[] = [
   {
     kod: "G-H11-11",
     baslik: "Sert ve yumuşak asitler: bilyeden jöleye",
-    aciklama: "2A grubunda yukarıdan aşağıya (Be²⁺'den Ba²⁺'ye) iyon çapı büyüdükçe elektron bulutu daha kolay şekil değiştirir. Be²⁺ küçük ve sert bir bilye gibiyken, Ba²⁺ büyük ve ezilebilen yumuşak bir jöle gibidir.",
+    aciklama: "2A grubunda yukarıdan aşağıya (Be²⁺'den Ba²⁺'ye) iyon çapı büyüdükçe elektron bulutu daha kolay şekil değiştirir. Be²⁺ küçük ve sert bir bilye gibiyken, Ba²⁺ büyüktür ve ötekilere göre daha yumuşak bir jöle gibidir; genel sınıflamada yine sert asit sayılır.",
     en: 640,
     boy: 320,
     icerik: `<g stroke-linecap="round" stroke-linejoin="round">
@@ -462,7 +462,7 @@ export const CIZIMLER: Gorsel[] = [
 
   <!-- 5. Ba2+ (iri, sallanan şirin jöle) -->
   <g>
-    <text x="540" y="108" text-anchor="middle" class="g-metin g-kalin g-renk-d" font-size="13.5">Yumuşak jöle</text>
+    <text x="540" y="108" text-anchor="middle" class="g-metin g-kalin g-renk-d" font-size="13.5">Daha yumuşak</text>
     <!-- Sallanma yayları -->
     <path d="M 484 156 Q 476 170 482 184" class="g-seri-d" fill="none" style="stroke-width:2"/>
     <path d="M 596 156 Q 604 170 598 184" class="g-seri-d" fill="none" style="stroke-width:2"/>

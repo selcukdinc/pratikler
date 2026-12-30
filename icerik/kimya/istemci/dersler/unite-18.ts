@@ -25,13 +25,21 @@ Yani **siklohekzan**: halka kurmuş 6 karbon, aralarında yalnız tekli bağ. So
 
 - Araya giren sayı bağın yerini söyler. Hekz-**1**-en: ikili bağ 1. karbondan başlar. Yer değişince H sayısı değişmez.
 - Ekin önündeki **di** iki, **tri** üç, **tetra** dört tane demektir. Siklopenta**dien**: 5 karbonlu halka, iki ikili bağ. (**Dien**, dialken demektir.)
-- **Benzen** özel addır, ekine bakıp okunmaz: 6 karbonlu halka, **üç** ikili bağ.
+- **Benzen** özel addır, ekine bakıp okunmaz: 6 karbonlu halka, **üç** ikili bağ. Çizimde ya üç çift çizgiyle ya da ortasında bir çemberle (rezonans halkası) gösterilir; ikisi aynı moleküldür.
 
-**Çizimi okumak.** Zikzağın her ucu ve her köşesi bir **karbondur**. H'ler yazılmaz; her karbonun dört bağı olacak kadar H vardır. O ve N harfle yazılır. Çizginin ucunda **harf varsa** (OH, O, N) orası karbon **değildir**; yalnız boş uçları ve köşeleri say.
+**Çizimi okumak.** Kimyacılar C ve H harflerini yazmaktan kaçınır, yalnız bağları çizer. Aşağıdaki üç yazılış aynı moleküldür; aynı numara aynı karbondur.
+
+[[G-H18-13]]
+
+Zikzağın her ucu ve her köşesi bir **karbondur**. H'ler yazılmaz; her karbonun dört bağı olacak kadar H vardır. Yan yana iki çizgi ikili, üç çizgi üçlü bağdır. O ve N harfle yazılır. Çizginin ucunda **harf varsa** (OH, O, N) orası karbon **değildir**; yalnız boş uçları ve köşeleri say.
+
+**Bir karbonda kaç H var?** Ona değen çizgileri say, 4'ten çıkar (ikili bağ 2, üçlü bağ 3 çizgidir). Uçta 1 çizgi var → CH₃. Köşede 2 çizgi var → CH₂. Üç çizginin buluştuğu yerde 1 H kalır → CH. Dört çizgi buluşuyorsa H yoktur → C.
+
+Dene: aşağıdaki çizimde kaç karbon, kaç hidrojen var?
 
 [[G-S18-7]]
 
-Burada dört uç ve iki köşe var: **6 karbon**. Uçlar CH₃ (4 · 3 = 12 H), köşeler CH (2 · 1 = 2 H): C₆H₁₄.
+Dört uç ve üç çizginin buluştuğu iki köşe: **6 karbon**. Uçlar CH₃ (4 · 3 = 12 H), köşeler CH (2 · 1 = 2 H): C₆H₁₄.
 
 [[G-H18-10]]
 
@@ -41,7 +49,11 @@ Burada dört uç ve iki köşe var: **6 karbon**. Uçlar CH₃ (4 · 3 = 12 H), 
 | Alken | Bir ikili | CₙH₂ₙ | C₆H₁₂ |
 | Alkin | Bir üçlü | CₙH₂ₙ₋₂ | C₅H₈ |
 
-**2C + 2 nereden geliyor?** Açık zincirde her karbon 2 H taşır, iki uçtaki karbonlar birer H daha. Yeni bir bağ kurmak için iki karbonun elini boşaltması, yani **birer H bırakması** gerekir. İki ucu bağlayıp halka yapmak da, ikinci bir bağ eklemek de bu yüzden 2 H eksiltir.
+**2C + 2 nereden geliyor?** Açık zincirde her karbon 2 H taşır, iki uçtaki karbonlar birer H daha. Bütanda: 4 · 2 + 2 = 10.
+
+**Neden 2 H eksilir?** Karbonun yalnız dört bağı var. Yeni bir bağ kurmak için iki karbonun **birer H bırakması** gerekir. İkinci bir bağ eklemek de, iki ucu birleştirip halka yapmak da bu yüzden 2 H eksiltir.
+
+[[G-H18-14]]
 
 **Tek yöntem hepsine yeter.** 2C + 2 ile başla, sonra çıkar:
 
@@ -49,7 +61,9 @@ Burada dört uç ve iki köşe var: **6 karbon**. Uçlar CH₃ (4 · 3 = 12 H), 
 - her **ikili bağ** için 2 H
 - her **üçlü bağ** için 4 H
 
-Altı karbonlu bileşiklerde (2 · 6 + 2 = 14) ad doğrudan formüle çevrilir:
+Altı karbonlu bileşiklerde (2 · 6 + 2 = 14) ad doğrudan formüle çevrilir. Her adın çizimini bul, sonra tablodan denetle:
+
+[[G-H18-15]]
 
 | Ad | Okunuşu | H | Formül |
 |---|---|---|---|
@@ -62,7 +76,11 @@ Altı karbonlu bileşiklerde (2 · 6 + 2 = 14) ad doğrudan formüle çevrilir:
 
 Siklohekzan ile hekz-1-en'in formülü aynı, yapısı farklıdır. Böyle bileşiklere birbirinin **izomeri** denir.
 
-Oksijen iki bağ yapar, iki atomun arasına girer; H sayısını değiştirmez. **C=O** yazıyorsa durum başka: o da bir ikili bağdır, 2 H eksiltir. İkili bağın ilki **sigma**, ikincisi **pi** bağıdır; üçlü bağda bir sigma, iki pi vardır. Eksik H'nin yarısına **doymamışlık derecesi** denir: $(2C + 2 - H)/2$ = halka sayısı + pi bağı sayısı.
+**Oksijen H sayısını değiştirmez.** Oksijen iki bağ yapar, var olan bir bağın arasına girer: CH₃–CH₃ (6 H) → CH₃–CH₂–O–H (yine 6 H). Bu yüzden hesapta O'yu sayma. **C=O** yazıyorsa durum başka: o da bir ikili bağdır, 2 H eksiltir. İkili bağın ilki **sigma**, ikincisi **pi** bağıdır; üçlü bağda bir sigma, iki pi vardır. Eksik H'nin yarısına **doymamışlık derecesi** denir: $(2C + 2 - H)/2$ = halka sayısı + pi bağı sayısı. Oksijen bu formüle de girmez.
+
+**Çizimden aynı sonuca iki yoldan varılır.** Sınavda birini yap, vaktin kalırsa ötekiyle denetle:
+
+[[G-H18-16]]
 
 > **Çözümlü örnek:** Beş karbonlu, halkalı bir dialkenin (iki ikili bağlı) formülü nedir?
 >
@@ -70,9 +88,13 @@ Oksijen iki bağ yapar, iki atomun arasına girer; H sayısını değiştirmez. 
 > 2. Bir halka (−2) ve iki ikili bağ (−4) → 6
 > 3. C₅H₆ (siklopentadien)
 
-**Doymuş** demek "yalnız tekli bağ" demektir. Halka doymamışlık değildir: siklo-C₆H₁₂ doymuştur. Başında **siklo** yazmayan C₁₀H₂₀ ise alken kabul edilir. Alkenler bromlu suyun rengini giderir, doymuş hidrokarbonlar bu katılmayı vermez.
+**Doymuş** demek "yalnız tekli bağ" demektir. Halka doymamışlık değildir: siklo-C₆H₁₂ doymuştur. C₁₀H₂₀ de 2 H eksiktir; bu halkadan da ikili bağdan da gelebilir. Sınavda halka varsa başına **siklo** yazılır, yazmıyorsa alken kabul edilir.
 
-> **Dikkat:** Bitişik iki halkanın ortak kenarındaki iki karbonu **bir kez** say. Naftalin 12 değil 10 karbonludur.
+**Alkeni alkandan ayıran deney.** Bromlu su kahverengi-turuncu bir Br₂ çözeltisidir. Brom, ikili bağın karbonlarına tutunur (**katılma tepkimesi**) ve renk kaybolur. Doymuş hidrokarbonda boş yer yoktur, katılma olmaz.
+
+**İki halkalı çizimler.** Ortak kenardaki iki karbon iki halkaya da aittir ama **bir kez** sayılır. Halkalar bir CH₂ ile bağlıysa ortak kenar yoktur; aradaki köşe ayrı bir karbondur:
+
+[[G-H18-17]]
 `),
       dene: ["km-t25-02d", "km-t25-19b"],
     },
@@ -81,26 +103,55 @@ Oksijen iki bağ yapar, iki atomun arasına girer; H sayısını değiştirmez. 
       metin: md(`
 **Neden önemli?** Finalde dallı bir molekül çizilip adı sorulur. Önceki bölümde adı okudun; burada çizimden ad yazacaksın. Bu kuralların ortak adı **IUPAC** adlandırmasıdır.
 
-**Dal nedir?** Ana zincire yandan takılan karbon grubudur. Adı karbon sayısı + **-il**: 1 karbonlu dal **metil** (CH₃), 2 karbonlu dal **etil** (CH₂CH₃). Önündeki sayı kaçıncı karbona takılı olduğunu söyler: 3-metilhekzan, 6 karbonlu zincirin 3. karbonunda bir metil.
+**Üç parça, üç soru.** Her adda en çok üç şey yazar: **dallar** (nerede, ne?), **ana zincir** (kaç karbon, hangi bağ?) ve varsa **OH** (nerede, kaç tane?).
 
-**Yazma sırası**
+[[G-H18-20]]
 
-1. **En uzun karbon zincirini** bul (–OH taşıyan karbonları içermeli). Zincir köşede dönebilir.
-2. –OH varsa ona en küçük numarayı verecek uçtan say; yoksa ilk dala en yakın uçtan.
-3. Dalları numarasıyla yaz: aynı dallar **di-, tri-, tetra-** ile toplanır. Numaralar virgülle ayrılır, ada tireyle bağlanır: 2,4,6-trimetil.
-4. Bileşikte –OH (alkol) varsa adın sonuna eklenir: bir tane **-ol**, iki tane **-diol**. Önüne yerleri yazılır: pentan-1,5-diol.
+**1. En uzun zinciri bul.** Kalemini bir uca koy, kaldırmadan ve geri dönmeden en çok karbondan geçen yolu ara. Yolun düz gitmesi gerekmez: köşeden yukarı ya da aşağı dönebilir. Her dallanma noktasında bütün kolları dene.
 
-> **Çözümlü örnek:** CH₃–CH(CH₃)–CH(OH)–CH₃ bileşiğinin adı nedir?
+[[G-H18-18]]
+
+Alt satır sık düşülen bir tuzaktır. Zincirin **ucundaki** karbona takılı görünen çizgi dal değildir, zincirin devamıdır. Bu yüzden açık zincirli bir alkanın adı "1-metil…" diye başlamaz.
+
+Bileşikte OH varsa zincir, OH'nin bağlı olduğu karbondan **geçmek zorundadır**.
+
+**2. Hangi uçtan sayacağını seç.** Zinciri iki uçtan da numarala, sonra karşılaştır:
+
+- OH yoksa: ilk dala **küçük** numara veren yön.
+- OH varsa: OH'ye küçük numara veren yön. Dalların numarasına ancak iki yön eşitse bakılır.
+
+[[G-H18-19]]
+
+**3. Dalları adlandır.** **Dal**, boyadığın yolun dışında kalan karbon grubudur. Adı karbon sayısı + **-il**: 1 karbon **metil** (–CH₃), 2 karbon **etil** (–CH₂CH₃). Çizimde metil tek çizgi, etil iki çizgidir. Dalın numarası, bağlandığı zincir karbonunun numarasıdır.
+
+- Aynı daldan birkaç tane varsa **di-** (2), **tri-** (3), **tetra-** (4) eklenir ve **her birinin** yeri yazılır: 2,3-**di**metil. İki metil aynı karbondaysa numara iki kez yazılır: 2,2-dimetil.
+- Farklı dallar alfabe sırasıyla yazılır: **e**til, **m**etilden önce gelir. di- ve tri- ekleri sıralamada sayılmaz.
+
+**4. Adı birleştir.** Dallar + zincir + OH. Numaralar arasına virgül, numara ile harf arasına tire konur.
+
+- Bir OH: zincir adı + yer + **-ol** → pentan-2-ol
+- İki OH: zincir adı + yerler + **-diol** → pentan-1,5-diol
+
+**Şimdi birlikte yap.** Bir molekül seç, her adımı önce kendin yap, sonra aç:
+
+[[G-H18-21]]
+
+> **Çözümlü örnek:** Çizim yerine yazı verilirse: CH₃–CH(CH₃)–CH(OH)–CH₃ bileşiğinin adı nedir? Parantez içindeki grup, hemen solundaki karbona yandan bağlıdır.
 >
-> 1. En uzun zincir 4 karbon: bütan
-> 2. OH'ye en küçük numara: 2 → bütan-2-ol
-> 3. Metil 3. karbonda → 3-metilbütan-2-ol
+> 1. Parantezleri atla, zinciri say: CH₃, CH, CH, CH₃ → 4 karbon, bütan
+> 2. OH soldan 3., sağdan 2. karbonda → sağdan say: bütan-2-ol
+> 3. Sağdan sayınca metil 3. karbonda → **3-metilbütan-2-ol**
 
-**Hatalı adı hemen tanı**
+**Addan karbon sayısı.** Ana zincir + dallar. 3-metilpentan-2,4-diol: 5 + 1 = **6 karbon**. OH karbon eklemez.
 
-- "1-metil…" ile başlayan açık zincirli alkan ya da alkol: uçtaki metil zinciri uzatır, zincir yanlış seçilmiştir.
-- Aynı dalın iki kez ayrı yazılması ("4,6-dimetil-2,6-dimetil…").
-- "-diol" yazıp OH'lerin yerini söylememek.
+**Şıklarda hatalı adı hemen tanı**
+
+| Adda gördüğün | Neden yanlış? |
+|---|---|
+| "1-metil…" (açık zincir) | Uçtaki metil zincirin parçasıdır, zincir kısa seçilmiştir |
+| "4,6-dimetil-2,6-dimetil…" | Aynı dal iki kez ayrı yazılmaz: hepsi tek seferde sayılır |
+| "…oktandiol" | OH'lerin yeri yazılmamış |
+| Tersten sayınca OH'nin numarası küçülüyor | Yanlış uçtan sayılmıştır |
 `),
       dene: ["km-t25-05a", "km-t25-05c"],
     },
@@ -109,28 +160,42 @@ Oksijen iki bağ yapar, iki atomun arasına girer; H sayısını değiştirmez. 
       metin: md(`
 **Neden önemli?** Molekülün sınıfını, kokusunu ve C=O taşıyıp taşımayacağını bu gruplar söyler.
 
-**Fonksiyonel grup**, karbon zincirine takılıp molekülün davranışını belirleyen atom grubudur. Tabloda **R** ve **R′** "herhangi bir karbon grubu" demektir. **C=O** grubunun adı **karbonil**dir.
+**Fonksiyonel grup**, karbon zincirine takılıp molekülün davranışını belirleyen atom grubudur. Tabloda **R** ve **R′** "herhangi bir karbon grubu" demektir. **C=O** grubunun adı **karbonil**dir. Önce resme bak: boyalı yer grubun kendisi, boyasız çizgiler R'dir.
+
+[[G-H18-22]]
+
+**Tanımak için iki soru yeter.** (1) C=O var mı? (2) C=O karbonuna başka ne bağlı?
+
+- C=O yok: **OH** varsa alkol, iki karbonun arasında **O** varsa eter, **N** varsa amin.
+- C=O var, yanında **OH** → karboksilik asit; **O–karbon** → ester; **N** → amit.
+- C=O var, yanında yalnız karbon ya da H: zincirin **ucundaysa** aldehit, **arasındaysa** keton.
 
 | Sınıf | Grup | C=O | Adın sonu | Örnek |
 |---|---|---|---|---|
 | Alkol | –OH | yok | -ol | Etanol |
 | Eter | R–O–R′ | yok | ortada -oksi- | Metoksietan |
-| Aldehit | –CHO | var, zincirin ucunda | -al | Propanal |
+| Aldehit | –CO–H (–CHO) | var, zincirin ucunda | -al | Propanal |
 | Keton | –CO– | var, iki karbonun arasında | -on | Propanon (aseton) |
-| Karboksilik asit | –COOH | var | -oik asit | Etanoik asit |
-| Ester | –COO– | var | -oat | Metil propanoat |
-| Amit | –CON– | var | -amit | Etanamit |
-| Amin | –N– | yok | -amin | Metilamin |
-
-Karıştırılan ikililer: C=O'nun yanında O varsa **ester**, N varsa **amit**. N var ama C=O yoksa **amin**.
+| Karboksilik asit | –CO–OH (–COOH) | var | -oik asit | Etanoik asit |
+| Ester | –CO–O–R′ (–COO–) | var | -oat | Metil propanoat |
+| Amit | –CO–NH₂ ya da –CO–NH– | var | -amit | Etanamit |
+| Amin | –NH₂ ya da –NH– | yok | -amin | Etilamin |
 
 [[G-H18-11]]
 
+**Oksijen sayısı da ipucudur.** Asit ve esterde iki O vardır (O₂); alkol, eter, aldehit ve ketonda bir. Eterde önce kısa taraf söylenir: metoksietan = CH₃–**O**–CH₂CH₃, toplam 3 karbon, C₃H₈O.
+
 **Küçük esterler kokuludur**: meyve aromalarının çoğu esterdir.
 
-**Esteri adlandırmak:** önce oksijene bağlı grup, sonra asit kısmı. CH₃CH₂**COO**CH₃: O'da metil, C=O karbonuyla birlikte 3 karbon → **metil propanoat**.
+**Esteri adlandırmak.** Molekülü C=O karbonu ile tekli bağlı O'nun arasından ikiye böl. Önce O'ya bağlı taraf söylenir (**-il**), sonra C=O'nun tarafı (**-oat**). C=O karbonunu da saymayı unutma.
 
-**Formülden C=O tahmini.** C=O bir pi bağıdır, 2 H eksiltir. H sayısı 2C + 2 ise C=O **olamaz**.
+[[G-H18-23]]
+
+Yer değiştirirse ad da değişir: CH₃–CO–O–CH₂CH₃'te O'nun tarafı 2 karbon, C=O'nun tarafı 2 karbondur → **etil etanoat**. Kapalı formül aynı kalır (C₄H₈O₂).
+
+**Formülden C=O tahmini.** C=O bir pi bağıdır, 2 H eksiltir. H sayısı 2C + 2 ise (3 karbonda 8) boş yer yoktur, C=O **olamaz**. 2 H eksikse olabilir; ama eksik H bir halkadan ya da C=C'den de gelebilir, o yüzden "olabilir" deriz.
+
+[[G-H18-24]]
 
 | Formül | Eksik H | C=O olabilir mi? |
 |---|---|---|
@@ -148,15 +213,21 @@ Karıştırılan ikililer: C=O'nun yanında O varsa **ester**, N varsa **amit**.
 **Önce üç sözcük**
 
 - **π (pi) elektronu:** ikili bağın ikinci bağını kuran iki elektron. Her ikili bağ 2 tane getirir.
-- **p orbitali:** bu elektronların bulunduğu, halkanın altına ve üstüne uzanan bölge. Yalnız tekli bağ yapan karbonda (–CH₂–) boşta p orbitali yoktur.
+- **p orbitali:** bu elektronların bulunduğu, halkanın altına ve üstüne uzanan bölge. Çizimde her köşede bir halter gibi durur. Yalnız tekli bağ yapan karbonda (–CH₂–) boşta p orbitali yoktur.
 - **Konjuge:** ikili ve tekli bağlar sırayla dizilmiş, yan yana p orbitalleri birbirine değiyor. π elektronları bütün halkada dolaşabilir; aradaki tek bir –CH₂– bunu keser.
+
+[[G-H18-12]]
 
 **Dört şart**
 
 1. **Halkalı**
 2. **Düzlemsel** (bütün halka atomları aynı düzlemde)
 3. **Kesintisiz konjuge** (her halka atomunda p orbitali)
-4. **Hückel kuralı:** 4n + 2 tane π elektronu (2, 6, 10, 14 …)
+4. **Hückel kuralı:** 4n + 2 tane π elektronu (2, 6, 10, 14 …). n, 0'dan başlayan bir tam sayıdır; atom sayısı değildir.
+
+Molekülü görünce sırayla sor: halka mı? Her köşede ikili bağ var mı, araya CH₂ girmiş mi? İkili bağ sayısının iki katı 2, 6, 10 … dizisinde mi? İlk "hayır"da dur: aromatik değildir.
+
+[[G-H18-25]]
 
 | Molekül | π elektronu | Sonuç |
 |---|---|---|
@@ -167,6 +238,8 @@ Karıştırılan ikililer: C=O'nun yanında O varsa **ester**, N varsa **amit**.
 | Siklooktatetraen | 8 | Aromatik değil: 4n + 2'ye uymaz, düzlemsel değil |
 | Siklohekzan | 0 | Aromatik değil: konjugasyon yok |
 | 1,3,5-hekzatrien | 6 | Aromatik değil: halka yok |
+
+**Piridin neden 8 değil 6?** Azotun ortaklanmamış çifti halka düzleminde, dışarıya bakar; p orbitallerinin bulutuna katılmaz. Yalnız üç ikili bağın 6 elektronu sayılır.
 
 **Hesap:** benzende 3 ikili bağ · 2 = 6 π elektronu. 4n + 2 = 6 olunca n = 1; n tam sayı çıktığı için kurala uyar. Siklooktatetraende 4n + 2 = 8 olunca n = 1,5: uymaz. (Okta 8 karbon, tetraen dört ikili bağ.)
 

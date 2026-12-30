@@ -8,6 +8,10 @@ import { BENZER } from "./benzer";
 import { FINAL } from "./final";
 import { CIZIMLER } from "./gorseller/cizimler";
 import { SORU_SEKILLERI } from "./gorseller/sorular";
+import { FINAL_CIZIMLERI } from "./gorseller/final-cizimler";
+import { ORGANIK_SEKILLER } from "./gorseller/organik";
+import { KOMPLEKS_SEKILLERI } from "./gorseller/kompleks";
+import { Adlandirma } from "./gorseller/Adlandirma";
 
 const icerik: PratikIstemciIcerigi = {
   dersler: DERSLER,
@@ -16,7 +20,8 @@ const icerik: PratikIstemciIcerigi = {
   sinavlar: SINAVLAR,
   final: FINAL,
   benzerSorular: BENZER,
-  gorseller: [...SORU_SEKILLERI, ...CIZIMLER],
+  gorseller: [...SORU_SEKILLERI, ...CIZIMLER, ...FINAL_CIZIMLERI, ...ORGANIK_SEKILLER, ...KOMPLEKS_SEKILLERI],
+  etkilesimler: { adlandirma: Adlandirma },
 };
 
 export default icerik;
