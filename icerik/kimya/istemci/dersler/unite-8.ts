@@ -14,23 +14,24 @@ export const UNITE_8: Ders = {
 **Önce: molekül polar mı?** Polar molekülün bir ucu hafifçe eksi (**δ−**), öteki ucu hafifçe artıdır (**δ+**). Apolar molekülde yük dengelidir.
 
 - İki atomlu: atomlar aynıysa apolar (F₂, N₂, O₂), farklıysa polar (CO, NO, HCl).
-- Çok atomlu: merkezde ortaklanmamış çift yoksa ve bütün uçlar aynıysa apolar (CO₂, CH₄, CCl₄); değilse çoğunlukla polar (H₂O, NH₃, N₂O).
+- Çok atomlu: merkezde ortaklanmamış çift (bağ yapmamış elektron çifti) yoksa ve bütün uçlar aynıysa apolar (CO₂, CH₄, CCl₄); değilse çoğunlukla polar (H₂O, NH₃, N₂O).
 
 **Etkileşimler ne demek?**
 
 - **London kuvveti:** elektronlar bir an bir yana toplanır, molekül kısa süreliğine kutuplanır ve komşusunu çeker.
 - **Dipol-dipol:** polar moleküllerin artı ucu, komşunun eksi ucunu çeker.
+- **Hidrojen bağı:** H'si F, O ya da N'ye bağlı moleküller arasındaki güçlü çekim (sonraki bölümde).
 - **İyon-dipol:** bir iyon, polar bir molekülün zıt yüklü ucunu çeker. Tuz suda böyle çözünür: suda O elektronları daha çok çeker, O ucu δ−, H uçları δ+ olur. Na⁺ suyun O ucuna, Cl⁻ H ucuna yönelir.
 
 Dipol-dipol ve London kuvvetlerinin ortak adı **Van der Waals kuvvetleridir**.
 
 [[G-H8-10]]
 
-Şekilde atomlar arasındaki düz çizgi molekülün **içindeki** bağ, noktalar moleküller **arasındaki** çekimdir. Bir madde verildiğinde sırayla sor:
+Şekildeki N–H···N yazımında düz çizgi (–) molekülün **içindeki** bağı, üç nokta (···) moleküller **arasındaki** çekimi gösterir. Bir madde verildiğinde sırayla sor:
 
 [[G-H8-11]]
 
-1. **İyonlardan mı oluşuyor?** Metal (Li, Na, K, Mg, Ca, Al) + ametal (F, Cl, Br, I, O) → iyonik katı. İçinde ayrı moleküller yoktur, kristalin tamamı artı ve eksi iyonlardır; bu yüzden moleküller arası etkileşim aranmaz.
+1. **İyonlardan mı oluşuyor?** Metal (Li, Na, K, Mg, Ca, Al) + ametal (F, Cl, Br, I, O) → iyonik katı. İçinde ayrı moleküller yoktur, kristalin tamamı artı (katyon) ve eksi (anyon) iyonlardır; bu yüzden moleküller arası etkileşim aranmaz.
 2. **H, doğrudan F, O ya da N'ye mi bağlı?** → hidrojen bağı.
 3. **Molekül polar mı?** → dipol-dipol.
 4. **Apolar mı?** → yalnız London kuvveti.
@@ -53,7 +54,7 @@ London kuvveti **bütün** moleküllerde vardır; ötekiler onun üstüne ekleni
       metin: md(`
 **Neden önemli?** "Moleküller arası bağ en güçlü hangisinde?" sorusunun cevabı, hidrojen bağı kurabilen maddedir (HF, H₂O, NH₃).
 
-Hidrojen bağı için H atomu **F, O ya da N'ye doğrudan bağlı** olmalıdır. H'nin elektronları iyice çekilir; açıkta kalan artı uç, komşu molekülün **ortaklanmamış çiftine** (bağ yapmamış elektron çiftine) yaklaşır.
+Hidrojen bağı için H atomu **F, O ya da N'ye doğrudan bağlı** olmalıdır. Bağdaki elektronlar bu atoma doğru iyice çekilir; H'nin açıkta kalan artı ucu, komşu moleküldeki F, O ya da N'nin **ortaklanmamış çiftine** (bağ yapmamış elektron çiftine) yaklaşır.
 
 [[G-H8-12]]
 

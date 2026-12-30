@@ -25,7 +25,7 @@ Yani **siklohekzan**: halka kurmuş 6 karbon, aralarında yalnız tekli bağ. So
 
 - Araya giren sayı bağın yerini söyler. Hekz-**1**-en: ikili bağ 1. karbondan başlar. Yer değişince H sayısı değişmez.
 - Ekin önündeki **di** iki, **tri** üç, **tetra** dört tane demektir. Siklopenta**dien**: 5 karbonlu halka, iki ikili bağ. (**Dien**, dialken demektir.)
-- **Benzen** özel addır, ekine bakıp okunmaz: 6 karbonlu halka, **üç** ikili bağ. Çizimde ya üç çift çizgiyle ya da ortasında bir çemberle gösterilir; ikisi aynı moleküldür.
+- **Benzen** özel addır, ekine bakıp okunmaz: 6 karbonlu halka, **üç** ikili bağ. Çizimde ya üç çift çizgiyle ya da ortasında bir çemberle (rezonans halkası) gösterilir; ikisi aynı moleküldür.
 
 **Çizimi okumak.** Kimyacılar C ve H harflerini yazmaktan kaçınır, yalnız bağları çizer. Aşağıdaki üç yazılış aynı moleküldür; aynı numara aynı karbondur.
 
@@ -178,8 +178,8 @@ Bileşikte OH varsa zincir, OH'nin bağlı olduğu karbondan **geçmek zorundad�
 | Keton | –CO– | var, iki karbonun arasında | -on | Propanon (aseton) |
 | Karboksilik asit | –CO–OH (–COOH) | var | -oik asit | Etanoik asit |
 | Ester | –CO–O–R′ (–COO–) | var | -oat | Metil propanoat |
-| Amit | –CO–N | var | -amit | Etanamit |
-| Amin | –N– | yok | -amin | Etilamin |
+| Amit | –CO–NH₂ ya da –CO–NH– | var | -amit | Etanamit |
+| Amin | –NH₂ ya da –NH– | yok | -amin | Etilamin |
 
 [[G-H18-11]]
 

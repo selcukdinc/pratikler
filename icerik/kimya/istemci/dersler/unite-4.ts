@@ -78,7 +78,7 @@ Schrödinger denkleminin hidrojen atomu için çözümü, orbitalleri üç kuant
 
 | Kuantum sayısı | Simge | Alabileceği değerler | Belirlediği |
 |---|---|---|---|
-| Baş kuantum sayısı | n | 1, 2, 3, … | Katman (enerji düzeyi) ve orbitalin büyüklüğü |
+| Baş kuantum sayısı | n | 1, 2, 3, … | Katman (enerji düzeyi, yörünge) ve orbitalin büyüklüğü |
 | Açısal (yan) kuantum sayısı | ℓ | 0, 1, …, n − 1 | Alt kabuk ve orbitalin şekli |
 | Manyetik kuantum sayısı | mℓ | −ℓ, …, 0, …, +ℓ | Orbitalin uzaydaki yönelimi |
 | Spin kuantum sayısı | ms | +½ ya da −½ | Elektronun iki zıt spin yönünden hangisi (↑ ya da ↓) |

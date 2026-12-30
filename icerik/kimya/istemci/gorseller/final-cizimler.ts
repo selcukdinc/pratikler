@@ -674,7 +674,7 @@ export const FINAL_CIZIMLERI: Gorsel[] = [
 
   <line x1="256" y1="278" x2="251" y2="212" class="g-seri-b" style="stroke-width:1.8"/>
   <polygon points="246,215 256,215 251,206" class="g-renk-b"/>
-  <text x="284" y="298" text-anchor="middle" class="g-metin g-kalin g-renk-b" font-size="13">Boş orbital (6 e⁻)</text>
+  <text x="284" y="298" text-anchor="middle" class="g-metin g-kalin g-renk-b" font-size="13">Boş orbital</text>
 
   <!-- Tepkime oku -->
   <line x1="382" y1="184" x2="406" y2="184" class="g-cizgi" style="stroke-width:2.8"/>

@@ -15,6 +15,8 @@ export const UNITE_11: Ders = {
 
 [[G-H11-10]]
 
+Şekilde HA herhangi bir asidi, B herhangi bir bazı temsil eder (bor değil).
+
 | Tanım | Asit | Baz | Anahtar sözcük |
 |---|---|---|---|
 | Arrhenius | Suda H⁺ verir | Suda OH⁻ verir | **suda** |

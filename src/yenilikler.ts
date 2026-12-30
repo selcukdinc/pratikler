@@ -30,7 +30,7 @@ export const YENILIKLER: Yenilik[] = [
     maddeler: [
       "**Adlandırma** baştan yazıldı: en uzun zincir çizimde boyalı, karbonlar numaralı, dallar işaretli. Doğru ve yanlış seçim yan yana duruyor.",
       "**Altı molekülü adım adım adlandır:** önce kendin dene, sonra zinciri, numaraları, dalları ve adı sırayla aç.",
-      "Final çalışma sayfasındaki 14 konunun anlatımına 26 yeni şekil eklendi: orbital kutuları, molekül şekilleri, hidrojen bağı, seyreltme, kuantum sayıları ve diğerleri.",
+      "Final çalışma sayfasındaki 14 konunun anlatımına 29 yeni şekil eklendi: orbital kutuları, molekül şekilleri, hidrojen bağı, seyreltme, kuantum sayıları ve diğerleri.",
       "Açıklanmadan geçen terimler ve atlanan adımlar tamamlandı; molarite için derişim ve hacim bulma örnekleri de var.",
       "Lux-Flood tanımının kapsam sırasındaki yeri düzeltildi.",
     ],
