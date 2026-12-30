@@ -11,11 +11,17 @@ export const UNITE_14: Ders = {
       metin: md(`
 **Neden önemli?** Sınavın hesap sorusu buradan geldi: "şu kadar M, şu kadar L için kaç gram?"
 
+**Çözelti = çözünen + çözücü.** Tuzlu suda tuz çözünen, su çözücüdür. **Mol**, tanecik sayma birimidir (düzine gibi, ama çok daha büyük).
+
 Molarite, bir litre **çözeltideki** çözünenin mol sayısıdır:
 
 $$M = \\frac{n}{V} \\qquad n = \\frac{m}{M_A}$$
 
-M molarite (mol/L), n mol sayısı, V çözeltinin hacmi (**litre**), m kütle (gram), $M_A$ mol kütlesidir (g/mol).
+Aynı iki bağıntının öteki yüzleri: n = M · V, V = n / M, m = n · $M_A$. Hangi yönde çarpıp hangi yönde böleceğini şekilden izle:
+
+[[G-H14-12]]
+
+M molarite (mol/L), n mol sayısı, V çözeltinin hacmi (**litre**; 1 L = 1000 mL), m kütle (gram), $M_A$ mol kütlesidir (g/mol).
 
 **Mol kütlesi**, formüldeki her atomun kütlesini sayısıyla çarpıp toplayarak bulunur: H₂SO₄ → 2 · 1 + 32 + 4 · 16 = 98 g/mol.
 
@@ -27,16 +33,30 @@ M molarite (mol/L), n mol sayısı, V çözeltinin hacmi (**litre**), m kütle (
 > 2. n = M · V = 0,2 · 0,5 = 0,1 mol
 > 3. m = n · 40 = 4 g
 
-**Seyreltme.** Su eklemek çözünenin molünü değiştirmez:
+> **Çözümlü örnek (M sorulursa):** 20 g NaOH ile 250 mL çözelti hazırlanıyor. Derişim kaç M? (40 g/mol)
+>
+> 1. n = 20 / 40 = 0,5 mol
+> 2. V = 250 mL = 0,25 L
+> 3. M = 0,5 / 0,25 = 2 M
+
+> **Çözümlü örnek (V sorulursa):** 0,6 mol çözünenle 1,5 M'lık kaç litre çözelti yapılır?
+>
+> V = n / M = 0,6 / 1,5 = 0,4 L (400 mL)
+
+**Seyreltme.** Su eklemek çözünenin molünü değiştirmez; aynı tanecikler daha büyük hacme yayılır:
+
+[[G-H14-11]]
 
 $$M_1 V_1 = M_2 V_2$$
+
+1 numara su eklenmeden **önceki**, 2 numara **sonraki** derişim ve hacimdir. Burada iki hacim aynı birimdeyse mL kalabilir, birimler sadeleşir. M = n / V'de ise V hep **litre** olmalıdır.
 
 > **Çözümlü örnek:** 6 M'lık 100 mL asit 300 mL'ye seyreltilirse derişim kaç olur?
 >
 > 1. 6 · 100 = M₂ · 300
 > 2. M₂ = 2 M
 
-> **Sık hata:** mL'yi litreye çevirmemek (sonuç 1000 kat şaşar) ve $V_2$ yerine **eklenen** suyu yazmak. $V_2$ son toplam hacimdir.
+> **Sık hata:** M = n / V'de mL'yi litreye çevirmemek (sonuç 1000 kat şaşar) ve $V_2$ yerine **eklenen** suyu yazmak. $V_2$ son toplam hacimdir.
 
 **İyon derişimi.** İyonik tuz suda iyonlarına ayrışır. Bir iyonun derişimi, tuzun derişimi ile formüldeki iyon sayısının çarpımıdır.
 

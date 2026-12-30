@@ -11,24 +11,31 @@ export const UNITE_8: Ders = {
       metin: md(`
 **Neden önemli?** "Hangisinde dipol-dipol var?" sorusu 2024 vizesinde NO, 2025 finalinde CO ile soruldu. Yöntem aynı.
 
+**Önce: molekül polar mı?** Polar molekülün bir ucu hafifçe eksi (**δ−**), öteki ucu hafifçe artıdır (**δ+**). Apolar molekülde yük dengelidir.
+
+- İki atomlu: atomlar aynıysa apolar (F₂, N₂, O₂), farklıysa polar (CO, NO, HCl).
+- Çok atomlu: merkezde ortaklanmamış çift yoksa ve bütün uçlar aynıysa apolar (CO₂, CH₄, CCl₄); değilse çoğunlukla polar (H₂O, NH₃, N₂O).
+
 **Etkileşimler ne demek?**
 
 - **London kuvveti:** elektronlar bir an bir yana toplanır, molekül kısa süreliğine kutuplanır ve komşusunu çeker.
 - **Dipol-dipol:** polar moleküllerin artı ucu, komşunun eksi ucunu çeker.
-- **İyon-dipol:** bir iyon, polar bir molekülün zıt yüklü ucunu çeker. Tuz suda böyle çözünür: Na⁺ suyun O ucuna, Cl⁻ H ucuna yönelir.
+- **İyon-dipol:** bir iyon, polar bir molekülün zıt yüklü ucunu çeker. Tuz suda böyle çözünür: suda O elektronları daha çok çeker, O ucu δ−, H uçları δ+ olur. Na⁺ suyun O ucuna, Cl⁻ H ucuna yönelir.
 
 Dipol-dipol ve London kuvvetlerinin ortak adı **Van der Waals kuvvetleridir**.
 
 [[G-H8-10]]
 
-Sırayla sor:
+Şekilde atomlar arasındaki düz çizgi molekülün **içindeki** bağ, noktalar moleküller **arasındaki** çekimdir. Bir madde verildiğinde sırayla sor:
 
-1. **İyonlardan mı oluşuyor?** (metal + ametal) → iyonik katı, moleküller arası etkileşim aranmaz.
+[[G-H8-11]]
+
+1. **İyonlardan mı oluşuyor?** Metal (Li, Na, K, Mg, Ca, Al) + ametal (F, Cl, Br, I, O) → iyonik katı. İçinde ayrı moleküller yoktur, kristalin tamamı artı ve eksi iyonlardır; bu yüzden moleküller arası etkileşim aranmaz.
 2. **H, doğrudan F, O ya da N'ye mi bağlı?** → hidrojen bağı.
 3. **Molekül polar mı?** → dipol-dipol.
 4. **Apolar mı?** → yalnız London kuvveti.
 
-London kuvveti **bütün** moleküllerde vardır; ötekiler onun üstüne eklenir. Elektron sayısı arttıkça London kuvveti büyür: kaynama noktası F₂ < Cl₂ < Br₂ < I₂.
+London kuvveti **bütün** moleküllerde vardır; ötekiler onun üstüne eklenir. Elektron sayısı arttıkça London kuvveti büyür: 7A grubunda (**halojenler**) kaynama noktası F₂ < Cl₂ < Br₂ < I₂. Büyüklükleri benzer iki molekülde polar olan daha yüksek kaynar: CO (dipol-dipol + London) > N₂ (yalnız London).
 
 | Madde | Etkileşim |
 |---|---|
@@ -46,9 +53,13 @@ London kuvveti **bütün** moleküllerde vardır; ötekiler onun üstüne ekleni
       metin: md(`
 **Neden önemli?** "Moleküller arası bağ en güçlü hangisinde?" sorusunun cevabı, hidrojen bağı kurabilen maddedir (HF, H₂O, NH₃).
 
-Hidrojen bağı için H atomu **F, O ya da N'ye doğrudan bağlı** olmalıdır. H'nin elektronları iyice çekilir; açıkta kalan artı uç, komşu molekülün ortaklanmamış çiftine yaklaşır.
+Hidrojen bağı için H atomu **F, O ya da N'ye doğrudan bağlı** olmalıdır. H'nin elektronları iyice çekilir; açıkta kalan artı uç, komşu molekülün **ortaklanmamış çiftine** (bağ yapmamış elektron çiftine) yaklaşır.
 
-- NH₃ hidrojen bağı kurar, PH₃ kurmaz. Bu yüzden daha hafif olan NH₃ daha yüksek sıcaklıkta kaynar.
+[[G-H8-12]]
+
+**Neden yalnız F, O ve N?** Elektronu en güçlü çeken küçük atomlar bunlardır; H'yi ancak onlar yeterince soyar. Düz çizgi molekülün içindeki kovalent bağdır; hidrojen bağı kesik çizgidir ve iki **ayrı** molekülü tutar.
+
+- NH₃ hidrojen bağı kurar, PH₃ kurmaz. PH₃ daha ağırdır, London kuvveti daha büyüktür; yalnız buna bakılsa daha yüksek kaynaması beklenirdi. Hidrojen bağı NH₃'ü öne geçirir.
 - F₂'de F vardır ama H yoktur: hidrojen bağı yok.
 - CH₄'te H vardır ama C'ye bağlıdır: hidrojen bağı yok.
 

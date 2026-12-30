@@ -462,7 +462,7 @@ export const CIZIMLER: Gorsel[] = [
 
   <!-- 5. Ba2+ (iri, sallanan şirin jöle) -->
   <g>
-    <text x="540" y="108" text-anchor="middle" class="g-metin g-kalin g-renk-d" font-size="13.5">Yumuşak jöle</text>
+    <text x="540" y="108" text-anchor="middle" class="g-metin g-kalin g-renk-d" font-size="13.5">Daha yumuşak</text>
     <!-- Sallanma yayları -->
     <path d="M 484 156 Q 476 170 482 184" class="g-seri-d" fill="none" style="stroke-width:2"/>
     <path d="M 596 156 Q 604 170 598 184" class="g-seri-d" fill="none" style="stroke-width:2"/>

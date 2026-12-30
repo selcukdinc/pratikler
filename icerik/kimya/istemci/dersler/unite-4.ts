@@ -70,6 +70,10 @@ Bu ilke, Bohr'un elektronun belirli bir yörüngede belirli bir hızla döndüğ
       metin: md(`
 **Neden önemli?** Bir atomdaki her elektron dört kuantum sayısıyla tanımlanır. Bu sayılar orbitallerin enerjisini, şeklini ve yönelimini; dolayısıyla elektron dizilimini belirler.
 
+Dört sayıyı bir adres gibi düşün: hangi kat, hangi daire türü, hangi oda, yatakta hangi yön. Tek tek değil, dıştan içe okunur:
+
+[[G-H4-10]]
+
 Schrödinger denkleminin hidrojen atomu için çözümü, orbitalleri üç kuantum sayısıyla tanımlar. Dördüncüsü elektronun kendisine aittir:
 
 | Kuantum sayısı | Simge | Alabileceği değerler | Belirlediği |
@@ -77,11 +81,15 @@ Schrödinger denkleminin hidrojen atomu için çözümü, orbitalleri üç kuant
 | Baş kuantum sayısı | n | 1, 2, 3, … | Katman (enerji düzeyi) ve orbitalin büyüklüğü |
 | Açısal (yan) kuantum sayısı | ℓ | 0, 1, …, n − 1 | Alt kabuk ve orbitalin şekli |
 | Manyetik kuantum sayısı | mℓ | −ℓ, …, 0, …, +ℓ | Orbitalin uzaydaki yönelimi |
-| Spin kuantum sayısı | ms | +½ ya da −½ | Elektronun dönme yönü |
+| Spin kuantum sayısı | ms | +½ ya da −½ | Elektronun iki zıt spin yönünden hangisi (↑ ya da ↓) |
 
-Açısal kuantum sayısının değerleri harflerle gösterilir: **ℓ = 0 → s, ℓ = 1 → p, ℓ = 2 → d, ℓ = 3 → f**. Bazı kaynaklar açısal kuantum sayısına "orbital kuantum sayısı" da der.
+Açısal kuantum sayısının değerleri harflerle gösterilir: **ℓ = 0 → s, ℓ = 1 → p, ℓ = 2 → d, ℓ = 3 → f**. Bazı kaynaklar açısal kuantum sayısına "orbital kuantum sayısı" da der. Her harfin bir şekli vardır:
 
-Bir alt kabuktaki orbital sayısı mℓ değerlerinin sayısı kadardır: **2ℓ + 1**. Böylece s alt kabuğunda 1, p'de 3, d'de 5, f'de 7 orbital bulunur. Her orbitale en çok 2 elektron girer. Buradan:
+[[G-H4-11]]
+
+Alt kabukta kaç orbital olduğunu **ℓ** belirler: **2ℓ + 1**. mℓ ise bu orbitallerin **hangisi** olduğunu (yönünü) söyler. İkisini karıştırma: "s, p, d, f" ya da "kaç orbital" deniyorsa ℓ, "yönelim" deniyorsa mℓ.
+
+Saymayı görmek için d'ye bak: ℓ = 2 → mℓ = −2, −1, 0, +1, +2 → 5 değer, 5 orbital. Böylece s alt kabuğunda 1, p'de 3, d'de 5, f'de 7 orbital bulunur. Her orbitale en çok 2 elektron girer. Aynı orbitaldeki iki elektronun n, ℓ ve mℓ değerleri aynıdır, yalnız **ms** farklıdır: biri +½, öteki −½. Buradan:
 
 - n. katmandaki toplam orbital sayısı $n^2$,
 - n. katmana girebilecek en fazla elektron sayısı $2n^2$ olur.

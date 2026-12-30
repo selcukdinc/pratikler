@@ -61,7 +61,7 @@ export function ciz(m: Molekul, ox: number, oy: number, b = B, cozum = false): s
     const h = hidrojen(m, i);
     const solda = m.baglar.some(([x, y]) => (x === i && m.atomlar[y]!.x > a.x) || (y === i && m.atomlar[x]!.x > a.x));
     s += yazi(p[i]![0], p[i]![1], a.el, "g-kalin");
-    if (h > 0) s += yazi(p[i]![0] + (solda ? -12 : 12), p[i]![1], "H", "g-kalin");
+    if (h > 0) s += yazi(p[i]![0] + (solda ? -1 : 1) * (h > 1 ? 15 : 12), p[i]![1], h > 1 ? "H₂" : "H", "g-kalin");
   });
   return cozum ? s + etiketler(m, p, b) : s;
 }
@@ -84,22 +84,26 @@ function etiketler(m: Molekul, p: Nokta[], b: number): string {
   let s = merkez.map(([x, y], i) => yazi(x, y, `${i + 1}. halka`, "g-kucuk g-renk-a")).join("");
   m.atomlar.forEach((a, i) => {
     if (a.el) return;
-    const [x, y] = p[i]!;
-    // Etiket, komşu bağların arasındaki boşluklardan atomlara ve halka ortasına en uzak olana konur
-    const aci = m.baglar.filter(([u, v]) => u === i || v === i)
-      .map(([u, v]) => { const k = p[u === i ? v : u]!; return Math.atan2(k[1] - y, k[0] - x); })
-      .sort((u, v) => u - v);
-    const adaylar = aci.map((u, k) => {
-      const sonraki = k + 1 < aci.length ? aci[k + 1]! : aci[0]! + 2 * Math.PI;
-      const orta = (u + sonraki) / 2;
-      return [x + Math.cos(orta) * b * 0.46, y + Math.sin(orta) * b * 0.4] as Nokta;
-    });
-    const uzaklik = (q: Nokta) => Math.min(...engel.filter((e) => e !== p[i]).map((e) => Math.hypot(e[0] - q[0], e[1] - q[1])));
-    const [ex, ey] = adaylar.reduce((en, q) => (uzaklik(q) > uzaklik(en) + 0.01 ? q : en));
+    const [ex, ey] = bosluk(m, p, i, b, engel);
     const h = hidrojen(m, i);
     s += yazi(ex, ey, h === 0 ? "C" : `CH${h > 1 ? "₀₁₂₃₄"[h] : ""}`, "g-kucuk g-kalin");
   });
   return s;
+}
+
+// Atomun yanındaki etiket yeri: komşu bağların arasındaki boşluklardan atomlara ve halka ortasına en uzak olanı
+export function bosluk(m: Molekul, p: Nokta[], i: number, b: number, engel: Nokta[] = p): Nokta {
+  const [x, y] = p[i]!;
+  const aci = m.baglar.filter(([u, v]) => u === i || v === i)
+    .map(([u, v]) => { const k = p[u === i ? v : u]!; return Math.atan2(k[1] - y, k[0] - x); })
+    .sort((u, v) => u - v);
+  const adaylar = aci.map((u, k) => {
+    const sonraki = k + 1 < aci.length ? aci[k + 1]! : aci[0]! + 2 * Math.PI;
+    const orta = (u + sonraki) / 2;
+    return [x + Math.cos(orta) * b * 0.46, y + Math.sin(orta) * b * 0.4] as Nokta;
+  });
+  const uzaklik = (q: Nokta) => Math.min(...engel.filter((e) => e !== p[i]).map((e) => Math.hypot(e[0] - q[0], e[1] - q[1])));
+  return adaylar.reduce((en, q) => (uzaklik(q) > uzaklik(en) + 0.01 ? q : en));
 }
 
 // a-b bağını içeren en küçük halka (genişlik öncelikli arama)

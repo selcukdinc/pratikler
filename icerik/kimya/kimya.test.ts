@@ -4,11 +4,42 @@ import { BENZER } from "./istemci/benzer";
 import { FINAL } from "./istemci/final";
 import { halkalar, kapaliFormul } from "./istemci/gorseller/molekul";
 import { COZUM_MOLEKULLERI, MOLEKULLER } from "./istemci/gorseller/sorular";
+import { ADLANDIRMALAR, DERS_MOLEKULLERI } from "./istemci/gorseller/organik";
 import icerik from "./istemci/index";
 import { finalKavramlari, sorular } from "./sorular";
 
-it.each(Object.entries(MOLEKULLER))("%s şeklinin kapalı formülü", (_, { m, formul }) => {
+it.each(Object.entries({ ...MOLEKULLER, ...DERS_MOLEKULLERI }))("%s şeklinin kapalı formülü", (_, { m, formul }) => {
   expect(kapaliFormul(m)).toBe(formul);
+});
+
+// Adlandırma şeklindeki zincir gerçekten en uzunu mu, numaralar ve ad çizimle aynı mı
+it.each(ADLANDIRMALAR)("$ad: zincir, numara ve ad çizimle tutarlı", ({ ad, m, zincir, dallar }) => {
+  const komsu = (i: number) => m.baglar.flatMap(([a, b]) => (a === i ? [b] : b === i ? [a] : []));
+  const oh = m.atomlar.flatMap((a, i) => (a.el === "O" ? [komsu(i)[0]!] : []));
+  const yollar: number[][] = [];
+  const gez = (yol: number[]) => {
+    yollar.push(yol);
+    for (const k of komsu(yol[yol.length - 1]!)) if (!m.atomlar[k]!.el && !yol.includes(k)) gez([...yol, k]);
+  };
+  m.atomlar.forEach((a, i) => { if (!a.el) gez([i]); });
+  const enUzun = Math.max(...yollar.filter((y) => oh.every((i) => y.includes(i))).map((y) => y.length));
+  expect(zincir).toHaveLength(enUzun);
+  expect(yollar).toContainEqual(zincir);
+  expect(zincir.length + dallar.flat().length).toBe(m.atomlar.filter((a) => !a.el).length);
+
+  const yerler = (z: number[]) => {
+    const no = (i: number) => z.indexOf(i) + 1;
+    return { oh: oh.map(no).sort(), dal: dallar.map((d) => ({ no: no(komsu(d[0]!).find((k) => z.includes(k))!), ad: ["", "metil", "etil"][d.length]! })) };
+  };
+  const dizi = (z: number[]) => [...yerler(z).oh, ...yerler(z).dal.map((d) => d.no).sort()].join();
+  expect(dizi(zincir) <= dizi([...zincir].reverse())).toBe(true);
+  const y = yerler(zincir);
+  const dalAdi = [...new Set(y.dal.map((d) => d.ad))].sort().map((t) => {
+    const n = y.dal.filter((d) => d.ad === t).map((d) => d.no).sort();
+    return `${n.join()}-${["", "", "di", "tri"][n.length]}${t}`;
+  }).join("-");
+  const govde = ["", "met", "et", "prop", "büt", "pent", "hekz"][zincir.length] + "an";
+  expect(ad).toBe(dalAdi + govde + (y.oh.length ? `-${y.oh.join()}-${["", "ol", "diol"][y.oh.length]}` : ""));
 });
 
 const simge = (f: string) => f.replace(/\d/g, (r) => "₀₁₂₃₄₅₆₇₈₉"[Number(r)]!);
