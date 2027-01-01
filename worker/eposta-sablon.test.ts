@@ -62,7 +62,7 @@ describe("kabuk", () => {
 
 describe("kodSablonu", () => {
   const amaclar: Array<{ amac: KodAmaci; beklenenBaslik: string; beklenenEtiket: string }> = [
-    { amac: "kayit", beklenenBaslik: "Pratikler&#39;e hoş geldin", beklenenEtiket: "HESAP DOĞRULAMA" },
+    { amac: "kayit", beklenenBaslik: "Pratikler’e hoş geldin", beklenenEtiket: "HESAP DOĞRULAMA" },
     { amac: "reset", beklenenBaslik: "Parolanı sıfırla", beklenenEtiket: "PAROLA SIFIRLAMA" },
     { amac: "email", beklenenBaslik: "Yeni e-postanı doğrula", beklenenEtiket: "E-POSTA DEĞİŞİKLİĞİ" },
   ];

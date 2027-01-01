@@ -62,7 +62,7 @@ export function metinParagraflari(metin: string): string {
 const AMAC_METIN: Record<KodAmaci, { etiket: string; baslik: string; varsayilanCumle: string; onBaslikEki: string }> = {
   kayit: {
     etiket: "HESAP DOĞRULAMA",
-    baslik: "Pratikler'e hoş geldin",
+    baslik: "Pratikler’e hoş geldin",
     varsayilanCumle: "Pratikler hesabını açmak için bu kodu gir",
     onBaslikEki: "Kayıt doğrulama kodun",
   },
@@ -201,7 +201,7 @@ export function kodSablonu({ amac, kod, cumle }: KodSablonuSecenekleri): string 
   const guvenliKod = htmlKacir(kod);
 
   const icerikHtml = `
-                    <p class="ep-metin" style="margin:0 0 22px 0;font-family:${YAZI_SANS};font-size:15px;line-height:1.6;color:#4d3b2e;">${guvenliCumle} Kodu tek dokunuşla seçip kopyalayabilirsin.</p>
+                    <p class="ep-metin" style="margin:0 0 22px 0;font-family:${YAZI_SANS};font-size:15px;line-height:1.6;color:#4d3b2e;">${guvenliCumle}</p>
 
                     <!-- Tek parça kopyalanabilir 6 haneli doğrulama kodu -->
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px 0;">

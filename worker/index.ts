@@ -268,7 +268,7 @@ app.post("/sinama/:id", async (c) => {
   }
   const me = c.get("me");
   const s = me
-    ? await c.env.DB.prepare("SELECT question_id, vectors, expires_at FROM sinamalar WHERE id = ? AND user_id = ?")
+    ? await c.env.DB.prepare("DELETE FROM sinamalar WHERE id = ? AND user_id = ? RETURNING question_id, vectors, expires_at")
         .bind(c.req.param("id"), me.id)
         .first<{ question_id: string; vectors: string; expires_at: number }>()
     : null;
@@ -284,7 +284,6 @@ app.post("/sinama/:id", async (c) => {
   const ilk = !(await denenenler(c.env.DB, me.id, [s.question_id])).has(s.question_id);
   const kayit = { gecen: d.gecen, toplam: d.toplam, ilkHata: d.ilkHata };
   await c.env.DB.batch([
-    c.env.DB.prepare("DELETE FROM sinamalar WHERE id = ?").bind(c.req.param("id")),
     denemeEkle(c.env.DB, me.id, s.question_id, correct, kayit, Date.now()),
     ...(ilk ? [sayacArtir(c.env.DB, s.question_id, correct, kayit)] : []),
   ]);

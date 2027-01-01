@@ -13,7 +13,7 @@ import { ANA_ALAN, CATI_ALT, eskiAdresinYenisi } from "../../icerik/index";
 const EK = "#aktar=";
 const TASINDI = "pratikler:tasindi";
 // Bu tarayıcıya özgü, taşınmayacak anahtarlar
-const TASINMAZ = new Set([TASINDI, "pratikler:yerel-pratik"]);
+const TASINMAZ = new Set([TASINDI, "pratikler:yerel-pratik", "pratikler:ajan-depo"]);
 // Adresin uzunluğu tarayıcıdan tarayıcıya sınırlıdır; sığmayan büyük kayıtlar geride kalır
 const SINIR = 60_000;
 
@@ -85,13 +85,23 @@ function yonlendir(): boolean {
   return true;
 }
 
+export function bizdenMi(referrer: string): boolean {
+  try {
+    const u = new URL(referrer);
+    return u.protocol === "https:" && u.hostname.endsWith(`.${ANA_ALAN}`);
+  } catch {
+    return false;
+  }
+}
+
 // Çatı adresinde, eski siteden taşınanları yerine koyar ve adresi temizler
 function karsila() {
   if (typeof location === "undefined" || location.hostname !== `${CATI_ALT}.${ANA_ALAN}`) return;
   const t = tasimaOku(location.hash);
   if (!t) return;
   try {
-    tasinaniYaz(localStorage, t.k);
+    // Yalnızca eski alan adlarımızdan gelen taşınır: başka bir sitenin hazırladığı bağlantı depoya yazamaz
+    if (bizdenMi(document.referrer)) tasinaniYaz(localStorage, t.k);
   } catch {
     // Depo kapalıysa taşınanlar atlanır
   }

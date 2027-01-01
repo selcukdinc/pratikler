@@ -46,11 +46,12 @@ function Kopyala({ metin }: { metin: string }) {
 // macOS'ta çift tıklayınca Terminal'de ajanı başlatan dosya. Anahtar içermez: ajan
 // onu Anahtar Zinciri'nden okur.
 function commandDosyasi(depo: string): string {
-  const yol = depo.replace(/"/g, '\\"');
+  // Tek tırnak içinde kabuk hiçbir şeyi yorumlamaz ($(...), ters tırnak)
+  const yol = `'${depo.replace(/[\r\n]/g, "").replace(/'/g, "'\\''")}'`;
   return [
     "#!/bin/zsh -l",
     "# Pratikler yerel ajanı. Anahtar Anahtar Zinciri'nden (pratikler-ajan) okunur.",
-    `cd "${yol}" || { echo "Depo bulunamadı: ${yol}"; read; exit 1; }`,
+    `cd ${yol} || { echo "Depo bulunamadı:" ${yol}; read; exit 1; }`,
     "git pull -q --ff-only origin main || echo 'git pull yapılamadı, mevcut sürümle devam ediliyor'",
     "npm run ajan",
     "",

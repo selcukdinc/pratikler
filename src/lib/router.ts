@@ -118,7 +118,7 @@ export function parsePath(path: string, search = ""): Route {
     case "giris": {
       // Yalnızca site içi bir yola geri dönülür
       const sonra = new URLSearchParams(search).get("sonra") ?? undefined;
-      return { page: "giris", sonra: sonra?.startsWith("/") && !sonra.startsWith("//") ? sonra : undefined };
+      return { page: "giris", sonra: sonra && /^\/(?![/\\])/.test(sonra) ? sonra : undefined };
     }
     case "profil":
       return arg ? { page: "profil", ad: parca(arg)! } : { page: "bulunamadi" };

@@ -128,15 +128,13 @@ export async function mesajlar(db: D1Database, id: string): Promise<YazismaMesaj
   return results.map((m) => ({ id: m.id, yonetici: m.from_admin === 1, body: m.body, createdAt: m.created_at }));
 }
 
-async function gunlukMesajDolu(db: D1Database, userId: string): Promise<boolean> {
-  const r = await db.prepare(
-    `SELECT COUNT(*) AS n FROM thread_messages m JOIN threads t ON t.id = m.thread_id
-     WHERE t.user_id = ? AND m.from_admin = 0 AND m.created_at > ?`,
-  )
-    .bind(userId, Date.now() - GUN)
-    .first<{ n: number }>();
-  return (r?.n ?? 0) >= GUNLUK_MESAJ;
-}
+// Günlük sınır ekleme ile aynı sorguda: aynı anda gelen istekler sınırı aşamaz
+const mesajEkle = (db: D1Database, yazisma: string, userId: string, body: string, simdi: number) =>
+  db.prepare(
+    `INSERT INTO thread_messages (thread_id, body, created_at) SELECT ?1, ?2, ?3
+     WHERE (SELECT COUNT(*) FROM thread_messages m JOIN threads t ON t.id = m.thread_id
+            WHERE t.user_id = ?4 AND m.from_admin = 0 AND m.created_at > ?3 - ${GUN}) < ${GUNLUK_MESAJ}`,
+  ).bind(yazisma, body, simdi, userId);
 
 const COK_MESAJ = `Günde en fazla ${GUNLUK_MESAJ} mesaj gönderebilirsin. Yarın tekrar dene.`;
 
@@ -152,15 +150,17 @@ sosyal.post("/yazismalar", async (c) => {
   const b = await govde<{ subject: string; body: string }>(c);
   const h = konuHatasi(b.subject) ?? mesajHatasi(b.body);
   if (h) return c.json({ error: h }, 400);
-  if (await gunlukMesajDolu(c.env.DB, me.id)) return c.json({ error: COK_MESAJ }, 429);
   const id = crypto.randomUUID();
   const simdi = Date.now();
-  await c.env.DB.batch([
+  const r = await c.env.DB.batch([
     c.env.DB.prepare("INSERT INTO threads (id, user_id, subject, created_at, updated_at) VALUES (?, ?, ?, ?, ?)").bind(
       id, me.id, b.subject!.trim(), simdi, simdi,
     ),
-    c.env.DB.prepare("INSERT INTO thread_messages (thread_id, body, created_at) VALUES (?, ?, ?)").bind(id, b.body!.trim(), simdi),
+    mesajEkle(c.env.DB, id, me.id, b.body!.trim(), simdi),
+    // Sınıra takıldıysa mesajsız yazışma kalmaz
+    c.env.DB.prepare("DELETE FROM threads WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM thread_messages WHERE thread_id = ?1)").bind(id),
   ]);
+  if (!r[1]!.meta.changes) return c.json({ error: COK_MESAJ }, 429);
   yoneticiyeBildir(c, { konu: `Yeni mesaj: ${b.subject!.trim()}`, metin: b.body!.trim(), yol: `/yonetim/mesajlar/${id}` });
   return c.json({ id });
 });
@@ -183,12 +183,10 @@ sosyal.post("/yazismalar/:id", async (c) => {
   const r = await db.prepare("SELECT id, status, subject FROM threads WHERE id = ? AND user_id = ?").bind(c.req.param("id"), me.id).first<{ id: string; status: string; subject: string }>();
   if (!r) return c.json({ error: "yazışma bulunamadı" }, 404);
   if (r.status === "closed") return c.json({ error: "Bu yazışma kapatıldı. Yeni bir mesaj başlatabilirsin." }, 409);
-  if (await gunlukMesajDolu(db, me.id)) return c.json({ error: COK_MESAJ }, 429);
   const simdi = Date.now();
-  await db.batch([
-    db.prepare("INSERT INTO thread_messages (thread_id, body, created_at) VALUES (?, ?, ?)").bind(r.id, b.body!.trim(), simdi),
-    db.prepare("UPDATE threads SET updated_at = ?, admin_unread = 1 WHERE id = ?").bind(simdi, r.id),
-  ]);
+  const e = await mesajEkle(db, r.id, me.id, b.body!.trim(), simdi).run();
+  if (!e.meta.changes) return c.json({ error: COK_MESAJ }, 429);
+  await db.prepare("UPDATE threads SET updated_at = ?, admin_unread = 1 WHERE id = ?").bind(simdi, r.id).run();
   yoneticiyeBildir(c, { konu: `Cevap: ${r.subject}`, metin: b.body!.trim(), yol: `/yonetim/mesajlar/${r.id}` });
   return c.json({ ok: true });
 });

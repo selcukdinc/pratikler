@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tasimaEki, tasimaOku, tasinacaklar, tasinaniYaz } from "./eskiAdres";
+import { bizdenMi, tasimaEki, tasimaOku, tasinacaklar, tasinaniYaz } from "./eskiAdres";
 
 function depo(ilk: Record<string, string> = {}) {
   const m = new Map(Object.entries(ilk));
@@ -37,5 +37,10 @@ describe("eski alan adından taşınan tarayıcı kayıtları", () => {
     expect(tasimaOku("#/sorular")).toBeNull();
     expect(tasimaOku("#aktar=%7Bbozuk")).toBeNull();
     expect(tasimaOku("#aktar=" + encodeURIComponent('{"h":"javascript:1","k":{}}'))).toEqual({ h: undefined, k: {} });
+  });
+
+  it("yalnızca kendi alan adlarımızdan gelen taşınır", () => {
+    expect(bizdenMi("https://kimya.selcukdinc.dev/")).toBe(true);
+    for (const r of ["", "https://ornek.test/", "https://selcukdinc.dev.ornek.test/", "https://xselcukdinc.dev/", "http://kimya.selcukdinc.dev/"]) expect(bizdenMi(r), r).toBe(false);
   });
 });

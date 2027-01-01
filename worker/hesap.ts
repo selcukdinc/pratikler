@@ -103,6 +103,8 @@ hesap.post("/kayit", async (c) => {
   const paHata = parolaHatasi(password, [username, email.split("@")[0]!]);
   if (paHata) return hata(c, 400, paHata, { alan: "password" });
 
+  // Kayıtlı e-postalar tek tek denenerek bulunamasın
+  if (await sinirAsildi(c.env.DB, `kayit-ip:${ip(c)}`, 60, SAAT)) return hata(c, 429, COK_DENEME);
   if (await kullaniciAdiAlinmis(c.env.DB, username)) return hata(c, 409, "Bu ad alınmış.", { alan: "username" });
   if (await epostaAlinmis(c.env.DB, email)) {
     return hata(c, 409, "Bu e-postayla açılmış bir hesap var. Parolanı unuttuysan sıfırlayabilirsin.", { alan: "email" });
@@ -304,11 +306,16 @@ ayarlar.use("*", async (c, next) => {
   await next();
 });
 
+// Açık kalmış bir oturumdan parola denenemesin: 15 dakikada en fazla 10 yanlış
 async function parolaKontrol(c: C, parola: string): Promise<boolean> {
+  const anahtar = `parola:${c.get("me")!.id}`;
+  if (await sinirAsildi(c.env.DB, anahtar, 10, 15 * DAKIKA)) return false;
   const u = await c.env.DB.prepare("SELECT password_hash, pass_salt, pass_iter FROM users WHERE id = ?")
     .bind(c.get("me")!.id)
     .first<{ password_hash: string; pass_salt: string; pass_iter: number }>();
-  return !!u && parolaDogru(parola, { hash: u.password_hash, salt: u.pass_salt, iter: u.pass_iter });
+  const dogru = !!u && (await parolaDogru(parola, { hash: u.password_hash, salt: u.pass_salt, iter: u.pass_iter }));
+  if (dogru) await sinirSifirla(c.env.DB, anahtar);
+  return dogru;
 }
 
 ayarlar.post("/profil", async (c) => {
@@ -505,6 +512,7 @@ ayarlar.post("/eposta/dogrula", async (c) => {
   await c.env.DB.batch([
     c.env.DB.prepare("UPDATE users SET email = ?, email_verified = 1 WHERE id = ?").bind(row!.new_email, me.id),
     c.env.DB.prepare("DELETE FROM email_codes WHERE id = ?").bind(row!.id),
+    await otherSessionsQuery(c, me.id),
   ]);
   return c.json(await loadUser(c.env.DB, me.id, c.get("pratik")?.id));
 });
