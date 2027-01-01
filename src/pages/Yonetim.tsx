@@ -1,6 +1,6 @@
 // /yonetim: genel ayarlar, soru listesi, öneriler, mesajlar, kullanıcılar, ders şekilleri ve işlem kaydı
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { href, navigate, type YonetimBolumu } from "../lib/router";
 import { useOturum } from "../lib/oturum";
@@ -10,6 +10,11 @@ import { YazismaGorunumu, YazismaListesi } from "../components/Yazisma";
 import { SoruDuzenle } from "./SoruDuzenle";
 import { GorselListesi } from "./GorselListesi";
 import { SoruPanosu } from "../components/SoruPanosu";
+import { SecimCubugu, type Secenek } from "../components/SecimCubugu";
+import { BosDurum } from "../components/BosDurum";
+import { Iskelet } from "../components/Iskelet";
+import { SoruOnizleme } from "../components/SoruOnizleme";
+import { Bildirim, type BildirimMesaji } from "../components/Bildirim";
 import type { Topic } from "../../shared/api";
 import type { PanelKayit, PanelKullanici, PanelOzet, PanelPratik, PanelSoru } from "../../shared/yonetim";
 import { ClaudeIsleri } from "./YonetimClaude";
@@ -489,65 +494,37 @@ const EYLEM: Record<string, string> = {
 
 const ONERI_TURU = { tf: "Doğru / yanlış", mcq: "Çoktan seçmeli", fill: "Boşluk doldurma", code: "Kod yazma" } as const;
 const ONERI_DURUMU = { pending: "Bekliyor", accepted: "Kabul edildi", rejected: "Reddedildi" } as const;
+const NOT_SINIRI = 1000;
 
-function OneriListesi() {
-  const [durum, setDurum] = useState("pending");
-  const [liste, setListe] = useState<PanelOneri[] | null>(null);
-  useEffect(() => {
-    setListe(null);
-    api.yonetim.oneriler(durum).then(setListe, () => setListe([]));
-  }, [durum]);
-
+function PratikRozeti({ pratikId }: { pratikId: string }) {
+  const meta = pratikBul(pratikId);
+  const renk = meta?.renk ?? "var(--muted)";
   return (
-    <div className="panel-sorular">
-      <div className="filtreler">
-        <select value={durum} onChange={(e) => setDurum(e.target.value)} aria-label="Durum">
-          <option value="pending">Bekleyenler</option>
-          <option value="accepted">Kabul edilenler</option>
-          <option value="rejected">Reddedilenler</option>
-          <option value="">Hepsi</option>
-        </select>
-      </div>
-      {!liste ? (
-        <p className="empty">Yükleniyor…</p>
-      ) : !liste.length ? (
-        <p className="empty">Bu durumda öneri yok.</p>
-      ) : (
-        <ul className="oneri-listesi">
-          {liste.map((o) => (
-            <li key={o.id}>
-              <div className="oneri-ust">
-                <span className={`tag durum-${o.status}`}>{ONERI_DURUMU[o.status]}</span>
-                <span className="tag">{ONERI_TURU[o.type]}</span>
-                <span className="hint">@{o.username ?? "silinmiş"} · {o.topicTitle} · {zaman(o.createdAt)}</span>
-              </div>
-              <a className="oneri-metni" href={href({ page: "yonetim", bolum: "oneriler", alt: o.id })}>
-                {inline(o.prompt.replace(/```[\s\S]*?```/g, "[kod]").slice(0, 200))}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <span className="pratik-rozet" style={{ "--pratik-renk": renk } as React.CSSProperties}>
+      <span className="pratik-nokta" aria-hidden="true" />
+      <span>{meta?.ad ?? pratikId}</span>
+    </span>
   );
 }
 
-function OneriDetay({ id }: { id: string }) {
-  const [o, setO] = useState<PanelOneri | null>(null);
-  const [yok, setYok] = useState(false);
+function OneriInceleme({
+  o,
+  geriHref,
+  onGeri,
+  sonrakiEtiket,
+  onSonraki,
+  onKararSonrasi,
+}: {
+  o: PanelOneri;
+  geriHref?: string;
+  onGeri?: () => void;
+  sonrakiEtiket?: string;
+  onSonraki?: () => void;
+  onKararSonrasi: (karar: "accepted" | "rejected", not: string) => void;
+}) {
   const [not, setNot] = useState("");
   const [hata, setHata] = useState<string | null>(null);
   const [mesgul, setMesgul] = useState(false);
-
-  const yukle = () => api.yonetim.oneri(id).then(setO, () => setYok(true));
-  useEffect(() => {
-    void yukle();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
-
-  const geri = href({ page: "yonetim", bolum: "oneriler" });
-  if (yok) return <p className="empty">Öneri bulunamadı. <a href={geri}>Listeye dön</a></p>;
-  if (!o) return <p className="empty">Yükleniyor…</p>;
 
   const karar = async (kabul: boolean) => {
     setMesgul(true);
@@ -560,66 +537,383 @@ function OneriDetay({ id }: { id: string }) {
     // Çatı panelinden kabul edildiyse soru kendi pratiğinin panelinde açılır
     if (soru && !PRATIK_YA_DA_KATALOG) location.assign(pratikBaglantisi(pratikBul(o.pratik)!, `/yonetim/sorular/${soru}`));
     else if (soru) navigate({ page: "yonetim", bolum: "sorular", soru });
-    else void yukle();
+    else onKararSonrasi(kabul ? "accepted" : "rejected", not);
   };
 
   const a = o.answer as { value?: boolean; index?: number; blanks?: string[][] };
+  const meta = pratikBul(o.pratik);
+  const soruBaglantisi = o.questionId
+    ? (!PRATIK_YA_DA_KATALOG && meta ? pratikBaglantisi(meta, `/yonetim/sorular/${o.questionId}`) : href({ page: "yonetim", bolum: "sorular", soru: o.questionId }))
+    : null;
+  const profilBaglantisi = o.username
+    ? (!PRATIK_YA_DA_KATALOG && meta ? pratikBaglantisi(meta, `/profil/${encodeURIComponent(o.username)}`) : href({ page: "profil", ad: o.username }))
+    : null;
+
   return (
-    <div className="oneri-detay">
-      <p><a href={geri}>← Tüm öneriler</a></p>
-      <div className="oneri-ust">
+    <div className="oneri-inceleme">
+      <div className="oneri-inceleme-ust">
+        {onGeri ? (
+          <button type="button" className="il-dugme oneri-mobil-geri" onClick={onGeri}>← Öneri listesi</button>
+        ) : geriHref ? (
+          <a className="il-dugme" href={geriHref}>← Tüm öneriler</a>
+        ) : null}
+        {onSonraki && (
+          <button type="button" className="il-dugme oneri-sonraki-btn" onClick={onSonraki}>
+            {sonrakiEtiket ?? "Sonraki bekleyen →"}
+          </button>
+        )}
+      </div>
+
+      <div className="oneri-ust oneri-meta-satir">
+        <PratikRozeti pratikId={o.pratik} />
         <span className={`tag durum-${o.status}`}>{ONERI_DURUMU[o.status]}</span>
         <span className="tag">{ONERI_TURU[o.type]}</span>
         <span className="hint">
-          {o.username ? <a href={href({ page: "profil", ad: o.username })}>@{o.username}</a> : "silinmiş hesap"} · {o.topicTitle} · {zaman(o.createdAt)}
+          {profilBaglantisi && o.username ? <a href={profilBaglantisi}>@{o.username}</a> : "silinmiş hesap"} · {o.topicTitle} · {zaman(o.createdAt)}
           {o.showName ? " · adı görünsün istiyor" : " · adı görünmesin istiyor"}
         </span>
       </div>
-      <section className="question oneri-onizleme">
-        <Markdown text={o.prompt} />
-        {o.type === "tf" && <p>Doğru cevap: <strong>{a.value ? "Doğru" : "Yanlış"}</strong></p>}
-        {o.type === "mcq" && (
-          <ol className="oneri-siklar">
-            {o.choices.map((c, i) => (
-              <li key={i} className={a.index === i ? "ok" : undefined}>
-                {String.fromCharCode(65 + i)}) {inline(c)} {a.index === i && "✓"}
-              </li>
-            ))}
-          </ol>
+
+      <div className="oneri-ogrenci-onizleme" aria-label="Öğrenci görünümü önizlemesi">
+        <div className="panel-title">ÖĞRENCİ KARTI ÖNİZLEMESİ</div>
+        <SoruOnizleme
+          type={o.type}
+          prompt={o.prompt}
+          choices={o.choices}
+          dogruSik={o.type === "mcq" ? a.index : undefined}
+          bosluk={o.type === "fill" ? (a.blanks?.length ?? 0) : 0}
+          explanation={o.explanation}
+          aciklamaBasligi={o.type === "code" ? "Beklenen davranış ya da çözüm fikri" : "Cevaptan sonra görünen açıklama"}
+          ust={
+            <>
+              <span className="tag">{ONERI_TURU[o.type]}</span>
+              {o.type === "tf" && (
+                <span className="tag durum-accepted">Doğru cevap: {a.value ? "Doğru" : "Yanlış"}</span>
+              )}
+            </>
+          }
+        />
+        {o.type === "fill" && (a.blanks?.length ?? 0) > 0 && (
+          <div className="oneri-cevap-kutusu">
+            <strong>Kabul edilen boşluk cevapları</strong>
+            <ol className="oneri-siklar">
+              {(a.blanks ?? []).map((b, i) => (
+                <li key={i}>Boşluk {i + 1}: <code>{b.join(" | ")}</code></li>
+              ))}
+            </ol>
+          </div>
         )}
-        {o.type === "fill" && (
-          <ol className="oneri-siklar">
-            {(a.blanks ?? []).map((b, i) => <li key={i}>Boşluk {i + 1}: <code>{b.join(" | ")}</code></li>)}
-          </ol>
-        )}
-        <h4>{o.type === "code" ? "Beklenen davranış ya da çözüm fikri" : "Açıklama"}</h4>
-        <Markdown text={o.explanation} />
-      </section>
+      </div>
+
       {o.status === "pending" ? (
         <div className="oneri-karar">
-          <label>
-            Öneren kişiye not (isteğe bağlı)
-            <textarea rows={3} maxLength={1000} value={not} onChange={(e) => setNot(e.target.value)} />
-          </label>
+          <div className="alan-baslik-satir">
+            <label htmlFor={`not-${o.id}`}>Öneren kişiye not (isteğe bağlı)</label>
+            <span className={`karakter-sayac ${not.length >= NOT_SINIRI ? "bad" : not.length >= NOT_SINIRI * 0.9 ? "uyari-yazi" : "hint"}`}>
+              {not.length} / {NOT_SINIRI}
+            </span>
+          </div>
+          <textarea
+            id={`not-${o.id}`}
+            rows={3}
+            maxLength={NOT_SINIRI}
+            placeholder="Kabul ya da ret gerekçesi, teşekkür veya düzeltme notu…"
+            value={not}
+            onChange={(e) => setNot(e.target.value)}
+          />
           <FormHatasi hata={hata} />
           <div className="form-dugmeler">
-            <button className="primary" disabled={mesgul} onClick={() => karar(true)}>
-              {o.type === "code" ? "Kabul et" : "Kabul et ve taslak soru oluştur"}
+            <button type="button" className="il-dugme birincil" disabled={mesgul} onClick={() => karar(true)}>
+              {mesgul ? "İşleniyor…" : o.type === "code" ? "Kabul et" : "Kabul et ve taslak soru oluştur"}
             </button>
-            <button className="tehlike" disabled={mesgul} onClick={() => karar(false)}>Reddet</button>
+            <button type="button" className="il-dugme tehlike" disabled={mesgul} onClick={() => karar(false)}>
+              Reddet
+            </button>
           </div>
           {o.type === "code" && (
             <p className="hint">Kod soruları için sunucuda bir model yazmak gerekir; kabul etmek yalnızca öneriyi işaretler.</p>
           )}
         </div>
       ) : (
-        <>
-          {o.adminNote && <div className="oneri-not"><strong>Not</strong><Markdown text={o.adminNote} /></div>}
-          {o.questionId && (
-            <p><a href={href({ page: "yonetim", bolum: "sorular", soru: o.questionId })}>Oluşturulan soruyu aç ({o.questionId})</a></p>
+        <div className="oneri-karar-ozet">
+          {o.decidedAt && <p className="hint">Karar tarihi: {zaman(o.decidedAt)}</p>}
+          {o.adminNote && (
+            <div className="oneri-not">
+              <strong>İnceleme notu</strong>
+              <Markdown text={o.adminNote} />
+            </div>
           )}
-        </>
+          {soruBaglantisi && (
+            <p className="oneri-soru-bag">
+              <a className="il-dugme" href={soruBaglantisi}>Oluşturulan soruyu aç ({o.questionId})</a>
+            </p>
+          )}
+        </div>
       )}
+    </div>
+  );
+}
+
+type OneriDurumFiltre = "pending" | "accepted" | "rejected" | "";
+
+function OneriListesi() {
+  const [durum, setDurum] = useState<OneriDurumFiltre>("pending");
+  const [pratikFiltre, setPratikFiltre] = useState<string>("");
+  const [liste, setListe] = useState<PanelOneri[] | null>(null);
+  const [seciliId, setSeciliId] = useState<string | null>(null);
+  const [mobilDetay, setMobilDetay] = useState(false);
+  const [bildirim, setBildirim] = useState<BildirimMesaji | null>(null);
+  const bildirimId = useRef(1);
+
+  const bildir = useCallback((metin: string, ton: BildirimMesaji["ton"] = "ok") => {
+    bildirimId.current += 1;
+    setBildirim({ id: bildirimId.current, metin, ton });
+  }, []);
+
+  const yukle = useCallback(() => {
+    api.yonetim.oneriler("").then(setListe, () => setListe([]));
+  }, []);
+
+  useEffect(() => {
+    void yukle();
+  }, [yukle]);
+
+  const durumSayilari = useMemo(() => {
+    const s = { pending: 0, accepted: 0, rejected: 0, tumu: 0 };
+    if (!liste) return s;
+    for (const o of liste) {
+      s.tumu += 1;
+      s[o.status] += 1;
+    }
+    return s;
+  }, [liste]);
+
+  const durumSecenekleri: readonly Secenek<OneriDurumFiltre>[] = useMemo(
+    () => [
+      { deger: "pending", etiket: `Bekleyen (${durumSayilari.pending})` },
+      { deger: "accepted", etiket: `Kabul (${durumSayilari.accepted})` },
+      { deger: "rejected", etiket: `Red (${durumSayilari.rejected})` },
+      { deger: "", etiket: `Tümü (${durumSayilari.tumu})` },
+    ],
+    [durumSayilari],
+  );
+
+  // Duruma göre süzülmüş liste (pratik çiplerindeki sayılar buna göre hesaplanır)
+  const durumListesi = useMemo(
+    () => (liste ? (durum ? liste.filter((o) => o.status === durum) : liste) : []),
+    [liste, durum],
+  );
+
+  // Pratik çipleri: en çok önerisi olan pratik başta
+  const pratikSayilari = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const o of durumListesi) m.set(o.pratik, (m.get(o.pratik) ?? 0) + 1);
+    if (pratikFiltre && !m.has(pratikFiltre)) m.set(pratikFiltre, 0);
+    return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr"));
+  }, [durumListesi, pratikFiltre]);
+
+  const gorunen = useMemo(
+    () => (pratikFiltre ? durumListesi.filter((o) => o.pratik === pratikFiltre) : durumListesi),
+    [durumListesi, pratikFiltre],
+  );
+
+  // Liste değişince seçili öğe görünür değilse ilk öğeye geç
+  useEffect(() => {
+    if (!gorunen.length) {
+      setSeciliId(null);
+      setMobilDetay(false);
+      return;
+    }
+    if (!seciliId || !gorunen.some((o) => o.id === seciliId)) {
+      setSeciliId(gorunen[0]!.id);
+    }
+  }, [gorunen, seciliId]);
+
+  const secili = gorunen.find((o) => o.id === seciliId) ?? gorunen[0] ?? null;
+
+  const sonrakiBekleyen = useMemo(() => {
+    if (!liste) return null;
+    const bekleyenler = liste.filter((o) => o.status === "pending" && (!pratikFiltre || o.pratik === pratikFiltre));
+    if (bekleyenler.length <= 1) return null;
+    const i = bekleyenler.findIndex((o) => o.id === secili?.id);
+    return bekleyenler[(i + 1) % bekleyenler.length] ?? null;
+  }, [liste, pratikFiltre, secili?.id]);
+
+  const kararSonrasi = (o: PanelOneri, karar: "accepted" | "rejected", not: string) => {
+    setListe((eski) => {
+      if (!eski) return eski;
+      const guncel = eski.map((x) =>
+        x.id === o.id ? { ...x, status: karar, adminNote: not.trim() || null, decidedAt: Date.now() } : x,
+      );
+      // Sıradaki bekleyen öneriyi otomatik seç
+      const siradaki = guncel.find((x) => x.status === "pending" && x.id !== o.id && (!pratikFiltre || x.pratik === pratikFiltre));
+      if (siradaki) setSeciliId(siradaki.id);
+      return guncel;
+    });
+    bildir(karar === "accepted" ? "Öneri kabul edildi." : "Öneri reddedildi.", "ok");
+  };
+
+  const listeTus = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const hedef = e.key === "ArrowDown" ? (idx + 1) % gorunen.length : (idx - 1 + gorunen.length) % gorunen.length;
+    setSeciliId(gorunen[hedef]!.id);
+  };
+
+  const cokluPratik = !PRATIK_YA_DA_KATALOG || pratikSayilari.length > 1;
+
+  return (
+    <div className="panel-sorular oneri-yonetim">
+      <div className="oneri-suzgec-cubugu">
+        <SecimCubugu
+          etiket="Durum"
+          secenekler={durumSecenekleri}
+          deger={durum}
+          onDegistir={(d) => {
+            setDurum(d);
+            setMobilDetay(false);
+          }}
+          ariaLabel="Öneri durumu"
+        />
+
+        {cokluPratik && liste && pratikSayilari.length > 0 && (
+          <div className="secici-satir pratik-suzgec" role="group" aria-label="Pratiğe göre süz">
+            <span className="secici-etiket">Pratik</span>
+            <button
+              type="button"
+              className="cip"
+              aria-pressed={pratikFiltre === ""}
+              onClick={() => setPratikFiltre("")}
+            >
+              Tümü <span className="cip-sayi">{durumListesi.length}</span>
+            </button>
+            {pratikSayilari.map(([pid, n]) => {
+              const meta = pratikBul(pid);
+              return (
+                <button
+                  key={pid}
+                  type="button"
+                  className="cip pratik-cip"
+                  aria-pressed={pratikFiltre === pid}
+                  style={{ "--pratik-renk": meta?.renk ?? "var(--muted)" } as React.CSSProperties}
+                  onClick={() => setPratikFiltre(pid === pratikFiltre ? "" : pid)}
+                >
+                  <span className="pratik-nokta" aria-hidden="true" />
+                  <span>{meta?.ad ?? pid}</span>
+                  <span className="cip-sayi">{n}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {liste === null ? (
+        <Iskelet satir={5} />
+      ) : gorunen.length === 0 ? (
+        <BosDurum
+          baslik={durum === "pending" ? "Bekleyen soru önerisi yok" : "Bu süzgeçlere uyan öneri yok"}
+          aciklama={
+            durum === "pending" && !pratikFiltre
+              ? "Bütün öneriler incelenmiş. Geçmiş kararları görmek için üstten Tümü sekmesine geçebilirsin."
+              : "Süzgeçleri temizleyerek tüm önerileri görebilirsin."
+          }
+          eylem={
+            durum !== "" || pratikFiltre !== ""
+              ? {
+                  etiket: "Tüm önerileri göster",
+                  onClick: () => {
+                    setDurum("");
+                    setPratikFiltre("");
+                  },
+                }
+              : undefined
+          }
+          canli
+        />
+      ) : (
+        <div className={`oneri-bolunmus${mobilDetay ? " mobil-detay" : ""}`}>
+          <div className="oneri-sol" role="region" aria-label="Öneri listesi">
+            <ul className="oneri-listesi oneri-secim-listesi">
+              {gorunen.map((o, i) => {
+                const aktif = secili?.id === o.id;
+                return (
+                  <li key={o.id} className={aktif ? "secili" : undefined}>
+                    <button
+                      type="button"
+                      className="oneri-satir-btn"
+                      aria-current={aktif ? "true" : undefined}
+                      onClick={() => {
+                        setSeciliId(o.id);
+                        setMobilDetay(true);
+                      }}
+                      onKeyDown={(e) => listeTus(e, i)}
+                    >
+                      <div className="oneri-ust">
+                        {cokluPratik && <PratikRozeti pratikId={o.pratik} />}
+                        <span className={`tag durum-${o.status}`}>{ONERI_DURUMU[o.status]}</span>
+                        <span className="tag">{ONERI_TURU[o.type]}</span>
+                      </div>
+                      <div className="oneri-metni">
+                        {inline(o.prompt.replace(/```[\s\S]*?```/g, "[kod]").slice(0, 140))}
+                      </div>
+                      <div className="oneri-alt-bilgi hint">
+                        @{o.username ?? "silinmiş"} · {o.topicTitle} · {zaman(o.createdAt)}
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <section className="oneri-sag" aria-label="Seçili öneri incelemesi">
+            {secili && (
+              <OneriInceleme
+                key={secili.id}
+                o={secili}
+                onGeri={() => setMobilDetay(false)}
+                sonrakiEtiket={sonrakiBekleyen ? "Sonraki bekleyen →" : undefined}
+                onSonraki={sonrakiBekleyen ? () => setSeciliId(sonrakiBekleyen.id) : undefined}
+                onKararSonrasi={(k, n) => kararSonrasi(secili, k, n)}
+              />
+            )}
+          </section>
+        </div>
+      )}
+
+      <Bildirim mesaj={bildirim} onKapat={() => setBildirim(null)} />
+    </div>
+  );
+}
+
+function OneriDetay({ id }: { id: string }) {
+  const [o, setO] = useState<PanelOneri | null>(null);
+  const [yok, setYok] = useState(false);
+
+  const yukle = useCallback(() => {
+    api.yonetim.oneri(id).then(setO, () => setYok(true));
+  }, [id]);
+
+  useEffect(() => {
+    void yukle();
+  }, [yukle]);
+
+  const geri = href({ page: "yonetim", bolum: "oneriler" });
+  if (yok) {
+    return (
+      <BosDurum
+        baslik="Öneri bulunamadı"
+        aciklama="Bağlantı eski olabilir ya da öneri silinmiş olabilir."
+        eylem={{ etiket: "Tüm önerilere dön", href: geri }}
+      />
+    );
+  }
+  if (!o) return <Iskelet satir={4} />;
+
+  return (
+    <div className="oneri-detay">
+      <OneriInceleme key={o.id} o={o} geriHref={geri} onKararSonrasi={() => void yukle()} />
     </div>
   );
 }
