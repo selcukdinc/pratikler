@@ -24,6 +24,17 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 101,
+    tarih: "2027-01-01",
+    baslik: "Ayrık Matematik: Final çalışma ve konu anlatımları",
+    maddeler: [
+      "**Final** sayfası açıldı: kombinatorik konuları ve vize tekrarı 25 başlıkta toplandı. Her başlıktan konu anlatımına ve o konunun testine gidebilirsin.",
+      "Ayrık artık yalnız soru çözme yeri değil: 20 ünitenin hepsinin **konu anlatımı** var; son sekizi yeni sayma üniteleri. Saymanın temel ilkelerinden güvercin yuvasına, binomdan indirgeme bağıntılarına kadar 28 şekille anlatılıyor.",
+      "179 yeni sayma sorusu eklendi. Çözümler adım adım açılır ve sık yapılan hatanın neden yanlış olduğunu da söyler.",
+      "Karma testin başındaki **Final Hazırlık** kartı, sayma sorularıyla vize konularından seçilen soruları birlikte başlatır.",
+    ],
+  },
+  {
     pr: 100,
     tarih: "2026-12-30",
     baslik: "Kimya'nın final konuları artık resimle anlatılıyor",

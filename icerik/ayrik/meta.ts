@@ -1,5 +1,7 @@
 // Ayrık Pratik (ayrik.selcukdinc.dev): Rosen, Ayrık Matematik ve Uygulamaları
 // kitabına dayanan soru sitesi (Bölüm 1, Kesim 2.1-2.3 ve 2024-2025 finalinin soruları).
+// 13-20. üniteler (sayma), V. Cam'ın Kombinatorik ders kitabının
+// ilk 8 bölümüne dayanır (5. bölümden yalnız güvercin yuvası); sorular sorular/kombinatorik-*.ts.
 // İçerik selcukdinc/ayrik-pratik deposundan taşındı (Faz 3); soru dosyaları
 // olduğu gibi alındı (sorular/kaynak), kimlikler sorular/index.ts'de "ay-" önekini alır.
 import type { PratikMeta } from "../tipler.ts";
@@ -14,13 +16,13 @@ export const ayrik: PratikMeta = {
   renk: "#5e35b1",
   alan: "Mühendislik",
   aciklama:
-    "Rosen'ın Ayrık Matematik kitabından bölüm sonu alıştırmaları, çıkmış sorular ve türetilmiş sorular: mantık, ispat, kümeler, fonksiyonlar ve finaldeki dil, liste fonksiyonu ve tümevarımlı tanım soruları.",
+    "Rosen'ın Ayrık Matematik kitabından bölüm sonu alıştırmaları, çıkmış sorular ve türetilmiş sorular: mantık, ispat, kümeler, fonksiyonlar ve finaldeki dil, liste fonksiyonu ve tümevarımlı tanım soruları; sayma ünitelerinin konu anlatımı ve final hazırlığı.",
   kaynakAdi: "Rosen, Ayrık Matematik ve Uygulamaları",
   kaynakAciklamasi:
     "Üç tür soru var ve her soru etiketlidir:\n" +
     "- **Rosen**: K. H. Rosen, *Ayrık Matematik ve Uygulamaları* kitabının bölüm sonu alıştırmaları.\n" +
     "- **Çıkmış**: daha önce sınavda çıkmış sorular. 2024-2025 finalinin soruları elle yazılmış notlardan alındı; cevapları yeniden çözülerek belirlendi.\n" +
-    "- **Türetilmiş**: aynı konulardan kendi cümlelerimizle yazılan yeni sorular.\n\n" +
+    "- **Türetilmiş**: aynı konulardan kendi cümlelerimizle yazılan yeni sorular. Sayma ünitelerinin (13-20) soruları, Dr. Vural Cam'ın Kombinatorik ders kitabının ilk 8 bölümündeki konulara göre hazırlandı.\n\n" +
     "Yazma (klasik) sorularında cevabını yazar, örnek çözümle karşılaştırıp kendini değerlendirirsin.",
   tanitim: {
     baslik: "Ayrık Matematik sorularını karışık sırayla çöz",
@@ -35,13 +37,15 @@ export const ayrik: PratikMeta = {
   uniteAdi: "ünite",
   uniteKisa: "Ü",
   yayinda: true,
-  latex: false,
+  latex: true,
   yazSembolleri: true,
   logo: "/logolar/ayrik.svg",
   etiketler: [
     { id: "rosen", ad: "Rosen", renk: "kitap", gercek: true, aciklama: "Rosen, Ayrık Matematik ve Uygulamaları kitabının bölüm sonu alıştırması" },
     { id: "cikmis", ad: "Çıkmış", renk: "cikmis", gercek: true, aciklama: "Daha önce sınavda çıkmış soru" },
     { id: "turetilmis", ad: "Türetilmiş", renk: "turetilmis", aciklama: "Kitaptaki bilgiden kendi cümlelerimizle türetilmiş yeni soru" },
+    { id: "hesap", ad: "Hesap", renk: "ders", aciklama: "Cevabı kuralı uygulayarak bulunan boşluk doldurma soruları" },
+    { id: "final", ad: "Final Hazırlık", renk: "ders", hazirTest: true, aciklama: "Final kapsamındaki sayma konuları ve vize konularından seçilen sorular" },
   ],
   uniteler: [
     { no: 1, baslik: "1.1 Önermeli Mantık" },
@@ -56,6 +60,14 @@ export const ayrik: PratikMeta = {
     { no: 10, baslik: "2.2 Küme İşlemleri" },
     { no: 11, baslik: "2.3 Fonksiyonlar" },
     { no: 12, baslik: "Diller, Liste Fonksiyonları ve Tümevarımlı Tanım" },
+    { no: 13, baslik: "Sayma 1: Temel İlkeler" },
+    { no: 14, baslik: "Sayma 2: Permütasyon ve Kombinasyon" },
+    { no: 15, baslik: "Sayma 3: Tekrarlı Permütasyon ve Kombinasyon" },
+    { no: 16, baslik: "Sayma 4: Dağıtım ve Gruplara Ayırma" },
+    { no: 17, baslik: "Sayma 5: Güvercin Yuvası İlkesi" },
+    { no: 18, baslik: "Sayma 6: Binom ve Multinom" },
+    { no: 19, baslik: "Sayma 7: İçerme–Dışlama" },
+    { no: 20, baslik: "Sayma 8: İndirgeme Bağıntıları" },
   ],
   kavramlar: {
     // 1. ünite
@@ -124,6 +136,38 @@ export const ayrik: PratikMeta = {
     "u12-dil": { ad: "Diller ve dillerin çarpımı" },
     "u12-liste": { ad: "seq, dist, pairs ve map" },
     "u12-tumevarim": { ad: "Tümevarımlı tanım" },
+    // 13-20. üniteler: sayma (kombinatorik)
+    "u13-dizi": { ad: "Dizideki terim sayısı ve eşleme" },
+    "u13-kural": { ad: "Toplama ve çarpma kuralı" },
+    "u13-basamak": { ad: "Kısıtlı basamaklar" },
+    "u13-fonksiyon": { ad: "Fonksiyon ve alt küme sayısı" },
+    "u13-bolen": { ad: "Özdeş nesnelerden seçim ve bölen sayısı" },
+    "u13-tumleyen": { ad: "Tümleyeni sayma" },
+    "u14-perm": { ad: "Sıralama ve permütasyon" },
+    "u14-yanyana": { ad: "Yan yana olma ve olmama" },
+    "u14-daire": { ad: "Dairesel permütasyon" },
+    "u14-komb": { ad: "Kombinasyon" },
+    "u14-secim": { ad: "Koşullu seçim" },
+    "u15-ozdes": { ad: "Tekrarlı permütasyon" },
+    "u15-kafes": { ad: "Kafes yolları" },
+    "u15-yildiz": { ad: "Tekrarlı kombinasyon (yıldız ve çubuk)" },
+    "u15-denklem": { ad: "Denklemlerin tam sayı çözümleri" },
+    "u16-dagitim": { ad: "Sınırlı dağıtım ve eşitsizlik" },
+    "u16-parcalanis": { ad: "Gruplara ayırma (kümenin parçalanışı)" },
+    "u17-ilke": { ad: "Güvercin yuvası ilkesi" },
+    "u17-garanti": { ad: "Garanti soruları ve en kötü durum" },
+    "u17-uygulama": { ad: "Yuvaları seçme ve ispat" },
+    "u18-binom": { ad: "Binom teoremi" },
+    "u18-ozdeslik": { ad: "Binom katsayılarının özdeşlikleri" },
+    "u18-multinom": { ad: "Multinom teoremi" },
+    "u19-iki-uc": { ad: "İki ve üç küme için içerme–dışlama" },
+    "u19-orten": { ad: "Örten fonksiyon sayısı" },
+    "u19-duzensiz": { ad: "Düzensizlik (eşleme problemi)" },
+    "u19-uygulama": { ad: "İçerme–dışlama uygulamaları ve Euler φ" },
+    "u20-kurma": { ad: "Bağıntı kurma" },
+    "u20-cozme": { ad: "Açık formül bulma" },
+    "u20-dizgi": { ad: "Dizgi sayma" },
+    "u20-geometri": { ad: "Doğrular, çemberler ve Hanoi" },
   },
   terimler: [
     {tr: "önerme", en: "proposition", aciklama: "Ya doğru ya da yanlış olan, ikisi birden olmayan bildirim cümlesi"},
@@ -201,6 +245,20 @@ export const ayrik: PratikMeta = {
     {tr: "boş dizgi", en: "empty string", aciklama: "Λ; hiç harfi olmayan dizgi, birleştirmenin etkisiz elemanı"},
     {tr: "dillerin çarpımı", en: "product of languages", aciklama: "LM = {xy | x ∈ L, y ∈ M}; sırası önemlidir"},
     {tr: "tümevarımlı tanım", en: "inductive definition", aciklama: "Kümeyi başlangıç elemanı ve yeni eleman üretme kuralıyla tanımlama"},
+    {tr: "toplama kuralı", en: "sum rule", aciklama: "Birbirini dışlayan yollar: seçenek sayıları toplanır"},
+    {tr: "çarpma kuralı", en: "product rule", aciklama: "Art arda yapılan işler: seçenek sayıları çarpılır"},
+    {tr: "permütasyon", en: "permutation", aciklama: "Sıralı ve tekrarsız seçim; P(n, k) = n! / (n − k)!"},
+    {tr: "kombinasyon", en: "combination", aciklama: "Sırasız ve tekrarsız seçim; C(n, k) = n! / (k!(n − k)!)"},
+    {tr: "tekrarlı kombinasyon", en: "combination with repetition", aciklama: "Sırasız, tekrar serbest seçim; C(n + r − 1, r)"},
+    {tr: "yıldız ve çubuk", en: "stars and bars", aciklama: "Özdeş nesneleri yıldız, kutu sınırlarını çubukla gösterip dizilişleri sayma"},
+    {tr: "parçalanış", en: "partition", aciklama: "Kümeyi boş olmayan, ayrık parçalara ayırma"},
+    {tr: "güvercin yuvası ilkesi", en: "pigeonhole principle", aciklama: "N güvercin n yuvadaysa bir yuvada en az ⌈N/n⌉ güvercin vardır"},
+    {tr: "binom katsayısı", en: "binomial coefficient", aciklama: "(x + y)ⁿ açılımındaki C(n, k) katsayısı"},
+    {tr: "multinom katsayısı", en: "multinomial coefficient", aciklama: "n! / (n₁! n₂! ⋯ nₘ!)"},
+    {tr: "içerme–dışlama ilkesi", en: "inclusion–exclusion principle", aciklama: "Birleşimi sayarken tekleri topla, ikilileri çıkar, üçlüleri ekle…"},
+    {tr: "düzensizlik", en: "derangement", aciklama: "Hiçbir elemanı yerinde bırakmayan permütasyon; sayısı Dₙ"},
+    {tr: "indirgeme bağıntısı", en: "recurrence relation", aciklama: "Dizinin terimini önceki terimler cinsinden veren bağıntı"},
+    {tr: "açık formül", en: "closed form", aciklama: "Terimi önceki terimlere bakmadan, doğrudan n ile veren formül"},
   ],
   benzerler: [
     ["ay-u1-t-zit-denk", "ay-u1-t-karsit-ters"],

@@ -1,0 +1,76 @@
+// Vize ünitelerindeki (1-11) her kavramın ilgili ders bölümüne (0-tabanlı) eşlemesi.
+export const VIZE_BOLUMU: Record<number, Record<string, number>> = {
+  1: {
+    "u1-onerme": 0,
+    "u1-baglac": 0,
+    "u1-sartli": 1,
+    "u1-karsit": 1,
+    "u1-tablo": 2,
+    "u1-bit": 3,
+  },
+  2: {
+    "u2-ceviri": 0,
+    "u2-sistem": 0,
+    "u2-arama": 1,
+    "u2-bulmaca": 1,
+    "u2-devre": 2,
+  },
+  3: {
+    "u3-totoloji": 0,
+    "u3-sat": 0,
+    "u3-demorgan": 1,
+    "u3-denklik": 2,
+  },
+  4: {
+    "u4-yuklem": 0,
+    "u4-niceleyici": 1,
+    "u4-degil": 1,
+    "u4-ceviri": 2,
+  },
+  5: {
+    "u5-sira": 0,
+    "u5-ceviri": 1,
+    "u5-degil": 2,
+  },
+  6: {
+    "u6-gecerli": 0,
+    "u6-kural": 0,
+    "u6-yanilgi": 1,
+    "u6-nicel": 2,
+  },
+  7: {
+    "u7-terim": 0,
+    "u7-dogrudan": 0,
+    "u7-zitpozitif": 1,
+    "u7-celiski": 1,
+    "u7-cift": 2,
+  },
+  8: {
+    "u8-durum": 0,
+    "u8-varlik": 1,
+    "u8-teklik": 1,
+    "u8-karsi": 2,
+  },
+  9: {
+    "u9-gosterim": 0,
+    "u9-altkume": 0,
+    "u9-nicelik": 1,
+    "u9-kuvvet": 1,
+    "u9-kartezyen": 2,
+  },
+  10: {
+    "u10-islem": 0,
+    "u10-ozdeslik": 1,
+    "u10-genel": 2,
+    "u10-bit": 2,
+  },
+  11: {
+    "u11-tanim": 0,
+    "u11-birebir": 1,
+    "u11-orten": 1,
+    "u11-eslesme": 1,
+    "u11-ters": 2,
+    "u11-bileske": 2,
+    "u11-taban": 3,
+  },
+};
