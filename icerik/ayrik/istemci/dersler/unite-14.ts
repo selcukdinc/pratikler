@@ -36,6 +36,12 @@ Sıranın önemini sınamak için iki elemanın yerini değiştir. Yeni bir duru
 > 3. Birler, onlar, yüzler: $12 \cdot 111 = 1332$.
 
 > **Sık hata:** 5 soruluk, 3 şıklı testin cevap anahtarını $P(5, 3)$ ile saymak. Cevaplar tekrar edebilir: $3^5$.
+
+**Son basamağı koşul belirler.** Bir sayı, rakamları toplamı 3'e bölünüyorsa 3'e bölünür. 0, 1, 2 ile yazılan üç basamaklılarda ilk iki basamak serbesttir ($2 \cdot 3$); son basamak için yalnız bir rakam uyar. 6 sayı.
+
+**Raflara dizme.** 3 farklı kitap 2 rafa, sıra önemli. İlk kitap için 2 yer vardır; konan her kitap bir yer daha açar (soluna ya da sağına): $2 \cdot 3 \cdot 4 = 24$.
+
+**Birbirini görmeyen kaleler.** $n \times n$ tahtada her satıra bir kale ve her birine ayrı sütun: $n!$. Özdeş kaleler için bu sayı değişmez, çünkü her kaleyi satırı belirler.
 `),
       dene: ["ay-u14-kosu", "ay-u14-once"],
     },
@@ -114,6 +120,13 @@ Birçok soru, **kılık değiştirmiş** bir seçimdir:
 Son satıra dikkat: **artan** sayıda 0 kullanılamaz (başa gelirdi), **azalan** sayıda kullanılabilir (sona gelir). Azalan iki basamaklılar $\binom{10}{2} = 45$ tanedir.
 
 > **Sık hata:** Dikdörtgen sorusunda çizgi yerine kare saymak. 2 satırda 3, 3 sütunda 4 çizgi vardır.
+
+**Sırası önceden belli olanlarda yalnız yer seçilir.** 2 kız ve 2 erkek, her grup kendi içinde boy sırasında: kızların yerleri seçilince diziliş bellidir, $\binom{4}{2} = 6$. Aynı düşünce şu iki soruyu da çözer:
+
+- **Ardışık sayılardan oluşan küme** iki ucuyla bellidir. $\{1, \dots, 5\}$'te en az iki elemanlılar: $\binom{5}{2} = 10$.
+- **Önce azalan sonra artan diziliş:** en küçük sayı dönüm yerindedir. 1–5 için $a_1 > a_2 < a_3 < a_4 < a_5$: $a_2 = 1$, soldaki sayı 4 biçimde seçilir.
+
+**Tabloda iki özdeş pul,** aynı satır ve sütunda değil: 2 satır ve 2 sütun seç, pulları iki köşegenden birine koy. $2 \times 3$ tabloda $\binom{2}{2}\binom{3}{2} \cdot 2 = 6$.
 `),
       dene: ["ay-u14-kom11", "ay-u14-artan3"],
     },
@@ -140,9 +153,11 @@ Son satıra dikkat: **artan** sayıda 0 kullanılamaz (başa gelirdi), **azalan*
 > - **Üçgen sayısı:** $\binom{8}{3} = 56$. Doğrusal üçlü üçgen vermez: $56 - 1 = 55$. Burada $+1$ **yoktur**.
 
 **Kart elleri:** koşulu sağlayanları ve sağlamayanları ayrı seç. 52 kartta 4 as vardır; 5 kartlık elde tam bir as: $\binom{4}{1}\binom{48}{4}$. Kalan kartlar as **olmayan** 48 karttan gelir.
+
+**Hepsi aynı türden:** önce türü, sonra o türün kartlarını seç. 3 kart için $4 \cdot \binom{13}{3} = 1144$.
 `),
       dene: ["ay-u14-en-az-bir", "ay-u14-dogru11"],
     },
   ],
-  test: ["ay-u14-pn2", "ay-u14-toplam1234", "ay-u14-anahtar", "ay-u14-bosluk", "ay-u14-kitap", "ay-u14-masa-donusum", "ay-u14-dikdortgen", "ay-u14-azalan4", "ay-u14-sartli", "ay-u14-birlikte-degil", "ay-u14-iki-as"],
+  test: ["ay-u14-pn2", "ay-u14-toplam1234", "ay-u14-anahtar", "ay-u14-bosluk", "ay-u14-kitap", "ay-u14-masa-donusum", "ay-u14-dikdortgen", "ay-u14-azalan4", "ay-u14-sartli", "ay-u14-birlikte-degil", "ay-u14-iki-as", "ay-u14-raf", "ay-u14-uce-bolunen", "ay-u14-kale5", "ay-u14-pul", "ay-u14-ardisik-kume", "ay-u14-boy-sirasi", "ay-u14-vadi", "ay-u14-ayni-tur"],
 };

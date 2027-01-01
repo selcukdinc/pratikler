@@ -30,6 +30,8 @@ $$\frac{n!}{n_1! \, n_2! \cdots n_k!}$$
 **0 varsa** önce hepsini diz, sonra 0 ile başlayanları çıkar. 0, 1, 1, 2 ile dört basamaklılar: $\frac{4!}{2!} - \frac{3!}{2!} = 12 - 3 = 9$.
 
 **Aynı harfler yan yana gelmesin** istenirse boşluk yöntemi kullanılır. Fark şu: özdeş harfler boşluklara sırayla konmaz, boşluk yalnız **seçilir**. ANANAS'ta üç A ayrı: önce N, N, S dizilir ($\frac{3!}{2!} = 3$), 4 boşluktan 3'ü seçilir ($\binom{4}{3} = 4$): 12.
+
+**Harflerin yalnız bir kısmı kullanılıyorsa** az olan harfin kaç kez kullanıldığına göre ayır. Dört A ve iki B'den üçüyle yazılan diziler: B sayısı 0, 1, 2 olabilir, $\binom{3}{0} + \binom{3}{1} + \binom{3}{2} = 7$. BBB yazılamaz, çünkü iki B var.
 `),
       dene: ["ay-u15-karakaya", "ay-u15-mac42"],
     },
@@ -108,5 +110,5 @@ Pozitif çözümlerin kısa formülü $\binom{n-1}{k-1}$'dir ($k$ bilinmeyen say
       dene: ["ay-u15-den9", "ay-u15-den-alt"],
     },
   ],
-  test: ["ay-u15-rakam6", "ay-u15-sifir-bas", "ay-u15-arabaci", "ay-u15-oda", "ay-u15-kafes-gecen", "ay-u15-top10", "ay-u15-sirali-uclu", "ay-u15-ardisiksiz4", "ay-u15-den-poz", "ay-u15-den-tek", "ay-u15-rakam-toplami"],
+  test: ["ay-u15-rakam6", "ay-u15-sifir-bas", "ay-u15-arabaci", "ay-u15-oda", "ay-u15-kafes-gecen", "ay-u15-top10", "ay-u15-sirali-uclu", "ay-u15-ardisiksiz4", "ay-u15-den-poz", "ay-u15-den-tek", "ay-u15-rakam-toplami", "ay-u15-bir-kismi"],
 };

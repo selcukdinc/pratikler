@@ -32,6 +32,8 @@ Yine $t_n = t_{n-1} + t_{n-2}$ (şekillerdeki $t(n)$, $a(n)$, $d(n)$ yazımı $t
 **Büyüme ve faiz.** Her dönem %5 artan para: eskisi durur, üstüne %5'i gelir. $P_n = P_{n-1} + 0{,}05 P_{n-1} = 1{,}05\,P_{n-1}$.
 
 > **Sık hata:** Başlangıç değerini eksik vermek. Bağıntı iki geri gidiyorsa **iki**, üç geri gidiyorsa **üç** başlangıç değeri gerekir.
+
+**Gecikmeli üreme.** Fibonacci'nin tavşanları da böyledir: bir çift ilk ayını büyüyerek geçirir, sonra her ay bir çift yavrular. Bu ayki çiftler, geçen ay olanlar ile iki ay önce var olanların yavrularıdır: $f_n = f_{n-1} + f_{n-2}$, $f_1 = f_2 = 1$.
 `),
       dene: ["ay-u20-terim5", "ay-u20-merdiven7"],
     },
@@ -58,6 +60,8 @@ Yine $t_n = t_{n-1} + t_{n-2}$ (şekillerdeki $t(n)$, $a(n)$, $d(n)$ yazımı $t
 Gereken iki toplam: $1 + 2 + \cdots + n = \frac{n(n+1)}{2}$ ve ilk $n$ tek sayının toplamı $1 + 3 + \cdots + (2n-1) = n^2$.
 
 > Bulduğun formülü her zaman **iki** terimle sına. Yalnız $n = 1$'i denemek, üsteki $n$ ile $n-1$ hatasını bazen yakalamaz.
+
+**Formül verilmişse tümevarım.** $a_1 = 1$, $a_n = 2a_{n-1} + 3$ için $a_n = 2^{n+1} - 3$ mü? Başlangıç: $4 - 3 = 1$. Adım: $2(2^{n+1} - 3) + 3 = 2^{n+2} - 3$. Bağıntıya varsayımı yaz, sonucu istenen biçime getir.
 `),
       dene: ["ay-u20-geo", "ay-u20-ucgensel"],
     },
@@ -86,6 +90,8 @@ $a_n = a_{n-1} + a_{n-2}$, $a_1 = 2$ (0, 1), $a_2 = 3$ (01, 10, 11). Dizi: 2, 3,
 3. $a_n = 9a_{n-1} + 10^{n-1} - a_{n-1} = 8a_{n-1} + 10^{n-1}$, $a_1 = 9$.
 
 Hiç 0 olmaması da çift sayılır, çünkü 0 çift sayıdır.
+
+**Başı ve sonu aynı diziler.** 3 renk, komşular farklı, ilk ve son aynı. Son kareyi kaldır: kalan dizinin sonu baştan **farklı** olmalıdır. Öyleyse $b_n = 3 \cdot 2^{n-2} - b_{n-1}$, $b_2 = 0$: $b_3 = 6$, $b_4 = 6$, $b_5 = 18$.
 `),
       dene: ["ay-u20-bit6", "ay-u20-uclu3"],
     },
@@ -117,9 +123,17 @@ En büyük diskin oynaması için üstündeki $n-1$ disk kenara alınmalı ($h_{
 $$h_n = 2h_{n-1} + 1, \quad h_1 = 1 \quad\Rightarrow\quad h_n = 2^n - 1$$
 
 1, 3, 7, 15, … Her yeni disk, işi iki katından bir fazla yapar.
+
+**Çember üzerindeki noktalar.** $n$ noktanın bütün kirişleri çizilsin, üçü bir noktada kesişmesin. Her kiriş ve her iç kesişme birer bölge ekler; her 4 nokta bir kesişme verir:
+
+$$1 + \binom{n}{2} + \binom{n}{4}$$
+
+1, 2, 4, 8, 16 diye başlar ama altı noktada 32 değil **31** çıkar.
+
+**Paralel doğrular** kesişmediği için bölge kaybettirir: yeni doğrunun açtığı bölge, kestiği doğru sayısının bir fazlasıdır.
 `),
       dene: ["ay-u20-hanoi7", "ay-u20-dogru6"],
     },
   ],
-  test: ["ay-u20-terim4", "ay-u20-faiz", "ay-u20-bir-uc", "ay-u20-bir-uc7", "ay-u20-domino6", "ay-u20-arit", "ay-u20-kare", "ay-u20-topla10", "ay-u20-uclu-bag", "ay-u20-cift-sifir", "ay-u20-uc-bir", "ay-u20-cember6", "ay-u20-hanoi-bag"],
+  test: ["ay-u20-terim4", "ay-u20-faiz", "ay-u20-bir-uc", "ay-u20-bir-uc7", "ay-u20-domino6", "ay-u20-arit", "ay-u20-kare", "ay-u20-topla10", "ay-u20-uclu-bag", "ay-u20-cift-sifir", "ay-u20-uc-bir", "ay-u20-cember6", "ay-u20-hanoi-bag", "ay-u20-fidan", "ay-u20-uc-adim", "ay-u20-tumevarim", "ay-u20-bas-son-ayni", "ay-u20-kiris7"],
 };

@@ -83,6 +83,8 @@ Son basamak 0 ise öteki üç basamak serbestçe dolar: $9 \cdot 8 \cdot 7 = 504
 **Aynı yöntem** iki kısıt çakıştığında da çalışır. "200'den büyük ve çift" gibi bir soruda ilk basamağın çift olup olmamasına göre ayır, çünkü ilk basamağa çift rakam koymak son basamağın bir seçeneğini götürür.
 
 **Palindrom**, tersten okunuşu aynı olan sayıdır (4774 gibi). İlk yarı ikinci yarıyı belirler; yalnız ilk yarıyı sayarsın. Beş basamaklı palindrom $abcba$ biçimindedir: $9 \cdot 10 \cdot 10 = 900$ tane.
+
+**Rakamların toplamı çift olsun.** Son basamağı en sona bırak: öndekiler ne olursa olsun, toplamı çift yapan tam 5 rakam vardır. İki basamaklılar için $9 \cdot 5 = 45$.
 `),
       dene: ["ay-u13-tek4", "ay-u13-palindrom6"],
     },
@@ -135,6 +137,8 @@ Koşul, üslerin seçeneklerini değiştirir:
 | 10'a bölünen | 1, 2, 3 | 0, 1, 2 | 1 | 9 |
 
 **"Tam $k$ böleni olan en küçük sayı"** sorusunda $k$'yi çarpanlara ayır, her çarpandan 1 eksilterek üsleri bul ve büyük üssü küçük asala ver. 6 bölen için: $6 = 6$ ya da $3 \cdot 2$, yani $2^5 = 32$ ya da $2^2 \cdot 3 = 12$. En küçüğü 12.
+
+**Tam kare ve tam küp bölenler.** Tam karede bütün üsler çift, tam küpte 3'ün katıdır. $2^6 \cdot 3^3$ için küp bölenler: 2'nin üssü 0, 3, 6; 3'ün üssü 0, 3. $3 \cdot 2 = 6$ tane.
 `),
       dene: ["ay-u13-bolen600", "ay-u13-bolen-kare"],
     },
@@ -162,5 +166,5 @@ $$\text{en az bir} = \text{hepsi} - \text{hiç}$$
       dene: ["ay-u13-sifre3", "ay-u13-en-az-cift"],
     },
   ],
-  test: ["ay-u13-dizi-7kat", "ay-u13-yol", "ay-u13-kod", "ay-u13-cift3", "ay-u13-iki-kisit", "ay-u13-birebir", "ay-u13-orten2", "ay-u13-top-secim", "ay-u13-bolen8", "ay-u13-en-az-5"],
+  test: ["ay-u13-dizi-7kat", "ay-u13-yol", "ay-u13-kod", "ay-u13-cift3", "ay-u13-iki-kisit", "ay-u13-birebir", "ay-u13-orten2", "ay-u13-top-secim", "ay-u13-bolen8", "ay-u13-en-az-5", "ay-u13-cift-toplam", "ay-u13-bolen-kup"],
 };

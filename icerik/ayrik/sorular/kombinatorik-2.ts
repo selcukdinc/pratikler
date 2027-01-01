@@ -109,14 +109,14 @@ export const sayma2: Soru[] = [
       "A'dan, B ya da C'de de olanları çıkar: $6 + 5 - 2 = 9$ (üçlü iki kez sayılmasın).\n\n---\n\n$20 - 9 =$ **11**"),
   ]),
   ...b(19, "u19-orten", [
-    s("is53", 2, "Birbirinden farklı 5 iş, 3 çalışana **her birine en az bir iş** düşecek biçimde kaç farklı şekilde dağıtılır?", ["150", "243", "60", "147", "90"],
-      "İşlerden çalışanlara örten fonksiyon sayısıdır.\n\n---\n\n$3^5 - \\binom{3}{1} 2^5 + \\binom{3}{2} 1^5 = 243 - 96 + 3 =$ **150**\n\n---\n\n\"Önce herkese birer iş, kalan iki işi serbest\" ($60 \\cdot 9$) aynı dağıtımı birçok kez sayar."),
+    s("is53", 2, "Birbirinden farklı 6 hediye 4 çocuğa, **hiçbir çocuk hediyesiz kalmayacak** biçimde kaç farklı şekilde verilir?", ["1560", "4096", "1564", "1180", "384"],
+      "Kısıtsız: $4^6 = 4096$.\n\n---\n\nBelirli bir çocuk boş: $3^6 = 729$; dört çocuk için $2916$ çıkar. Belirli iki çocuk boş: $2^6 = 64$; $\\binom{4}{2} = 6$ çift için $384$ ekle. Belirli üç çocuk boş: $1$; $4$ çıkar.\n\n---\n\n$4096 - 2916 + 384 - 4 =$ **1560**. 1180 yazan geri eklemeyi unutmuştur."),
     s("orten43", 1, "4 elemanlı bir kümeden 3 elemanlı bir kümeye kaç örten fonksiyon vardır?", ["36", "81", "24", "64", "12"],
       "$3^4 - 3 \\cdot 2^4 + 3 \\cdot 1^4 = 81 - 48 + 3 =$ **36**"),
     n("dort-rakam", 3, "1, 2, 3, 4 rakamlarının **her biri en az bir kez** kullanılarak beş basamaklı kaç sayı yazılır?", 240,
       "$4^5 - \\binom{4}{1} 3^5 + \\binom{4}{2} 2^5 - \\binom{4}{3} 1^5$\n\n---\n\n$1024 - 972 + 192 - 4 =$ **240**\n\n---\n\nKontrol: bir rakam iki kez geçer (4 seçenek), diziliş $\\frac{5!}{2!} = 60$: $4 \\cdot 60 = 240$."),
-    s("orten73", 2, "7 elemanlı bir kümeden 3 elemanlı bir kümeye örten fonksiyon sayısı hangisidir?", ["$3^7 - 3 \\cdot 2^7 + 3$", "$3^7 - 3 \\cdot 2^7$", "$3^7 - 2^7 + 1$", "$7^3 - 3 \\cdot 7^2 + 3$", "$7 \\cdot 6 \\cdot 5$"],
-      "Bir değeri kaçıranlar $3 \\cdot 2^7$; iki değeri kaçıranlar (sabitler) iki kez çıkarıldığı için geri eklenir: $3 \\cdot 1^7$."),
+    s("orten73", 2, "8 elemanlı bir kümeden 3 elemanlı bir kümeye örten fonksiyon sayısı hangisidir?", ["$3^8 - 3 \\cdot 2^8 + 3$", "$3^8 - 3 \\cdot 2^8$", "$3^8 - 2^8 + 1$", "$8^3 - 3 \\cdot 7^3 + 3$", "$8 \\cdot 7 \\cdot 6$"],
+      "Kısıtsız $3^8$. Bir görüntüyü boş bırakanlar $\\binom{3}{1} 2^8$, ikisini boş bırakanlar $\\binom{3}{2} 1^8 = 3$.\n\n---\n\nÇıkar, geri ekle: $3^8 - 3 \\cdot 2^8 + 3 = 6561 - 768 + 3 = 5796$."),
   ]),
   ...b(19, "u19-duzensiz", [
     s("d4", 1, "4 kişi, üzerinde adları yazılı 4 kâğıttan birer tane çekiyor. Kaç farklı sonuçta **kimse kendi adını** çekmez?", ["9", "24", "15", "8", "6"],
@@ -201,7 +201,7 @@ export const sayma2: Soru[] = [
       "$h_n = 2h_{n-1} + 1$, $h_1 = 1$; açık formül $2^n - 1$.\n\n---\n\n$2^7 - 1 =$ **127**"),
     s("hanoi-bag", 2, "Hanoi kulelerinde $n$ disk için en az hamle sayısı $h_n$ neden $2h_{n-1} + 1$'dir?", ["Üstteki $n-1$ disk iki kez, en büyük disk bir kez taşınır", "Üstteki $n-1$ disk bir kez, en büyük disk iki kez taşınır", "Her disk tam iki kez taşınır, sonuncusu bir kez", "Her hamlede disklerin yarısı yerine oturur", "En büyük disk her seferinde kenara alınır"],
       "En büyük diskin oynaması için üstündeki $n-1$ disk kenardaki direğe geçmelidir ($h_{n-1}$). En büyük disk taşınır (1). Sonra $n-1$ disk onun üstüne döner ($h_{n-1}$)."),
-    y("dogru-acik", 3, "$n$ doğrunun düzlemi en çok kaç bölgeye ayırdığını veren bağıntıyı kurunuz ve taraf tarafa toplayarak açık formülünü bulunuz.",
-      "**Bağıntı:** $n$. doğru, önceki $n-1$ doğruyu farklı noktalarda kesecek biçimde çizilir. $n-1$ nokta bu doğruyu $n$ parçaya böler; her parça bir bölgeyi ikiye ayırır. $d_n = d_{n-1} + n$, $d_1 = 2$.\n\n**Toplama:** $d_2 - d_1 = 2$, $d_3 - d_2 = 3$, …, $d_n - d_{n-1} = n$. Toplayınca aradaki terimler gider:\n\n$$d_n = 2 + (2 + 3 + \\cdots + n) = 1 + \\frac{n(n+1)}{2} = \\frac{n^2 + n + 2}{2}$$\n\n**Kontrol:** $n = 3$ için 7. ∎"),
+    y("dogru-acik", 3, "Düzlemde $n \\ge 2$ doğru var: **ilk ikisi paralel**, öteki bütün çiftler kesişiyor ve hiçbir üçü aynı noktadan geçmiyor. Bölge sayısının bağıntısını kurunuz ve taraf tarafa toplayarak açık formülünü bulunuz.",
+      "Paralel iki doğru düzlemi 3 bölgeye ayırır: $p_2 = 3$.\n\n---\n\nSonra gelen $n$. doğru önceki $n - 1$ doğrunun hepsini farklı noktalarda keser, $n$ parçaya bölünür ve $n$ yeni bölge açar: $p_n = p_{n-1} + n$ ($n \\ge 3$).\n\n---\n\nTopla: $p_n = 3 + (3 + 4 + \\cdots + n) = 3 + \\frac{n(n+1)}{2} - 3 = \\frac{n(n+1)}{2}$\n\n---\n\nKontrol: $p_2 = 3$, $p_3 = 6$. Paralellik olmasaydı $\\frac{n^2+n+2}{2}$ çıkardı; bir kesişme eksildiği için bir bölge eksiktir."),
   ]),
 ];

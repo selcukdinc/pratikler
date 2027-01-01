@@ -40,6 +40,8 @@ Kural genelleşir: tekleri **topla**, ikilileri **çıkar**, üçlüleri **ekle*
 $1$'den $N$'ye kadar $d$'nin katlarının sayısı $\lfloor N/d \rfloor$'dir; $\lfloor \; \rfloor$ taban işaretidir, aşağı yuvarlar.
 
 > **Sık hata:** Kesişimde çarpım almak. 6'ya **ve** 9'a bölünenler 54'ün değil, en küçük ortak katın, **18**'in katlarıdır.
+
+**Asalları saymak.** 1–48 arasında, 2, 3 ve 5'in katları silinince 13 sayı kalır. $7^2 = 49 > 48$ olduğu için kalanların 1 dışında hepsi asaldır: 12. Silinen 2, 3 ve 5 de asaldır, geri eklenir: 15 asal. (Bu eleme yöntemine Eratosthenes kalburu denir.)
 `),
       dene: ["ay-u19-cay-kahve", "ay-u19-dort-alti"],
     },
@@ -93,6 +95,16 @@ $$\binom{n}{k} D_{n-k}$$
 **Tam $n - 1$ kişi doğru** olamaz: geriye bir kişi ve onun kendi şapkası kalır. $D_1 = 0$ bunu söyler.
 
 > **Sık hata:** Kalanları $(n-k)!$ ile serbest dizmek. O zaman fazladan doğru alanlar çıkar ve sayı "tam $k$" olmaz.
+
+**Düzensizlik bağıntıları.** $D_n$, önceki değerlerden de bulunur:
+
+$$D_n = (n-1)(D_{n-1} + D_{n-2})$$
+
+$$D_n = nD_{n-1} + (-1)^n$$
+
+İlkinin nedeni: 1. kişi $n-1$ kişiden birinin, $k$'nin şapkasını alır. $k$ da 1'inkini aldıysa geriye $D_{n-2}$ kalır; almadıysa 1'in şapkası $k$'nin yasak şapkası sayılır ve $D_{n-1}$ kalır. $D_5 = 4(9 + 2) = 44$, ikinciyle $5 \cdot 9 - 1 = 44$.
+
+**Eski komşusu sağında olmasın.** 1, 2, 3 yeniden dizilirken 12 ve 23 yan yana gelmesin. Belirli $k$ blok varsa $3-k$ parça dizilir: $3! - \binom{2}{1}2! + \binom{2}{2}1! = 3$ (132, 213, 321). Bu sayı hep $D_n + D_{n-1}$'dir: $2 + 1$.
 `),
       dene: ["ay-u19-d5", "ay-u19-tam-iki"],
     },
@@ -119,9 +131,11 @@ $$\varphi(n) = n\left(1 - \frac{1}{p_1}\right)\left(1 - \frac{1}{p_2}\right)\cdo
 Burada $p_1, p_2, \dots$ sayının **farklı** asal bölenleridir. $60 = 2^2 \cdot 3 \cdot 5$: $60 \cdot \frac12 \cdot \frac23 \cdot \frac45 = 16$.
 
 > **Sık hata:** Aynı asalı üssü kadar yazmak. $2^2$ için $\left(1 - \frac12\right)$ yalnız **bir** kez gelir.
+
+**Yasak bloklar.** A, B, C, D dizilirken ne AB ne CD görülsün: $4! - (3! + 3!) + 2! = 14$. Yalnız AB yasak, BA serbest olduğu için blok içi 2 ile **çarpılmaz**; yukarıdaki evli çiftlerden farkı budur.
 `),
       dene: ["ay-u19-phi84", "ay-u19-aabbc"],
     },
   ],
-  test: ["ay-u19-hicbiri300", "ay-u19-uc-kume", "ay-u19-yalniz-a", "ay-u19-is53", "ay-u19-dort-rakam", "ay-u19-orten73", "ay-u19-d4", "ay-u19-en-az-bir", "ay-u19-tam-dort", "ay-u19-tam-bir6", "ay-u19-ust-sinir", "ay-u19-phi100", "ay-u19-uc-cift"],
+  test: ["ay-u19-hicbiri300", "ay-u19-uc-kume", "ay-u19-yalniz-a", "ay-u19-is53", "ay-u19-dort-rakam", "ay-u19-orten73", "ay-u19-d4", "ay-u19-en-az-bir", "ay-u19-tam-dort", "ay-u19-tam-bir6", "ay-u19-ust-sinir", "ay-u19-phi100", "ay-u19-uc-cift", "ay-u19-asal120", "ay-u19-yasak-blok", "ay-u19-d6-bag", "ay-u19-eski-komsu", "ay-u19-dn-ispat", "ay-u19-dn-eksi-bir"],
 };

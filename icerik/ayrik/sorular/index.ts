@@ -6,6 +6,7 @@ import { ayrik } from "../meta.ts";
 import { konular as eskiKonular, sorular as eskiSorular } from "./kaynak/index.ts";
 import { sayma1 } from "./kombinatorik-1.ts";
 import { sayma2 } from "./kombinatorik-2.ts";
+import { sayma3 } from "./kombinatorik-3.ts";
 
 export const ONEK = "ay-";
 
@@ -36,4 +37,5 @@ export const sorular: Soru[] = [
   ...eskiSorular.map((s) => ({ ...s, id: ONEK + s.id, konu: ONEK + s.konu, etiketler: [...s.etiketler, ...ekEtiket(s.id)] }) as Soru),
   ...sayma1,
   ...sayma2,
+  ...sayma3,
 ];
