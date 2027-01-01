@@ -116,7 +116,9 @@ function DersListesi() {
   const sonBolum = son && sonDers?.bolumler[son.bolum];
   // Pratiğin üniteleri ve (ünite listesinde olmasa da) dersi yazılmış üniteler
   const uniteler = [...new Set([...PRATIK.uniteler.map((u) => u.no), ...DERSLER.map((d) => d.hafta)])].sort((a, b) => a - b);
-  const ilkHazir = uniteler.map((no) => dersBul(no)).find((d): d is DersVerisi => !!d && d.bolumler.length > 0);
+  // Öneri, listede ilk duran üniteden başlar (gruplar ünite sırasını izlemeyebilir)
+  const sirali = PRATIK.uniteGruplari?.flatMap((g) => g.uniteler) ?? uniteler;
+  const ilkHazir = sirali.map((no) => dersBul(no)).find((d): d is DersVerisi => !!d && d.bolumler.length > 0);
   const [testAcik, testiKapat] = useSeviyeEkrani();
   const seviyeTesti = PRATIK.uniteGruplari ? OZELLIKLER.seviyeTesti : undefined;
   if (seviyeTesti && testAcik)

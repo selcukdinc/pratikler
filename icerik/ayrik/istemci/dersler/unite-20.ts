@@ -6,7 +6,7 @@ const r = String.raw;
 export const UNITE_20: Ders = {
   hafta: 20,
   donem: "final",
-  baslik: "Sayma 8: İndirgeme Bağıntıları",
+  baslik: "Kombinatorik 8. bölüm: İndirgeme Bağıntıları",
   ozet: "Son adıma bakarak bağıntı kurma, açık formül bulma, dizgi sayma; doğrular, çemberler ve Hanoi.",
   bolumler: [
     {

@@ -24,6 +24,15 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 102,
+    tarih: "2027-01-01",
+    baslik: "Ayrık Matematik: konu listesi kitaba göre gruplandı",
+    maddeler: [
+      "Konu anlatımları üç grupta: **Final: Kombinatorik kitabı (8 bölüm)**, **Vize konuları** ve **Geçen yılın finalinden**. Final konuları en üstte.",
+      "Final ünitelerinin başlığında kitaptaki bölüm numarası yazıyor: 13. ünite, kitabın 1. bölümüdür.",
+    ],
+  },
+  {
     pr: 101,
     tarih: "2027-01-01",
     baslik: "Ayrık Matematik: Final çalışma ve konu anlatımları",

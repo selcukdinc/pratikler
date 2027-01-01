@@ -6,7 +6,7 @@ const r = String.raw;
 export const UNITE_16: Ders = {
   hafta: 16,
   donem: "final",
-  baslik: "Sayma 4: Dağıtım ve Gruplara Ayırma",
+  baslik: "Kombinatorik 4. bölüm: Dağıtım ve Gruplara Ayırma",
   ozet: "Alt ve üst sınırlı dağıtım, eşitsizlikler, çarpanlara dağıtma; adlı ve adsız gruplar.",
   bolumler: [
     {

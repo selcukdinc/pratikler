@@ -6,7 +6,7 @@ const r = String.raw;
 export const UNITE_18: Ders = {
   hafta: 18,
   donem: "final",
-  baslik: "Sayma 6: Binom ve Multinom",
+  baslik: "Kombinatorik 6. bölüm: Binom ve Multinom",
   ozet: "Genel terim, sabit terim, katsayılar toplamı; Pascal, hokey sopası ve Vandermonde özdeşlikleri; üç terimli açılımlar.",
   bolumler: [
     {
