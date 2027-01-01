@@ -6,7 +6,7 @@ const r = String.raw;
 export const UNITE_17: Ders = {
   hafta: 17,
   donem: "final",
-  baslik: "Sayma 5: Güvercin Yuvası İlkesi",
+  baslik: "Kombinatorik 5. bölüm: Güvercin Yuvası İlkesi",
   ozet: "İlke ve genel hâli, garanti sorularında en kötü durum, yuvaları seçerek ispat.",
   bolumler: [
     {

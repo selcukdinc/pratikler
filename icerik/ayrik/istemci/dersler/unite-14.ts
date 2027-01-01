@@ -6,7 +6,7 @@ const r = String.raw;
 export const UNITE_14: Ders = {
   hafta: 14,
   donem: "final",
-  baslik: "Sayma 2: Permütasyon ve Kombinasyon",
+  baslik: "Kombinatorik 2. bölüm: Permütasyon ve Kombinasyon",
   ozet: "Sıra önemli mi, tekrar var mı? Dizilişler, yan yana olma ve olmama, yuvarlak masa, kombinasyon ve koşullu seçim.",
   bolumler: [
     {

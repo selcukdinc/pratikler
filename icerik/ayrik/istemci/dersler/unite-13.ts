@@ -6,7 +6,7 @@ const r = String.raw;
 export const UNITE_13: Ders = {
   hafta: 13,
   donem: "final",
-  baslik: "Sayma 1: Temel İlkeler",
+  baslik: "Kombinatorik 1. bölüm: Temel İlkeler",
   ozet: "Dizide kaç terim var, ne zaman toplanır ne zaman çarpılır, kısıtlı basamaklar, fonksiyon ve bölen sayısı, tümleyeni sayma.",
   bolumler: [
     {

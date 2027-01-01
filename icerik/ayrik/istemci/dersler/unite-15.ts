@@ -6,7 +6,7 @@ const r = String.raw;
 export const UNITE_15: Ders = {
   hafta: 15,
   donem: "final",
-  baslik: "Sayma 3: Tekrarlı Permütasyon ve Kombinasyon",
+  baslik: "Kombinatorik 3. bölüm: Tekrarlı Permütasyon ve Kombinasyon",
   ozet: "Özdeş harfleri dizme, kafes yolları, yıldız ve çubuk, denklemlerin tam sayı çözümleri.",
   bolumler: [
     {

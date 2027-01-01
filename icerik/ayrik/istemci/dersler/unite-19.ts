@@ -6,7 +6,7 @@ const r = String.raw;
 export const UNITE_19: Ders = {
   hafta: 19,
   donem: "final",
-  baslik: "Sayma 7: İçerme–Dışlama",
+  baslik: "Kombinatorik 7. bölüm: İçerme–Dışlama",
   ozet: "İki ve üç kümenin birleşimi, örten fonksiyonlar, düzensizlik, üst sınırlı denklem ve Euler φ.",
   bolumler: [
     {
