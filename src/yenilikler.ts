@@ -24,6 +24,16 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 104,
+    tarih: "2027-01-01",
+    baslik: "Ayrık: kombinatorikte eksik soru tipleri tamamlandı",
+    maddeler: [
+      "Ders kitabındaki alıştırma tiplerinden sitede karşılığı olmayanlar için **41 yeni soru** eklendi: kale ve raf dizme, binom toplamları, düzensizlik bağıntıları, çemberdeki kirişler ve daha fazlası. Sorular kitaptan kopyalanmadı, kendi yorumumuzla yazıldı.",
+      "Bunların 12'si **ispat sorusu**: kendi çözümünü yazıp örnek çözümle adım adım karşılaştırabilirsin.",
+      "Yeni tekniklerin hepsi 13-20. ünitelerin konu anlatımına da çözümlü örnekle eklendi.",
+    ],
+  },
+  {
     pr: 103,
     tarih: "2027-01-01",
     baslik: "Soru önermek kolaylaştı, hesaplar daha güvenli",

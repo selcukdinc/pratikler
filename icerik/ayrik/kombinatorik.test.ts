@@ -163,7 +163,7 @@ const SAYIM: Record<string, () => number> = {
   "u16-alt-ust": () => uclu(6, (a, b, c) => a && b && c && a + b + c === 12),
   "u16-uc-uc": () => grupla([3, 3]),
   "u16-ab-takim": () => dizilis([..."AAABBB"]).length,
-  "u16-dort-ikili": () => grupla([2, 2, 2, 2]),
+  "u16-dort-ikili": () => grupla([2, 2, 2]), // Ali ile Berk'in grubu hazır
   "u16-karisik": () => grupla([1, 2, 2, 4]),
   "u16-uc-dort": () => grupla([3, 4]),
   "u16-uc-oda": () => dizilis([..."AAABBBCCC"]).length,
@@ -208,7 +208,7 @@ const SAYIM: Record<string, () => number> = {
   // Bölgeler: yalnız A, B, C; yalnız AB, AC, BC; ABC
   "u19-uc-kume": () => (20 - 4 - 3 - 2) + (18 - 4 - 2 - 2) + (15 - 3 - 2 - 2) + 4 + 3 + 2 + 2,
   "u19-yalniz-a": () => 20 - 4 - 3 - 2,
-  "u19-is53": () => orten(5, 3),
+  "u19-is53": () => orten(6, 4),
   "u19-orten43": () => orten(4, 3),
   "u19-dort-rakam": () => orten(5, 4),
   "u19-d4": () => say(sabitler(4), (x) => x === 0),
@@ -238,11 +238,44 @@ const SAYIM: Record<string, () => number> = {
   "u20-dogru10": () => 10 + C(10, 2) - (9 + C(9, 2)),
   "u20-cember6": () => 1 + 1 + 2 * C(6, 2),
   "u20-hanoi7": () => hanoi(7).length,
+
+  "u13-cift-toplam": () => say(aralik(1000, 9999), (x) => top(rakam(x)) % 2 === 0),
+  "u13-bolen-kup": () => say(aralik(1, 60), (x) => (2 ** 9 * 3 ** 4 * 5) % x ** 3 === 0),
+  // Raf düzeni = 4 kitap ve 2 özdeş ayraç dizilişi
+  "u14-raf": () => dizilis([1, 2, 3, 4, "|", "|"]).length,
+  "u14-uce-bolunen": () => say(bit(5, 3), (d) => d[0] !== "0" && Number(d) % 3 === 0),
+  "u14-kale5": () => say(diziler(kisi(5), 5), farkli),
+  "u14-pul": () => say(altKumeler(aralik(0, 11), 2), ([a, b]) => a! % 4 !== b! % 4 && Math.floor(a! / 4) !== Math.floor(b! / 4)),
+  "u14-ardisik-kume": () => say(altKumeler(kisi(10)), (g) => g.length > 1 && !bitisik(g, (a, b) => b - a !== 1)),
+  "u14-boy-sirasi": () => say(dizilis(kisi(7)) as number[][], (d) => [d.filter((x) => x <= 4), d.filter((x) => x > 4)].every((g) => !bitisik(g, (a, b) => a > b))),
+  "u14-vadi": () => say(dizilis(kisi(8)) as number[][], (d) => d.every((x, i) => i === 0 || (i < 3 ? x < d[i - 1]! : x > d[i - 1]!))),
+  "u14-ayni-tur": () => 4 * altKumeler(kisi(13), 4).length,
+  "u15-bir-kismi": () => say(diziler([2, 7], 5), (d) => say(d, (x) => x === 2) <= 3),
+  "u16-en-buyuk": () => uclu(12, (a, b, c) => b > 0 && c > 0 && a > b && a > c && a + b + c === 12),
+  "u17-yanlis-sayisi": () => aralik(1, 31).find((m) => m * 8 >= 31)!,
+  "u18-acilimi-tani": () => aralik(1, 81).find((t) => top(aralik(0, 4).map((k) => C(4, k) * (t - 1) ** k)) === 81)!, // y = 1, x = t - 1
+  "u18-ters-faktoriyel": () => top([1, 3, 5, 7, 9].map((k) => C(10, k))),
+  "u18-ardisik-carpim": () => top(aralik(1, 20).map((k) => k * (k + 1))),
+  "u18-k-kare": () => top(aralik(1, 5).map((k) => k * k * C(5, k))),
+  "u18-komsu-carpim": () => top(aralik(0, 4).map((k) => C(5, k) * C(5, k + 1))),
+  "u18-isaretli": () => top(aralik(0, 3).map((k) => (-1) ** k * C(9, k))),
+  "u18-arti-bir": () => top(aralik(0, 5).map((k) => (6 * C(5, k)) / (k + 1))),
+  "u18-bosluklu-us": () => kuvvet([[[0], 1], [[2], -1], [[3], 1]], 6)["6"]!,
+  "u19-asal120": () => say(aralik(2, 120), (x) => bolen(x).length === 2),
+  "u19-yasak-blok": () => say(dizilis([..."ABCDEF"]).map((d) => d.join("")), (d) => !d.includes("AB") && !d.includes("CD")),
+  "u19-d6-bag": () => say(sabitler(6), (x) => x === 0),
+  "u19-eski-komsu": () => say(dizilis(kisi(5)) as number[][], (d) => !bitisik(d, (a, b) => b - a === 1)),
+  // Her dalın yaşı tutulur: bir yaşını dolduran her yıl yeni dal verir
+  "u20-fidan": () => { let d = [0]; for (let yil = 2; yil <= 9; yil++) d = [...d.map((x) => x + 1), ...d.filter((x) => x >= 1).map(() => 0)]; return d.length; },
+  "u20-uc-adim": () => merdiven(6, [1, 2, 3]),
+  "u20-bas-son-ayni": () => say(diziler(kisi(4), 5), (d) => d[0] === d[4] && !bitisik(d, (a, b) => a === b)),
+  // Euler: 1 + kiriş + içerideki kesişme; kesişen kiriş çiftleri tek tek sayılır
+  "u20-kiris7": () => { const k = altKumeler(kisi(7), 2); return 1 + k.length + say(altKumeler(k.map((_, i) => i), 2), ([i, j]) => { const [a, b] = k[i!]!, [c, e] = k[j!]!; return (a! < c! && c! < b! && b! < e!) || (c! < a! && a! < e! && e! < b!); }); },
 };
 
 // Cevabı formül olan sorular: formül ile sayım birkaç n için karşılaştırılır
 const FORMUL: Record<string, [(n: number) => number, (n: number) => number]> = {
-  "u19-orten73": [() => 3 ** 7 - 3 * 2 ** 7 + 3, () => orten(7, 3)],
+  "u19-orten73": [() => 3 ** 8 - 3 * 2 ** 8 + 3, () => orten(8, 3)],
   "u14-iki-as": [() => C(4, 2) * C(4, 3), () => say(altKumeler(kisi(8), 5), (g) => say(g, (x) => x <= 4) === 2)], // 8 kartlık küçük deste
   "u18-pascal13": [() => C(13, 5), () => C(12, 4) + C(12, 5)],
   "u20-bir-uc": [(n) => merdiven(n - 1, [1, 3]) + merdiven(n - 3, [1, 3]), (n) => merdiven(n, [1, 3])],

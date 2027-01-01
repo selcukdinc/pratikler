@@ -34,6 +34,8 @@ export const UNITE_16: Ders = {
 **4. Çarpım.** $a \cdot b \cdot c = 72$ kaç pozitif tam sayı üçlüsüyle sağlanır? $72 = 2^3 \cdot 3^2$. Her asalın üssü üç çarpana paylaştırılır: 2'ler $\binom{5}{2} = 10$, 3'ler $\binom{4}{2} = 6$. Paylaşımlar bağımsızdır: 60.
 
 > **Sık hata:** "En çok 4" koşulunda fazlayı 4 vererek aramak. Sınırı aşan ilk değer **5**'tir.
+
+**"Birinin payı ötekilerin her birinden çok"** koşulunda simetri kullan. 6 özdeş bilye 3 çocuğa, herkese en az bir: $\binom{5}{2} = 10$ dağıtım. En büyük payın ortak olduğu yalnız 2, 2, 2'dir. Kalan 9 dağıtımda en çok alan tektir ve üç çocuktan her biri eşit sıklıkla o kişidir: $9/3 = 3$.
 `),
       dene: ["ay-u16-en-az-3", "ay-u16-carpim1000"],
     },
@@ -63,9 +65,11 @@ Böyle boş olmayan, ayrık parçalara ayırmaya kümenin **parçalanışı** de
 **Çiftler maçı.** 5 kişiden ikişer kişilik iki takım kurulup oynanacak: oynayacak 4 kişi $\binom{5}{4} = 5$; 4 kişi adsız iki çifte $\binom{4}{2}/2 = 3$ biçimde ayrılır. $5 \cdot 3 = 15$ maç.
 
 > **Sık hata:** 5 kişiyi 3 ve 2'lik iki gruba ayırırken de 2'ye bölmek. Boylar farklı; cevap $\binom{5}{3} = 10$'dur.
+
+**İkililerde eş seçme yolu.** İlk kişiye eş seç, ikisini ayır, kalanların ilkiyle sürdür. 6 kişide $5 \cdot 3 \cdot 1 = 15$; formülle aynı. Belirli iki kişi aynı ikilideyse onları ayır, kalanları böl.
 `),
       dene: ["ay-u16-uc-uc", "ay-u16-uc-dort"],
     },
   ],
-  test: ["ay-u16-esitsizlik", "ay-u16-carpim144", "ay-u16-ust-sinir", "ay-u16-alt-ust", "ay-u16-ab-takim", "ay-u16-dort-ikili", "ay-u16-karisik", "ay-u16-tenis"],
+  test: ["ay-u16-esitsizlik", "ay-u16-carpim144", "ay-u16-ust-sinir", "ay-u16-alt-ust", "ay-u16-ab-takim", "ay-u16-dort-ikili", "ay-u16-karisik", "ay-u16-tenis", "ay-u16-en-buyuk", "ay-u16-ikili-genel"],
 };
