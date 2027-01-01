@@ -2,6 +2,11 @@
 // değilse gönderim kapalıdır; yerel geliştirmede EPOSTA_KONSOL=1 ile kod
 // konsola yazılır. Anahtar `wrangler secret put RESEND_API_KEY` ile eklenir.
 
+import { KOD_HANE } from "../shared/hesap";
+import { htmlKacir, kabuk, kodSablonu, metinParagraflari } from "./eposta-sablon";
+
+const ilkSatir = (metin: string) => metin.trim().split(/\r?\n/)[0]?.slice(0, 140) || "";
+
 export interface EpostaEnv {
   RESEND_API_KEY?: string;
   MAIL_FROM?: string;
@@ -42,18 +47,15 @@ export async function kodGonder(env: EpostaEnv, alici: string, kod: string, amac
       to: [alici],
       subject: `${konu}: ${kod}`,
       text: metin,
-      html:
-        `<p>${cumle}:</p><p style="font:600 28px/1.2 ui-monospace,Menlo,monospace;letter-spacing:6px">${kod}</p>` +
-        "<p>Kod 15 dakika geçerli. Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.</p>" +
-        '<p style="color:#666">pratikler.selcukdinc.dev</p>',
+      html: kodSablonu({ amac, kod, cumle }),
     }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
 
-export function dortHaneliKod(): string {
-  // 10.000'e bölümden gelen kayma ihmal edilebilir (2^32 % 10^4 küçük)
-  return String(crypto.getRandomValues(new Uint32Array(1))[0]! % 10_000).padStart(4, "0");
+export function dogrulamaKodu(): string {
+  // Bölümden gelen kayma ihmal edilebilir (2^32, 10^6'nın yanında çok büyük)
+  return String(crypto.getRandomValues(new Uint32Array(1))[0]! % 10 ** KOD_HANE).padStart(KOD_HANE, "0");
 }
 
 // Bilgilendirme e-postası (ör. yöneticinin cevabı). Gönderim kapalıysa sessizce geçilir.
@@ -65,7 +67,18 @@ export async function bildirimGonder(env: EpostaEnv, alici: string, konu: string
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.MAIL_FROM || GONDEREN, to: [alici], subject: konu, text: metin }),
+    body: JSON.stringify({
+      from: env.MAIL_FROM || GONDEREN,
+      to: [alici],
+      subject: konu,
+      text: metin,
+      html: kabuk({
+        baslik: konu,
+        etiket: "BİLDİRİM",
+        onBaslik: ilkSatir(metin),
+        icerikHtml: metinParagraflari(metin),
+      }),
+    }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
@@ -82,11 +95,22 @@ export interface YoneticiIletisi {
 }
 
 export function yoneticiIletisiGovdesi(env: EpostaEnv, i: YoneticiIletisi) {
+  const guvenliBaglanti = htmlKacir(i.baglanti);
+  const baglantiHtml = /^https?:\/\//.test(i.baglanti)
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 0 0;"><tr><td><a href="${guvenliBaglanti}" class="ep-dugme" style="display:inline-block;background-color:#4a2c14;color:#fbf6ee;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;line-height:1;text-decoration:none;padding:12px 18px;border-radius:8px;">Panelde aç</a></td></tr></table>`
+    : `<p class="ep-metin" style="margin:14px 0 0 0;font-size:14px;color:#4d3b2e;">Panelde aç: ${guvenliBaglanti}</p>`;
+
   return {
     from: env.MAIL_FROM || GONDEREN,
     to: [env.YONETICI_EPOSTA!],
     subject: i.konu,
     text: `${i.metin}\n\nPanelde aç: ${i.baglanti}`,
+    html: kabuk({
+      baslik: i.konu,
+      etiket: "YÖNETİM",
+      onBaslik: ilkSatir(i.metin),
+      icerikHtml: `${metinParagraflari(i.metin)}${baglantiHtml}`,
+    }),
     ...(i.yanitla ? { reply_to: i.yanitla } : {}),
   };
 }

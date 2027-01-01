@@ -24,6 +24,18 @@ export interface Yenilik {
 
 export const YENILIKLER: Yenilik[] = [
   {
+    pr: 103,
+    tarih: "2027-01-01",
+    baslik: "Soru önermek kolaylaştı, hesaplar daha güvenli",
+    maddeler: [
+      "**Soru öner** artık menüde ve soru havuzunda. Şık sayısını 2 ile 6 arasında seçebilir, eksik alanı ve kalan hakkını görebilir, önerinin hangi aşamada olduğunu izleyebilirsin.",
+      "Doğrulama kodu 6 haneli. Kodu yapıştırabilirsin; son hane girilince kendiliğinden gönderilir. Kod e-postası da yenilendi.",
+      "Kullanıcı adlarında argo ve hakaret kabul edilmiyor.",
+      "E-postanı değiştirince öbür cihazlardaki oturumların kapanır.",
+      { metin: "Ana yönetim panelinde **Soru önerileri** sekmesi var: bütün pratiklerin önerileri tek listede; pratiğe ve duruma göre süzülür, karar verince sıradaki açılır.", kitle: "yonetici" },
+    ],
+  },
+  {
     pr: 102,
     tarih: "2027-01-01",
     baslik: "Ayrık Matematik: konu listesi kitaba göre gruplandı",

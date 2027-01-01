@@ -53,3 +53,15 @@ describe("avatarlar", () => {
     expect(new Set(AVATARLAR.map((a) => a.id)).size).toBe(56);
   });
 });
+
+describe("argo süzgeci", () => {
+  it("argo adları, rakamla ve alt çizgiyle gizlenmiş hallerini yakalar", () => {
+    for (const ad of ["orospu", "s1kt1r_git", "siiiktir", "amk", "amk123", "ali_amk", "s_i_k", "y4rrak", "pic", "aminakoyim", "fuck_you", "xxpornxx", "salak"])
+      expect(kullaniciAdiHatasi(ad), ad).not.toBeNull();
+  });
+  it("içinde benzer harfler geçen masum adlara dokunmaz", () => {
+    for (const ad of ["klasik", "fizikci", "gotham", "nazik", "nazim", "nazife", "picasso", "epic_gamer", "kamil", "amina", "emine", "malik", "kemal", "sikayet",
+      "uyarak", "sayarak", "essex", "sexton", "assassin", "grape", "cockpit", "kadir_53", "ocean", "gojira", "esenadindar", "selcukmain", "mamak06"])
+      expect(kullaniciAdiHatasi(ad), ad).toBeNull();
+  });
+});

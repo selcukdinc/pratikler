@@ -89,6 +89,15 @@ yonetim.get("/ozet", async (c) => {
   });
 });
 
+// Sekmelerdeki sayaçlar; çatıda bütün pratiklerin bekleyen önerileri
+yonetim.get("/sayac", async (c) => {
+  const r = await c.env.DB.prepare(
+    `SELECT (SELECT COUNT(*) FROM suggestions s JOIN topics t ON t.id = s.topic_id WHERE s.status = 'pending' AND ${ONERI_KAPSAMI}) AS oneri,
+            (SELECT COUNT(*) FROM threads WHERE admin_unread = 1) AS mesaj`,
+  ).bind(oneriKapsami(c)).first<{ oneri: number; mesaj: number }>();
+  return c.json({ oneri: r?.oneri ?? 0, mesaj: r?.mesaj ?? 0 });
+});
+
 const GUN_MS = 86_400_000;
 const TR_FARK = 3 * 3_600_000;
 const gunAdi = (ms: number) => new Date(ms + TR_FARK).toISOString().slice(0, 10);
@@ -496,19 +505,23 @@ const panelOnerisi = (r: OneriSatiri & { username: string | null }): PanelOneri 
 const PANEL_ONERI_SQL = ONERI_SQL.replace("FROM suggestions s", "FROM suggestions s LEFT JOIN users u ON u.id = s.user_id")
   .replace("SELECT s.*", "SELECT s.*, u.username");
 
+// Pratik panelinde o pratiğin, çatı panelinde bütün pratiklerin önerileri
+const ONERI_KAPSAMI = "(?1 IS NULL OR t.practice_id = ?1)";
+const oneriKapsami = (c: C) => c.get("pratik")?.id ?? null;
+
 yonetim.get("/oneriler", izin("oneri.yonet"), async (c) => {
   const durum = c.req.query("durum");
   const gecerli = durum === "pending" || durum === "accepted" || durum === "rejected";
   const { results } = await c.env.DB.prepare(
-    `${PANEL_ONERI_SQL} WHERE t.practice_id = ?${gecerli ? " AND s.status = ?" : ""} ORDER BY s.status = 'pending' DESC, s.created_at DESC LIMIT 200`,
+    `${PANEL_ONERI_SQL} WHERE ${ONERI_KAPSAMI}${gecerli ? " AND s.status = ?2" : ""} ORDER BY s.status = 'pending' DESC, s.created_at DESC LIMIT 200`,
   )
-    .bind(pid(c), ...(gecerli ? [durum] : []))
+    .bind(oneriKapsami(c), ...(gecerli ? [durum] : []))
     .all<OneriSatiri & { username: string | null }>();
   return c.json(results.map(panelOnerisi));
 });
 
 yonetim.get("/oneriler/:id", izin("oneri.yonet"), async (c) => {
-  const r = await c.env.DB.prepare(`${PANEL_ONERI_SQL} WHERE s.id = ? AND t.practice_id = ?`).bind(c.req.param("id"), pid(c)).first<OneriSatiri & { username: string | null }>();
+  const r = await c.env.DB.prepare(`${PANEL_ONERI_SQL} WHERE ${ONERI_KAPSAMI} AND s.id = ?2`).bind(oneriKapsami(c), c.req.param("id")).first<OneriSatiri & { username: string | null }>();
   return r ? c.json(panelOnerisi(r)) : c.json({ error: "öneri bulunamadı" }, 404);
 });
 
@@ -521,24 +534,23 @@ const notOku = async (c: C) => {
 yonetim.post("/oneriler/:id/kabul", izin("oneri.yonet"), async (c) => {
   const db = c.env.DB;
   const s = await db.prepare(
-    "SELECT s.* FROM suggestions s JOIN topics t ON t.id = s.topic_id WHERE s.id = ? AND s.status = 'pending' AND t.practice_id = ?",
-  ).bind(c.req.param("id"), pid(c)).first<{
-    id: string; user_id: string; topic_id: string; type: string; prompt: string; payload: string; answer: string;
+    `SELECT s.*, t.practice_id, t.week FROM suggestions s JOIN topics t ON t.id = s.topic_id WHERE ${ONERI_KAPSAMI} AND s.id = ?2 AND s.status = 'pending'`,
+  ).bind(oneriKapsami(c), c.req.param("id")).first<{
+    practice_id: string; week: number; id: string; user_id: string; topic_id: string; type: string; prompt: string; payload: string; answer: string;
     explanation: string; show_name: number;
   }>();
   if (!s) return c.json({ error: "Bekleyen böyle bir öneri yok." }, 404);
-  const konu = await db.prepare("SELECT week FROM topics WHERE id = ?").bind(s.topic_id).first<{ week: number }>();
   const not = await notOku(c);
   const me = c.get("me")!;
   const simdi = Date.now();
-  const questionId = s.type === "code" ? null : `${pid(c)}-p-${crypto.randomUUID().slice(0, 8)}`;
+  const questionId = s.type === "code" ? null : `${s.practice_id}-p-${crypto.randomUUID().slice(0, 8)}`;
   await db.batch([
     ...(questionId
       ? [db.prepare(
           `INSERT INTO questions (id, practice_id, topic_id, week, type, source, prompt, payload, answer, explanation, difficulty,
                                   status, active, created_by, suggested_by, updated_at, updated_by)
            VALUES (?, ?, ?, ?, ?, 'derived', ?, ?, ?, ?, 1, 'draft', 1, ?, ?, ?, ?)`,
-        ).bind(questionId, pid(c), s.topic_id, konu?.week ?? 1, s.type, s.prompt, s.payload, s.answer, s.explanation, me.id,
+        ).bind(questionId, s.practice_id, s.topic_id, s.week, s.type, s.prompt, s.payload, s.answer, s.explanation, me.id,
           s.show_name ? s.user_id : null, simdi, me.id)]
       : []),
     db.prepare("UPDATE suggestions SET status = 'accepted', admin_note = ?, question_id = ?, decided_at = ?, user_unread = 1 WHERE id = ?")
@@ -552,9 +564,9 @@ yonetim.post("/oneriler/:id/red", izin("oneri.yonet"), async (c) => {
   const id = c.req.param("id");
   const not = await notOku(c);
   const r = await c.env.DB.batch([
-    c.env.DB.prepare(`UPDATE suggestions SET status = 'rejected', admin_note = ?, decided_at = ?, user_unread = 1
-       WHERE id = ? AND status = 'pending' AND topic_id IN (SELECT id FROM topics WHERE practice_id = ?)`)
-      .bind(not, Date.now(), id, pid(c)),
+    c.env.DB.prepare(`UPDATE suggestions SET status = 'rejected', admin_note = ?1, decided_at = ?2, user_unread = 1
+       WHERE id = ?3 AND status = 'pending' AND (?4 IS NULL OR topic_id IN (SELECT id FROM topics WHERE practice_id = ?4))`)
+      .bind(not, Date.now(), id, oneriKapsami(c)),
     kayit(c, "oneri.red", id ?? null),
   ]);
   if (!r[0]!.meta.changes) return c.json({ error: "Bekleyen böyle bir öneri yok." }, 404);

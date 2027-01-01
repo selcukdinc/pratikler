@@ -1,7 +1,7 @@
 // Hesap formlarının ortak parçaları
 
-import { useEffect, useId, useState, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
-import { parolaGucu } from "../../shared/hesap";
+import { useCallback, useEffect, useId, useRef, useState, type ClipboardEvent, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
+import { KOD_HANE, parolaGucu } from "../../shared/hesap";
 
 interface AlanProps extends InputHTMLAttributes<HTMLInputElement> {
   etiket: string;
@@ -63,21 +63,112 @@ export function useGeriSayim(baslangic: number): [number, (s: number) => void] {
   return [kalan, setKalan];
 }
 
-export function KodAlani({ kod, setKod, hata, inputRef }: { kod: string; setKod: (k: string) => void; hata?: string | null; inputRef?: Ref<HTMLInputElement> }) {
+interface KodAlaniProps {
+  kod: string;
+  setKod: (k: string) => void;
+  hata?: string | null;
+  inputRef?: Ref<HTMLInputElement>;
+  onTamamla?: (kod: string) => void;
+  disabled?: boolean;
+  autoFocus?: boolean;
+  etiket?: string;
+}
+
+// Tek gerçek <input> + 6 görsel kutucuk (OTP Input).
+// Ekran okuyucular ve mobil "one-time-code" otomatik doldurma tek girdiyle sorunsuz çalışır;
+// yapıştırmada boşluk/tire temizlenir, 6 hane tamamlanınca isteğe bağlı otomatik gönderim tetiklenir.
+export function KodAlani({
+  kod,
+  setKod,
+  hata,
+  inputRef,
+  onTamamla,
+  disabled,
+  autoFocus = true,
+  etiket = `${KOD_HANE} haneli kod`,
+}: KodAlaniProps) {
+  const id = useId();
+  const notId = `${id}-not`;
+  const icRef = useRef<HTMLInputElement | null>(null);
+  const sonTamamlanan = useRef<string>("");
+  const [odakli, setOdakli] = useState(false);
+
+  const birlesikRef = useCallback(
+    (el: HTMLInputElement | null) => {
+      icRef.current = el;
+      if (typeof inputRef === "function") inputRef(el);
+      else if (inputRef && "current" in inputRef) (inputRef as { current: HTMLInputElement | null }).current = el;
+    },
+    [inputRef],
+  );
+
+  // Kod silinir ya da kısalırsa aynı 6 haneli kod tekrar yazıldığında yeniden tetiklenebilsin
+  useEffect(() => {
+    if (kod.length < KOD_HANE) sonTamamlanan.current = "";
+  }, [kod]);
+
+  const isle = (ham: string) => {
+    const temiz = ham.replace(/\D/g, "").slice(0, KOD_HANE);
+    setKod(temiz);
+    if (temiz.length === KOD_HANE && !disabled && onTamamla && sonTamamlanan.current !== temiz) {
+      sonTamamlanan.current = temiz;
+      onTamamla(temiz);
+    }
+  };
+
+  const yapistir = (e: ClipboardEvent<HTMLInputElement>) => {
+    const metin = e.clipboardData.getData("text");
+    if (!metin) return;
+    e.preventDefault();
+    isle(metin);
+  };
+
+  const aktifIndeks = Math.min(kod.length, KOD_HANE - 1);
+
   return (
-    <Alan
-      etiket="4 haneli kod"
-      inputRef={inputRef}
-      className="kod-girisi mono"
-      inputMode="numeric"
-      autoComplete="one-time-code"
-      pattern="[0-9]{4}"
-      maxLength={4}
-      value={kod}
-      onDeger={(v) => setKod(v.replace(/\D/g, "").slice(0, 4))}
-      hata={hata}
-      autoFocus
-    />
+    <div className="alan kod-alan">
+      <label htmlFor={id}>{etiket}</label>
+      <div
+        className={`otp-kap${odakli ? " odakli" : ""}${hata ? " hatali" : ""}${disabled ? " pasif" : ""}`}
+        onClick={() => icRef.current?.focus()}
+      >
+        <input
+          id={id}
+          ref={birlesikRef}
+          className="otp-girdi"
+          type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          pattern={`[0-9]{${KOD_HANE}}`}
+          value={kod}
+          disabled={disabled}
+          autoFocus={autoFocus}
+          aria-invalid={hata ? true : undefined}
+          aria-describedby={notId}
+          onChange={(e) => isle(e.target.value)}
+          onPaste={yapistir}
+          onFocus={() => setOdakli(true)}
+          onBlur={() => setOdakli(false)}
+        />
+        <div className="otp-kutular" aria-hidden="true">
+          {Array.from({ length: KOD_HANE }, (_, i) => {
+            const karakter = kod[i] ?? "";
+            const etkin = odakli && !disabled && i === aktifIndeks;
+            return (
+              <span
+                key={i}
+                className={`otp-kutu mono${karakter ? " dolu" : ""}${etkin ? " etkin" : ""}${i === 3 ? " ayrik" : ""}`}
+              >
+                {karakter || (etkin ? <span className="otp-imlec" /> : null)}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+      <div id={notId} className={hata ? "alan-hata" : "alan-not"} role={hata ? "alert" : undefined}>
+        {hata ?? (onTamamla ? "Kodu yaz ya da yapıştır; 6 hane dolunca kendiliğinden doğrulanır." : "E-postana gelen 6 haneli kodu yaz ya da yapıştır.")}
+      </div>
+    </div>
   );
 }
 

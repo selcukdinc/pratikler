@@ -48,9 +48,9 @@ export function indisli(metin: string): ReactNode {
 // parçalarına dokunulmaz.
 // Formül ve indis yalnızca LaTeX'i açık pratiklerde (icerik/<pratik>/meta.ts latex)
 // Bağlantı yalnızca site içi bir yola verilir: [Backlog pratiği](/backlog)
-const PARCALA_MAT = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|`[^`]+`|\*\*(?:`[^`]+`|[^*`])+\*\*|\[[^\]\n]+\]\(\/[^)\s]*\))/g;
-const PARCALA_DUZ = /(`[^`]+`|\*\*(?:`[^`]+`|[^*`])+\*\*|\[[^\]\n]+\]\(\/[^)\s]*\))/g;
-const BAGLANTI = /^\[([^\]\n]+)\]\((\/[^)\s]*)\)$/;
+const PARCALA_MAT = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|`[^`]+`|\*\*(?:`[^`]+`|[^*`])+\*\*|\[[^\]\n]+\]\(\/(?![/\\])[^)\s]*\))/g;
+const PARCALA_DUZ = /(`[^`]+`|\*\*(?:`[^`]+`|[^*`])+\*\*|\[[^\]\n]+\]\(\/(?![/\\])[^)\s]*\))/g;
+const BAGLANTI = /^\[([^\]\n]+)\]\((\/(?![/\\])[^)\s]*)\)$/;
 
 export function inline(text: string, terim = false, latex = PRATIK.latex): ReactNode[] {
   const duz = (s: string) => (latex && /[_^]/.test(s) ? indisli(s) : terim ? terimli(s) : s);

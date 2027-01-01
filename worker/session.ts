@@ -3,6 +3,8 @@
 import { PRATIKLER } from "../icerik/index";
 import { favoriDuzelt } from "../shared/favori";
 import type { Context } from "hono";
+import { HTTPException } from "hono/http-exception";
+import { SAAT, sinirAsildi } from "./sinir";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Me } from "../shared/api";
 import type { PratikMeta } from "../icerik/tipler";
@@ -176,6 +178,10 @@ export async function ensureGuest(c: Context<Env>): Promise<Me> {
   const existing = c.get("me");
   if (existing) return existing;
 
+  // Çerezsiz gelen her istek yeni misafir açar; sınır geniş tutulur, aynı ağdan bir sınıf dolusu kişi girebilir
+  if (await sinirAsildi(c.env.DB, `misafir-ip:${c.req.header("CF-Connecting-IP") ?? "yerel"}`, 300, SAAT)) {
+    throw new HTTPException(429, { res: c.json({ error: "Bu ağdan çok fazla yeni ziyaretçi geldi, biraz sonra tekrar dene." }, 429) });
+  }
   const id = crypto.randomUUID();
   await startSession(c, id, [
     c.env.DB.prepare("INSERT INTO users (id, kind, created_at) VALUES (?, 'guest', ?)").bind(id, Date.now()),

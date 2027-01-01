@@ -89,7 +89,7 @@ sinav.post("/", async (c) => {
   const b = await c.req.json<{ kopya?: string }>().catch(() => ({}) as { kopya?: string });
   let belge: SinavBelgesi;
   if (b.kopya) {
-    const k = await db.prepare("SELECT belge FROM sinavlar WHERE id = ? AND sahip = ?").bind(b.kopya, me.id).first<{ belge: string }>();
+    const k = await db.prepare("SELECT belge FROM sinavlar WHERE id = ? AND sahip = ? AND practice_id = ?").bind(b.kopya, me.id, pid(c)).first<{ belge: string }>();
     if (!k) return c.json({ error: "sınav bulunamadı" }, 404);
     belge = JSON.parse(k.belge) as SinavBelgesi;
     belge.ad = `${belge.ad} (kopya)`.slice(0, 120);

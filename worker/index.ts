@@ -37,6 +37,13 @@ app.use("*", async (c, next) => {
   await next();
 });
 
+// Sayfaların güvenlik başlıkları public/_headers'dadır; API yanıtları oradan geçmez
+app.use("*", async (c, next) => {
+  await next();
+  c.header("X-Content-Type-Options", "nosniff");
+  c.header("Cache-Control", "no-store");
+});
+
 // Pratik önce belirlenir: oturumdaki kişinin günlük hedefi o pratiğe göre yüklenir
 app.use("*", pratikAyarla);
 app.use("*", async (c, next) => {
@@ -57,7 +64,7 @@ const PRATIGE_OZGU = [
   "/topics", "/questions", "/questions/*", "/cevaplar", "/sinama/*", "/progress", "/progress/*", "/profil/*", "/tekrar", "/tekrar/*",
   "/uye/oneriler", "/uye/oneriler/*", "/hesap/ayarlar/ders-ilerleme",
   "/yonetim/ozet", "/yonetim/pano", "/yonetim/ayarlar", "/yonetim/konular", "/yonetim/sorular", "/yonetim/sorular/*",
-  "/yonetim/oneriler", "/yonetim/oneriler/*", "/sinavlar", "/sinavlar/*", "/havuzlar", "/havuzlar/*",
+  "/sinavlar", "/sinavlar/*", "/havuzlar", "/havuzlar/*",
 ];
 for (const yol of PRATIGE_OZGU) {
   app.use(yol, pratikGerekli);
@@ -261,7 +268,7 @@ app.post("/sinama/:id", async (c) => {
   }
   const me = c.get("me");
   const s = me
-    ? await c.env.DB.prepare("SELECT question_id, vectors, expires_at FROM sinamalar WHERE id = ? AND user_id = ?")
+    ? await c.env.DB.prepare("DELETE FROM sinamalar WHERE id = ? AND user_id = ? RETURNING question_id, vectors, expires_at")
         .bind(c.req.param("id"), me.id)
         .first<{ question_id: string; vectors: string; expires_at: number }>()
     : null;
@@ -277,7 +284,6 @@ app.post("/sinama/:id", async (c) => {
   const ilk = !(await denenenler(c.env.DB, me.id, [s.question_id])).has(s.question_id);
   const kayit = { gecen: d.gecen, toplam: d.toplam, ilkHata: d.ilkHata };
   await c.env.DB.batch([
-    c.env.DB.prepare("DELETE FROM sinamalar WHERE id = ?").bind(c.req.param("id")),
     denemeEkle(c.env.DB, me.id, s.question_id, correct, kayit, Date.now()),
     ...(ilk ? [sayacArtir(c.env.DB, s.question_id, correct, kayit)] : []),
   ]);

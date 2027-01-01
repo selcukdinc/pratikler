@@ -653,7 +653,10 @@ export function Questions({ topic, hafta, topics, gezinti }: { topic?: string; h
 
   return (
     <div className="questions">
-      <h1 className="sayfa-h1">Soru havuzu</h1>
+      <div className="sayfa-baslik-satir">
+        <h1 className="sayfa-h1">Soru havuzu</h1>
+        <a className="il-dugme soru-oner-bag" href={tabanaEkle("/oner")}>+ Soru öner</a>
+      </div>
       <a className="atla-yerel" href="#soru-listesi">Sorulara geç</a>
       <KonuSecici topics={topics} topic={topic} hafta={hafta} />
       {questions && questions.length > 0 && (

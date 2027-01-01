@@ -19,6 +19,7 @@ export interface OneriGirdi {
 export interface Oneri extends OneriGirdi {
   id: string;
   topicTitle: string;
+  pratik: string;
   status: OneriDurumu;
   adminNote: string | null;
   questionId: string | null;
@@ -87,5 +88,5 @@ export function mesajHatasi(body: unknown): string | null {
 }
 
 export function konuHatasi(subject: unknown): string | null {
-  return dolu(subject, KONU_SINIRI) ? null : `Konu boş olamaz (en fazla ${KONU_SINIRI} karakter).`;
+  return dolu(subject, KONU_SINIRI) && !/[\r\n]/.test(subject as string) ? null : `Konu boş olamaz (en fazla ${KONU_SINIRI} karakter).`;
 }

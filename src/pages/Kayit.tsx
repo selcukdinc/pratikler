@@ -2,8 +2,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { navigate, tabanaEkle } from "../lib/router";
 import { uye, useOturum } from "../lib/oturum";
-import { epostaHatasi, kullaniciAdiHatasi, parolaGucu } from "../../shared/hesap";
+import { KOD_HANE, epostaHatasi, kullaniciAdiHatasi, parolaGucu } from "../../shared/hesap";
 import { Alan, FormHatasi, HesapFaydalari, KodAlani, ParolaGucuCubugu, useGeriSayim } from "../components/Form";
+import { AdimCubugu } from "../components/AdimCubugu";
+
+const KAYIT_ADIMLARI = ["Hesap bilgileri", "E-posta doğrulama"] as const;
 
 function KodAdimi({ id, eposta, tekrar }: { id: string; eposta: string; tekrar: number }) {
   const { setMe } = useOturum();
@@ -13,17 +16,20 @@ function KodAdimi({ id, eposta, tekrar }: { id: string; eposta: string; tekrar: 
   const [kalan, setKalan] = useGeriSayim(tekrar);
   const [gonderiliyor, setGonderiliyor] = useState(false);
   const kodRef = useRef<HTMLInputElement>(null);
+  const mesgulRef = useRef(false);
 
-  const dogrula = async (e: FormEvent) => {
-    e.preventDefault();
-    if (kod.length !== 4) {
-      setHata("E-postana gelen 4 haneli kodu yaz.");
+  const dogrulaKod = async (girilen: string) => {
+    if (mesgulRef.current) return;
+    if (girilen.length !== KOD_HANE) {
+      setHata(`E-postana gelen ${KOD_HANE} haneli kodu yaz.`);
       kodRef.current?.focus();
       return;
     }
+    mesgulRef.current = true;
     setGonderiliyor(true);
     setHata(null);
-    const r = await api.hesap.kayitDogrula(id, kod);
+    const r = await api.hesap.kayitDogrula(id, girilen);
+    mesgulRef.current = false;
     setGonderiliyor(false);
     if (!r.ok) {
       setKod("");
@@ -32,6 +38,11 @@ function KodAdimi({ id, eposta, tekrar }: { id: string; eposta: string; tekrar: 
     }
     setMe(r.data);
     navigate(`/profil/${r.data.username}`, { replace: true });
+  };
+
+  const dogrula = (e: FormEvent) => {
+    e.preventDefault();
+    void dogrulaKod(kod);
   };
 
   const yeniden = async () => {
@@ -45,12 +56,20 @@ function KodAdimi({ id, eposta, tekrar }: { id: string; eposta: string; tekrar: 
   return (
     <div className="hesap-sayfa">
       <form className="hesap-kart" onSubmit={dogrula} noValidate>
+        <AdimCubugu adimlar={KAYIT_ADIMLARI} etkin={1} ariaLabel="Kayıt adımları" />
         <h1 className="sayfa-h1">E-postanı doğrula</h1>
         <p>
-          <strong>{eposta}</strong> adresine 4 haneli bir kod gönderdik. Kod 15 dakika geçerli.
+          <strong>{eposta}</strong> adresine {KOD_HANE} haneli bir kod gönderdik. Kod 15 dakika geçerli.
         </p>
-        <KodAlani kod={kod} setKod={(v) => { setKod(v); if (hata) setHata(null); }} hata={hata} inputRef={kodRef} />
-        {bilgi && <p className="hint" role="status">{bilgi}</p>}
+        <KodAlani
+          kod={kod}
+          setKod={(v) => { setKod(v); if (hata) setHata(null); }}
+          hata={hata}
+          inputRef={kodRef}
+          disabled={gonderiliyor}
+          onTamamla={(k) => void dogrulaKod(k)}
+        />
+        {bilgi && <p className="hint" role="status" aria-live="polite">{bilgi}</p>}
         <div className="form-dugmeler" data-tur="form-gonder">
           <button className="il-dugme birincil" type="submit" disabled={gonderiliyor}>
             {gonderiliyor ? "Kontrol ediliyor…" : "Hesabı aç"}
@@ -211,6 +230,7 @@ export function Kayit() {
   return (
     <div className="hesap-sayfa">
       <form className="hesap-kart" onSubmit={gonder} noValidate>
+        <AdimCubugu adimlar={KAYIT_ADIMLARI} etkin={0} ariaLabel="Kayıt adımları" />
         <h1 className="sayfa-h1">Kayıt ol</h1>
         <p className="hint">Misafirken çözdüğün sorular yeni hesabına taşınır.</p>
         <Alan
