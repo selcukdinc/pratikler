@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { navigate, tabanaEkle } from "../lib/router";
 import { uye, useOturum } from "../lib/oturum";
-import { epostaHatasi, kullaniciAdiHatasi, parolaGucu } from "../../shared/hesap";
+import { KOD_HANE, epostaHatasi, kullaniciAdiHatasi, parolaGucu } from "../../shared/hesap";
 import { Alan, FormHatasi, HesapFaydalari, KodAlani, ParolaGucuCubugu, useGeriSayim } from "../components/Form";
 
 function KodAdimi({ id, eposta, tekrar }: { id: string; eposta: string; tekrar: number }) {
@@ -16,8 +16,8 @@ function KodAdimi({ id, eposta, tekrar }: { id: string; eposta: string; tekrar: 
 
   const dogrula = async (e: FormEvent) => {
     e.preventDefault();
-    if (kod.length !== 4) {
-      setHata("E-postana gelen 4 haneli kodu yaz.");
+    if (kod.length !== KOD_HANE) {
+      setHata(`E-postana gelen ${KOD_HANE} haneli kodu yaz.`);
       kodRef.current?.focus();
       return;
     }
@@ -47,7 +47,7 @@ function KodAdimi({ id, eposta, tekrar }: { id: string; eposta: string; tekrar: 
       <form className="hesap-kart" onSubmit={dogrula} noValidate>
         <h1 className="sayfa-h1">E-postanı doğrula</h1>
         <p>
-          <strong>{eposta}</strong> adresine 4 haneli bir kod gönderdik. Kod 15 dakika geçerli.
+          <strong>{eposta}</strong> adresine {KOD_HANE} haneli bir kod gönderdik. Kod 15 dakika geçerli.
         </p>
         <KodAlani kod={kod} setKod={(v) => { setKod(v); if (hata) setHata(null); }} hata={hata} inputRef={kodRef} />
         {bilgi && <p className="hint" role="status">{bilgi}</p>}

@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { navigate, tabanaEkle } from "../lib/router";
 import { useOturum } from "../lib/oturum";
-import { parolaGucu } from "../../shared/hesap";
+import { KOD_HANE, parolaGucu } from "../../shared/hesap";
 import { Alan, FormHatasi, KodAlani, ParolaGucuCubugu, useGeriSayim } from "../components/Form";
 
 function YeniParola({ id, kimlik, tekrarSn }: { id: string; kimlik: string; tekrarSn: number }) {
@@ -47,7 +47,7 @@ function YeniParola({ id, kimlik, tekrarSn }: { id: string; kimlik: string; tekr
     <form className="hesap-sayfa" onSubmit={gonder} noValidate>
       <h1 className="sayfa-h1">Yeni parola</h1>
       <p>
-        Bu bilgilerle kayıtlı bir hesap varsa, doğrulanmış e-posta adresine 4 haneli bir kod gönderdik. Kod 15 dakika
+        Bu bilgilerle kayıtlı bir hesap varsa, doğrulanmış e-posta adresine {KOD_HANE} haneli bir kod gönderdik. Kod 15 dakika
         geçerli.
       </p>
       <KodAlani kod={kod} setKod={setKod} hata={kodHata} />

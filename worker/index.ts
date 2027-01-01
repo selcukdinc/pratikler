@@ -37,6 +37,13 @@ app.use("*", async (c, next) => {
   await next();
 });
 
+// Sayfaların güvenlik başlıkları public/_headers'dadır; API yanıtları oradan geçmez
+app.use("*", async (c, next) => {
+  await next();
+  c.header("X-Content-Type-Options", "nosniff");
+  c.header("Cache-Control", "no-store");
+});
+
 // Pratik önce belirlenir: oturumdaki kişinin günlük hedefi o pratiğe göre yüklenir
 app.use("*", pratikAyarla);
 app.use("*", async (c, next) => {
@@ -57,7 +64,7 @@ const PRATIGE_OZGU = [
   "/topics", "/questions", "/questions/*", "/cevaplar", "/sinama/*", "/progress", "/progress/*", "/profil/*", "/tekrar", "/tekrar/*",
   "/uye/oneriler", "/uye/oneriler/*", "/hesap/ayarlar/ders-ilerleme",
   "/yonetim/ozet", "/yonetim/pano", "/yonetim/ayarlar", "/yonetim/konular", "/yonetim/sorular", "/yonetim/sorular/*",
-  "/yonetim/oneriler", "/yonetim/oneriler/*", "/sinavlar", "/sinavlar/*", "/havuzlar", "/havuzlar/*",
+  "/sinavlar", "/sinavlar/*", "/havuzlar", "/havuzlar/*",
 ];
 for (const yol of PRATIGE_OZGU) {
   app.use(yol, pratikGerekli);

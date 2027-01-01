@@ -20,6 +20,7 @@ import type { PanelOneri, YazismaOzeti } from "../../shared/sosyal";
 // Çatı adresinde (pratikler.) yalnızca pratiklerden bağımsız bölümler
 const CATI_BOLUMLERI: [YonetimBolumu, string][] = [
   ["genel", "Pratikler"],
+  ["oneriler", "Soru önerileri"],
   ["claude", "Claude"],
   ["mesajlar", "Mesajlar"],
   ["kullanicilar", "Kullanıcılar"],
@@ -556,7 +557,9 @@ function OneriDetay({ id }: { id: string }) {
     if (!r.ok) return setHata(r.hata.error);
     const soru = kabul ? (r.data as { questionId: string | null }).questionId : null;
     // Kabul edilen soru taslak olarak açılır; yönetici düzenleyip yayınlar
-    if (soru) navigate({ page: "yonetim", bolum: "sorular", soru });
+    // Çatı panelinden kabul edildiyse soru kendi pratiğinin panelinde açılır
+    if (soru && !PRATIK_YA_DA_KATALOG) location.assign(pratikBaglantisi(pratikBul(o.pratik)!, `/yonetim/sorular/${soru}`));
+    else if (soru) navigate({ page: "yonetim", bolum: "sorular", soru });
     else void yukle();
   };
 
@@ -686,19 +689,19 @@ function IslemKaydi() {
   );
 }
 
-// Sekmelerdeki sayaçlar: bekleyen öneri ve okunmamış mesaj (pratik panelinde)
+// Sekmelerdeki sayaçlar: bekleyen öneri ve okunmamış mesaj
 function useSayaclar(acik: boolean, bolum: YonetimBolumu): Partial<Record<YonetimBolumu, number>> {
   const [s, setS] = useState<Partial<Record<YonetimBolumu, number>>>({});
   useEffect(() => {
     if (!acik) return;
-    api.yonetim.ozet().then((o) => setS({ oneriler: o.bekleyenOneri, mesajlar: o.okunmamisMesaj }), () => {});
+    api.yonetim.sayac().then((o) => setS({ oneriler: o.oneri, mesajlar: o.mesaj }), () => {});
   }, [acik, bolum]);
   return s;
 }
 
 export function Yonetim({ bolum, soru, alt }: { bolum: YonetimBolumu; soru?: string; alt?: string }) {
   const { me, yuklendi } = useOturum();
-  const sayac = useSayaclar(!!PRATIK_YA_DA_KATALOG && me?.role === "admin", bolum);
+  const sayac = useSayaclar(me?.role === "admin", bolum);
   if (!yuklendi) return <p className="empty">Yükleniyor…</p>;
   if (me?.kind !== "member") {
     return (

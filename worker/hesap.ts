@@ -11,10 +11,10 @@ import { ilerlemeDuzelt } from "../shared/dersIlerleme";
 import { gunlukGecerli } from "../shared/tekrar";
 import { olcekGecerli } from "../shared/gorunum";
 import type { ApiHata } from "../shared/api";
-import { dortHaneliKod, epostaAcik, kodGonder } from "./eposta";
+import { dogrulamaKodu, epostaAcik, kodGonder } from "./eposta";
 import { parolaDogru, parolaOzeti, yinelemeSayisi } from "./parola";
 import { COOKIE, cerezAlani, endSession, favoriDenetle, loadUser, otherSessionsQuery, sha256, startSession, type Env } from "./session";
-import { DAKIKA, SAAT, sinirAsildi, sinirDolu, sinirSifirla } from "./sinir";
+import { DAKIKA, SAAT, sinirAsildi, sinirGeriAl, sinirSifirla } from "./sinir";
 import { HEDEF_SECENEKLERI } from "../shared/motivasyon";
 import { duzenleriDenetle } from "../shared/duzen";
 
@@ -63,12 +63,15 @@ type KodSatiri = { id: string; code_hash: string; attempts: number; expires_at: 
 
 // Kod doğruysa null, değilse hata yanıtı döner; yanlış denemeleri sayar
 async function kodYanlis(c: C, tablo: "pending_signups" | "email_codes", row: KodSatiri | null, kod: string) {
-  if (!row || row.expires_at < Date.now() || row.attempts >= KOD_DENEME) {
+  // Hak, kod karşılaştırılmadan önce ve tek sorguda düşülür: aynı anda gelen istekler sınırı aşamaz
+  const hak = row && (await c.env.DB.prepare(
+    `UPDATE ${tablo} SET attempts = attempts + 1 WHERE id = ? AND attempts < ? AND expires_at > ? RETURNING attempts, code_hash`,
+  ).bind(row.id, KOD_DENEME, Date.now()).first<{ attempts: number; code_hash: string }>());
+  if (!hak) {
     return hata(c, 400, "Kod hatalı ya da süresi dolmuş. Yeni bir kod iste.", { alan: "kod", kalan: 0 });
   }
-  if ((await kodOzeti(row.id, kod)) === row.code_hash) return null;
-  await c.env.DB.prepare(`UPDATE ${tablo} SET attempts = attempts + 1 WHERE id = ?`).bind(row.id).run();
-  const kalan = KOD_DENEME - row.attempts - 1;
+  if ((await kodOzeti(row.id, kod)) === hak.code_hash) return null;
+  const kalan = KOD_DENEME - hak.attempts;
   return hata(c, 400, kalan > 0 ? `Kod hatalı. ${kalan} deneme hakkın kaldı.` : "Kod hatalı. Yeni bir kod iste.", {
     alan: "kod",
     kalan,
@@ -107,7 +110,7 @@ hesap.post("/kayit", async (c) => {
   if (await kodSiniri(c, email)) return hata(c, 429, COK_DENEME);
 
   const id = crypto.randomUUID();
-  const kod = dortHaneliKod();
+  const kod = dogrulamaKodu();
   const o = await parolaOzeti(password, yinelemeSayisi(c.env));
   const now = Date.now();
   await c.env.DB.batch([
@@ -132,7 +135,7 @@ hesap.post("/kayit/yeniden", async (c) => {
   if (Date.now() - row.sent_at < KOD_TEKRAR_SN * 1000) return hata(c, 429, "Yeni kod için biraz bekle.");
   if (await kodSiniri(c, row.email)) return hata(c, 429, COK_DENEME);
 
-  const kod = dortHaneliKod();
+  const kod = dogrulamaKodu();
   await c.env.DB.prepare("UPDATE pending_signups SET code_hash = ?, attempts = 0, sent_at = ?, expires_at = ? WHERE id = ?")
     .bind(await kodOzeti(row.id, kod), Date.now(), gecerlilik(), row.id)
     .run();
@@ -181,10 +184,11 @@ hesap.post("/giris", async (c) => {
   const parola = metin(b.parola);
   if (!kimlik || !parola) return hata(c, 400, "Kullanıcı adını ya da e-postanı ve parolanı yaz.");
 
-  // Başarısız girişler kullanıcı ve IP başına sayılır
+  // Denemeler kullanıcı ve IP başına, parola sınanmadan önce sayılır (aynı anda gelen istekler
+  // sınırı aşamaz); doğru girişte geri alınır, böylece yalnızca başarısızlar birikir
   const kKey = `giris-k:${kimlik}`;
   const iKey = `giris-ip:${ip(c)}`;
-  if ((await sinirDolu(c.env.DB, kKey, 10, 15 * DAKIKA)) || (await sinirDolu(c.env.DB, iKey, 30, 15 * DAKIKA))) {
+  if ((await sinirAsildi(c.env.DB, iKey, 30, 15 * DAKIKA)) || (await sinirAsildi(c.env.DB, kKey, 10, 15 * DAKIKA))) {
     return hata(c, 429, "Çok fazla hatalı giriş denendi. 15 dakika sonra tekrar dene.");
   }
 
@@ -195,11 +199,8 @@ hesap.post("/giris", async (c) => {
     .bind(kimlik)
     .first<{ id: string; password_hash: string; pass_salt: string; pass_iter: number }>();
   const dogru = u ? await parolaDogru(parola, { hash: u.password_hash, salt: u.pass_salt, iter: u.pass_iter }) : false;
-  if (!u || !dogru) {
-    await sinirAsildi(c.env.DB, kKey, 10, 15 * DAKIKA);
-    await sinirAsildi(c.env.DB, iKey, 30, 15 * DAKIKA);
-    return hata(c, 401, "Kullanıcı adı, e-posta ya da parola hatalı.");
-  }
+  if (!u || !dogru) return hata(c, 401, "Kullanıcı adı, e-posta ya da parola hatalı.");
+  await sinirGeriAl(c.env.DB, iKey);
   await sinirSifirla(c.env.DB, kKey);
 
   // Yineleme sayısı artırıldıysa özet yenilenir (parola sadece burada elimizde)
@@ -255,7 +256,7 @@ hesap.post("/sifre/iste", async (c) => {
     .first<{ id: string; email: string }>();
   if (!u || (await sinirAsildi(c.env.DB, `kod-alici:${u.email}`, 5, SAAT))) return c.json(yanit);
 
-  const kod = dortHaneliKod();
+  const kod = dogrulamaKodu();
   await c.env.DB.batch([
     c.env.DB.prepare("DELETE FROM email_codes WHERE user_id = ? AND purpose = 'reset'").bind(u.id),
     c.env.DB.prepare(
@@ -479,7 +480,7 @@ ayarlar.post("/eposta", async (c) => {
   if (await kodSiniri(c, yeni)) return hata(c, 429, COK_DENEME);
 
   const id = crypto.randomUUID();
-  const kod = dortHaneliKod();
+  const kod = dogrulamaKodu();
   await c.env.DB.batch([
     c.env.DB.prepare("DELETE FROM email_codes WHERE user_id = ? AND purpose = 'email'").bind(me.id),
     c.env.DB.prepare(

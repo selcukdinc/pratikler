@@ -49,16 +49,16 @@ export const susturuldu = (mutedUntil: number | null) => !!mutedUntil && mutedUn
 // ---- Öneriler ----
 
 export type OneriSatiri = {
-  id: string; topic_id: string; topic_title: string; type: Oneri["type"]; prompt: string; payload: string; answer: string;
+  id: string; topic_id: string; topic_title: string; practice_id: string; type: Oneri["type"]; prompt: string; payload: string; answer: string;
   explanation: string; show_name: number; status: Oneri["status"]; admin_note: string | null; question_id: string | null;
   created_at: number; decided_at: number | null; user_unread: number;
 };
 
-export const ONERI_SQL = `SELECT s.*, t.title AS topic_title FROM suggestions s JOIN topics t ON t.id = s.topic_id`;
+export const ONERI_SQL = `SELECT s.*, t.title AS topic_title, t.practice_id FROM suggestions s JOIN topics t ON t.id = s.topic_id`;
 
 export function oneriSatiri(r: OneriSatiri): Oneri {
   return {
-    id: r.id, topicId: r.topic_id, topicTitle: r.topic_title, type: r.type, prompt: r.prompt,
+    id: r.id, topicId: r.topic_id, topicTitle: r.topic_title, pratik: r.practice_id, type: r.type, prompt: r.prompt,
     choices: (JSON.parse(r.payload) as { choices?: string[] }).choices ?? [],
     answer: JSON.parse(r.answer), explanation: r.explanation, showName: r.show_name === 1, status: r.status,
     adminNote: r.admin_note, questionId: r.question_id, createdAt: r.created_at, decidedAt: r.decided_at,
@@ -87,21 +87,19 @@ sosyal.post("/oneriler", async (c) => {
   if (h) return c.json({ error: h }, 400);
   const db = c.env.DB;
   if (!(await db.prepare("SELECT 1 FROM topics WHERE id = ? AND practice_id = ?").bind(g.topicId, pid(c)).first())) return c.json({ error: "Böyle bir konu yok." }, 400);
-  const say = await db.prepare("SELECT COUNT(*) AS n FROM suggestions WHERE user_id = ? AND created_at > ?")
-    .bind(me.id, Date.now() - GUN)
-    .first<{ n: number }>();
-  if ((say?.n ?? 0) >= GUNLUK_ONERI) return c.json({ error: `Günde en fazla ${GUNLUK_ONERI} soru önerebilirsin. Yarın tekrar dene.` }, 429);
-
   const id = crypto.randomUUID();
   const kapali = g.type !== "code";
-  await db.prepare(
+  // Günlük sınır ekleme ile aynı sorguda: aynı anda gelen istekler sınırı aşamaz
+  const r = await db.prepare(
     `INSERT INTO suggestions (id, user_id, topic_id, type, prompt, payload, answer, explanation, show_name, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+     SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10
+     WHERE (SELECT COUNT(*) FROM suggestions WHERE user_id = ?2 AND created_at > ?10 - ${GUN}) < ${GUNLUK_ONERI}`,
   ).bind(
     id, me.id, g.topicId, g.type, g.prompt!.trim(),
     JSON.stringify(g.type === "mcq" ? { choices: g.choices!.map((x) => x.trim()) } : g.type === "fill" ? { blanks: (g.answer as { blanks: string[][] }).blanks.length } : {}),
     JSON.stringify(kapali ? g.answer : {}), g.explanation!.trim(), g.showName ? 1 : 0, Date.now(),
   ).run();
+  if (!r.meta.changes) return c.json({ error: `Günde en fazla ${GUNLUK_ONERI} soru önerebilirsin. Yarın tekrar dene.` }, 429);
   yoneticiyeBildir(c, {
     konu: "Yeni soru önerisi",
     metin: [g.prompt!.trim(), ...(g.type === "mcq" ? g.choices!.map((x, i) => `${"ABCDEFGH"[i]}) ${x.trim()}`) : []), "", `Açıklama: ${g.explanation!.trim()}`].join("\n"),

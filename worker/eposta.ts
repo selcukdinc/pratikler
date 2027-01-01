@@ -2,6 +2,8 @@
 // değilse gönderim kapalıdır; yerel geliştirmede EPOSTA_KONSOL=1 ile kod
 // konsola yazılır. Anahtar `wrangler secret put RESEND_API_KEY` ile eklenir.
 
+import { KOD_HANE } from "../shared/hesap";
+
 export interface EpostaEnv {
   RESEND_API_KEY?: string;
   MAIL_FROM?: string;
@@ -51,9 +53,9 @@ export async function kodGonder(env: EpostaEnv, alici: string, kod: string, amac
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
 
-export function dortHaneliKod(): string {
-  // 10.000'e bölümden gelen kayma ihmal edilebilir (2^32 % 10^4 küçük)
-  return String(crypto.getRandomValues(new Uint32Array(1))[0]! % 10_000).padStart(4, "0");
+export function dogrulamaKodu(): string {
+  // Bölümden gelen kayma ihmal edilebilir (2^32, 10^6'nın yanında çok büyük)
+  return String(crypto.getRandomValues(new Uint32Array(1))[0]! % 10 ** KOD_HANE).padStart(KOD_HANE, "0");
 }
 
 // Bilgilendirme e-postası (ör. yöneticinin cevabı). Gönderim kapalıysa sessizce geçilir.

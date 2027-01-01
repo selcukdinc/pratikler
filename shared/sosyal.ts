@@ -19,6 +19,7 @@ export interface OneriGirdi {
 export interface Oneri extends OneriGirdi {
   id: string;
   topicTitle: string;
+  pratik: string;
   status: OneriDurumu;
   adminNote: string | null;
   questionId: string | null;

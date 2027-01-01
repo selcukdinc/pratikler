@@ -1,13 +1,16 @@
 // Hesap alanlarının kuralları. İstemci anlık geri bildirim için, Worker son
 // karar için aynı fonksiyonları kullanır.
 
+import { argoVar } from "./argo";
+
 export const KULLANICI_ADI = /^[a-z0-9_]{3,20}$/;
 
 // Sitenin kendi sayfa ya da rol adlarıyla karışabilecek adlar
 const AYRILMIS = new Set([
   "admin", "administrator", "yonetici", "yonetim", "root", "sistem", "system", "api", "destek", "support",
   "moderator", "mod", "fpga", "fpgapratik", "pratik", "sorular", "profil", "ayarlar", "giris", "kayit",
-  "misafir", "guest", "anonim", "null", "undefined", "claude", "noreply",
+  "misafir", "guest", "anonim", "null", "undefined", "claude", "noreply", "pratikler", "selcukdinc", "resmi", "yardim",
+  "akademisyen", "moderasyon", "guvenlik",
 ]);
 
 export function kullaniciAdiHatasi(ad: string): string | null {
@@ -15,6 +18,7 @@ export function kullaniciAdiHatasi(ad: string): string | null {
   if (ad.length > 20) return "En fazla 20 karakter olabilir.";
   if (!KULLANICI_ADI.test(ad)) return "Sadece küçük harf (a-z), rakam ve _ kullanılabilir.";
   if (AYRILMIS.has(ad)) return "Bu ad ayrılmış, başka bir ad seç.";
+  if (argoVar(ad)) return "Bu ad uygun değil, başka bir ad seç.";
   return null;
 }
 
@@ -84,5 +88,6 @@ export function parolaHatasi(parola: string, ilgili: string[] = []): string | nu
 
 export const KOD_GECERLILIK_DK = 15;
 export const KOD_DENEME = 5;
+export const KOD_HANE = 6;
 export const KOD_TEKRAR_SN = 60;
 export const KULLANICI_ADI_DEGISIM_GUN = 30;

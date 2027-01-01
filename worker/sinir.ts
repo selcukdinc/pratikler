@@ -17,13 +17,9 @@ export async function sinirAsildi(db: D1Database, anahtar: string, enFazla: numb
   return (row?.count ?? 0) > enFazla;
 }
 
-// Sayacı artırmadan bakar; başarısız giriş gibi yalnızca hatada sayılan durumlar için
-export async function sinirDolu(db: D1Database, anahtar: string, enFazla: number, pencereMs: number): Promise<boolean> {
-  const row = await db
-    .prepare("SELECT count FROM rate_limits WHERE key = ? AND window_start > ?")
-    .bind(anahtar, Date.now() - pencereMs)
-    .first<{ count: number }>();
-  return (row?.count ?? 0) >= enFazla;
+// Sayılmaması gereken denemeyi (başarılı giriş) düşer
+export async function sinirGeriAl(db: D1Database, anahtar: string): Promise<void> {
+  await db.prepare("UPDATE rate_limits SET count = count - 1 WHERE key = ? AND count > 0").bind(anahtar).run();
 }
 
 export async function sinirSifirla(db: D1Database, anahtar: string): Promise<void> {

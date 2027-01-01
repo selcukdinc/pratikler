@@ -340,6 +340,7 @@ export const api = {
       (sorular = null, post<{ ok: true }>(`/yonetim/sorular/${encodeURIComponent(id)}/durum`, b)),
     kullanicilar: (ara: string) => get<PanelKullanici[]>(`/yonetim/kullanicilar${ara ? `?ara=${encodeURIComponent(ara)}` : ""}`),
     sustur: (id: string, gun: number) => post<{ mutedUntil: number | null }>(`/yonetim/kullanicilar/${encodeURIComponent(id)}/sustur`, { gun }),
+    sayac: () => get<{ oneri: number; mesaj: number }>("/yonetim/sayac"),
     oneriler: (durum: string) => get<PanelOneri[]>(`/yonetim/oneriler${durum ? `?durum=${durum}` : ""}`),
     oneri: (id: string) => get<PanelOneri>(`/yonetim/oneriler/${encodeURIComponent(id)}`),
     oneriKabul: (id: string, not: string) => post<{ questionId: string | null }>(`/yonetim/oneriler/${encodeURIComponent(id)}/kabul`, { not }),

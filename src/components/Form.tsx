@@ -1,7 +1,7 @@
 // Hesap formlarının ortak parçaları
 
 import { useEffect, useId, useState, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
-import { parolaGucu } from "../../shared/hesap";
+import { KOD_HANE, parolaGucu } from "../../shared/hesap";
 
 interface AlanProps extends InputHTMLAttributes<HTMLInputElement> {
   etiket: string;
@@ -66,15 +66,15 @@ export function useGeriSayim(baslangic: number): [number, (s: number) => void] {
 export function KodAlani({ kod, setKod, hata, inputRef }: { kod: string; setKod: (k: string) => void; hata?: string | null; inputRef?: Ref<HTMLInputElement> }) {
   return (
     <Alan
-      etiket="4 haneli kod"
+      etiket={`${KOD_HANE} haneli kod`}
       inputRef={inputRef}
       className="kod-girisi mono"
       inputMode="numeric"
       autoComplete="one-time-code"
-      pattern="[0-9]{4}"
-      maxLength={4}
+      pattern={`[0-9]{${KOD_HANE}}`}
+      maxLength={KOD_HANE}
       value={kod}
-      onDeger={(v) => setKod(v.replace(/\D/g, "").slice(0, 4))}
+      onDeger={(v) => setKod(v.replace(/\D/g, "").slice(0, KOD_HANE))}
       hata={hata}
       autoFocus
     />
